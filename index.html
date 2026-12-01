@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Passport Photo Maker</title>
+<title>Passport & Visa Photo Maker – Free, Correct Size & KB</title>
 <meta name="description" content="Make a passport, visa or exam-form photo at home in 1 minute. Correct size, correct KB, plus a print sheet for any photo shop. Your photo never leaves your device.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -60,6 +60,28 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
   s.setAttribute('data-goatcounter','https://'+window.GC_CODE+'.goatcounter.com/count');document.head.appendChild(s);
 })();
 </script>
+
+<!--SEO-HEAD-->
+<base href="/passport-photo/">
+<link rel="canonical" href="https://rajeshrana641.github.io/passport-photo/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rajeshrana641.github.io/passport-photo/">
+<meta property="og:title" content="Passport & Visa Photo Maker – Free, Correct Size & KB">
+<meta property="og:description" content="Make a passport, visa or exam-form photo at home in 1 minute. Correct size, correct KB, plus a print sheet for any photo shop. Your photo never leaves your device.">
+<meta property="og:image" content="https://rajeshrana641.github.io/passport-photo/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+.guide{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 40px}
+.guide h2{font:800 26px/1.15 Archivo,sans-serif;font-stretch:112%;margin:36px 0 10px;text-wrap:balance}
+.guide h3{font:600 18px/1.3 Inter,sans-serif;margin:22px 0 6px}
+.guide table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+.guide th,.guide td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.guide th{background:var(--soft);width:38%}
+.guide a{color:var(--acc)}
+.foot{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mut);text-align:center}
+.foot a{color:var(--ink);margin:0 8px;display:inline-block;padding:6px 0}
+</style>
+<!--/SEO-HEAD-->
 </head>
 <body>
 <header class="strip">
@@ -133,6 +155,18 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
     </div>
   </div>
 </main>
+<!--SEO-BODY-->
+<article class="guide">
+<h2>Which photo do you need?</h2>
+<ul>
+<li><a href="schengen-visa-photo/">Schengen visa photo (35×45 mm)</a> – for Germany, France, Switzerland, Italy and every other Schengen country.</li>
+<li><a href="exam-form-photo-resizer/">Exam and job form photo resizer</a> – set the exact pixels and KB from your form notice.</li>
+<li><a href="dl-pan-photo-resize/">Driving licence and PAN photo resize</a> – fix "file size" and "invalid dimensions" upload errors.</li>
+</ul>
+<p>The tool also has presets for US 2×2 inch, India passport, India OCI, UK, Canada and Ireland photos.</p>
+</article>
+<footer class="foot"><nav aria-label="Guides"><a href="">Passport & visa photo maker</a><a href="schengen-visa-photo/">Schengen visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL & PAN photo resize</a></nav><p>Your photo is processed on your own device and never uploaded.</p></footer>
+<!--/SEO-BODY-->
 
 <script src="seg/selfie_segmentation.js"></script>
 <script src="fd/face_detection.js"></script>
@@ -236,6 +270,7 @@ async function save(name,blob){
 }
 function alertBox(t){$('segst').textContent=t}
 $('doc').innerHTML=DOCS.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
+{const q=new URLSearchParams(location.search).get('doc')||window.DEFAULT_DOC;if(q&&DOCS.some(d=>d.id===q))$('doc').value=q;}
 
 const outPx=()=>doc.px?doc.px:[+$('cw').value||200,+$('ch').value||230];
 function sizeStage(){
