@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/passport-photo/">
+<title>Canadian Passport Photo 50×70 mm – Free Photo Maker</title>
+<meta name="description" content="Make a Canadian passport photo at 50×70 mm with the head 31–36 mm and a plain light background, plus a 4×6 print sheet. Free, and your photo stays on your device.">
+<link rel="canonical" href="https://rajeshrana641.github.io/passport-photo/canada-passport-photo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Passport & Visa Photo Maker">
+<meta property="og:url" content="https://rajeshrana641.github.io/passport-photo/canada-passport-photo/">
+<meta property="og:title" content="Canadian Passport Photo 50×70 mm – Free Photo Maker">
+<meta property="og:description" content="Make a Canadian passport photo at 50×70 mm with the head 31–36 mm and a plain light background, plus a 4×6 print sheet. Free, and your photo stays on your device.">
+<meta property="og:image" content="https://rajeshrana641.github.io/passport-photo/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script>
+// ---- visitor counter (GoatCounter: no cookies, no personal data, photos are never sent) ----
+window.GC_CODE='passportphotorr'; // your GoatCounter site code
+(function(){
+  if(!/github\.io$|\.[a-z]+$/.test(location.hostname)||/claude|localhost|127\./.test(location.hostname))return;
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter','https://'+window.GC_CODE+'.goatcounter.com/count');document.head.appendChild(s);
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Canadian Passport Photo 50×70 mm", "url": "https://rajeshrana641.github.io/passport-photo/canada-passport-photo/", "description": "Make a Canadian passport photo at 50×70 mm with the head 31–36 mm and a plain light background, plus a 4×6 print sheet. Free, and your photo stays on your device.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Passport & visa photo maker", "item": "https://rajeshrana641.github.io/passport-photo/"}, {"@type": "ListItem", "position": 2, "name": "Canadian passport photo (50×70 mm)", "item": "https://rajeshrana641.github.io/passport-photo/canada-passport-photo/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the Canadian passport photo the same as the visa photo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Passports use 50×70 mm. Visitor visas, study and work permits, PR and citizenship use 35×45 mm."}}, {"@type": "Question", "name": "Can I wear glasses?", "acceptedAnswer": {"@type": "Answer", "text": "Only if there is no glare and your eyes are clearly visible. Taking them off is safest."}}]}]}</script>
+<script>window.DEFAULT_DOC="ca";</script>
+</head>
+<body>
+<header class="strip">
+  <h1>Canadian passport photo maker (50×70 mm)</h1>
+  <p>The larger Canadian passport size, framed correctly, with a print sheet for your photo shop.</p>
+</header>
+<div class="launch">🎉 <b>Free during launch</b> — make and download your photos at no cost.</div>
+
+<main class="band">
+  <div class="app">
+    <section class="booth" aria-label="Photo window">
+      <div id="empty" class="empty">Upload a front-facing photo taken against a plain, light wall.<br>Then drag to move and use the slider to zoom.</div>
+      <canvas id="stage" class="hide" width="420" height="540" aria-label="Drag to position your face inside the oval"></canvas>
+      <p class="howto"><b>Best results:</b> ask someone to take the photo from about 1–1.5 m away at eye level, facing a plain light wall, in even light. No selfies.</p>
+      <label class="btn pri upl" for="file">Upload or take a photo<input id="file" type="file" accept="image/*"></label>
+      <p class="note" id="hint">Fit the top of your head and your chin inside the shaded bands.</p>
+    </section>
+
+    <section aria-label="Settings">
+      <label for="doc">Document</label>
+      <select id="doc"></select>
+      <div class="spec" id="spec"></div>
+
+      <div id="custom" class="hide">
+        <div class="row">
+          <div><label for="cw">Width (px)</label><input id="cw" type="number" value="200" min="50" max="3000"></div>
+          <div><label for="ch">Height (px)</label><input id="ch" type="number" value="230" min="50" max="3000"></div>
+        </div>
+        <div class="row">
+          <div><label for="kmin">Min size (KB)</label><input id="kmin" type="number" value="20" min="0"></div>
+          <div><label for="kmax">Max size (KB)</label><input id="kmax" type="number" value="50" min="5"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div><label for="rmbg">Background</label>
+          <select id="rmbg"><option value="1">Remove &amp; replace</option><option value="0">Keep original</option></select></div>
+        <div><label for="bgc">New colour</label>
+          <select id="bgc"><option value="#ffffff">White</option><option value="#f4f1ea">Off-white / cream</option><option value="#e6e6e6">Light grey</option></select></div>
+      </div>
+      <div class="spec" id="segst" aria-live="polite"></div>
+
+      <label for="zoom">Zoom</label>
+      <input id="zoom" type="range" min="0.2" max="4" step="0.01" value="1">
+      <div class="row">
+        <div><label for="rot">Straighten</label><input id="rot" type="range" min="-10" max="10" step="0.5" value="0"></div>
+        <div><label for="bri">Brightness</label><input id="bri" type="range" min="70" max="140" step="1" value="100"></div>
+      </div>
+
+      <ul class="tips" id="tips"></ul>
+      <div class="priv"><span aria-hidden="true">🔒</span><span>Your photo is processed in your own browser. It is never uploaded or stored. We only count visits and button clicks anonymously, with no cookies. <a href="privacy/">Privacy policy</a></span></div>
+      <p style="margin-top:16px"><button class="btn pri" id="make" disabled>Make my photo</button></p>
+    </section>
+  </div>
+
+  <p class="lockmsg hide" id="lockmsg">Free preview: your photo has a light watermark. Remove it once to get the clean digital photo and print sheet for this document.</p>
+  <div class="out hide" id="outs">
+    <div class="card">
+      <h2>Digital photo</h2>
+      <div class="meta" id="dmeta"></div>
+      <img id="dimg" alt="Your digital photo">
+      <div class="acts"><button class="btn pri" id="dlink">Download photo</button><button class="btn gold hide" id="ulk1">Remove watermark</button></div>
+      <p class="note">For online forms. If the button doesn't work, long-press or right-click the photo and save it.</p>
+    </div>
+    <div class="card">
+      <h2>Print sheet (4×6 in)</h2>
+      <div class="meta" id="pmeta"></div>
+      <img id="pimg" alt="Print sheet with several copies of your photo">
+      <div class="acts"><button class="btn pri" id="plink">Download print sheet</button><button class="btn gold hide" id="ulk2">Remove watermark</button></div>
+      <p class="note">Print it as a normal 4×6 photo at any shop or kiosk, then cut along the lines.</p>
+    </div>
+  </div>
+</main>
+<article class="guide">
+<h2>Canadian passport photo rules</h2>
+<p>Canadian passport photos are larger than most: 50 mm wide × 70 mm high. The tool above is already set to this size.</p>
+<table>
+<tr><th>Photo size</th><td>50 mm wide × 70 mm high</td></tr>
+<tr><th>Head size</th><td>31–36 mm from chin to crown</td></tr>
+<tr><th>Background</th><td>Plain white or light-coloured, no shadows</td></tr>
+<tr><th>Expression</th><td>Neutral, mouth closed, eyes open</td></tr>
+<tr><th>How recent</th><td>Taken in the last 6 months</td></tr>
+<tr><th>Back of the photo</th><td>Must show the name and address of the photo studio and the date it was taken</td></tr>
+</table>
+
+<h2>Important: the stamp on the back</h2>
+<p>Passport Canada asks for the photo studio's name, address and the date on the back of one photo. If you print the sheet from this tool, use a photo shop that will stamp and date it for you, or use this tool to check your framing before you visit a studio.</p>
+
+<h2>Applying for a visa, PR card or citizenship instead?</h2>
+<p>Immigration (IRCC) applications use a smaller 35×45 mm photo. Use the <a href="canada-visa-photo/">Canada visa and PR photo page</a>.</p>
+
+<h2>Questions</h2>
+<h3>Is the Canadian passport photo the same as the visa photo?</h3>
+<p>No. Passports use 50×70 mm. Visitor visas, study and work permits, PR and citizenship use 35×45 mm.</p>
+<h3>Can I wear glasses?</h3>
+<p>Only if there is no glare and your eyes are clearly visible. Taking them off is safest.</p>
+<p class="note">Rules checked against <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html" rel="nofollow">Canada.ca passport photo requirements</a>.</p>
+</article>
+<footer class="foot"><nav aria-label="Guides"><a href="">Passport &amp; visa photo maker</a><a href="us-passport-photo/">US passport photo (2×2 in)</a><a href="us-visa-photo/">US visa photo (DS-160)</a><a href="uk-passport-photo/">UK passport photo</a><a href="schengen-visa-photo/">Schengen visa photo (35×45 mm)</a><a href="canada-passport-photo/">Canadian passport photo (50×70 mm)</a><a href="canada-visa-photo/">Canada visa / PR photo (IRCC)</a><a href="australia-passport-photo/">Australian passport photo</a><a href="india-passport-photo/">Indian passport photo</a><a href="indian-visa-photo/">Indian e-Visa photo</a><a href="oci-photo/">OCI photo</a><a href="china-visa-photo/">China visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL &amp; PAN photo resize</a></nav><p><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="https://github.com/rajeshrana641/passport-photo/issues" rel="nofollow">Contact / report a problem</a></p><p>Your photo is processed on your own device and never uploaded.</p></footer>
+
+<script src="seg/selfie_segmentation.js"></script>
+<script src="fd/face_detection.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
