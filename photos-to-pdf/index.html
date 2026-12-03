@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Photos to PDF – Combine JPGs &amp; Scans Into One PDF, Free</title>
+<meta name="description" content="Turn photos of documents into one PDF: reorder pages, rotate, A4 or US Letter, black-and-white scan look, and an optional size limit like 500 KB. No upload.">
+<link rel="canonical" href="https://visaphotobooth.com/photos-to-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisaPhotoBooth">
+<meta property="og:url" content="https://visaphotobooth.com/photos-to-pdf/">
+<meta property="og:title" content="Photos to PDF – Combine JPGs &amp; Scans Into One PDF, Free">
+<meta property="og:description" content="Turn photos of documents into one PDF: reorder pages, rotate, A4 or US Letter, black-and-white scan look, and an optional size limit like 500 KB. No upload.">
+<meta property="og:image" content="https://visaphotobooth.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=5f48ad50">
+<script>
+// ---- visitor counter (GoatCounter: no cookies, no personal data, photos are never sent) ----
+window.GC_CODE='passportphotorr'; // your GoatCounter site code
+(function(){
+  if(!/github\.io$|\.[a-z]+$/.test(location.hostname)||/claude|localhost|127\./.test(location.hostname))return;
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter','https://'+window.GC_CODE+'.goatcounter.com/count');document.head.appendChild(s);
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Photos to PDF", "url": "https://visaphotobooth.com/photos-to-pdf/", "description": "Turn photos of documents into one PDF: reorder pages, rotate, A4 or US Letter, black-and-white scan look, and an optional size limit like 500 KB. No upload.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VisaPhotoBooth", "item": "https://visaphotobooth.com/"}, {"@type": "ListItem", "position": 2, "name": "Photos to PDF", "item": "https://visaphotobooth.com/photos-to-pdf/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my documents uploaded to make the PDF?", "acceptedAnswer": {"@type": "Answer", "text": "No. The PDF is built by your browser on your own device. It works in airplane mode once the page has loaded."}}, {"@type": "Question", "name": "Which page size should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "US Letter in the USA and Canada, A4 almost everywhere else. \"Same as photo\" makes each page the shape of the photo, with no white border."}}, {"@type": "Question", "name": "Can I add more pages later?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add more photos at any time – they go to the end – then reorder and make the PDF again."}}, {"@type": "Question", "name": "Is there a page limit?", "acceptedAnswer": {"@type": "Answer", "text": "No fixed limit. On older phones, very long documents (50+ pages) may be slow."}}, {"@type": "Question", "name": "Is the text in the PDF searchable?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pages are stored as images, like a scanner without text recognition."}}]}]}</script>
+<script>window.TOOL_PRESET={};</script>
+</head>
+<body>
+<header class="strip">
+  <p class="home"><a href="">VisaPhotoBooth</a> · Everyday tools</p>
+  <h1>Photos &amp; scans to one PDF</h1>
+  <p>Snap your pages with the phone camera, put them in order and get a clean PDF – under a size limit if the form has one.</p>
+</header>
+
+<main class="band">
+  <div class="tool">
+    <section class="pane">
+      <div class="drop" id="drop">
+        <p><b>Drop photos or scans here</b><span class="nomob">, or paste with Ctrl+V</span></p>
+        <label class="btn pri" for="files">Add pages<input id="files" type="file" accept="image/*,.heic,.heif" multiple></label>
+        <p class="note">JPG, PNG, WebP or HEIC · one or many</p>
+      </div>
+      <a class="badge" href="why-no-upload/"><span aria-hidden="true">🔒</span><span><b>Files never leave this device.</b> Processed in your browser, nothing is uploaded. <u>How to check</u></span></a>
+    </section>
+    <section aria-label="Settings">
+      <div class="row">
+        <div><label for="page">Page size</label><select id="page"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Same as photo</option></select></div>
+        <div><label for="mar">Margins</label><select id="mar"><option value="1">With margins</option><option value="0">No margins</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="look">Look</label><select id="look"><option value="color">Colour</option><option value="gray">Greyscale</option><option value="scan">Black &amp; white scan</option></select></div>
+        <div><label for="kb">Max PDF size</label><select id="kb"><option value="0">No limit</option><option value="200">200 KB</option><option value="500">500 KB</option><option value="1000">1 MB</option><option value="2000">2 MB</option><option value="5000">5 MB</option></select></div>
+      </div>
+      <p class="spec">The <b>scan</b> look evens out shadows and makes paper white – best for text pages, and the smallest files.</p>
+    </section>
+  </div>
+  <div id="res" class="results hide">
+    <h2 class="sub">Pages <span id="cnt"></span></h2>
+    <p class="note">Drag <span aria-hidden="true">⠿</span> or use the arrows to change the order.</p>
+    <ol class="pages" id="list"></ol>
+    <div class="acts"><button class="btn pri" id="go">Make PDF</button><button class="btn sec" id="clr">Clear</button></div>
+    <div class="card hide" id="outc">
+      <h2>Your PDF</h2>
+      <p class="meta" id="meta" aria-live="polite"></p>
+      <div class="acts"><button class="btn pri" id="dl">Download PDF</button><button class="btn sec hide" id="shr">Share…</button></div>
+    </div>
+  </div>
+</main>
+<article class="guide">
+<h2>How to turn photos into one PDF</h2>
+<ol>
+<li>Take a photo of each page in good light, or choose photos and screenshots you already have.</li>
+<li>Put the pages in order: drag the <span aria-hidden="true">⠿</span> handle or use the arrows. Tap ⟳ to rotate a page.</li>
+<li>Choose A4 or US Letter and the look. <b>Black &amp; white scan</b> makes paper white and text dark, like a real scanner.</li>
+<li>If the form has a limit, choose a max PDF size. Then tap <b>Make PDF</b> and download or share it.</li>
+</ol>
+
+<h2>Make phone photos look like a scan</h2>
+<p>The scan look evens out shadows from your hand and phone, turns grey paper white and darkens the text. It also makes the PDF much smaller, because black-and-white pages compress well. Use <b>Colour</b> for photos, stamps or anything where colour matters.</p>
+
+<h2>Fitting a size limit</h2>
+<p>Many portals reject PDFs over 200 KB, 500 KB or 1 MB. Pick the limit and the pages are compressed to share it, then the finished PDF is checked. If it is still too big, it is compressed a little more automatically.</p>
+<table>
+<tr><th>Limit</th><td>Roughly fits</td></tr>
+<tr><th>200 KB</th><td>2–4 text pages in black &amp; white</td></tr>
+<tr><th>500 KB</th><td>5–10 text pages, or 2–3 colour pages</td></tr>
+<tr><th>1 MB</th><td>10–20 text pages, or 5 colour pages</td></tr>
+</table>
+
+<h2>Questions</h2>
+<h3>Are my documents uploaded to make the PDF?</h3>
+<p>No. The PDF is built by your browser on your own device. It works in airplane mode once the page has loaded.</p>
+<h3>Which page size should I choose?</h3>
+<p>US Letter in the USA and Canada, A4 almost everywhere else. "Same as photo" makes each page the shape of the photo, with no white border.</p>
+<h3>Can I add more pages later?</h3>
+<p>Yes. Add more photos at any time – they go to the end – then reorder and make the PDF again.</p>
+<h3>Is there a page limit?</h3>
+<p>No fixed limit. On older phones, very long documents (50+ pages) may be slow.</p>
+<h3>Is the text in the PDF searchable?</h3>
+<p>No. Pages are stored as images, like a scanner without text recognition.</p>
+<h2>Related tools</h2>
+<ul class="rel"><li><a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a></li><li><a href="watermark-id-copy/">Watermark ID copy</a></li><li><a href="compress-image/">Compress image (any KB)</a></li></ul>
+</article>
+<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides"><a href="">Passport &amp; visa photo maker</a><a href="us-passport-photo/">US passport photo (2×2 in)</a><a href="us-visa-photo/">US visa photo (DS-160)</a><a href="uk-passport-photo/">UK passport photo</a><a href="ireland-passport-photo-online/">Irish passport photo (online)</a><a href="schengen-visa-photo/">Schengen visa photo (35×45 mm)</a><a href="canada-passport-photo/">Canadian passport photo (50×70 mm)</a><a href="canada-visa-photo/">Canada visa / PR photo (IRCC)</a><a href="australia-passport-photo/">Australian passport photo</a><a href="india-passport-photo/">Indian passport photo</a><a href="indian-visa-photo/">Indian e-Visa photo</a><a href="oci-photo/">OCI photo</a><a href="china-visa-photo/">China visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL &amp; PAN photo resize</a></nav><p class="fh">Everyday tools</p><nav aria-label="Everyday tools"><a href="compress-image/">Compress image (any KB)</a><a href="compress-image-to-20kb/">Compress to 20 KB</a><a href="compress-image-to-50kb/">Compress to 50 KB</a><a href="compress-image-to-100kb/">Compress to 100 KB</a><a href="compress-image-to-200kb/">Compress to 200 KB</a><a href="heic-to-jpg/">HEIC to JPG</a><a href="photos-to-pdf/">Photos to PDF</a><a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a><a href="watermark-id-copy/">Watermark ID copy</a></nav><p><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="https://github.com/rajeshrana641/passport-photo/issues" rel="nofollow">Contact / report a problem</a></p><p>Your files are processed on your own device and never uploaded.</p></footer>
+
+<script src="assets/core.js?v=0a621570"></script>
+<script src="assets/jpgpdf.js?v=f130b73b"></script>
+<script src="assets/topdf.js?v=d0e3aa0e"></script>
+</body>
+</html>

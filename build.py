@@ -7,7 +7,7 @@ It rewrites each <slug>/index.html, the home page, sitemap.xml and robots.txt.
 
 Moving to your own domain later? Change SITE and BASE below and run it again.
 """
-import html, json, os, re, datetime
+import hashlib, html, json, os, re, datetime
 
 SITE = 'https://visaphotobooth.com'          # domain only, no trailing slash
 BASE = '/'                                 # path the site lives under ('/' on your own domain)
@@ -97,7 +97,59 @@ PAGES = [
 INFO = [  # simple text pages: slug, title, description
  ('privacy', 'Privacy Policy', 'How the passport photo maker handles your photo and data: photos are processed on your device and never uploaded.'),
  ('terms', 'Terms of Use', 'Terms of use for the free passport and visa photo maker.'),
+ ('why-no-upload', 'Why Your Files Never Leave Your Device',
+  'How VisaPhotoBooth processes photos and documents inside your browser, why uploading ID documents to online converters is risky, and how to check it yourself.'),
 ]
+
+# Everyday tools: slug, tool, preset, <title>, meta description, h1, lede, link text, related slugs
+TOOLS = [
+ ('compress-image', 'compress', {}, 'Compress Image to Exact KB – Free, Private, No Upload',
+  'Shrink JPG, PNG, WebP or HEIC photos to an exact size in KB (20, 50, 100, 200 KB or your own). Batch and ZIP download. Runs in your browser – files never leave your device.',
+  'Compress images to an exact size in KB',
+  'Pick a target like 50 KB or 200 KB and get a file that is just under it – one photo or a whole batch. Nothing is uploaded.',
+  'Compress image (any KB)', ['compress-image-to-50kb', 'photos-to-pdf', 'heic-to-jpg', 'watermark-id-copy']),
+ ('compress-image-to-20kb', 'compress', {'kb': 20}, 'Compress Image to 20 KB – JPG Under 20 KB, Free & Private',
+  'Make a JPG under 20 KB for signature uploads, exam and government forms. Keeps it as sharp as 20 KB allows. Free, works offline, files never leave your device.',
+  'Compress an image to 20 KB',
+  'For signatures, thumbnails and forms with a tight 10–20 KB limit. The result is always under 20 KB.',
+  'Compress to 20 KB', ['compress-image-to-50kb', 'exam-form-photo-resizer', 'compress-image']),
+ ('compress-image-to-50kb', 'compress', {'kb': 50}, 'Compress Image to 50 KB – Photo Under 50 KB, Free & Private',
+  'Reduce a photo to under 50 KB for ID photo uploads, job portals and application forms. Choose a max width if the form asks for one. Free, no upload.',
+  'Compress a photo to 50 KB',
+  'Typical for ID photos and profile pictures on application portals. The output is a JPG just under 50 KB.',
+  'Compress to 50 KB', ['compress-image-to-100kb', 'compress-image-to-20kb', 'us-visa-photo']),
+ ('compress-image-to-100kb', 'compress', {'kb': 100}, 'Compress Image to 100 KB – JPG Under 100 KB, Free & Private',
+  'Get a JPG under 100 KB for visa, school, rental and benefits portals. Batch several photos and download a ZIP. Runs in your browser, nothing is uploaded.',
+  'Compress an image to 100 KB',
+  'Enough for a clear photo or a readable scan of a card. Drop several files and download them together.',
+  'Compress to 100 KB', ['compress-image-to-200kb', 'compress-image-to-50kb', 'photos-to-pdf']),
+ ('compress-image-to-200kb', 'compress', {'kb': 200}, 'Compress Image to 200 KB – Shrink Photos for Email & Forms',
+  'Shrink large phone photos to under 200 KB for email attachments, insurance claims, landlord and HR forms. Sharp results, batch ZIP. Files never leave your device.',
+  'Compress a photo to 200 KB',
+  'Turns 3–10 MB phone photos into sharp 200 KB files that any email or upload form accepts.',
+  'Compress to 200 KB', ['jpg-to-pdf-under-200kb', 'compress-image-to-100kb', 'compress-image']),
+ ('heic-to-jpg', 'compress', {'kb': 0, 'fmt': 'image/jpeg'}, 'HEIC to JPG Converter – Free, Batch, No Upload',
+  'Convert iPhone HEIC photos to JPG in your browser. Batch convert, download a ZIP, and remove GPS location data. Free, private, files never leave your device.',
+  'HEIC to JPG converter',
+  'Turn iPhone HEIC photos into JPGs that every website and PC opens. Location data is removed as a bonus.',
+  'HEIC to JPG', ['compress-image', 'photos-to-pdf', 'watermark-id-copy']),
+ ('photos-to-pdf', 'pdf', {}, 'Photos to PDF – Combine JPGs & Scans Into One PDF, Free',
+  'Turn photos of documents into one PDF: reorder pages, rotate, A4 or US Letter, black-and-white scan look, and an optional size limit like 500 KB. No upload.',
+  'Photos &amp; scans to one PDF',
+  'Snap your pages with the phone camera, put them in order and get a clean PDF – under a size limit if the form has one.',
+  'Photos to PDF', ['jpg-to-pdf-under-200kb', 'watermark-id-copy', 'compress-image']),
+ ('jpg-to-pdf-under-200kb', 'pdf', {'kb': 200}, 'JPG to PDF Under 200 KB – Free, Private, No Upload',
+  'Combine JPG photos or scans into a PDF under 200 KB for portals with a strict file limit. Black-and-white scan option keeps text readable. Files never leave your device.',
+  'JPG to PDF under 200 KB',
+  'For upload forms that reject anything over 200 KB. Add your pages and the PDF is squeezed to fit.',
+  'JPG to PDF under 200 KB', ['photos-to-pdf', 'compress-image-to-200kb', 'watermark-id-copy']),
+ ('watermark-id-copy', 'watermark', {}, 'Watermark Your ID Copy – "For KYC Only" Stamp, Free & Private',
+  'Add a repeated "For XYZ only – date" watermark across a copy of your passport, licence or ID before you send it, so it cannot be reused. Image or PDF. No upload.',
+  'Watermark a copy of your ID',
+  'Stamp who the copy is for and the date across the whole image, so it is useless to anyone else. Takes 30 seconds.',
+  'Watermark ID copy', ['photos-to-pdf', 'compress-image', 'why-no-upload']),
+]
+SHARE_PAGE = ('share', 'Open shared files – VisaPhotoBooth', 'Choose what to do with the files you shared.')
 
 COUNTER = """<script>
 // ---- visitor counter (GoatCounter: no cookies, no personal data, photos are never sent) ----
@@ -117,7 +169,7 @@ APP = """<main class="band">
       <p class="howto"><b>Best results:</b> ask someone to take the photo from about 1–1.5 m away at eye level, facing a plain light wall, in even light. No selfies.</p>
       <div class="boothacts">
         <button class="btn pri hide" id="make" disabled>Make my photo</button>
-        <label class="btn pri" id="upl" for="file"><span id="upltxt">Upload or take a photo</span><input id="file" type="file" accept="image/*"></label>
+        <label class="btn pri" id="upl" for="file"><span id="upltxt">Upload or take a photo</span><input id="file" type="file" accept="image/*,.heic,.heif"></label>
       </div>
       <p class="note" id="hint">Fit the top of your head and your chin inside the shaded bands.</p>
     </section>
@@ -154,7 +206,7 @@ APP = """<main class="band">
       </div>
 
       <ul class="tips" id="tips"></ul>
-      <div class="priv"><span aria-hidden="true">🔒</span><span>Your photo is processed in your own browser. It is never uploaded or stored. We only count visits and button clicks anonymously, with no cookies. <a href="privacy/">Privacy policy</a></span></div>
+      <div class="priv"><span aria-hidden="true">🔒</span><span>Your photo is processed in your own browser. It is never uploaded or stored. We only count visits and button clicks anonymously, with no cookies. <a href="why-no-upload/">How to check</a> · <a href="privacy/">Privacy policy</a></span></div>
     </section>
   </div>
 
@@ -179,16 +231,155 @@ APP = """<main class="band">
 
 ISSUES = 'https://github.com/rajeshrana641/passport-photo/issues'
 
+BADGE = ('<a class="badge" href="why-no-upload/"><span aria-hidden="true">🔒</span>'
+         '<span><b>Files never leave this device.</b> Processed in your browser, nothing is uploaded. <u>How to check</u></span></a>')
+
+DROP = """<div class="drop" id="drop">
+        <p><b>Drop {what} here</b><span class="nomob">, or paste with Ctrl+V</span></p>
+        <label class="btn pri" for="files">{btn}<input id="files" type="file" accept="image/*,.heic,.heif" multiple></label>
+        <p class="note">JPG, PNG, WebP or HEIC · one or many</p>
+      </div>"""
+
+TOOL_APPS = {
+ 'compress': f"""<main class="band">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='images', btn='Choose images')}
+      {BADGE}
+    </section>
+    <section aria-label="Settings">
+      <span class="lab" id="tlab">Target size</span>
+      <div class="chips" id="chips" role="group" aria-labelledby="tlab">
+        <button type="button" data-kb="20">20 KB</button><button type="button" data-kb="50">50 KB</button><button type="button" data-kb="100">100 KB</button><button type="button" data-kb="200">200 KB</button><button type="button" data-kb="500">500 KB</button><button type="button" data-kb="0">No limit</button>
+      </div>
+      <div class="row">
+        <div><label for="kb">Max file size (KB)</label><input id="kb" type="number" min="3" max="50000" step="1" inputmode="numeric"></div>
+        <div><label for="fmt">Format</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="mw">Max width (px)</label><input id="mw" type="number" min="16" max="10000" placeholder="Any" inputmode="numeric"></div>
+        <div><label for="mh">Max height (px)</label><input id="mh" type="number" min="16" max="10000" placeholder="Any" inputmode="numeric"></div>
+      </div>
+      <p class="spec" id="st" aria-live="polite">1 KB = 1000 bytes, so the file also passes forms that count 1 KB as 1024 bytes.</p>
+    </section>
+  </div>
+  <div id="res" class="results hide">
+    <div class="acts"><button class="btn pri" id="all">Download</button><button class="btn sec hide" id="shr">Share…</button><button class="btn sec" id="clr">Clear</button></div>
+    <p class="note" id="sum" aria-live="polite"></p>
+    <ul class="flist" id="list"></ul>
+  </div>
+</main>""",
+ 'pdf': f"""<main class="band">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='photos or scans', btn='Add pages')}
+      {BADGE}
+    </section>
+    <section aria-label="Settings">
+      <div class="row">
+        <div><label for="page">Page size</label><select id="page"><option value="a4">A4</option><option value="letter">US Letter</option><option value="fit">Same as photo</option></select></div>
+        <div><label for="mar">Margins</label><select id="mar"><option value="1">With margins</option><option value="0">No margins</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="look">Look</label><select id="look"><option value="color">Colour</option><option value="gray">Greyscale</option><option value="scan">Black &amp; white scan</option></select></div>
+        <div><label for="kb">Max PDF size</label><select id="kb"><option value="0">No limit</option><option value="200">200 KB</option><option value="500">500 KB</option><option value="1000">1 MB</option><option value="2000">2 MB</option><option value="5000">5 MB</option></select></div>
+      </div>
+      <p class="spec">The <b>scan</b> look evens out shadows and makes paper white – best for text pages, and the smallest files.</p>
+    </section>
+  </div>
+  <div id="res" class="results hide">
+    <h2 class="sub">Pages <span id="cnt"></span></h2>
+    <p class="note">Drag <span aria-hidden="true">⠿</span> or use the arrows to change the order.</p>
+    <ol class="pages" id="list"></ol>
+    <div class="acts"><button class="btn pri" id="go">Make PDF</button><button class="btn sec" id="clr">Clear</button></div>
+    <div class="card hide" id="outc">
+      <h2>Your PDF</h2>
+      <p class="meta" id="meta" aria-live="polite"></p>
+      <div class="acts"><button class="btn pri" id="dl">Download PDF</button><button class="btn sec hide" id="shr">Share…</button></div>
+    </div>
+  </div>
+</main>""",
+ 'watermark': f"""<main class="band">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='ID photos or scans', btn='Choose ID copy')}
+      <canvas id="pv" class="pv hide" aria-label="Preview of the watermarked copy"></canvas>
+      <div class="acts hide" id="pvnav"><button class="btn sec" id="prev" aria-label="Previous image">‹</button><span class="note" id="pvn"></span><button class="btn sec" id="next" aria-label="Next image">›</button></div>
+      {BADGE}
+    </section>
+    <section aria-label="Settings">
+      <label for="who">Who is this copy for?</label>
+      <input id="who" type="text" maxlength="60" placeholder="e.g. ABC Bank KYC, Flat rental at 12 High St">
+      <div class="row">
+        <div><label for="date">Date</label><select id="date"><option value="1">Add today's date</option><option value="0">No date</option></select></div>
+        <div><label for="col">Colour</label><select id="col"><option value="#555555">Grey</option><option value="#c0182b">Red</option><option value="#1f4fbf">Blue</option><option value="#000000">Black</option></select></div>
+      </div>
+      <label for="txt">Watermark text</label>
+      <input id="txt" type="text" maxlength="120">
+      <div class="row">
+        <div><label for="op">Strength</label><input id="op" type="range" min="15" max="75" value="35"></div>
+        <div><label for="sz">Text size</label><input id="sz" type="range" min="2" max="9" step="0.5" value="4.5"></div>
+      </div>
+      <div class="row">
+        <div><label for="out">Save as</label><select id="out"><option value="jpg">JPG image(s)</option><option value="pdf">One PDF</option></select></div>
+        <div><label for="kb">Max size</label><select id="kb"><option value="0">No limit</option><option value="200">200 KB</option><option value="500">500 KB</option><option value="1000">1 MB</option><option value="2000">2 MB</option></select></div>
+      </div>
+      <div class="acts top"><button class="btn pri" id="go" disabled>Download watermarked copy</button><button class="btn sec hide" id="shr">Share…</button></div>
+      <p class="note" id="st" aria-live="polite"></p>
+    </section>
+  </div>
+</main>""",
+}
+
 
 def e(s):
     return html.escape(s, quote=True)
 
 
+def v(path):
+    """Asset URL with a content hash, so browsers and the offline cache pick up every change."""
+    h = hashlib.sha1(open(os.path.join(ROOT, path), 'rb').read()).hexdigest()[:8]
+    return f'{path}?v={h}'
+
+
+def link(slug):
+    return slug + '/' if slug else ''
+
+
+def short_name(slug):
+    for p in PAGES:
+        if p[0] == slug:
+            return p[6]
+    for t in TOOLS:
+        if t[0] == slug:
+            return t[7]
+    for i in INFO:
+        if i[0] == slug:
+            return i[1]
+    raise KeyError(slug)
+
+
+EVERYDAY = ['compress-image', 'photos-to-pdf', 'watermark-id-copy', 'heic-to-jpg']
+
+
 def footer():
-    links = ''.join(f'<a href="{p[0] + "/" if p[0] else ""}">{e(p[6])}</a>' for p in PAGES)
-    return (f'<footer class="foot"><nav aria-label="Guides">{links}</nav>'
-            f'<p><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="{ISSUES}" rel="nofollow">Contact / report a problem</a></p>'
-            '<p>Your photo is processed on your own device and never uploaded.</p></footer>')
+    links = ''.join(f'<a href="{link(p[0])}">{e(p[6])}</a>' for p in PAGES)
+    tools = ''.join(f'<a href="{link(t[0])}">{e(t[7])}</a>' for t in TOOLS)
+    return (f'<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides">{links}</nav>'
+            f'<p class="fh">Everyday tools</p><nav aria-label="Everyday tools">{tools}</nav>'
+            f'<p><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="{ISSUES}" rel="nofollow">Contact / report a problem</a></p>'
+            '<p>Your files are processed on your own device and never uploaded.</p></footer>')
+
+
+def everyday_nav():
+    items = ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in EVERYDAY)
+    return f'<nav class="everyday" aria-label="Everyday tools"><b>Everyday tools:</b>{items}</nav>'
+
+
+def related(slugs):
+    items = ''.join(f'<li><a href="{s}/">{e(short_name(s))}</a></li>' for s in slugs)
+    return '<h2>Related tools</h2>\n<ul class="rel">' + items + '</ul>\n'
+
 
 
 def faqs(guide):
@@ -200,7 +391,7 @@ def faqs(guide):
     return [(strip(q), strip(a)) for q, a in re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', m.group(1), re.S)]
 
 
-def head(title, desc, url, ld, extra=''):
+def head(title, desc, url, ld, extra='', robots=''):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -209,7 +400,7 @@ def head(title, desc, url, ld, extra=''):
 <base href="{BASE}">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{robots}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VisaPhotoBooth">
 <meta property="og:url" content="{url}">
@@ -221,9 +412,10 @@ def head(title, desc, url, ld, extra=''):
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="{v('assets/app.css')}">
 {COUNTER}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {extra}</head>
@@ -236,7 +428,10 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
         guide = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read()
     else:
         items = ''.join(f'<li><a href="{p[0]}/">{e(p[6])}</a></li>' for p in PAGES[1:])
-        guide = ('<h2>Which photo do you need?</h2>\n'
+        guide = ('<h2>Everyday tools</h2>\n'
+                 '<p>Need to send other photos or documents? These tools work the same way – on your device, with nothing uploaded.</p>\n<ul>' +
+                 ''.join(f'<li><a href="{t[0]}/">{e(t[7])}</a> – {e(t[5])}</li>' for t in TOOLS if t[0] in EVERYDAY) + '</ul>\n'
+                 '<h2>Which photo do you need?</h2>\n'
                  '<p>Pick your document below for its exact rules, or choose it in the <b>Document</b> list above.</p>\n'
                  f'<ul>{items}</ul>\n'
                  '<h2>Why use this photo maker?</h2>\n<ul>\n'
@@ -266,6 +461,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   <p>{lede}</p>
 </header>
 <div class="launch">🎉 <b>Free during launch</b> — make and download your photos at no cost.</div>
+{everyday_nav() if not slug else ''}
 
 {APP}
 <article class="guide">
@@ -274,7 +470,71 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 
 <script src="seg/selfie_segmentation.js"></script>
 <script src="fd/face_detection.js"></script>
-<script src="assets/app.js"></script>
+<script src="{v('assets/core.js')}"></script>
+<script src="{v('assets/app.js')}"></script>
+</body>
+</html>
+""")
+
+
+TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'assets/topdf.js'],
+           'watermark': ['assets/jpgpdf.js', 'assets/watermark.js'], 'share': ['assets/share.js']}
+
+
+def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
+    url = URL + slug + '/'
+    guide = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read() + related(rel)
+    graph = [{
+        '@type': 'WebApplication', 'name': re.sub(r' –.*', '', title), 'url': url, 'description': desc,
+        'applicationCategory': 'UtilitiesApplication', 'operatingSystem': 'Any (runs in the browser)',
+        'browserRequirements': 'Requires JavaScript', 'isAccessibleForFree': True,
+        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+    }, {'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'VisaPhotoBooth', 'item': URL},
+        {'@type': 'ListItem', 'position': 2, 'name': short, 'item': url}]}]
+    qa = faqs(guide)
+    if qa:
+        graph.append({'@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]})
+    extra = f'<script>window.TOOL_PRESET={json.dumps(preset)};</script>\n'
+    scripts = ''.join(f'<script src="{v(j)}"></script>\n' for j in ['assets/core.js'] + TOOL_JS[tool])
+    return (head(title, desc, url, {'@context': 'https://schema.org', '@graph': graph}, extra) +
+            f"""<body>
+<header class="strip">
+  <p class="home"><a href="">VisaPhotoBooth</a> · Everyday tools</p>
+  <h1>{h1}</h1>
+  <p>{lede}</p>
+</header>
+
+{TOOL_APPS[tool]}
+<article class="guide">
+{guide}</article>
+{footer()}
+
+{scripts}</body>
+</html>
+""")
+
+
+def share_page():
+    slug, title, desc = SHARE_PAGE
+    url = URL + slug + '/'
+    ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url}
+    return (head(title, desc, url, ld, robots='\n<meta name="robots" content="noindex">') +
+            f"""<body>
+<header class="strip"><p class="home"><a href="">VisaPhotoBooth</a></p><h1>What would you like to do?</h1><p id="got">Choose a tool for your files.</p></header>
+<main class="band">
+  <div class="choose">
+    <a class="pick" href="compress-image/?from=share"><b>Compress</b><span>Make the files smaller, to an exact KB</span></a>
+    <a class="pick" href="photos-to-pdf/?from=share"><b>Make a PDF</b><span>Combine photos or scans into one PDF</span></a>
+    <a class="pick" href="watermark-id-copy/?from=share"><b>Watermark an ID copy</b><span>Stamp who the copy is for, and the date</span></a>
+    <a class="pick" href="?from=share" id="pp"><b>Passport or visa photo</b><span>Correct size, background and print sheet</span></a>
+  </div>
+  {BADGE}
+</main>
+{footer()}
+<script src="{v('assets/core.js')}"></script>
+<script src="{v('assets/share.js')}"></script>
 </body>
 </html>
 """)
@@ -284,12 +544,19 @@ def info_page(slug, title, desc):
     url = URL + slug + '/'
     body = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read()
     ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url}
+    qa = faqs(body)
+    if qa:
+        ld = {'@context': 'https://schema.org', '@graph': [
+            {'@type': 'WebPage', 'name': title, 'url': url},
+            {'@type': 'FAQPage', 'mainEntity': [
+                {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}]}
     return (head(title + ' – VisaPhotoBooth', desc, url, ld) +
             f"""<body>
 <header class="strip"><h1>{e(title)}</h1><p><a href="" style="color:#fff">← Back to the photo maker</a></p></header>
 <article class="guide">
 {body}</article>
 {footer()}
+<script src="{v('assets/core.js')}"></script>
 </body>
 </html>
 """)
@@ -307,9 +574,14 @@ def main():
     for p in PAGES:
         write((p[0] + '/' if p[0] else '') + 'index.html', tool_page(*p))
         urls.append(URL + (p[0] + '/' if p[0] else ''))
+    for t in TOOLS:
+        write(t[0] + '/index.html', everyday_page(*t))
+        urls.append(URL + t[0] + '/')
     for slug, title, desc in INFO:
         write(slug + '/index.html', info_page(slug, title, desc))
         urls.append(URL + slug + '/')
+    write('share/index.html', share_page())
+    write_pwa()
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
@@ -317,6 +589,42 @@ def main():
     # repository, so this file starts working once the site moves to its own domain.
     write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n')
     print(f'Built {len(urls)} pages.')
+
+
+def write_pwa():
+    """Web app manifest (install + Android share target) and the offline service worker."""
+    manifest = {
+        'name': 'VisaPhotoBooth – photos & documents, on your device',
+        'short_name': 'PhotoBooth',
+        'description': 'Passport photos, compress to exact KB, photos to PDF and ID watermarks. Files never leave your device.',
+        'id': BASE, 'start_url': BASE + '?source=app', 'scope': BASE, 'display': 'standalone',
+        'background_color': '#ffffff', 'theme_color': '#7a1f2b',
+        'icons': [
+            {'src': BASE + 'assets/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
+            {'src': BASE + 'assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
+            {'src': BASE + 'assets/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
+        ],
+        'shortcuts': [
+            {'name': 'Compress image', 'url': BASE + 'compress-image/'},
+            {'name': 'Photos to PDF', 'url': BASE + 'photos-to-pdf/'},
+            {'name': 'Watermark ID copy', 'url': BASE + 'watermark-id-copy/'},
+            {'name': 'Passport photo', 'url': BASE},
+        ],
+        'share_target': {
+            'action': BASE + 'share/', 'method': 'POST', 'enctype': 'multipart/form-data',
+            'params': {'files': [{'name': 'files', 'accept': ['image/*', '.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif']}]},
+        },
+    }
+    write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
+    pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
+    assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
+                             'assets/topdf.js', 'assets/watermark.js', 'assets/share.js']] + [
+        'assets/icon.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
+    core = [BASE + p for p in pages] + [BASE + a for a in assets]
+    ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]
+    sw = open(os.path.join(ROOT, 'assets', 'sw-template.js'), encoding='utf-8').read()
+    write('sw.js', '// Generated by build.py - edit assets/sw-template.js instead.\n' +
+          sw.replace('__VERSION__', ver).replace('__CORE__', json.dumps(core, indent=1)).replace('__BASE__', BASE))
 
 
 if __name__ == '__main__':

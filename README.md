@@ -20,8 +20,23 @@ Your photo never leaves your device: background removal and face detection run e
 - [Exam and job form photo resizer](https://visaphotobooth.com/exam-form-photo-resizer/)
 - [Driving licence and PAN photo resize](https://visaphotobooth.com/dl-pan-photo-resize/)
 
+## Everyday tools
+
+- [Compress image to exact KB](https://visaphotobooth.com/compress-image/) – also [20 KB](https://visaphotobooth.com/compress-image-to-20kb/), [50 KB](https://visaphotobooth.com/compress-image-to-50kb/), [100 KB](https://visaphotobooth.com/compress-image-to-100kb/), [200 KB](https://visaphotobooth.com/compress-image-to-200kb/)
+- [HEIC to JPG](https://visaphotobooth.com/heic-to-jpg/)
+- [Photos & scans to one PDF](https://visaphotobooth.com/photos-to-pdf/) – also [JPG to PDF under 200 KB](https://visaphotobooth.com/jpg-to-pdf-under-200kb/)
+- [Watermark an ID copy](https://visaphotobooth.com/watermark-id-copy/)
+- [Why your files never leave your device](https://visaphotobooth.com/why-no-upload/)
+
+The site installs as an app (works offline; on Android it appears in the Share menu).
+
 ## Editing the site
 
 - The photo app is in `assets/app.js` and `assets/app.css`.
+- Shared helpers (exact-KB encoder, image loading incl. HEIC, ZIP, share, settings, install prompt) are in `assets/core.js`.
+- Everyday tools: `assets/compress.js`, `assets/topdf.js` + `assets/jpgpdf.js` (tiny PDF writer), `assets/watermark.js`, `assets/share.js`.
+- Offline/service worker: edit `assets/sw-template.js`; `build.py` writes `sw.js` and `manifest.webmanifest`.
+- `vendor/heic2any.min.js` (MIT) is loaded only when a browser cannot open a HEIC photo itself.
+- Everyday tool pages are listed in `TOOLS` in `build.py`; their text is in `content/<page>.html`.
 - Each guide page's text is in `content/<page>.html`; the page list, titles and descriptions are in `build.py`.
 - After a change, run `python3 build.py` to regenerate every page, `sitemap.xml` and `robots.txt`, then commit.

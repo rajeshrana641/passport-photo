@@ -18,9 +18,10 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css?v=5f48ad50">
 <script>
 // ---- visitor counter (GoatCounter: no cookies, no personal data, photos are never sent) ----
 window.GC_CODE='passportphotorr'; // your GoatCounter site code
@@ -40,6 +41,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 </header>
 <div class="launch">🎉 <b>Free during launch</b> — make and download your photos at no cost.</div>
 
+
 <main class="band">
   <div class="app">
     <section class="booth" aria-label="Photo window">
@@ -48,7 +50,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
       <p class="howto"><b>Best results:</b> ask someone to take the photo from about 1–1.5 m away at eye level, facing a plain light wall, in even light. No selfies.</p>
       <div class="boothacts">
         <button class="btn pri hide" id="make" disabled>Make my photo</button>
-        <label class="btn pri" id="upl" for="file"><span id="upltxt">Upload or take a photo</span><input id="file" type="file" accept="image/*"></label>
+        <label class="btn pri" id="upl" for="file"><span id="upltxt">Upload or take a photo</span><input id="file" type="file" accept="image/*,.heic,.heif"></label>
       </div>
       <p class="note" id="hint">Fit the top of your head and your chin inside the shaded bands.</p>
     </section>
@@ -85,7 +87,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
       </div>
 
       <ul class="tips" id="tips"></ul>
-      <div class="priv"><span aria-hidden="true">🔒</span><span>Your photo is processed in your own browser. It is never uploaded or stored. We only count visits and button clicks anonymously, with no cookies. <a href="privacy/">Privacy policy</a></span></div>
+      <div class="priv"><span aria-hidden="true">🔒</span><span>Your photo is processed in your own browser. It is never uploaded or stored. We only count visits and button clicks anonymously, with no cookies. <a href="why-no-upload/">How to check</a> · <a href="privacy/">Privacy policy</a></span></div>
     </section>
   </div>
 
@@ -134,10 +136,11 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 <p>Some visa centres still ask for a printed photo at your appointment. Check your visa centre's checklist.</p>
 <p class="note">Rules checked against notices from the <a href="https://www.visaforchina.cn/" rel="nofollow">Chinese Visa Application Service Center</a>. Always follow your own visa centre's checklist.</p>
 </article>
-<footer class="foot"><nav aria-label="Guides"><a href="">Passport &amp; visa photo maker</a><a href="us-passport-photo/">US passport photo (2×2 in)</a><a href="us-visa-photo/">US visa photo (DS-160)</a><a href="uk-passport-photo/">UK passport photo</a><a href="ireland-passport-photo-online/">Irish passport photo (online)</a><a href="schengen-visa-photo/">Schengen visa photo (35×45 mm)</a><a href="canada-passport-photo/">Canadian passport photo (50×70 mm)</a><a href="canada-visa-photo/">Canada visa / PR photo (IRCC)</a><a href="australia-passport-photo/">Australian passport photo</a><a href="india-passport-photo/">Indian passport photo</a><a href="indian-visa-photo/">Indian e-Visa photo</a><a href="oci-photo/">OCI photo</a><a href="china-visa-photo/">China visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL &amp; PAN photo resize</a></nav><p><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="https://github.com/rajeshrana641/passport-photo/issues" rel="nofollow">Contact / report a problem</a></p><p>Your photo is processed on your own device and never uploaded.</p></footer>
+<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides"><a href="">Passport &amp; visa photo maker</a><a href="us-passport-photo/">US passport photo (2×2 in)</a><a href="us-visa-photo/">US visa photo (DS-160)</a><a href="uk-passport-photo/">UK passport photo</a><a href="ireland-passport-photo-online/">Irish passport photo (online)</a><a href="schengen-visa-photo/">Schengen visa photo (35×45 mm)</a><a href="canada-passport-photo/">Canadian passport photo (50×70 mm)</a><a href="canada-visa-photo/">Canada visa / PR photo (IRCC)</a><a href="australia-passport-photo/">Australian passport photo</a><a href="india-passport-photo/">Indian passport photo</a><a href="indian-visa-photo/">Indian e-Visa photo</a><a href="oci-photo/">OCI photo</a><a href="china-visa-photo/">China visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL &amp; PAN photo resize</a></nav><p class="fh">Everyday tools</p><nav aria-label="Everyday tools"><a href="compress-image/">Compress image (any KB)</a><a href="compress-image-to-20kb/">Compress to 20 KB</a><a href="compress-image-to-50kb/">Compress to 50 KB</a><a href="compress-image-to-100kb/">Compress to 100 KB</a><a href="compress-image-to-200kb/">Compress to 200 KB</a><a href="heic-to-jpg/">HEIC to JPG</a><a href="photos-to-pdf/">Photos to PDF</a><a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a><a href="watermark-id-copy/">Watermark ID copy</a></nav><p><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="https://github.com/rajeshrana641/passport-photo/issues" rel="nofollow">Contact / report a problem</a></p><p>Your files are processed on your own device and never uploaded.</p></footer>
 
 <script src="seg/selfie_segmentation.js"></script>
 <script src="fd/face_detection.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/core.js?v=0a621570"></script>
+<script src="assets/app.js?v=e77120c6"></script>
 </body>
 </html>

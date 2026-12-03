@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Watermark Your ID Copy – &quot;For KYC Only&quot; Stamp, Free &amp; Private</title>
+<meta name="description" content="Add a repeated &quot;For XYZ only – date&quot; watermark across a copy of your passport, licence or ID before you send it, so it cannot be reused. Image or PDF. No upload.">
+<link rel="canonical" href="https://visaphotobooth.com/watermark-id-copy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisaPhotoBooth">
+<meta property="og:url" content="https://visaphotobooth.com/watermark-id-copy/">
+<meta property="og:title" content="Watermark Your ID Copy – &quot;For KYC Only&quot; Stamp, Free &amp; Private">
+<meta property="og:description" content="Add a repeated &quot;For XYZ only – date&quot; watermark across a copy of your passport, licence or ID before you send it, so it cannot be reused. Image or PDF. No upload.">
+<meta property="og:image" content="https://visaphotobooth.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=5f48ad50">
+<script>
+// ---- visitor counter (GoatCounter: no cookies, no personal data, photos are never sent) ----
+window.GC_CODE='passportphotorr'; // your GoatCounter site code
+(function(){
+  if(!/github\.io$|\.[a-z]+$/.test(location.hostname)||/claude|localhost|127\./.test(location.hostname))return;
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter','https://'+window.GC_CODE+'.goatcounter.com/count');document.head.appendChild(s);
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Watermark Your ID Copy", "url": "https://visaphotobooth.com/watermark-id-copy/", "description": "Add a repeated \"For XYZ only – date\" watermark across a copy of your passport, licence or ID before you send it, so it cannot be reused. Image or PDF. No upload.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VisaPhotoBooth", "item": "https://visaphotobooth.com/"}, {"@type": "ListItem", "position": 2, "name": "Watermark ID copy", "item": "https://visaphotobooth.com/watermark-id-copy/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will the bank or landlord still accept a watermarked copy?", "acceptedAnswer": {"@type": "Answer", "text": "Usually yes, as long as your details stay readable. Keep the strength around 30–40%. If an organisation insists on an unmarked copy, ask why and how they store it."}}, {"@type": "Question", "name": "What should the watermark say?", "acceptedAnswer": {"@type": "Answer", "text": "Who it is for, what for, and the date, for example \"For ABC Bank account opening only – 3 Dec 2026\". Avoid generic text like \"Copy\", which does not stop reuse."}}, {"@type": "Question", "name": "Is my ID uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The watermark is added by your own browser. Your ID never leaves your device – which is the point."}}, {"@type": "Question", "name": "Can I watermark several pages at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add the front and back, or several documents, and save them as separate JPGs (in a ZIP) or as one PDF."}}, {"@type": "Question", "name": "Can I watermark a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly yet. Take a screenshot or photo of the page and add it here; you can save the result as a PDF."}}]}]}</script>
+<script>window.TOOL_PRESET={};</script>
+</head>
+<body>
+<header class="strip">
+  <p class="home"><a href="">VisaPhotoBooth</a> · Everyday tools</p>
+  <h1>Watermark a copy of your ID</h1>
+  <p>Stamp who the copy is for and the date across the whole image, so it is useless to anyone else. Takes 30 seconds.</p>
+</header>
+
+<main class="band">
+  <div class="tool">
+    <section class="pane">
+      <div class="drop" id="drop">
+        <p><b>Drop ID photos or scans here</b><span class="nomob">, or paste with Ctrl+V</span></p>
+        <label class="btn pri" for="files">Choose ID copy<input id="files" type="file" accept="image/*,.heic,.heif" multiple></label>
+        <p class="note">JPG, PNG, WebP or HEIC · one or many</p>
+      </div>
+      <canvas id="pv" class="pv hide" aria-label="Preview of the watermarked copy"></canvas>
+      <div class="acts hide" id="pvnav"><button class="btn sec" id="prev" aria-label="Previous image">‹</button><span class="note" id="pvn"></span><button class="btn sec" id="next" aria-label="Next image">›</button></div>
+      <a class="badge" href="why-no-upload/"><span aria-hidden="true">🔒</span><span><b>Files never leave this device.</b> Processed in your browser, nothing is uploaded. <u>How to check</u></span></a>
+    </section>
+    <section aria-label="Settings">
+      <label for="who">Who is this copy for?</label>
+      <input id="who" type="text" maxlength="60" placeholder="e.g. ABC Bank KYC, Flat rental at 12 High St">
+      <div class="row">
+        <div><label for="date">Date</label><select id="date"><option value="1">Add today's date</option><option value="0">No date</option></select></div>
+        <div><label for="col">Colour</label><select id="col"><option value="#555555">Grey</option><option value="#c0182b">Red</option><option value="#1f4fbf">Blue</option><option value="#000000">Black</option></select></div>
+      </div>
+      <label for="txt">Watermark text</label>
+      <input id="txt" type="text" maxlength="120">
+      <div class="row">
+        <div><label for="op">Strength</label><input id="op" type="range" min="15" max="75" value="35"></div>
+        <div><label for="sz">Text size</label><input id="sz" type="range" min="2" max="9" step="0.5" value="4.5"></div>
+      </div>
+      <div class="row">
+        <div><label for="out">Save as</label><select id="out"><option value="jpg">JPG image(s)</option><option value="pdf">One PDF</option></select></div>
+        <div><label for="kb">Max size</label><select id="kb"><option value="0">No limit</option><option value="200">200 KB</option><option value="500">500 KB</option><option value="1000">1 MB</option><option value="2000">2 MB</option></select></div>
+      </div>
+      <div class="acts top"><button class="btn pri" id="go" disabled>Download watermarked copy</button><button class="btn sec hide" id="shr">Share…</button></div>
+      <p class="note" id="st" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+<article class="guide">
+<h2>How to watermark a copy of your ID</h2>
+<ol>
+<li>Choose a photo or scan of your passport, driving licence, ID card or another document.</li>
+<li>Type who the copy is for, like <i>ABC Bank KYC</i> or <i>Flat rental at 12 High St</i>. Today's date is added for you.</li>
+<li>Adjust strength and size so the details stay readable.</li>
+<li>Download it as a JPG or a PDF, or share it straight from your phone.</li>
+</ol>
+
+<h2>Why watermark an ID copy?</h2>
+<p>Banks, landlords, employers, hotels and online sellers often ask for a copy of your ID. Once you send it, you can't control where it ends up. A clean copy can be reused to open accounts, rent property or pass identity checks in your name.</p>
+<p>A watermark that says <b>who</b> the copy is for and <b>when</b> makes it useless for anything else. If it ever leaks, it also shows where it came from. Privacy regulators, such as France's CNIL, recommend exactly this.</p>
+
+<h2>A watermark that is hard to remove</h2>
+<ul>
+<li>The text repeats diagonally across the <b>whole</b> image, so cropping cannot remove it.</li>
+<li>It is drawn into the picture itself – there is no separate layer to delete, in the JPG or in the PDF.</li>
+<li>The text goes over your photo and your ID number, which are what fraudsters need.</li>
+</ul>
+
+<h2>Questions</h2>
+<h3>Will the bank or landlord still accept a watermarked copy?</h3>
+<p>Usually yes, as long as your details stay readable. Keep the strength around 30–40%. If an organisation insists on an unmarked copy, ask why and how they store it.</p>
+<h3>What should the watermark say?</h3>
+<p>Who it is for, what for, and the date, for example "For ABC Bank account opening only – 3 Dec 2026". Avoid generic text like "Copy", which does not stop reuse.</p>
+<h3>Is my ID uploaded anywhere?</h3>
+<p>No. The watermark is added by your own browser. Your ID never leaves your device – which is the point.</p>
+<h3>Can I watermark several pages at once?</h3>
+<p>Yes. Add the front and back, or several documents, and save them as separate JPGs (in a ZIP) or as one PDF.</p>
+<h3>Can I watermark a PDF?</h3>
+<p>Not directly yet. Take a screenshot or photo of the page and add it here; you can save the result as a PDF.</p>
+<h2>Related tools</h2>
+<ul class="rel"><li><a href="photos-to-pdf/">Photos to PDF</a></li><li><a href="compress-image/">Compress image (any KB)</a></li><li><a href="why-no-upload/">Why Your Files Never Leave Your Device</a></li></ul>
+</article>
+<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides"><a href="">Passport &amp; visa photo maker</a><a href="us-passport-photo/">US passport photo (2×2 in)</a><a href="us-visa-photo/">US visa photo (DS-160)</a><a href="uk-passport-photo/">UK passport photo</a><a href="ireland-passport-photo-online/">Irish passport photo (online)</a><a href="schengen-visa-photo/">Schengen visa photo (35×45 mm)</a><a href="canada-passport-photo/">Canadian passport photo (50×70 mm)</a><a href="canada-visa-photo/">Canada visa / PR photo (IRCC)</a><a href="australia-passport-photo/">Australian passport photo</a><a href="india-passport-photo/">Indian passport photo</a><a href="indian-visa-photo/">Indian e-Visa photo</a><a href="oci-photo/">OCI photo</a><a href="china-visa-photo/">China visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL &amp; PAN photo resize</a></nav><p class="fh">Everyday tools</p><nav aria-label="Everyday tools"><a href="compress-image/">Compress image (any KB)</a><a href="compress-image-to-20kb/">Compress to 20 KB</a><a href="compress-image-to-50kb/">Compress to 50 KB</a><a href="compress-image-to-100kb/">Compress to 100 KB</a><a href="compress-image-to-200kb/">Compress to 200 KB</a><a href="heic-to-jpg/">HEIC to JPG</a><a href="photos-to-pdf/">Photos to PDF</a><a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a><a href="watermark-id-copy/">Watermark ID copy</a></nav><p><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="https://github.com/rajeshrana641/passport-photo/issues" rel="nofollow">Contact / report a problem</a></p><p>Your files are processed on your own device and never uploaded.</p></footer>
+
+<script src="assets/core.js?v=0a621570"></script>
+<script src="assets/jpgpdf.js?v=f130b73b"></script>
+<script src="assets/watermark.js?v=dc9067f8"></script>
+</body>
+</html>
