@@ -211,6 +211,9 @@ def head(title, desc, url, ld, extra=''):
 <meta property="og:image" content="{URL}og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#7a1f2b">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/app.css">
