@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://passportbooth.com/sitemap.xml
+Sitemap: https://visaphotobooth.com/sitemap.xml
