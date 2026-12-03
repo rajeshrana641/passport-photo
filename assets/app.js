@@ -69,23 +69,108 @@ try{
     seg.setOptions({modelSelection:0,selfieMode:false});
   }
 }catch(e){seg=null}
+// mean over a (2r+1)x(2r+1) square, edges clamped; two passes of a running sum
+function boxf(src,W,H,r){
+  const tmp=new Float32Array(W*H),out=new Float32Array(W*H),n=2*r+1;
+  for(let y=0;y<H;y++){const o=y*W;let s=0;
+    for(let k=-r;k<=r;k++)s+=src[o+Math.min(W-1,Math.max(0,k))];
+    for(let x=0;x<W;x++){tmp[o+x]=s/n;s+=src[o+Math.min(W-1,x+r+1)]-src[o+Math.max(0,x-r)];}}
+  for(let x=0;x<W;x++){let s=0;
+    for(let k=-r;k<=r;k++)s+=tmp[Math.min(H-1,Math.max(0,k))*W+x];
+    for(let y=0;y<H;y++){out[y*W+x]=s/n;s+=tmp[Math.min(H-1,y+r+1)*W+x]-tmp[Math.max(0,y-r)*W+x];}}
+  return out;
+}
+// keep only the biggest connected blob (the person); drops stray bits of furniture or plants
+function largestBlob(m,W,H){
+  const lab=new Int32Array(W*H),q=new Int32Array(W*H);let best=0,bestN=0,id=0;
+  for(let i=0;i<W*H;i++){if(!m[i]||lab[i])continue;id++;let h=0,t=0;q[t++]=i;lab[i]=id;
+    while(h<t){const p=q[h++],x=p%W;
+      if(x>0&&m[p-1]&&!lab[p-1]){lab[p-1]=id;q[t++]=p-1;}
+      if(x<W-1&&m[p+1]&&!lab[p+1]){lab[p+1]=id;q[t++]=p+1;}
+      if(p>=W&&m[p-W]&&!lab[p-W]){lab[p-W]=id;q[t++]=p-W;}
+      if(p<W*(H-1)&&m[p+W]&&!lab[p+W]){lab[p+W]=id;q[t++]=p+W;}}
+    if(t>bestN){bestN=t;best=id;}}
+  const o=new Uint8Array(W*H);if(best)for(let i=0;i<W*H;i++)o[i]=lab[i]===best?1:0;return o;
+}
+// Turn the model's coarse (256 px) mask into a clean cut-out at full resolution:
+// 1. firm up the mask and drop thin attachments and islands,
+// 2. refine a narrow band around the outline with a colour guided filter, so the edge
+//    follows the real hair and face edges in the photo,
+// 3. replace leftover background colour in edge pixels with colour from just inside the person.
+// The heavy maths runs on a copy of at most ~800 px and is then applied to the full photo
+// ("fast guided filter"), which keeps memory low enough for phones.
+function refineCut(im,maskImg){
+  const W=im.width,H=im.height,f=Math.max(1,Math.max(W,H)/800),w=Math.round(W/f),h=Math.round(H/f),n=w*h;
+  const R=v=>Math.max(1,Math.round(v*Math.max(w,h)/1000));
+  const lc=document.createElement('canvas');lc.width=w;lc.height=h;const lg=lc.getContext('2d',{willReadFrequently:true});
+  lg.drawImage(maskImg,0,0,w,h);const md=lg.getImageData(0,0,w,h).data;
+  lg.clearRect(0,0,w,h);lg.drawImage(im,0,0,w,h);const ld=lg.getImageData(0,0,w,h).data;
+  const Lr=new Float32Array(n),Lg=new Float32Array(n),Lb=new Float32Array(n),hard=new Float32Array(n);
+  for(let i=0;i<n;i++){Lr[i]=ld[4*i]/255;Lg[i]=ld[4*i+1]/255;Lb[i]=ld[4*i+2]/255;hard[i]=md[4*i+3]>127?1:0;}
+  // opening (erode then dilate) removes thin parts attached to the body, like railings
+  const op=R(8);let t=boxf(hard,w,h,op);const er=new Float32Array(n);for(let i=0;i<n;i++)er[i]=t[i]>0.999?1:0;
+  t=boxf(er,w,h,op);const m=new Uint8Array(n);for(let i=0;i<n;i++)m[i]=(t[i]>0.001&&hard[i])?1:0;
+  const keep=largestBlob(m,w,h);for(let i=0;i<n;i++)hard[i]=keep[i];
+  const bd=boxf(hard,w,h,R(8)); // trimap: 1 = surely person, 0 = surely background, between = refine
+  // colour guided filter (He et al.): guide = photo, input = firm mask
+  const r=R(5),eps=1e-4,B=a=>boxf(a,w,h,r),mul=(a,b)=>{const o=new Float32Array(n);for(let i=0;i<n;i++)o[i]=a[i]*b[i];return o;};
+  const mR=B(Lr),mG=B(Lg),mB=B(Lb),mp=B(hard);
+  const cR=B(mul(Lr,hard)),cG=B(mul(Lg,hard)),cB=B(mul(Lb,hard));
+  const rr=B(mul(Lr,Lr)),rg=B(mul(Lr,Lg)),rb=B(mul(Lr,Lb)),gg=B(mul(Lg,Lg)),gb=B(mul(Lg,Lb)),bb=B(mul(Lb,Lb));
+  const aR=new Float32Array(n),aG=new Float32Array(n),aB=new Float32Array(n),b0=new Float32Array(n);
+  for(let i=0;i<n;i++){
+    const vr=cR[i]-mR[i]*mp[i],vg=cG[i]-mG[i]*mp[i],vb=cB[i]-mB[i]*mp[i];
+    const s00=rr[i]-mR[i]*mR[i]+eps,s01=rg[i]-mR[i]*mG[i],s02=rb[i]-mR[i]*mB[i];
+    const s11=gg[i]-mG[i]*mG[i]+eps,s12=gb[i]-mG[i]*mB[i],s22=bb[i]-mB[i]*mB[i]+eps;
+    const i00=s11*s22-s12*s12,i01=s02*s12-s01*s22,i02=s01*s12-s02*s11,i11=s00*s22-s02*s02,i12=s01*s02-s00*s12,i22=s00*s11-s01*s01;
+    const det=s00*i00+s01*i01+s02*i02||1e-12;
+    aR[i]=(i00*vr+i01*vg+i02*vb)/det;aG[i]=(i01*vr+i11*vg+i12*vb)/det;aB[i]=(i02*vr+i12*vg+i22*vb)/det;
+    b0[i]=mp[i]-aR[i]*mR[i]-aG[i]*mG[i]-aB[i]*mB[i];
+  }
+  const maR=B(aR),maG=B(aG),maB=B(aB),mb=B(b0);
+  // rough alpha at low resolution, used to find the solid inside for colour clean-up
+  const solid=new Float32Array(n);
+  for(let i=0;i<n;i++){const q=bd[i]>0.999?1:bd[i]<0.001?0:maR[i]*Lr[i]+maG[i]*Lg[i]+maB[i]*Lb[i]+mb[i];solid[i]=q>0.9?1:0;}
+  const k=R(5),sk=boxf(solid,w,h,k),fR=boxf(mul(Lr,solid),w,h,k),fG=boxf(mul(Lg,solid),w,h,k),fB=boxf(mul(Lb,solid),w,h,k);
+  // apply to the full photo, sampling the low-res coefficients bilinearly
+  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});
+  g.drawImage(im,0,0);const id=g.getImageData(0,0,W,H),px=id.data;
+  const N=W*H;let al=new Float32Array(N);
+  const S=(arr,x0,y0,x1,y1,fx,fy)=>(arr[y0*w+x0]*(1-fx)+arr[y0*w+x1]*fx)*(1-fy)+(arr[y1*w+x0]*(1-fx)+arr[y1*w+x1]*fx)*fy;
+  for(let Y=0;Y<H;Y++){
+    const sy=Math.min(h-1,Math.max(0,(Y+0.5)/f-0.5)),y0=Math.floor(sy),y1=Math.min(h-1,y0+1),fy=sy-y0;
+    for(let X=0;X<W;X++){
+      const sx=Math.min(w-1,Math.max(0,(X+0.5)/f-0.5)),x0=Math.floor(sx),x1=Math.min(w-1,x0+1),fx=sx-x0,i=Y*W+X;
+      const tb=S(bd,x0,y0,x1,y1,fx,fy);let q;
+      if(tb>0.999)q=1;else if(tb<0.001)q=0;
+      else q=S(maR,x0,y0,x1,y1,fx,fy)*px[4*i]/255+S(maG,x0,y0,x1,y1,fx,fy)*px[4*i+1]/255+S(maB,x0,y0,x1,y1,fx,fy)*px[4*i+2]/255+S(mb,x0,y0,x1,y1,fx,fy);
+      q=Math.min(1,Math.max(0,(q-0.25)/0.5));al[i]=q*q*(3-2*q);
+    }
+  }
+  al=boxf(al,W,H,1);
+  for(let Y=0;Y<H;Y++){
+    const sy=Math.min(h-1,Math.max(0,(Y+0.5)/f-0.5)),y0=Math.floor(sy),y1=Math.min(h-1,y0+1),fy=sy-y0;
+    for(let X=0;X<W;X++){
+      const i=Y*W+X,a=al[i];px[4*i+3]=a*255;
+      if(a>=1||a<=0)continue;
+      const sx=Math.min(w-1,Math.max(0,(X+0.5)/f-0.5)),x0=Math.floor(sx),x1=Math.min(w-1,x0+1),fx=sx-x0;
+      const s=S(sk,x0,y0,x1,y1,fx,fy);if(s<0.01)continue;
+      const wt=Math.pow(Math.min(1,Math.max(0,(a-0.5)/0.5)),2);
+      px[4*i]=wt*px[4*i]+(1-wt)*255*S(fR,x0,y0,x1,y1,fx,fy)/s;
+      px[4*i+1]=wt*px[4*i+1]+(1-wt)*255*S(fG,x0,y0,x1,y1,fx,fy)/s;
+      px[4*i+2]=wt*px[4*i+2]+(1-wt)*255*S(fB,x0,y0,x1,y1,fx,fy)/s;
+    }
+  }
+  g.putImageData(id,0,0);
+  return c;
+}
 function removeBg(im){
   return new Promise((res,rej)=>{
     if(!seg)return rej(new Error('no-seg'));
     const t=setTimeout(()=>rej(new Error('timeout')),30000);
     seg.onResults(r=>{
       clearTimeout(t);
-      const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');
-      g.drawImage(im,0,0);
-      g.globalCompositeOperation='destination-in';
-      g.filter='blur('+Math.max(1,Math.round(im.width/500))+'px)';
-      g.drawImage(r.segmentationMask,0,0,im.width,im.height);
-      g.filter='none';g.globalCompositeOperation='source-over';
-      // tighten the edge: drop the faint halo of old background, keep a soft but firm edge
-      const d=g.getImageData(0,0,c.width,c.height),px=d.data;
-      for(let i=3;i<px.length;i+=4){const a=px[i]/255,k=Math.min(1,Math.max(0,(a-0.45)/0.35));px[i]=Math.round(k*k*(3-2*k)*255);}
-      g.putImageData(d,0,0);
-      res(c);
+      try{res(refineCut(im,r.segmentationMask));}catch(e){rej(e);}
     });
     seg.send({image:im}).catch(e=>{clearTimeout(t);rej(e)});
   });
