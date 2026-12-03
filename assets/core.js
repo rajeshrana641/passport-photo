@@ -91,8 +91,10 @@ V.encode=async function(src,opts){
   const enc=q=>toBlob(cv,type,q);
   let b=await enc(top);
   if(!maxB||b.size<=maxB){
+    let padded=false;
     if(minB&&b.size<minB){for(const q of [0.97,1]){const t=await enc(q);if(t.size<=(maxB||1e12)){b=t;if(t.size>=minB)break;}}}
-    return {blob:b,w,h,q:top,ok:!minB||b.size>=minB,under:minB&&b.size<minB};
+    if(minB&&b.size<minB&&opts.pad&&type==='image/jpeg'){b=await V.padJpeg(b,maxB?Math.min(maxB,minB+Math.max(256,(maxB-minB)/2)):minB+256);padded=true;}
+    return {blob:b,w,h,q:top,ok:!minB||b.size>=minB,under:minB&&b.size<minB,padded};
   }
   let best=null;
   for(let round=0;round<8;round++){
@@ -121,6 +123,50 @@ V.encode=async function(src,opts){
   if(!best){const t=await enc(0.05);best={blob:t,w,h,q:0.05};}
   best.ok=best.blob.size<=maxB&&(!minB||best.blob.size>=minB);best.under=minB&&best.blob.size<minB;
   return best;
+};
+
+// ---- paper detection: brightness of each pixel relative to the local paper colour ----
+// L = luminance per pixel. Returns ratio per pixel: ~1 on paper, lower on ink, shadows evened out.
+V.luma=function(c){
+  const d=c.getContext('2d').getImageData(0,0,c.width,c.height),a=d.data,n=c.width*c.height,L=new Float32Array(n);
+  for(let i=0,j=0;i<n;i++,j+=4)L[i]=0.299*a[j]+0.587*a[j+1]+0.114*a[j+2];
+  return {L,d};
+};
+V.paperRatio=function(L,w,h){
+  const B=Math.max(8,Math.round(Math.max(w,h)/28)),gw=Math.ceil(w/B),gh=Math.ceil(h/B),grid=new Float32Array(gw*gh),st=Math.max(1,B>>3),all=[];
+  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){
+    const s=[];
+    for(let y=gy*B;y<Math.min(h,(gy+1)*B);y+=st)for(let x=gx*B;x<Math.min(w,(gx+1)*B);x+=st)s.push(L[y*w+x]);
+    s.sort((p,q)=>p-q);const v=s[Math.floor(s.length*0.9)]||255;grid[gy*gw+gx]=v;all.push(v);
+  }
+  all.sort((p,q)=>p-q);const paper=all[Math.floor(all.length*0.9)]||255;
+  for(let i=0;i<grid.length;i++)grid[i]=Math.max(grid[i],paper*0.6,1);
+  const R=new Float32Array(w*h);
+  for(let y=0;y<h;y++){
+    const fy=Math.min(gh-1,Math.max(0,(y+0.5)/B-0.5)),y0=Math.floor(fy),y1=Math.min(gh-1,y0+1),ty=fy-y0;
+    for(let x=0;x<w;x++){
+      const fx=Math.min(gw-1,Math.max(0,(x+0.5)/B-0.5)),x0=Math.floor(fx),x1=Math.min(gw-1,x0+1),tx=fx-x0;
+      const bg=(grid[y0*gw+x0]*(1-tx)+grid[y0*gw+x1]*tx)*(1-ty)+(grid[y1*gw+x0]*(1-tx)+grid[y1*gw+x1]*tx)*ty;
+      R[y*w+x]=L[y*w+x]/bg;
+    }
+  }
+  return R;
+};
+
+// Some forms demand a minimum file size that a small, simple JPG cannot reach even at full
+// quality. Add comment blocks (ignored by every viewer) after the start marker; the picture is unchanged.
+V.padJpeg=async function(blob,target){
+  const u=new Uint8Array(await blob.arrayBuffer());
+  let need=Math.max(0,Math.floor(target)-u.length);
+  if(!need||u[0]!==0xFF||u[1]!==0xD8)return blob;
+  const parts=[u.subarray(0,2)];
+  while(need>0){
+    const len=Math.max(3,Math.min(65535,need-2)),seg=new Uint8Array(len+2);
+    seg[0]=0xFF;seg[1]=0xFE;seg[2]=len>>8;seg[3]=len&255;seg.fill(0x20,4);
+    parts.push(seg);need-=len+2;
+  }
+  parts.push(u.subarray(2));
+  return new Blob(parts,{type:'image/jpeg'});
 };
 
 // ---- ZIP (stored, no compression: JPEG/PDF do not shrink further) ----

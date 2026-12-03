@@ -86,26 +86,9 @@ function look(c,mode){
   for(let i=0,j=0;i<n;i++,j+=4)L[i]=0.299*a[j]+0.587*a[j+1]+0.114*a[j+2];
   let out=L;
   if(mode==='scan'){
-    const B=Math.max(8,Math.round(Math.max(w,h)/28)),gw=Math.ceil(w/B),gh=Math.ceil(h/B),grid=new Float32Array(gw*gh),st=Math.max(1,B>>3);
-    const all=[];
-    for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){
-      const s=[];
-      for(let y=gy*B;y<Math.min(h,(gy+1)*B);y+=st)for(let x=gx*B;x<Math.min(w,(gx+1)*B);x+=st)s.push(L[y*w+x]);
-      s.sort((p,q)=>p-q);const v=s[Math.floor(s.length*0.9)]||255;grid[gy*gw+gx]=v;all.push(v);
-    }
-    all.sort((p,q)=>p-q);const paper=all[Math.floor(all.length*0.9)]||255;
-    for(let i=0;i<grid.length;i++)grid[i]=Math.max(grid[i],paper*0.6,1);
+    const R=V.paperRatio(L,w,h); // 1 = paper, lower = ink, with shadows evened out
     out=new Float32Array(n);
-    for(let y=0;y<h;y++){
-      const fy=Math.min(gh-1,Math.max(0,(y+0.5)/B-0.5)),y0=Math.floor(fy),y1=Math.min(gh-1,y0+1),ty=fy-y0;
-      for(let x=0;x<w;x++){
-        const fx=Math.min(gw-1,Math.max(0,(x+0.5)/B-0.5)),x0=Math.floor(fx),x1=Math.min(gw-1,x0+1),tx=fx-x0;
-        const bg=(grid[y0*gw+x0]*(1-tx)+grid[y0*gw+x1]*tx)*(1-ty)+(grid[y1*gw+x0]*(1-tx)+grid[y1*gw+x1]*tx)*ty;
-        const v=L[y*w+x]/bg; // 1 = paper
-        const t=Math.min(1,Math.max(0,(v-0.25)/(0.9-0.25)));
-        out[y*w+x]=255*Math.pow(t,1.6);
-      }
-    }
+    for(let i=0;i<n;i++){const t=Math.min(1,Math.max(0,(R[i]-0.25)/(0.9-0.25)));out[i]=255*Math.pow(t,1.6);}
   }
   for(let i=0,j=0;i<n;i++,j+=4){a[j]=a[j+1]=a[j+2]=out[i];}
   g.putImageData(d,0,0);return c;

@@ -294,7 +294,7 @@ stage.addEventListener('wheel',e=>{e.preventDefault();st.s=Math.max(+$('zoom').m
 const toBlob=(c,q)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
 // highest JPEG quality that fits the KB range at the exact pixel size (1 KB = 1000 bytes, safe for every portal)
 async function encode(c,minKB,maxKB){
-  return (await VPB.encode(c,{type:'image/jpeg',maxBytes:maxKB*VPB.KB,minBytes:minKB*VPB.KB,quality:0.95,fixedSize:true})).blob;
+  return (await VPB.encode(c,{type:'image/jpeg',maxBytes:maxKB*VPB.KB,minBytes:minKB*VPB.KB,quality:0.95,fixedSize:true,pad:true})).blob;
 }
 function wm(c,W,H){
   if(doc.free||unlocked)return;
