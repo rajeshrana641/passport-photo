@@ -161,6 +161,13 @@ TOOLS += [
   'Sign on white paper, take a photo, and get a clean signature to paste into documents – or resized for an upload form.',
   'Transparent signature', ['photos-to-pdf', 'compress-image-to-20kb', 'exam-form-photo-resizer']),
 ]
+TOOLS += [
+ ('sign-pdf', 'signpdf', {}, 'Sign a PDF Free – Draw Your Signature, No Upload, No Account',
+  'Sign a PDF in your browser: draw your signature or use a photo of it, add the date, place it on any page and download. The original text stays intact. Files never leave your device.',
+  'Sign a PDF',
+  'Draw your signature or use a photo of it, put it on the page, add the date – and download the signed PDF. No account, no upload.',
+  'Sign a PDF', ['transparent-signature', 'photos-to-pdf', 'watermark-id-copy']),
+]
 SHARE_PAGE = ('share', 'Open shared files – VisaPhotoBooth', 'Choose what to do with the files you shared.')
 
 COUNTER = """<script>
@@ -367,6 +374,39 @@ TOOL_APPS = {
     </section>
   </div>
 </main>""",
+ 'signpdf': f"""<main class="band">
+  <div class="tool">
+    <section class="pane">
+      <div class="drop" id="drop">
+        <p><b>Drop a PDF here</b></p>
+        <label class="btn pri" for="files">Choose PDF<input id="files" type="file" accept="application/pdf,.pdf"></label>
+        <p class="note">The PDF opens on this device – it is not uploaded</p>
+      </div>
+      {BADGE}
+    </section>
+    <section aria-label="Your signature" id="sigbox">
+      <span class="lab">Your signature</span>
+      <div class="chips" role="group" aria-label="How to add your signature"><button type="button" id="tdraw">Draw it</button><button type="button" id="tphoto">Photo of signature</button></div>
+      <div id="pdraw"><canvas id="pad" class="pad" aria-label="Draw your signature here with your finger or mouse"></canvas>
+        <div class="acts"><button class="btn sec" id="padclr">Clear</button></div></div>
+      <div id="pphoto" class="hide"><p class="note">Sign on plain white paper with a dark pen and take a photo from above.</p>
+        <label class="btn sec" for="sigfile">Choose photo<input id="sigfile" type="file" accept="image/*,.heic,.heif" class="hide"></label></div>
+      <canvas id="sigpv" class="pv checker hide" aria-label="Your signature"></canvas>
+      <p class="note" id="sst" aria-live="polite"></p>
+      <div class="row">
+        <div><label for="col">Ink colour</label><select id="col"><option value="black">Black</option><option value="blue">Dark blue</option></select></div>
+        <div><label for="txt">Text to add</label><input id="txt" type="text" maxlength="80"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="keep"> Remember my signature on this device</label>
+      <p class="note">Saved only in this browser, never uploaded. Leave it off on shared computers.</p>
+    </section>
+  </div>
+  <div id="res" class="results hide">
+    <p class="note" id="st" aria-live="polite"></p>
+    <div class="pdfpages" id="pages"></div>
+    <div class="sbar"><button class="btn sec" id="addsig" disabled>+ Signature</button><button class="btn sec" id="addtxt" disabled>+ Text</button><button class="btn pri" id="save" disabled>Download<span class="nomob"> signed PDF</span></button><button class="btn sec hide" id="shr">Share…</button></div>
+  </div>
+</main>""",
  'watermark': f"""<main class="band">
   <div class="tool">
     <section class="pane">
@@ -427,7 +467,7 @@ def short_name(slug):
     raise KeyError(slug)
 
 
-EVERYDAY = ['compress-image', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'transparent-signature', 'heic-to-jpg']
+EVERYDAY = ['compress-image', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg']
 
 
 def footer():
@@ -547,7 +587,8 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 
 TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'assets/topdf.js'],
            'watermark': ['assets/jpgpdf.js', 'assets/watermark.js'], 'share': ['assets/share.js'],
-           'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/signature.js']}
+           'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/signature.js'],
+           'signpdf': ['assets/signpdf.js']}
 
 
 def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
@@ -597,6 +638,7 @@ def share_page():
     <a class="pick" href="compress-image/?from=share"><b>Compress</b><span>Make the files smaller, to an exact KB</span></a>
     <a class="pick" href="photos-to-pdf/?from=share"><b>Make a PDF</b><span>Combine photos or scans into one PDF</span></a>
     <a class="pick" href="watermark-id-copy/?from=share"><b>Watermark an ID copy</b><span>Stamp who the copy is for, and the date</span></a>
+    <a class="pick" href="sign-pdf/?from=share"><b>Sign a PDF</b><span>Add your signature and the date</span></a>
     <a class="pick" href="redact-document/?from=share"><b>Hide details</b><span>Black out ID numbers, addresses or faces</span></a>
     <a class="pick" href="?from=share" id="pp"><b>Passport or visa photo</b><span>Correct size, background and print sheet</span></a>
   </div>
@@ -666,7 +708,7 @@ def write_pwa():
     manifest = {
         'name': 'VisaPhotoBooth – photos & documents, on your device',
         'short_name': 'PhotoBooth',
-        'description': 'Passport photos, compress to exact KB, photos to PDF, ID watermarks, redaction and signatures. Files never leave your device.',
+        'description': 'Passport photos, compress to exact KB, photos to PDF, ID watermarks, redaction and PDF signing. Files never leave your device.',
         'id': BASE, 'start_url': BASE + '?source=app', 'scope': BASE, 'display': 'standalone',
         'background_color': '#ffffff', 'theme_color': '#7a1f2b',
         'icons': [
@@ -678,19 +720,19 @@ def write_pwa():
             {'name': 'Compress image', 'url': BASE + 'compress-image/'},
             {'name': 'Photos to PDF', 'url': BASE + 'photos-to-pdf/'},
             {'name': 'Watermark ID copy', 'url': BASE + 'watermark-id-copy/'},
-            {'name': 'Redact document', 'url': BASE + 'redact-document/'},
+            {'name': 'Sign a PDF', 'url': BASE + 'sign-pdf/'},
             {'name': 'Passport photo', 'url': BASE},
         ],
         'share_target': {
             'action': BASE + 'share/', 'method': 'POST', 'enctype': 'multipart/form-data',
-            'params': {'files': [{'name': 'files', 'accept': ['image/*', '.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif']}]},
+            'params': {'files': [{'name': 'files', 'accept': ['image/*', '.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', 'application/pdf', '.pdf']}]},
         },
     }
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]

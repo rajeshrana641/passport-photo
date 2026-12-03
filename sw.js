@@ -4,7 +4,7 @@
    - Versioned scripts/styles (?v=hash): saved copy first, they never change.
    - Big libraries (face detection, background removal, HEIC): saved the first time a page uses them.
    - Shared files are kept in this browser's cache only until the tool opens them. */
-const VERSION='f7f55ce846';
+const VERSION='2947a3bd54';
 const CORE=[
  "/",
  "/compress-image/",
@@ -13,10 +13,11 @@ const CORE=[
  "/watermark-id-copy/",
  "/redact-document/",
  "/transparent-signature/",
+ "/sign-pdf/",
  "/share/",
  "/why-no-upload/",
- "/assets/app.css?v=c5070941",
- "/assets/core.js?v=f29f95fe",
+ "/assets/app.css?v=85c4596c",
+ "/assets/core.js?v=ba2df9b8",
  "/assets/app.js?v=e7ce0731",
  "/assets/compress.js?v=76b0370f",
  "/assets/jpgpdf.js?v=f130b73b",
@@ -24,7 +25,8 @@ const CORE=[
  "/assets/watermark.js?v=dc9067f8",
  "/assets/share.js?v=1a0c44fb",
  "/assets/redact.js?v=71f0f410",
- "/assets/signature.js?v=69cbbed5",
+ "/assets/signature.js?v=0d1f4792",
+ "/assets/signpdf.js?v=736e66f5",
  "/assets/icon.svg",
  "/assets/icon-192.png",
  "/manifest.webmanifest",

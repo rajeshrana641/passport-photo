@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Sign a PDF Free – Draw Your Signature, No Upload, No Account</title>
+<meta name="description" content="Sign a PDF in your browser: draw your signature or use a photo of it, add the date, place it on any page and download. The original text stays intact. Files never leave your device.">
+<link rel="canonical" href="https://visaphotobooth.com/sign-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisaPhotoBooth">
+<meta property="og:url" content="https://visaphotobooth.com/sign-pdf/">
+<meta property="og:title" content="Sign a PDF Free – Draw Your Signature, No Upload, No Account">
+<meta property="og:description" content="Sign a PDF in your browser: draw your signature or use a photo of it, add the date, place it on any page and download. The original text stays intact. Files never leave your device.">
+<meta property="og:image" content="https://visaphotobooth.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=85c4596c">
+<script>
+// ---- visitor counter (GoatCounter: no cookies, no personal data, photos are never sent) ----
+window.GC_CODE='passportphotorr'; // your GoatCounter site code
+(function(){
+  if(!/github\.io$|\.[a-z]+$/.test(location.hostname)||/claude|localhost|127\./.test(location.hostname))return;
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter','https://'+window.GC_CODE+'.goatcounter.com/count');document.head.appendChild(s);
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Sign a PDF Free", "url": "https://visaphotobooth.com/sign-pdf/", "description": "Sign a PDF in your browser: draw your signature or use a photo of it, add the date, place it on any page and download. The original text stays intact. Files never leave your device.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "VisaPhotoBooth", "item": "https://visaphotobooth.com/"}, {"@type": "ListItem", "position": 2, "name": "Sign a PDF", "item": "https://visaphotobooth.com/sign-pdf/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my PDF uploaded to sign it?", "acceptedAnswer": {"@type": "Answer", "text": "No. The PDF is opened and signed by your browser, on your device. The PDF software is downloaded from this site once and runs locally."}}, {"@type": "Question", "name": "Can I sign on several pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Scroll to each page and tap + Signature again – add as many signatures and dates as you need."}}, {"@type": "Question", "name": "Can I sign a password-protected PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Not if it needs a password to open or is locked against changes. Remove the protection first, for example by printing it to a new PDF."}}, {"@type": "Question", "name": "Can I fill in form fields?", "acceptedAnswer": {"@type": "Answer", "text": "You can add any text with + Text and place it on the form. Clickable form fields are kept as they were."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Drawing with a finger works best with the phone turned sideways."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. No account, no watermark, no limit."}}]}]}</script>
+<script>window.TOOL_PRESET={};</script>
+</head>
+<body>
+<header class="strip">
+  <p class="home"><a href="">VisaPhotoBooth</a> · Everyday tools</p>
+  <h1>Sign a PDF</h1>
+  <p>Draw your signature or use a photo of it, put it on the page, add the date – and download the signed PDF. No account, no upload.</p>
+</header>
+
+<main class="band">
+  <div class="tool">
+    <section class="pane">
+      <div class="drop" id="drop">
+        <p><b>Drop a PDF here</b></p>
+        <label class="btn pri" for="files">Choose PDF<input id="files" type="file" accept="application/pdf,.pdf"></label>
+        <p class="note">The PDF opens on this device – it is not uploaded</p>
+      </div>
+      <a class="badge" href="why-no-upload/"><span aria-hidden="true">🔒</span><span><b>Files never leave this device.</b> Processed in your browser, nothing is uploaded. <u>How to check</u></span></a>
+    </section>
+    <section aria-label="Your signature" id="sigbox">
+      <span class="lab">Your signature</span>
+      <div class="chips" role="group" aria-label="How to add your signature"><button type="button" id="tdraw">Draw it</button><button type="button" id="tphoto">Photo of signature</button></div>
+      <div id="pdraw"><canvas id="pad" class="pad" aria-label="Draw your signature here with your finger or mouse"></canvas>
+        <div class="acts"><button class="btn sec" id="padclr">Clear</button></div></div>
+      <div id="pphoto" class="hide"><p class="note">Sign on plain white paper with a dark pen and take a photo from above.</p>
+        <label class="btn sec" for="sigfile">Choose photo<input id="sigfile" type="file" accept="image/*,.heic,.heif" class="hide"></label></div>
+      <canvas id="sigpv" class="pv checker hide" aria-label="Your signature"></canvas>
+      <p class="note" id="sst" aria-live="polite"></p>
+      <div class="row">
+        <div><label for="col">Ink colour</label><select id="col"><option value="black">Black</option><option value="blue">Dark blue</option></select></div>
+        <div><label for="txt">Text to add</label><input id="txt" type="text" maxlength="80"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="keep"> Remember my signature on this device</label>
+      <p class="note">Saved only in this browser, never uploaded. Leave it off on shared computers.</p>
+    </section>
+  </div>
+  <div id="res" class="results hide">
+    <p class="note" id="st" aria-live="polite"></p>
+    <div class="pdfpages" id="pages"></div>
+    <div class="sbar"><button class="btn sec" id="addsig" disabled>+ Signature</button><button class="btn sec" id="addtxt" disabled>+ Text</button><button class="btn pri" id="save" disabled>Download<span class="nomob"> signed PDF</span></button><button class="btn sec hide" id="shr">Share…</button></div>
+  </div>
+</main>
+<article class="guide">
+<h2>How to sign a PDF</h2>
+<ol>
+<li>Choose the PDF – a contract, a rental form, a school permission slip.</li>
+<li>Draw your signature with your finger or mouse, or use a photo of your signature on paper.</li>
+<li>Scroll to the right page and tap <b>+ Signature</b>. Drag it onto the line and drag the corner dot to resize. Tap <b>+ Text</b> for the date or your printed name.</li>
+<li>Tap <b>Download signed PDF</b>, or share it straight from your phone.</li>
+</ol>
+
+<h2>Your original PDF, just signed</h2>
+<p>Many free tools turn every page into a picture, so text becomes blurry and can't be searched or copied. Here the signature is added to your <b>original</b> PDF: everything else stays exactly as it was, and the file barely grows.</p>
+
+<h2>Sign every week in seconds</h2>
+<p>Tick <b>Remember my signature on this device</b> and it is ready next time – no drawing again. It is saved only in this browser, never uploaded, and you can untick it any time to delete it. Install the site as an app and on Android you can share a PDF from email straight to it.</p>
+
+<h2>Is this a legal signature?</h2>
+<p>This adds a <b>simple electronic signature</b> – a picture of your signature, like signing a printout and scanning it. In the US (ESIGN Act), UK and EU (eIDAS) this is accepted for most everyday agreements: leases, forms, quotes, consent slips. Some documents need more – for example wills, some property deeds, or contracts that require a certified digital signature or a witness. If unsure, ask whoever sent you the document.</p>
+
+<h2>Questions</h2>
+<h3>Is my PDF uploaded to sign it?</h3>
+<p>No. The PDF is opened and signed by your browser, on your device. The PDF software is downloaded from this site once and runs locally.</p>
+<h3>Can I sign on several pages?</h3>
+<p>Yes. Scroll to each page and tap + Signature again – add as many signatures and dates as you need.</p>
+<h3>Can I sign a password-protected PDF?</h3>
+<p>Not if it needs a password to open or is locked against changes. Remove the protection first, for example by printing it to a new PDF.</p>
+<h3>Can I fill in form fields?</h3>
+<p>You can add any text with + Text and place it on the form. Clickable form fields are kept as they were.</p>
+<h3>Does it work on a phone?</h3>
+<p>Yes. Drawing with a finger works best with the phone turned sideways.</p>
+<h3>Is it free?</h3>
+<p>Yes. No account, no watermark, no limit.</p>
+<h2>Related tools</h2>
+<ul class="rel"><li><a href="transparent-signature/">Transparent signature</a></li><li><a href="photos-to-pdf/">Photos to PDF</a></li><li><a href="watermark-id-copy/">Watermark ID copy</a></li></ul>
+</article>
+<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides"><a href="">Passport &amp; visa photo maker</a><a href="us-passport-photo/">US passport photo (2×2 in)</a><a href="us-visa-photo/">US visa photo (DS-160)</a><a href="uk-passport-photo/">UK passport photo</a><a href="ireland-passport-photo-online/">Irish passport photo (online)</a><a href="schengen-visa-photo/">Schengen visa photo (35×45 mm)</a><a href="canada-passport-photo/">Canadian passport photo (50×70 mm)</a><a href="canada-visa-photo/">Canada visa / PR photo (IRCC)</a><a href="australia-passport-photo/">Australian passport photo</a><a href="india-passport-photo/">Indian passport photo</a><a href="indian-visa-photo/">Indian e-Visa photo</a><a href="oci-photo/">OCI photo</a><a href="china-visa-photo/">China visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL &amp; PAN photo resize</a></nav><p class="fh">Everyday tools</p><nav aria-label="Everyday tools"><a href="compress-image/">Compress image (any KB)</a><a href="compress-image-to-20kb/">Compress to 20 KB</a><a href="compress-image-to-50kb/">Compress to 50 KB</a><a href="compress-image-to-100kb/">Compress to 100 KB</a><a href="compress-image-to-200kb/">Compress to 200 KB</a><a href="heic-to-jpg/">HEIC to JPG</a><a href="photos-to-pdf/">Photos to PDF</a><a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a><a href="watermark-id-copy/">Watermark ID copy</a><a href="redact-document/">Redact / blur document</a><a href="transparent-signature/">Transparent signature</a><a href="sign-pdf/">Sign a PDF</a></nav><p><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="https://github.com/rajeshrana641/passport-photo/issues" rel="nofollow">Contact / report a problem</a></p><p>Your files are processed on your own device and never uploaded.</p></footer>
+
+<script src="assets/core.js?v=ba2df9b8"></script>
+<script src="assets/signpdf.js?v=736e66f5"></script>
+</body>
+</html>
