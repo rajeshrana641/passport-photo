@@ -149,6 +149,18 @@ TOOLS = [
   'Stamp who the copy is for and the date across the whole image, so it is useless to anyone else. Takes 30 seconds.',
   'Watermark ID copy', ['photos-to-pdf', 'compress-image', 'why-no-upload']),
 ]
+TOOLS += [
+ ('redact-document', 'redact', {}, 'Redact or Blur a Document – Black Out ID Numbers, Free & Private',
+  'Black out or pixelate ID numbers, addresses, signatures and faces on a photo or scan before you send it. The saved copy is flattened – nothing hidden underneath. No upload.',
+  'Redact a document or photo',
+  'Drag across what should stay private – account numbers, your address, a face. The saved copy has those parts truly removed.',
+  'Redact / blur document', ['watermark-id-copy', 'photos-to-pdf', 'why-no-upload']),
+ ('transparent-signature', 'signature', {}, 'Transparent Signature – Remove Background & Resize for Forms, Free',
+  'Turn a photo of your signature into a clean transparent PNG for documents, or a white JPG at the exact pixels and KB a form asks for (e.g. 140×60 px, 10–20 KB). No upload.',
+  'Make your signature transparent',
+  'Sign on white paper, take a photo, and get a clean signature to paste into documents – or resized for an upload form.',
+  'Transparent signature', ['photos-to-pdf', 'compress-image-to-20kb', 'exam-form-photo-resizer']),
+]
 SHARE_PAGE = ('share', 'Open shared files – VisaPhotoBooth', 'Choose what to do with the files you shared.')
 
 COUNTER = """<script>
@@ -299,6 +311,62 @@ TOOL_APPS = {
     </div>
   </div>
 </main>""",
+ 'redact': f"""<main class="band">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='documents or photos', btn='Choose files')}
+      <div id="ed" class="hide">
+        <canvas id="cv" class="pv draw" aria-label="Your image. Drag across an area to cover it; tap a box to remove it."></canvas>
+        <div class="acts hide" id="pvnav"><button class="btn sec" id="prev" aria-label="Previous image">‹</button><span class="note" id="pvn"></span><button class="btn sec" id="next" aria-label="Next image">›</button></div>
+      </div>
+      {BADGE}
+    </section>
+    <section aria-label="Settings">
+      <p class="spec"><b>Drag</b> across anything you want to hide. <b>Tap</b> a box to remove it.</p>
+      <label for="mode">Cover with</label>
+      <select id="mode"><option value="black">Black box – safest for numbers and text</option><option value="pix">Pixelate – for faces and photos</option><option value="white">White box – looks blank</option></select>
+      <div class="acts top"><button class="btn sec" id="undo">Undo</button><button class="btn sec" id="clear">Remove all boxes</button></div>
+      <div class="row">
+        <div><label for="out">Save as</label><select id="out"><option value="jpg">JPG image(s)</option><option value="pdf">One PDF</option></select></div>
+        <div><label for="kb">Max size</label><select id="kb"><option value="0">No limit</option><option value="200">200 KB</option><option value="500">500 KB</option><option value="1000">1 MB</option><option value="2000">2 MB</option></select></div>
+      </div>
+      <div class="acts top"><button class="btn pri" id="go" disabled>Download redacted copy</button><button class="btn sec hide" id="shr">Share…</button></div>
+      <p class="note" id="st" aria-live="polite"></p>
+    </section>
+  </div>
+</main>""",
+ 'signature': f"""<main class="band">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='a photo of your signature', btn='Choose photo').replace(' multiple>', '>').replace('one or many', 'one photo')}
+      <canvas id="pv" class="pv checker hide" aria-label="Your signature on a transparent background"></canvas>
+      {BADGE}
+    </section>
+    <section aria-label="Settings">
+      <p class="spec">Sign with a dark pen on plain white paper, then take a photo from straight above in good light.</p>
+      <div class="row">
+        <div><label for="th">Ink pick-up</label><input id="th" type="range" min="1" max="10" step="0.5" value="5"></div>
+        <div><label for="ink">Ink colour</label><select id="ink"><option value="black">Black</option><option value="blue">Dark blue</option><option value="orig">As photographed</option></select></div>
+      </div>
+      <h2 class="sub top">For an upload form <span class="note">(optional)</span></h2>
+      <div class="row">
+        <div><label for="fw">Width (px)</label><input id="fw" type="number" min="20" max="4000" placeholder="Auto" inputmode="numeric"></div>
+        <div><label for="fh">Height (px)</label><input id="fh" type="number" min="20" max="4000" placeholder="Auto" inputmode="numeric"></div>
+      </div>
+      <div class="row">
+        <div><label for="kmin">Min size (KB)</label><input id="kmin" type="number" min="0" max="5000" placeholder="None" inputmode="numeric"></div>
+        <div><label for="kmax">Max size (KB)</label><input id="kmax" type="number" min="3" max="5000" placeholder="None" inputmode="numeric"></div>
+      </div>
+      <div id="acts" class="hide">
+        <p class="meta" id="pmeta"></p>
+        <div class="acts"><button class="btn pri" id="dpng">Download transparent PNG</button><button class="btn sec hide" id="shr">Share…</button></div>
+        <p class="meta" id="jmeta"></p>
+        <div class="acts"><button class="btn sec" id="djpg">Download JPG for forms</button></div>
+      </div>
+      <p class="note" id="st" aria-live="polite"></p>
+    </section>
+  </div>
+</main>""",
  'watermark': f"""<main class="band">
   <div class="tool">
     <section class="pane">
@@ -359,7 +427,7 @@ def short_name(slug):
     raise KeyError(slug)
 
 
-EVERYDAY = ['compress-image', 'photos-to-pdf', 'watermark-id-copy', 'heic-to-jpg']
+EVERYDAY = ['compress-image', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'transparent-signature', 'heic-to-jpg']
 
 
 def footer():
@@ -478,7 +546,8 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 
 
 TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'assets/topdf.js'],
-           'watermark': ['assets/jpgpdf.js', 'assets/watermark.js'], 'share': ['assets/share.js']}
+           'watermark': ['assets/jpgpdf.js', 'assets/watermark.js'], 'share': ['assets/share.js'],
+           'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/signature.js']}
 
 
 def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
@@ -528,6 +597,7 @@ def share_page():
     <a class="pick" href="compress-image/?from=share"><b>Compress</b><span>Make the files smaller, to an exact KB</span></a>
     <a class="pick" href="photos-to-pdf/?from=share"><b>Make a PDF</b><span>Combine photos or scans into one PDF</span></a>
     <a class="pick" href="watermark-id-copy/?from=share"><b>Watermark an ID copy</b><span>Stamp who the copy is for, and the date</span></a>
+    <a class="pick" href="redact-document/?from=share"><b>Hide details</b><span>Black out ID numbers, addresses or faces</span></a>
     <a class="pick" href="?from=share" id="pp"><b>Passport or visa photo</b><span>Correct size, background and print sheet</span></a>
   </div>
   {BADGE}
@@ -596,7 +666,7 @@ def write_pwa():
     manifest = {
         'name': 'VisaPhotoBooth – photos & documents, on your device',
         'short_name': 'PhotoBooth',
-        'description': 'Passport photos, compress to exact KB, photos to PDF and ID watermarks. Files never leave your device.',
+        'description': 'Passport photos, compress to exact KB, photos to PDF, ID watermarks, redaction and signatures. Files never leave your device.',
         'id': BASE, 'start_url': BASE + '?source=app', 'scope': BASE, 'display': 'standalone',
         'background_color': '#ffffff', 'theme_color': '#7a1f2b',
         'icons': [
@@ -608,6 +678,7 @@ def write_pwa():
             {'name': 'Compress image', 'url': BASE + 'compress-image/'},
             {'name': 'Photos to PDF', 'url': BASE + 'photos-to-pdf/'},
             {'name': 'Watermark ID copy', 'url': BASE + 'watermark-id-copy/'},
+            {'name': 'Redact document', 'url': BASE + 'redact-document/'},
             {'name': 'Passport photo', 'url': BASE},
         ],
         'share_target': {
@@ -618,7 +689,8 @@ def write_pwa():
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
-                             'assets/topdf.js', 'assets/watermark.js', 'assets/share.js']] + [
+                             'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
+                             'assets/redact.js', 'assets/signature.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]

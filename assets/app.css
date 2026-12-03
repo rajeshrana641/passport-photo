@@ -95,3 +95,6 @@ input[type=text]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:
 .installbar span{flex:1}.installbar .x{border:0;background:none;color:var(--mut);font-size:24px;min-width:44px;min-height:44px;cursor:pointer}
 @media(max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}.nomob{display:none}.fitem{grid-template-columns:52px minmax(0,1fr)}.fitem img{width:52px;height:52px}.fitem .one{grid-column:1/-1}}
 @media(pointer:coarse){.nomob{display:none}}
+.pv.draw{touch-action:none;cursor:crosshair}
+.pv.checker{background:repeating-conic-gradient(#e9e9ee 0 25%,#fff 0 50%) 0 0/16px 16px;max-height:340px;object-fit:contain}
+.sub.top{margin-top:22px}.sub .note{font:400 14px Inter,sans-serif}

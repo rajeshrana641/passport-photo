@@ -1,7 +1,7 @@
 {
  "name": "VisaPhotoBooth – photos & documents, on your device",
  "short_name": "PhotoBooth",
- "description": "Passport photos, compress to exact KB, photos to PDF and ID watermarks. Files never leave your device.",
+ "description": "Passport photos, compress to exact KB, photos to PDF, ID watermarks, redaction and signatures. Files never leave your device.",
  "id": "/",
  "start_url": "/?source=app",
  "scope": "/",
@@ -38,6 +38,10 @@
   {
    "name": "Watermark ID copy",
    "url": "/watermark-id-copy/"
+  },
+  {
+   "name": "Redact document",
+   "url": "/redact-document/"
   },
   {
    "name": "Passport photo",

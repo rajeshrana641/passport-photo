@@ -26,6 +26,8 @@ Your photo never leaves your device: background removal and face detection run e
 - [HEIC to JPG](https://visaphotobooth.com/heic-to-jpg/)
 - [Photos & scans to one PDF](https://visaphotobooth.com/photos-to-pdf/) – also [JPG to PDF under 200 KB](https://visaphotobooth.com/jpg-to-pdf-under-200kb/)
 - [Watermark an ID copy](https://visaphotobooth.com/watermark-id-copy/)
+- [Redact or blur a document](https://visaphotobooth.com/redact-document/)
+- [Transparent signature / signature for forms](https://visaphotobooth.com/transparent-signature/)
 - [Why your files never leave your device](https://visaphotobooth.com/why-no-upload/)
 
 The site installs as an app (works offline; on Android it appears in the Share menu).
@@ -34,7 +36,7 @@ The site installs as an app (works offline; on Android it appears in the Share m
 
 - The photo app is in `assets/app.js` and `assets/app.css`.
 - Shared helpers (exact-KB encoder, image loading incl. HEIC, ZIP, share, settings, install prompt) are in `assets/core.js`.
-- Everyday tools: `assets/compress.js`, `assets/topdf.js` + `assets/jpgpdf.js` (tiny PDF writer), `assets/watermark.js`, `assets/share.js`.
+- Everyday tools: `assets/compress.js`, `assets/topdf.js` + `assets/jpgpdf.js` (tiny PDF writer), `assets/watermark.js`, `assets/redact.js`, `assets/signature.js`, `assets/share.js`.
 - Offline/service worker: edit `assets/sw-template.js`; `build.py` writes `sw.js` and `manifest.webmanifest`.
 - `vendor/heic2any.min.js` (MIT) is loaded only when a browser cannot open a HEIC photo itself.
 - Everyday tool pages are listed in `TOOLS` in `build.py`; their text is in `content/<page>.html`.
