@@ -1,0 +1,215 @@
+/* Shared helpers for every page: events, downloads, sharing, settings, image loading,
+   exact-size encoding, ZIP, install prompt and the offline service worker.
+   Everything runs in the browser. Nothing here sends a file anywhere. */
+(function(){
+'use strict';
+const V=window.VPB={};
+const $=V.$=id=>document.getElementById(id);
+V.KB=1000; // 1 KB = 1000 bytes: a file under N×1000 bytes passes portals that count either way
+
+// ---- usage events (counted anonymously, never a file or its name) ----
+V.track=function(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'event-'+name,title:name,event:true});}catch(e){}};
+
+// ---- settings remembered on this device (never images) ----
+V.settings={
+  get(key,def){try{const v=JSON.parse(localStorage.getItem('vpb.'+key));return v&&typeof v==='object'?Object.assign({},def,v):Object.assign({},def);}catch(e){return Object.assign({},def);}},
+  set(key,val){try{localStorage.setItem('vpb.'+key,JSON.stringify(val));}catch(e){}}
+};
+
+// ---- sizes ----
+V.fmt=function(bytes){return bytes<1e6?(bytes/1000).toFixed(bytes<1e4?1:0)+' KB':(bytes/1e6).toFixed(2)+' MB';};
+
+// ---- downloads ----
+let dl=null;
+try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
+V.save=async function(name,blob){
+  if(dl){try{await dl.save({filename:name,data:blob});}catch(e){}return;}
+  const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),60000);
+};
+// ---- native share sheet (WhatsApp, Mail, Drive…) where the browser supports sharing files ----
+V.canShare=function(files){try{return !!(navigator.canShare&&navigator.canShare({files}));}catch(e){return false;}};
+V.share=async function(files,tool){
+  try{await navigator.share({files});V.track('share-'+tool);V.done(tool);return true;}
+  catch(e){return false;}
+};
+
+// ---- image loading ----
+// Phones make 12–48 megapixel photos; iOS refuses canvases over ~16 MP, so decode to at most MAXPX.
+const MAXPX=16e6*0.75, MAXSIDE=6000;
+let heicLib=null;
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+function decodeUrl(url){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=url;});}
+V.isHeic=f=>/\.(heic|heif)$/i.test(f.name||'')||/image\/hei[cf]/i.test(f.type||'');
+// returns {canvas,w,h,name,size,type} – a canvas at a safe size, white behind transparency is NOT applied here
+V.loadImage=async function(file,maxSide){
+  let url=URL.createObjectURL(file),im;
+  try{im=await decodeUrl(url);}
+  catch(e){
+    URL.revokeObjectURL(url);
+    if(!V.isHeic(file))throw new Error('This file is not an image the browser can open.');
+    // Safari opens HEIC itself; other browsers need a converter (1.3 MB, loaded only now, from this site)
+    if(!heicLib){await loadScript('vendor/heic2any.min.js');heicLib=window.heic2any;}
+    let out=await heicLib({blob:file,toType:'image/jpeg',quality:0.95});if(Array.isArray(out))out=out[0];
+    url=URL.createObjectURL(out);im=await decodeUrl(url);
+  }
+  let w=im.naturalWidth,h=im.naturalHeight,r=Math.min(1,Math.sqrt(MAXPX/(w*h)),(maxSide||MAXSIDE)/Math.max(w,h));
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*r));c.height=Math.max(1,Math.round(h*r));
+  const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(im,0,0,c.width,c.height);
+  URL.revokeObjectURL(url);
+  return {canvas:c,w,h,name:file.name||'image',size:file.size,type:file.type};
+};
+
+// ---- canvas helpers ----
+V.canvas=function(w,h){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c;};
+// resize in halving steps so small outputs stay sharp
+V.scaled=function(src,w,h,bg){
+  w=Math.max(1,Math.round(w));h=Math.max(1,Math.round(h));
+  let cur=src;
+  while(cur.width/2>=w*1.5&&cur.height/2>=h*1.5){const t=V.canvas(cur.width/2,cur.height/2),g=t.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(cur,0,0,t.width,t.height);cur=t;}
+  const c=V.canvas(w,h),g=c.getContext('2d');
+  if(bg){g.fillStyle=bg;g.fillRect(0,0,w,h);}
+  g.imageSmoothingQuality='high';g.drawImage(cur,0,0,w,h);return c;
+};
+const toBlob=(c,type,q)=>new Promise(r=>c.toBlob(r,type,q));
+V.toBlob=toBlob;
+// Some browsers cannot write WebP and silently return PNG instead.
+let webpOK=null;
+V.webpSupported=async function(){if(webpOK===null){const b=await toBlob(V.canvas(2,2),'image/webp',0.8);webpOK=!!b&&b.type==='image/webp';}return webpOK;};
+
+/* Encode a canvas to JPEG/WebP that is at most maxBytes (and if possible at least minBytes).
+   1. try the best quality; 2. binary-search quality; 3. if even low quality is too big, shrink the
+   pixels and repeat. Every result is checked by its real byte count.
+   opts: {type, maxBytes, minBytes, maxW, maxH, quality, fixedSize}
+   returns {blob, w, h, q, ok, under} */
+V.encode=async function(src,opts){
+  const type=opts.type||'image/jpeg',maxB=opts.maxBytes||0,minB=opts.minBytes||0,top=opts.quality||0.92;
+  let w=src.width,h=src.height;
+  if(opts.maxW||opts.maxH){const r=Math.min(1,(opts.maxW||1e9)/w,(opts.maxH||1e9)/h);w=Math.max(1,Math.round(w*r));h=Math.max(1,Math.round(h*r));}
+  const flat=type==='image/jpeg'?'#ffffff':null; // JPEG has no transparency: put white behind it
+  let cv=(w===src.width&&h===src.height&&!flat)?src:V.scaled(src,w,h,flat);
+  const enc=q=>toBlob(cv,type,q);
+  let b=await enc(top);
+  if(!maxB||b.size<=maxB){
+    if(minB&&b.size<minB){for(const q of [0.97,1]){const t=await enc(q);if(t.size<=(maxB||1e12)){b=t;if(t.size>=minB)break;}}}
+    return {blob:b,w,h,q:top,ok:!minB||b.size>=minB,under:minB&&b.size<minB};
+  }
+  let best=null;
+  for(let round=0;round<8;round++){
+    const floor=opts.fixedSize?0.05:(Math.max(w,h)<400?0.2:0.45);
+    let lo=floor,hi=top,hit=null;
+    const lowB=await enc(floor);
+    if(lowB.size<=maxB){
+      hit={b:lowB,q:floor};
+      for(let i=0;i<7;i++){const m=(lo+hi)/2,t=await enc(m);if(t.size<=maxB){hit={b:t,q:m};lo=m;}else hi=m;}
+      best={blob:hit.b,w,h,q:hit.q};
+      // good enough: quality not crushed, or we cannot change the pixel size
+      if(hit.q>=0.6||opts.fixedSize||round>=6)break;
+      // quality is low: try slightly fewer pixels at better quality and keep it if it still fits
+      const r=0.85,nw=Math.round(w*r),nh=Math.round(h*r);
+      const c2=V.scaled(src,nw,nh,flat),t=await toBlob(c2,type,0.6);
+      if(t.size<=maxB){w=nw;h=nh;cv=c2;continue;}
+      break;
+    }
+    if(opts.fixedSize){best={blob:lowB,w,h,q:floor};break;}
+    // too big even at low quality: shrink pixels by the size ratio, then search again
+    const r=Math.max(0.3,Math.min(0.9,Math.sqrt(maxB/lowB.size)*0.95));
+    w=Math.max(16,Math.round(w*r));h=Math.max(16,Math.round(h*r));
+    cv=V.scaled(src,w,h,flat);
+    if(w<=16||h<=16){const t=await enc(0.05);best={blob:t,w,h,q:0.05};break;}
+  }
+  if(!best){const t=await enc(0.05);best={blob:t,w,h,q:0.05};}
+  best.ok=best.blob.size<=maxB&&(!minB||best.blob.size>=minB);best.under=minB&&best.blob.size<minB;
+  return best;
+};
+
+// ---- ZIP (stored, no compression: JPEG/PDF do not shrink further) ----
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+V.zip=async function(files){
+  const parts=[],central=[],enc=new TextEncoder();let off=0;
+  const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF,dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF;
+  const used=new Set();
+  for(const f of files){
+    let name=f.name,i=1;while(used.has(name)){name=f.name.replace(/(\.[^.]*)?$/,m=>'-'+(++i)+m);}used.add(name);
+    const data=new Uint8Array(await f.blob.arrayBuffer()),nm=enc.encode(name),crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);
+    h.setUint16(10,dt,true);h.setUint16(12,dd,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);
+    h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+    parts.push(h,nm,data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);
+    c.setUint16(12,dt,true);c.setUint16(14,dd,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);
+    c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    central.push(c,nm);
+    off+=30+nm.length+data.length;
+  }
+  const csize=central.reduce((s,p)=>s+p.byteLength,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,csize,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...central,e],{type:'application/zip'});
+};
+
+// ---- file input helpers: picker, drag & drop, paste ----
+V.onFiles=function(opts){
+  const {input,drop,accept,handler}=opts;
+  const take=list=>{const fs=[...list].filter(f=>!accept||accept(f));if(fs.length)handler(fs);};
+  if(input)input.addEventListener('change',()=>{take(input.files);input.value='';});
+  if(drop){
+    ['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('over');}));
+    ['dragleave','drop'].forEach(t=>drop.addEventListener(t,()=>drop.classList.remove('over')));
+    drop.addEventListener('drop',e=>{e.preventDefault();if(e.dataTransfer)take(e.dataTransfer.files);});
+  }
+  document.addEventListener('paste',e=>{
+    const fs=[...(e.clipboardData&&e.clipboardData.files||[])];
+    if(fs.length){e.preventDefault();take(fs.map((f,i)=>f.name&&f.name!=='image.png'?f:new File([f],`pasted-${Date.now()}-${i+1}.${(f.type.split('/')[1]||'png').replace('jpeg','jpg')}`,{type:f.type})));}
+  });
+};
+V.isImage=f=>/^image\//.test(f.type)||V.isHeic(f)||/\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(f.name||'');
+V.base=name=>(name||'image').replace(/\.[^.]+$/,'').replace(/[^\w\-. ]+/g,'_').slice(0,80)||'image';
+
+// ---- files shared from another app (Android share sheet → service worker → here) ----
+V.takeShared=async function(){
+  if(!/[?&]from=share\b/.test(location.search)||!('caches' in window))return [];
+  try{
+    const c=await caches.open('vpb-share'),keys=await c.keys(),out=[];
+    for(const k of keys){const r=await c.match(k),b=await r.blob();out.push(new File([b],decodeURIComponent(r.headers.get('x-name')||'shared'),{type:b.type}));}
+    return out;
+  }catch(e){return [];}
+};
+V.clearShared=async function(){try{if('caches' in window)await caches.delete('vpb-share');}catch(e){}};
+
+// ---- use counter (stays on this device) + install prompt ----
+let deferred=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;});
+window.addEventListener('appinstalled',()=>{V.track('pwa-installed');hideBar();});
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function hideBar(){const b=$('vpb-install');if(b)b.remove();}
+function showBar(){
+  if($('vpb-install')||standalone())return;
+  const s=V.settings.get('app',{});if(s.noInstall)return;
+  if(!deferred&&!ios)return;
+  const b=document.createElement('div');b.id='vpb-install';b.className='installbar';b.setAttribute('role','dialog');b.setAttribute('aria-label','Install the app');
+  b.innerHTML=deferred
+    ?'<span><b>Add VisaPhotoBooth to your home screen.</b> Opens like an app and works offline. Files still never leave your device.</span><button class="btn pri" id="vpb-inst">Install</button><button class="x" id="vpb-x" aria-label="Close">×</button>'
+    :'<span><b>Keep it handy:</b> tap <b>Share</b> <span aria-hidden="true">⬆︎</span> then <b>Add to Home Screen</b>. Works offline, files never leave your device.</span><button class="x" id="vpb-x" aria-label="Close">×</button>';
+  document.body.appendChild(b);
+  if(deferred)$('vpb-inst').onclick=async()=>{V.track('pwa-install-click');deferred.prompt();try{await deferred.userChoice;}catch(e){}deferred=null;hideBar();};
+  $('vpb-x').onclick=()=>{V.settings.set('app',Object.assign(V.settings.get('app',{}),{noInstall:1}));V.track('pwa-install-dismiss');hideBar();};
+}
+V.done=function(tool){
+  const s=V.settings.get('app',{uses:0}),now=Date.now();
+  if(s.last&&now-s.last>6*864e5)V.track('return-after-week');
+  s.uses=(s.uses||0)+1;
+  if(s.uses===2)V.track('repeat-user');
+  if(standalone())V.track('use-in-app-'+tool);
+  s.last=now;V.settings.set('app',s);
+  if(s.uses>=2)setTimeout(showBar,800);
+};
+
+// ---- offline support ----
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
+}
+})();

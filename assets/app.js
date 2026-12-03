@@ -247,12 +247,14 @@ function guides(){
 }
 function draw(){if(!img)return;paint(ctx,stage.width,stage.height,1);guides();}
 
-$('file').addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;track('1-upload');
-  const im=new Image();im.onload=async()=>{
-    // keep large photos manageable
-    const MAX=1600;let src=im;
-    if(Math.max(im.width,im.height)>MAX){const r=MAX/Math.max(im.width,im.height),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);src=c;}
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)loadFile(f);});
+async function loadFile(f){
+  track('1-upload');
+  {
+    // keep large photos manageable (also opens iPhone HEIC photos in browsers that cannot)
+    let src;
+    try{src=(await VPB.loadImage(f,1600)).canvas;}
+    catch(e){alertBox('This file could not be opened. Choose a JPG, PNG or HEIC photo.');return;}
     img=src;cut=null;$('empty').classList.add('hide');stage.classList.remove('hide');$('make').disabled=false;$('make').classList.remove('hide');$('upl').classList.replace('pri','sec');$('upltxt').textContent='Change photo';fit();draw();
     $('segst').textContent='Removing background…';
     face=null;$('rot').value=0;
@@ -263,13 +265,14 @@ $('file').addEventListener('change',e=>{
     try{const d=await detectFace(src);if(d){face=measure(d);fit();draw();msg+='Face placed automatically — drag or zoom to fine-tune.';}else msg+='No face found. Position it by hand using the guides.';}
     catch(e){msg+='Position your face by hand using the guides.';}
     $('segst').textContent=msg;
-  };
-  im.src=URL.createObjectURL(f);
-});
+  }
+}
+// a photo shared from the phone gallery (Android share sheet)
+VPB.takeShared().then(fs=>{const f=fs.find(VPB.isImage);if(f){loadFile(f);VPB.clearShared();}});
 ['doc'].forEach(i=>$(i).addEventListener('change',setDoc));
 ['rmbg','bgc'].forEach(i=>$(i).addEventListener('change',draw));
-$('dlink').addEventListener('click',()=>{if(!blobs.d)return;track('3-download-photo-'+doc.id);save(blobs.dn,blobs.d);});
-$('plink').addEventListener('click',()=>{if(!blobs.p)return;track('3-download-sheet-'+doc.id);save(blobs.pn,blobs.p);});
+$('dlink').addEventListener('click',()=>{if(!blobs.d)return;track('3-download-photo-'+doc.id);save(blobs.dn,blobs.d);VPB.done('photo');});
+$('plink').addEventListener('click',()=>{if(!blobs.p)return;track('3-download-sheet-'+doc.id);save(blobs.pn,blobs.p);VPB.done('photo');});
 ['cw','ch'].forEach(i=>$(i).addEventListener('input',()=>{sizeStage();fit();draw();}));
 $('zoom').addEventListener('input',()=>{st.s=+$('zoom').value;draw();});
 ['rot','bri'].forEach(i=>$(i).addEventListener('input',draw));
@@ -289,14 +292,9 @@ stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up
 stage.addEventListener('wheel',e=>{e.preventDefault();st.s=Math.max(+$('zoom').min,Math.min(+$('zoom').max,st.s*(e.deltaY<0?1.05:0.95)));$('zoom').value=st.s;draw();},{passive:false});
 
 const toBlob=(c,q)=>new Promise(r=>c.toBlob(r,'image/jpeg',q));
+// highest JPEG quality that fits the KB range at the exact pixel size (1 KB = 1000 bytes, safe for every portal)
 async function encode(c,minKB,maxKB){
-  // find highest quality that fits under maxKB
-  let lo=0.05,hi=0.95,best=await toBlob(c,hi);
-  if(maxKB&&best.size/1024>maxKB){
-    for(let i=0;i<8;i++){const m=(lo+hi)/2,b=await toBlob(c,m);if(b.size/1024<=maxKB){best=b;lo=m;}else hi=m;}
-    if(best.size/1024>maxKB)best=await toBlob(c,0.05);
-  }
-  return best;
+  return (await VPB.encode(c,{type:'image/jpeg',maxBytes:maxKB*VPB.KB,minBytes:minKB*VPB.KB,quality:0.95,fixedSize:true})).blob;
 }
 function wm(c,W,H){
   if(doc.free||unlocked)return;
@@ -328,7 +326,7 @@ $('make').addEventListener('click',async()=>{
   const c=document.createElement('canvas');c.width=w;c.height=h;
   paint(c.getContext('2d'),w,h,k);wm(c,w,h);
   const minKB=doc.px?(doc.minKB||0):+$('kmin').value,maxKB=doc.px?(doc.maxKB||240):+$('kmax').value;
-  const b=await encode(c,minKB,maxKB),kb=Math.round(b.size/1024);
+  const b=await encode(c,minKB,maxKB),kb=Math.round(b.size/VPB.KB);
   $('dimg').src=URL.createObjectURL(b);blobs.d=b;blobs.dn=`${doc.id}-photo-${w}x${h}.jpg`;
   $('dmeta').textContent=`${w}×${h} px · ${kb} KB`+(minKB&&kb<minKB?` (below the ${minKB} KB minimum — use a larger px size)`:'');
   // print sheet 6x4 in @300dpi
