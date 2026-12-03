@@ -9,15 +9,15 @@ Moving to your own domain later? Change SITE and BASE below and run it again.
 """
 import html, json, os, re, datetime
 
-SITE = 'https://rajeshrana641.github.io'   # domain only, no trailing slash
-BASE = '/passport-photo/'                  # path the site lives under ('/' on your own domain)
+SITE = 'https://passportbooth.com'          # domain only, no trailing slash
+BASE = '/'                                 # path the site lives under ('/' on your own domain)
 URL = SITE + BASE
 TODAY = datetime.date.today().isoformat()
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # slug, document preset, <title>, meta description, h1, lede, link text for the hub/footer
 PAGES = [
- ('', None, 'Passport & Visa Photo Maker – Free, Correct Size & KB',
+ ('', None, 'PassportBooth – Free Passport & Visa Photo Maker, Correct Size & KB',
   'Make a passport, visa or exam-form photo at home in 1 minute. Correct size, correct KB, plus a print sheet for any photo shop. Your photo never leaves your device.',
   'Passport &amp; visa photo maker',
   'Correct size, correct KB, and a print sheet you can take to any photo shop. Takes about a minute.',
@@ -204,7 +204,7 @@ def head(title, desc, url, ld, extra=''):
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Passport & Visa Photo Maker">
+<meta property="og:site_name" content="PassportBooth">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
@@ -274,7 +274,7 @@ def info_page(slug, title, desc):
     url = URL + slug + '/'
     body = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read()
     ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url}
-    return (head(title + ' – Passport & Visa Photo Maker', desc, url, ld) +
+    return (head(title + ' – PassportBooth', desc, url, ld) +
             f"""<body>
 <header class="strip"><h1>{e(title)}</h1><p><a href="" style="color:#fff">← Back to the photo maker</a></p></header>
 <article class="guide">
