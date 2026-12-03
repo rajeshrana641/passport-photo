@@ -110,7 +110,10 @@ APP = """<main class="band">
       <div id="empty" class="empty">Upload a front-facing photo taken against a plain, light wall.<br>Then drag to move and use the slider to zoom.</div>
       <canvas id="stage" class="hide" width="420" height="540" aria-label="Drag to position your face inside the oval"></canvas>
       <p class="howto"><b>Best results:</b> ask someone to take the photo from about 1–1.5 m away at eye level, facing a plain light wall, in even light. No selfies.</p>
-      <label class="btn pri upl" for="file">Upload or take a photo<input id="file" type="file" accept="image/*"></label>
+      <div class="boothacts">
+        <button class="btn pri hide" id="make" disabled>Make my photo</button>
+        <label class="btn pri" id="upl" for="file"><span id="upltxt">Upload or take a photo</span><input id="file" type="file" accept="image/*"></label>
+      </div>
       <p class="note" id="hint">Fit the top of your head and your chin inside the shaded bands.</p>
     </section>
 
@@ -147,7 +150,6 @@ APP = """<main class="band">
 
       <ul class="tips" id="tips"></ul>
       <div class="priv"><span aria-hidden="true">🔒</span><span>Your photo is processed in your own browser. It is never uploaded or stored. We only count visits and button clicks anonymously, with no cookies. <a href="privacy/">Privacy policy</a></span></div>
-      <p style="margin-top:16px"><button class="btn pri" id="make" disabled>Make my photo</button></p>
     </section>
   </div>
 

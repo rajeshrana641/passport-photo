@@ -253,7 +253,7 @@ $('file').addEventListener('change',e=>{
     // keep large photos manageable
     const MAX=1600;let src=im;
     if(Math.max(im.width,im.height)>MAX){const r=MAX/Math.max(im.width,im.height),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);c.getContext('2d').drawImage(im,0,0,c.width,c.height);src=c;}
-    img=src;cut=null;$('empty').classList.add('hide');stage.classList.remove('hide');$('make').disabled=false;fit();draw();
+    img=src;cut=null;$('empty').classList.add('hide');stage.classList.remove('hide');$('make').disabled=false;$('make').classList.remove('hide');$('upl').classList.replace('pri','sec');$('upltxt').textContent='Change photo';fit();draw();
     $('segst').textContent='Removing background…';
     face=null;$('rot').value=0;
     let msg='';

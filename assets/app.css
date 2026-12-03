@@ -22,8 +22,10 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none}
 .pri{background:var(--acc);color:#fff}.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.upl{width:100%;max-width:420px}
-.upl input{display:none}
+.boothacts{width:100%;max-width:420px;display:flex;flex-wrap:wrap;gap:10px}
+.boothacts .btn{flex:1 1 180px}
+#upl{margin:0}
+#upl input{display:none}
 .tips{margin:8px 0 0;padding-left:20px;color:var(--mut);font-size:15px}
 .spec{font-size:14px;color:var(--mut);margin-top:6px}
 .out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:8px}
