@@ -5,7 +5,7 @@ const V=window.VPB,$=V.$;
 const KEY='signature';
 let S=V.settings.get(KEY,{th:5,ink:'black',fw:'',fh:'',kmin:'',kmax:''});
 let src=null,name='signature',sig=null,outs=null,gen=0,timer=null;
-const INK={black:[22,22,30],blue:[20,45,150]};
+const INK=V.INK;
 
 function syncUI(){['th','ink','fw','fh','kmin','kmax'].forEach(k=>$(k).value=S[k]);}
 function readUI(){
@@ -14,28 +14,7 @@ function readUI(){
 }
 ['th','ink','fw','fh','kmin','kmax'].forEach(i=>$(i).addEventListener('input',()=>{readUI();clearTimeout(timer);timer=setTimeout(update,i==='th'?120:350);}));
 
-// paper → transparent, ink → solid colour; cropped to the signature with a small margin
-function extract(c){
-  const w=c.width,h=c.height,{L,d}=V.luma(c),R=V.paperRatio(L,w,h),a=d.data;
-  const hi=0.70+S.th*0.025,lo=hi-0.3;
-  let x0=w,y0=h,x1=-1,y1=-1;
-  const A=new Uint8ClampedArray(w*h);
-  for(let i=0;i<w*h;i++){
-    let t=(hi-R[i])/(hi-lo);t=t<0.08?0:t>1?1:t;A[i]=t*255;
-    if(t>0.35){const x=i%w,y=(i/w)|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}
-  }
-  if(x1<0)return null;
-  const pad=Math.round(Math.max(x1-x0,y1-y0)*0.04)+4;
-  x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);
-  const cw=x1-x0+1,ch=y1-y0+1,o=V.canvas(cw,ch),og=o.getContext('2d'),od=og.createImageData(cw,ch),b=od.data,ink=INK[S.ink];
-  for(let y=0;y<ch;y++)for(let x=0;x<cw;x++){
-    const i=(y+y0)*w+(x+x0),j=(y*cw+x)*4;
-    if(ink){b[j]=ink[0];b[j+1]=ink[1];b[j+2]=ink[2];}
-    else{const k=i*4,f=0.75;b[j]=a[k]*f;b[j+1]=a[k+1]*f;b[j+2]=a[k+2]*f;}
-    b[j+3]=A[i];
-  }
-  og.putImageData(od,0,0);return o;
-}
+const extract=c=>V.extractInk(c,S.th,INK[S.ink]);
 // the signature on white, either at its own size or fitted inside the exact pixels a form asks for
 function onWhite(s){
   let W=S.fw,H=S.fh;
