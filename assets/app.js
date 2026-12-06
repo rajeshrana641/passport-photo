@@ -4,7 +4,7 @@
 // cav/au/cn/cnd/inv added 3 Dec 2026 (IRCC photo spec sheet, passports.gov.au, visaforchina.cn notices, indianvisaonline.gov.in).
 const DOCS=[
  {id:'us',name:'USA passport / visa (2×2 in)',mmW:50.8,mmH:50.8,px:[600,600],head:[.50,.69],bg:'White or off-white',tips:['No glasses','Neutral face, both eyes open','Plain white or off-white background']},
- {id:'in',name:'India passport (35×45 mm, Passport Seva)',mmW:35,mmH:45,px:[630,810],maxKB:250,head:[.80,.85],bg:'White',tips:['White background','Face straight, ears visible if possible','No shadows on face or background']},
+ {id:'in',name:'India passport (35×45 mm, Passport Seva)',mmW:35,mmH:45,px:[630,810],minKB:10,maxKB:250,head:[.80,.85],bg:'White',tips:['White background','Face straight, ears visible if possible','No shadows on face or background']},
  {id:'oci',name:'India OCI (2×2 in square)',mmW:50.8,mmH:50.8,px:[600,600],maxKB:200,head:[.50,.69],bg:'White or light',tips:['Square photo','Plain light background','Full face, front view']},
  {id:'uk',name:'UK passport (35×45 mm)',mmW:35,mmH:45,px:[413,531],head:[.64,.76],bg:'Light grey or cream',tips:['Plain light grey or cream background','No glasses glare, eyes clearly visible','Neutral expression, mouth closed']},
  {id:'sch',name:'Schengen visa — Switzerland, France, Germany, Italy & all Schengen (35×45 mm)',mmW:35,mmH:45,px:[413,531],head:[.70,.80],bg:'Light, plain',tips:['Plain light background','Face fills most of the frame','Neutral expression']},
@@ -27,7 +27,7 @@ const MODE='test';          // 'test' = unlock is free while testing; 'live' = u
 const PAY_LINK='';          // payment link, added on launch day
 const INDIA=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
 const PRICE=INDIA?'₹49':'$1.99';
-let unlocked=false;
+let unlocked=(MODE==='test'); // free launch: no watermark, no extra click. Watermark returns when MODE='live'.
 let doc=DOCS[0],img=null,cut=null,face=null,st={x:0,y:0,s:1},blobs={};
 let fd=null;
 try{

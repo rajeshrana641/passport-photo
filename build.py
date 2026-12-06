@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 # slug, document preset, <title>, meta description, h1, lede, link text for the hub/footer
 PAGES = [
  ('', None, 'VisaPhotoBooth – Free Passport & Visa Photo Maker, Correct Size & KB',
-  'Make a passport, visa or exam-form photo at home in 1 minute. Correct size, correct KB, plus a print sheet for any photo shop. Your photo never leaves your device.',
+  'Free passport, visa and exam-form photo maker. Correct size and KB, plus a 4×6 print sheet. Takes a minute, and your photo never leaves your device.',
   'Passport &amp; visa photo maker',
   'Correct size, correct KB, and a print sheet you can take to any photo shop. Takes about a minute.',
   'Passport & visa photo maker'),
@@ -62,11 +62,16 @@ PAGES = [
   'Australian passport photo maker',
   'Right size and head height on a plain light background, with a print sheet for any photo kiosk.',
   'Australian passport photo'),
- ('india-passport-photo', 'in', 'Indian Passport Photo 35×45 mm – Free Photo Maker',
-  'Make an Indian passport photo (35×45 mm, white background, face about 80% of the photo) for applications through embassies, consulates and VFS. Free.',
-  'Indian passport photo maker',
-  'For Indian passport applications from abroad and other forms that ask for a 35×45 mm photo with a white background.',
+ ('india-passport-photo', 'in', 'Indian Passport Photo Size 2026 – 630×810 px Under 250 KB, Free',
+  'New Indian passport photo rules: 35×45 mm, exactly 630×810 px JPEG under 250 KB, white background, face 80–85%. Make yours free – it never leaves your phone.',
+  'Indian passport photo maker (2026 rules)',
+  'Exactly 630×810 pixels, under 250 KB, white background – the format the Passport Seva portal checks. Plus a 35×45 mm print sheet.',
   'Indian passport photo'),
+ ('passport-seva-photo-upload', 'in', 'Passport Seva Photo Upload Error? Make an Exact 630×810 px Photo, Free',
+  'Photo rejected on the Passport Seva portal? Make a JPEG of exactly 630×810 px, under 250 KB, white background. Only 12 upload tries – get it right first time.',
+  'Fix a Passport Seva photo upload error',
+  'Make the exact 630×810 px, under-250 KB photo the portal checks for – in a minute, before you use up your upload attempts.',
+  'Passport Seva photo upload fix'),
  ('indian-visa-photo', 'inv', 'Indian e-Visa Photo – Square JPEG That Uploads, Free',
   'Make a photo for the Indian e-Visa: square JPEG, 350–1000 px, plain white background, no borders. Fix upload errors in a minute. Free, in your browser.',
   'Indian e-Visa photo maker',
@@ -167,6 +172,11 @@ TOOLS += [
   'Sign a PDF',
   'Draw your signature or use a photo of it, put it on the page, add the date – and download the signed PDF. No account, no upload.',
   'Sign a PDF', ['transparent-signature', 'photos-to-pdf', 'watermark-id-copy']),
+ ('passport-seva-document-upload', 'pdf', {'kb': 1000}, 'Passport Documents to PDF Under 1 MB – For Passport Seva Upload, Free',
+  'Combine photos or scans of your old passport, address proof and other papers into one PDF under 1 MB for the Passport Seva upload. Free, and nothing is uploaded.',
+  'Passport documents to one PDF under 1 MB',
+  'For Indian passport applications from abroad: put each document into one PDF that fits the 1 MB upload limit.',
+  'Passport documents PDF (under 1 MB)', ['passport-seva-photo-upload', 'india-passport-photo', 'watermark-id-copy']),
 ]
 SHARE_PAGE = ('share', 'Open shared files – VisaPhotoBooth', 'Choose what to do with the files you shared.')
 
@@ -236,7 +246,7 @@ APP = """<main class="band">
       <div class="meta" id="dmeta"></div>
       <img id="dimg" alt="Your digital photo">
       <div class="acts"><button class="btn pri" id="dlink">Download photo</button><button class="btn gold hide" id="ulk1">Remove watermark</button></div>
-      <p class="note">For online forms. If the button doesn't work, long-press or right-click the photo and save it.</p>
+      <p class="note">For online forms. Saved to your Downloads folder. On iPhone, you can also press and hold the photo and tap <b>Save to Photos</b>.</p>
     </div>
     <div class="card">
       <h2>Print sheet (4×6 in)</h2>
@@ -538,7 +548,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
         items = ''.join(f'<li><a href="{p[0]}/">{e(p[6])}</a></li>' for p in PAGES[1:])
         guide = ('<h2>Everyday tools</h2>\n'
                  '<p>Need to send other photos or documents? These tools work the same way – on your device, with nothing uploaded.</p>\n<ul>' +
-                 ''.join(f'<li><a href="{t[0]}/">{e(t[7])}</a> – {e(t[5])}</li>' for t in TOOLS if t[0] in EVERYDAY) + '</ul>\n'
+                 ''.join(f'<li><a href="{t[0]}/">{e(t[7])}</a> – {e(html.unescape(t[5]))}</li>' for t in TOOLS if t[0] in EVERYDAY) + '</ul>\n'
                  '<h2>Which photo do you need?</h2>\n'
                  '<p>Pick your document below for its exact rules, or choose it in the <b>Document</b> list above.</p>\n'
                  f'<ul>{items}</ul>\n'
@@ -568,10 +578,9 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   <h1>{h1}</h1>
   <p>{lede}</p>
 </header>
-<div class="launch">🎉 <b>Free during launch</b> — make and download your photos at no cost.</div>
-{everyday_nav() if not slug else ''}
-
+<div class="launch">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</div>
 {APP}
+{everyday_nav() if not slug else ''}
 <article class="guide">
 {guide}</article>
 {footer()}

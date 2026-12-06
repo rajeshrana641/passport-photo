@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Passport Seva Photo Upload Error? Make an Exact 630×810 px Photo, Free</title>
+<meta name="description" content="Photo rejected on the Passport Seva portal? Make a JPEG of exactly 630×810 px, under 250 KB, white background. Only 12 upload tries – get it right first time.">
+<link rel="canonical" href="https://visaphotobooth.com/passport-seva-photo-upload/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VisaPhotoBooth">
+<meta property="og:url" content="https://visaphotobooth.com/passport-seva-photo-upload/">
+<meta property="og:title" content="Passport Seva Photo Upload Error? Make an Exact 630×810 px Photo, Free">
+<meta property="og:description" content="Photo rejected on the Passport Seva portal? Make a JPEG of exactly 630×810 px, under 250 KB, white background. Only 12 upload tries – get it right first time.">
+<meta property="og:image" content="https://visaphotobooth.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#7a1f2b">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css?v=85c4596c">
+<script>
+// ---- visitor counter (GoatCounter: no cookies, no personal data, photos are never sent) ----
+window.GC_CODE='passportphotorr'; // your GoatCounter site code
+(function(){
+  if(!/github\.io$|\.[a-z]+$/.test(location.hostname)||/claude|localhost|127\./.test(location.hostname))return;
+  var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter','https://'+window.GC_CODE+'.goatcounter.com/count');document.head.appendChild(s);
+})();
+</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Passport Seva Photo Upload Error? Make an Exact 630×810 px Photo, Free", "url": "https://visaphotobooth.com/passport-seva-photo-upload/", "description": "Photo rejected on the Passport Seva portal? Make a JPEG of exactly 630×810 px, under 250 KB, white background. Only 12 upload tries – get it right first time.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Passport & visa photo maker", "item": "https://visaphotobooth.com/"}, {"@type": "ListItem", "position": 2, "name": "Passport Seva photo upload fix", "item": "https://visaphotobooth.com/passport-seva-photo-upload/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I edit the photo in MS Paint instead?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the official instructions describe Paint: whiten the background, crop, resize to 630×810 with \"Maintain aspect ratio\" turned off, and save as JPEG under 250 KB. This tool does the same steps automatically, and keeps the face in proportion."}}, {"@type": "Question", "name": "Does this apply if I apply in India?", "acceptedAnswer": {"@type": "Answer", "text": "The photo upload is mainly for applications from abroad through the Global Passport Seva portal. At a Passport Seva Kendra in India, the photo is normally taken at your appointment."}}, {"@type": "Question", "name": "Can I reuse my OCI or visa photo?", "acceptedAnswer": {"@type": "Answer", "text": "No. OCI and Indian visa photos are square. The passport needs the 630×810 px rectangle."}}]}]}</script>
+<script>window.DEFAULT_DOC="in";</script>
+</head>
+<body>
+<header class="strip">
+  <h1>Fix a Passport Seva photo upload error</h1>
+  <p>Make the exact 630×810 px, under-250 KB photo the portal checks for – in a minute, before you use up your upload attempts.</p>
+</header>
+<div class="launch">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</div>
+<main class="band">
+  <div class="app">
+    <section class="booth" aria-label="Photo window">
+      <div id="empty" class="empty">Upload a front-facing photo taken against a plain, light wall.<br>Then drag to move and use the slider to zoom.</div>
+      <canvas id="stage" class="hide" width="420" height="540" aria-label="Drag to position your face inside the oval"></canvas>
+      <p class="howto"><b>Best results:</b> ask someone to take the photo from about 1–1.5 m away at eye level, facing a plain light wall, in even light. No selfies.</p>
+      <div class="boothacts">
+        <button class="btn pri hide" id="make" disabled>Make my photo</button>
+        <label class="btn pri" id="upl" for="file"><span id="upltxt">Upload or take a photo</span><input id="file" type="file" accept="image/*,.heic,.heif"></label>
+      </div>
+      <p class="note" id="hint">Fit the top of your head and your chin inside the shaded bands.</p>
+    </section>
+
+    <section aria-label="Settings">
+      <label for="doc">Document</label>
+      <select id="doc"></select>
+      <div class="spec" id="spec"></div>
+
+      <div id="custom" class="hide">
+        <div class="row">
+          <div><label for="cw">Width (px)</label><input id="cw" type="number" value="200" min="50" max="3000"></div>
+          <div><label for="ch">Height (px)</label><input id="ch" type="number" value="230" min="50" max="3000"></div>
+        </div>
+        <div class="row">
+          <div><label for="kmin">Min size (KB)</label><input id="kmin" type="number" value="20" min="0"></div>
+          <div><label for="kmax">Max size (KB)</label><input id="kmax" type="number" value="50" min="5"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div><label for="rmbg">Background</label>
+          <select id="rmbg"><option value="1">Remove &amp; replace</option><option value="0">Keep original</option></select></div>
+        <div><label for="bgc">New colour</label>
+          <select id="bgc"><option value="#ffffff">White</option><option value="#f4f1ea">Off-white / cream</option><option value="#e6e6e6">Light grey</option></select></div>
+      </div>
+      <div class="spec" id="segst" aria-live="polite"></div>
+
+      <label for="zoom">Zoom</label>
+      <input id="zoom" type="range" min="0.2" max="4" step="0.01" value="1">
+      <div class="row">
+        <div><label for="rot">Straighten</label><input id="rot" type="range" min="-10" max="10" step="0.5" value="0"></div>
+        <div><label for="bri">Brightness</label><input id="bri" type="range" min="70" max="140" step="1" value="100"></div>
+      </div>
+
+      <ul class="tips" id="tips"></ul>
+      <div class="priv"><span aria-hidden="true">🔒</span><span>Your photo is processed in your own browser. It is never uploaded or stored. We only count visits and button clicks anonymously, with no cookies. <a href="why-no-upload/">How to check</a> · <a href="privacy/">Privacy policy</a></span></div>
+    </section>
+  </div>
+
+  <p class="lockmsg hide" id="lockmsg">Free preview: your photo has a light watermark. Remove it once to get the clean digital photo and print sheet for this document.</p>
+  <div class="out hide" id="outs">
+    <div class="card">
+      <h2>Digital photo</h2>
+      <div class="meta" id="dmeta"></div>
+      <img id="dimg" alt="Your digital photo">
+      <div class="acts"><button class="btn pri" id="dlink">Download photo</button><button class="btn gold hide" id="ulk1">Remove watermark</button></div>
+      <p class="note">For online forms. Saved to your Downloads folder. On iPhone, you can also press and hold the photo and tap <b>Save to Photos</b>.</p>
+    </div>
+    <div class="card">
+      <h2>Print sheet (4×6 in)</h2>
+      <div class="meta" id="pmeta"></div>
+      <img id="pimg" alt="Print sheet with several copies of your photo">
+      <div class="acts"><button class="btn pri" id="plink">Download print sheet</button><button class="btn gold hide" id="ulk2">Remove watermark</button></div>
+      <p class="note">Print it as a normal 4×6 photo at any shop or kiosk, then cut along the lines.</p>
+    </div>
+  </div>
+</main>
+
+<article class="guide">
+<h2>Why the Passport Seva portal rejects photos</h2>
+<p>The portal checks your file automatically before a person ever sees it. Almost every rejection is one of these:</p>
+<table>
+<tr><th>Wrong pixel size</th><td>The photo must be <b>exactly 630 × 810 pixels</b>. 629×810 or a phone photo of 3000×4000 fails.</td></tr>
+<tr><th>File too big</th><td>It must be <b>under 250 KB</b>. Phone photos are usually 2–5 MB.</td></tr>
+<tr><th>Wrong format</th><td>Use <b>JPEG</b>. iPhone HEIC files and PNG screenshots are rejected.</td></tr>
+<tr><th>Wrong shape</th><td>It must be a tall rectangle. The old 2×2 inch square photo no longer fits.</td></tr>
+<tr><th>Face too small</th><td>The face should fill about 80–85% of the photo. A half-body photo fails the face check.</td></tr>
+<tr><th>Background</th><td>Plain white with no shadows behind your head.</td></tr>
+</table>
+<p>The tool above fixes all of these at once: it outputs exactly 630×810 px, under 250 KB, JPEG, with a white background and the face sized to 80–85%.</p>
+
+<h2>Don't waste your upload attempts</h2>
+<p>The upload instructions say photo and signature uploads are limited to <b>12 attempts each</b>. After that, the system blocks more uploads. Check the photo here first, then upload it once.</p>
+
+<h2>How to fix it in one minute</h2>
+<ol>
+<li>Take a new photo with the flash off, from at least 1.5 m away, against a light wall. Wear dark clothes and keep your forehead and ears visible.</li>
+<li>Upload it above. The background turns white and your face is centred and sized automatically.</li>
+<li>Tap <b>Make my photo</b>, then <b>Download photo</b>. Upload that file to the portal.</li>
+</ol>
+
+<h2>Signature upload</h2>
+<p>Sign on plain white paper with a bold black or blue pen. Crop it to a rectangle around the signature only, not the whole page, and keep the file under 100 KB. The <a href="transparent-signature/">signature tool</a> does the crop and size: put <b>100</b> in <b>Max size (KB)</b>.</p>
+
+<h2>Supporting documents</h2>
+<p>Missions ask for scans of your old passport, address proof and other papers, usually as files of up to 1 MB each. Use <a href="passport-seva-document-upload/">passport documents to one PDF under 1 MB</a> to combine and shrink them.</p>
+
+<h2>Questions</h2>
+<h3>Can I edit the photo in MS Paint instead?</h3>
+<p>Yes, the official instructions describe Paint: whiten the background, crop, resize to 630×810 with "Maintain aspect ratio" turned off, and save as JPEG under 250 KB. This tool does the same steps automatically, and keeps the face in proportion.</p>
+<h3>Does this apply if I apply in India?</h3>
+<p>The photo upload is mainly for applications from abroad through the Global Passport Seva portal. At a Passport Seva Kendra in India, the photo is normally taken at your appointment.</p>
+<h3>Can I reuse my OCI or visa photo?</h3>
+<p>No. OCI and Indian visa photos are square. The passport needs the 630×810 px rectangle.</p>
+<p class="note">Based on the Passport Seva photo and signature upload instructions and Indian mission checklists, checked on 6 Dec 2026. If the portal shows different limits, follow the portal.</p>
+</article>
+<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides"><a href="">Passport &amp; visa photo maker</a><a href="us-passport-photo/">US passport photo (2×2 in)</a><a href="us-visa-photo/">US visa photo (DS-160)</a><a href="uk-passport-photo/">UK passport photo</a><a href="ireland-passport-photo-online/">Irish passport photo (online)</a><a href="schengen-visa-photo/">Schengen visa photo (35×45 mm)</a><a href="canada-passport-photo/">Canadian passport photo (50×70 mm)</a><a href="canada-visa-photo/">Canada visa / PR photo (IRCC)</a><a href="australia-passport-photo/">Australian passport photo</a><a href="india-passport-photo/">Indian passport photo</a><a href="passport-seva-photo-upload/">Passport Seva photo upload fix</a><a href="indian-visa-photo/">Indian e-Visa photo</a><a href="oci-photo/">OCI photo</a><a href="china-visa-photo/">China visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL &amp; PAN photo resize</a></nav><p class="fh">Everyday tools</p><nav aria-label="Everyday tools"><a href="compress-image/">Compress image (any KB)</a><a href="compress-image-to-20kb/">Compress to 20 KB</a><a href="compress-image-to-50kb/">Compress to 50 KB</a><a href="compress-image-to-100kb/">Compress to 100 KB</a><a href="compress-image-to-200kb/">Compress to 200 KB</a><a href="heic-to-jpg/">HEIC to JPG</a><a href="photos-to-pdf/">Photos to PDF</a><a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a><a href="watermark-id-copy/">Watermark ID copy</a><a href="redact-document/">Redact / blur document</a><a href="transparent-signature/">Transparent signature</a><a href="sign-pdf/">Sign a PDF</a><a href="passport-seva-document-upload/">Passport documents PDF (under 1 MB)</a></nav><p><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="https://github.com/rajeshrana641/passport-photo/issues" rel="nofollow">Contact / report a problem</a></p><p>Your files are processed on your own device and never uploaded.</p></footer>
+
+<script src="seg/selfie_segmentation.js"></script>
+<script src="fd/face_detection.js"></script>
+<script src="assets/core.js?v=ba2df9b8"></script>
+<script src="assets/app.js?v=b157c0e0"></script>
+</body>
+</html>

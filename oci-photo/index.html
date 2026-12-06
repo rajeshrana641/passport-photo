@@ -31,7 +31,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
   s.setAttribute('data-goatcounter','https://'+window.GC_CODE+'.goatcounter.com/count');document.head.appendChild(s);
 })();
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "OCI Card Photo", "url": "https://visaphotobooth.com/oci-photo/", "description": "Make a square photo for the OCI (Overseas Citizen of India) application with a plain light background and the right file size. Free, in your browser.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Passport & visa photo maker", "item": "https://visaphotobooth.com/"}, {"@type": "ListItem", "position": 2, "name": "OCI photo", "item": "https://visaphotobooth.com/oci-photo/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "The OCI site rejects my photo. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the file is too big, the photo is not square, or the background is not plain. If the site shows a different limit, enter it in the custom size resizer."}}, {"@type": "Question", "name": "Do I also need a signature image?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the OCI form asks for a signature too. This tool is built for face photos only."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "OCI Card Photo", "url": "https://visaphotobooth.com/oci-photo/", "description": "Make a square photo for the OCI (Overseas Citizen of India) application with a plain light background and the right file size. Free, in your browser.", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Passport & visa photo maker", "item": "https://visaphotobooth.com/"}, {"@type": "ListItem", "position": 2, "name": "OCI photo", "item": "https://visaphotobooth.com/oci-photo/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "The OCI site rejects my photo. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Usually it is not exactly square, it is over 200 KB, or it is larger than 900×900 px. Photos straight from a phone fail all three. Make it here and upload the downloaded file as it is."}}, {"@type": "Question", "name": "Do I also need a signature image?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the OCI form asks for a signature too, as a JPEG up to 200 KB. Use the signature tool and put 200 in Max size (KB)."}}, {"@type": "Question", "name": "Is the OCI photo the same as the Indian passport photo?", "acceptedAnswer": {"@type": "Answer", "text": "No. The passport now needs a 630×810 px rectangle. See the Indian passport photo page."}}]}]}</script>
 <script>window.DEFAULT_DOC="oci";</script>
 </head>
 <body>
@@ -39,9 +39,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
   <h1>OCI photo maker</h1>
   <p>A square photo for the OCI application, with a plain background and a file size the form accepts.</p>
 </header>
-<div class="launch">🎉 <b>Free during launch</b> — make and download your photos at no cost.</div>
-
-
+<div class="launch">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</div>
 <main class="band">
   <div class="app">
     <section class="booth" aria-label="Photo window">
@@ -98,7 +96,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
       <div class="meta" id="dmeta"></div>
       <img id="dimg" alt="Your digital photo">
       <div class="acts"><button class="btn pri" id="dlink">Download photo</button><button class="btn gold hide" id="ulk1">Remove watermark</button></div>
-      <p class="note">For online forms. If the button doesn't work, long-press or right-click the photo and save it.</p>
+      <p class="note">For online forms. Saved to your Downloads folder. On iPhone, you can also press and hold the photo and tap <b>Save to Photos</b>.</p>
     </div>
     <div class="card">
       <h2>Print sheet (4×6 in)</h2>
@@ -109,36 +107,40 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
     </div>
   </div>
 </main>
+
 <article class="guide">
 <h2>OCI card photo rules</h2>
-<p>The Overseas Citizen of India (OCI) application asks for a square photo. The tool above is set to it and outputs a 600×600 px JPEG under 200 KB.</p>
+<p>The Overseas Citizen of India (OCI) application asks for a <b>square</b> photo. It is a different format from the Indian passport (630×810 px), so don't reuse your passport photo. The tool above is set to OCI and outputs a 600×600 px JPEG under 200 KB.</p>
 <table>
-<tr><th>Shape</th><td>Square (for example 2×2 inch / 51×51 mm when printed)</td></tr>
-<tr><th>Format</th><td>JPEG</td></tr>
-<tr><th>Background</th><td>Plain white or light</td></tr>
-<tr><th>Face</th><td>Full face, front view, eyes open, centred</td></tr>
-<tr><th>Shadows</th><td>No shadows on the face or background, no borders</td></tr>
+<tr><th>Shape</th><td>Square: width and height exactly equal</td></tr>
+<tr><th>Digital size</th><td>Between 200×200 and 900×900 pixels</td></tr>
+<tr><th>File</th><td>JPEG, up to 200 KB</td></tr>
+<tr><th>Printed size</th><td>At least 51×51 mm (2×2 inches)</td></tr>
+<tr><th>Background</th><td>Plain and light-coloured. Many applicants read the rule as "not pure white", so <b>light grey or cream</b> is the safe choice: pick it under <b>New colour</b>.</td></tr>
+<tr><th>Face</th><td>Full face, front view, eyes open, centred, no shadows, no borders</td></tr>
 </table>
 
 <h2>How to make your OCI photo</h2>
 <ol>
-<li>Take a front-facing photo against a plain light wall.</li>
-<li>Upload it above, check the framing, and tap <b>Make my photo</b>.</li>
+<li>Take a front-facing photo against a plain light wall in even light.</li>
+<li>Upload it above. Set <b>New colour</b> to light grey or off-white, check the framing and tap <b>Make my photo</b>.</li>
 <li>Upload the digital photo to the OCI form. If your VFS centre also wants printed photos, download the print sheet and print it at 4×6 inches.</li>
 </ol>
 
 <h2>Questions</h2>
 <h3>The OCI site rejects my photo. Why?</h3>
-<p>Usually the file is too big, the photo is not square, or the background is not plain. If the site shows a different limit, enter it in the <a href="exam-form-photo-resizer/">custom size resizer</a>.</p>
+<p>Usually it is not exactly square, it is over 200 KB, or it is larger than 900×900 px. Photos straight from a phone fail all three. Make it here and upload the downloaded file as it is.</p>
 <h3>Do I also need a signature image?</h3>
-<p>Yes, the OCI form asks for a signature too. This tool is built for face photos only.</p>
-<p class="note">Rules checked against the photo guidance on the official <a href="https://ociservices.gov.in/" rel="nofollow">OCI services portal</a>. Always follow the limits shown on your form.</p>
+<p>Yes, the OCI form asks for a signature too, as a JPEG up to 200 KB. Use the <a href="transparent-signature/">signature tool</a> and put <b>200</b> in <b>Max size (KB)</b>.</p>
+<h3>Is the OCI photo the same as the Indian passport photo?</h3>
+<p>No. The passport now needs a 630×810 px rectangle. See the <a href="india-passport-photo/">Indian passport photo page</a>.</p>
+<p class="note">Rules checked on 6 Dec 2026 against the OCI services portal guidance as published by VFS and photo-requirement guides. Always follow the limits shown on your form.</p>
 </article>
-<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides"><a href="">Passport &amp; visa photo maker</a><a href="us-passport-photo/">US passport photo (2×2 in)</a><a href="us-visa-photo/">US visa photo (DS-160)</a><a href="uk-passport-photo/">UK passport photo</a><a href="ireland-passport-photo-online/">Irish passport photo (online)</a><a href="schengen-visa-photo/">Schengen visa photo (35×45 mm)</a><a href="canada-passport-photo/">Canadian passport photo (50×70 mm)</a><a href="canada-visa-photo/">Canada visa / PR photo (IRCC)</a><a href="australia-passport-photo/">Australian passport photo</a><a href="india-passport-photo/">Indian passport photo</a><a href="indian-visa-photo/">Indian e-Visa photo</a><a href="oci-photo/">OCI photo</a><a href="china-visa-photo/">China visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL &amp; PAN photo resize</a></nav><p class="fh">Everyday tools</p><nav aria-label="Everyday tools"><a href="compress-image/">Compress image (any KB)</a><a href="compress-image-to-20kb/">Compress to 20 KB</a><a href="compress-image-to-50kb/">Compress to 50 KB</a><a href="compress-image-to-100kb/">Compress to 100 KB</a><a href="compress-image-to-200kb/">Compress to 200 KB</a><a href="heic-to-jpg/">HEIC to JPG</a><a href="photos-to-pdf/">Photos to PDF</a><a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a><a href="watermark-id-copy/">Watermark ID copy</a><a href="redact-document/">Redact / blur document</a><a href="transparent-signature/">Transparent signature</a><a href="sign-pdf/">Sign a PDF</a></nav><p><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="https://github.com/rajeshrana641/passport-photo/issues" rel="nofollow">Contact / report a problem</a></p><p>Your files are processed on your own device and never uploaded.</p></footer>
+<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides"><a href="">Passport &amp; visa photo maker</a><a href="us-passport-photo/">US passport photo (2×2 in)</a><a href="us-visa-photo/">US visa photo (DS-160)</a><a href="uk-passport-photo/">UK passport photo</a><a href="ireland-passport-photo-online/">Irish passport photo (online)</a><a href="schengen-visa-photo/">Schengen visa photo (35×45 mm)</a><a href="canada-passport-photo/">Canadian passport photo (50×70 mm)</a><a href="canada-visa-photo/">Canada visa / PR photo (IRCC)</a><a href="australia-passport-photo/">Australian passport photo</a><a href="india-passport-photo/">Indian passport photo</a><a href="passport-seva-photo-upload/">Passport Seva photo upload fix</a><a href="indian-visa-photo/">Indian e-Visa photo</a><a href="oci-photo/">OCI photo</a><a href="china-visa-photo/">China visa photo</a><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a><a href="dl-pan-photo-resize/">DL &amp; PAN photo resize</a></nav><p class="fh">Everyday tools</p><nav aria-label="Everyday tools"><a href="compress-image/">Compress image (any KB)</a><a href="compress-image-to-20kb/">Compress to 20 KB</a><a href="compress-image-to-50kb/">Compress to 50 KB</a><a href="compress-image-to-100kb/">Compress to 100 KB</a><a href="compress-image-to-200kb/">Compress to 200 KB</a><a href="heic-to-jpg/">HEIC to JPG</a><a href="photos-to-pdf/">Photos to PDF</a><a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a><a href="watermark-id-copy/">Watermark ID copy</a><a href="redact-document/">Redact / blur document</a><a href="transparent-signature/">Transparent signature</a><a href="sign-pdf/">Sign a PDF</a><a href="passport-seva-document-upload/">Passport documents PDF (under 1 MB)</a></nav><p><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="https://github.com/rajeshrana641/passport-photo/issues" rel="nofollow">Contact / report a problem</a></p><p>Your files are processed on your own device and never uploaded.</p></footer>
 
 <script src="seg/selfie_segmentation.js"></script>
 <script src="fd/face_detection.js"></script>
 <script src="assets/core.js?v=ba2df9b8"></script>
-<script src="assets/app.js?v=e7ce0731"></script>
+<script src="assets/app.js?v=b157c0e0"></script>
 </body>
 </html>
