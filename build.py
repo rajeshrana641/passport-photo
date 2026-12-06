@@ -234,6 +234,7 @@ APP = """<main class="band">
       <label for="doc">Document</label>
       <select id="doc"></select>
       <div class="spec" id="spec"></div>
+      <p class="note"><a href="passport-photo-size-by-country/">Compare photo sizes for every country →</a></p>
 
       <div id="custom" class="hide">
         <div class="row">
