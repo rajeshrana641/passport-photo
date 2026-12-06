@@ -16,7 +16,7 @@
 <a href="https://visaphotobooth.com/india-passport-photo/" style="color:#7a1f2b">Indian passport</a> &middot;
 <a href="https://visaphotobooth.com/uk-passport-photo/" style="color:#7a1f2b">UK passport</a> &middot;
 <a href="https://visaphotobooth.com/compress-pdf/" style="color:#7a1f2b">Compress PDF</a>
-<div style="margin-top:10px;font-size:13px;color:#777">Free tool by <a href="https://visaphotobooth.com/" style="color:#777">VisaPhotoBooth</a></div>
+<div style="margin-top:10px;font-size:13px;color:#595959">Free tool by <a href="https://visaphotobooth.com/" style="color:#595959">VisaPhotoBooth</a></div>
 </div></div>
 <textarea class="code" id="c2" readonly aria-label="Code for Option 2: a card with links">&lt;div style=&quot;max-width:340px;padding:16px;border:1px solid #ddd;border-radius:12px;font:15px/1.45 Arial,sans-serif;color:#222;background:#fff&quot;&gt;
 &lt;div style=&quot;font-weight:700;font-size:17px;margin-bottom:4px&quot;&gt;Need a passport or visa photo?&lt;/div&gt;
@@ -26,7 +26,7 @@
 &lt;a href=&quot;https://visaphotobooth.com/india-passport-photo/&quot; style=&quot;color:#7a1f2b&quot;&gt;Indian passport&lt;/a&gt; &amp;middot;
 &lt;a href=&quot;https://visaphotobooth.com/uk-passport-photo/&quot; style=&quot;color:#7a1f2b&quot;&gt;UK passport&lt;/a&gt; &amp;middot;
 &lt;a href=&quot;https://visaphotobooth.com/compress-pdf/&quot; style=&quot;color:#7a1f2b&quot;&gt;Compress PDF&lt;/a&gt;
-&lt;div style=&quot;margin-top:10px;font-size:13px;color:#777&quot;&gt;Free tool by &lt;a href=&quot;https://visaphotobooth.com/&quot; style=&quot;color:#777&quot;&gt;VisaPhotoBooth&lt;/a&gt;&lt;/div&gt;
+&lt;div style=&quot;margin-top:10px;font-size:13px;color:#595959&quot;&gt;Free tool by &lt;a href=&quot;https://visaphotobooth.com/&quot; style=&quot;color:#595959&quot;&gt;VisaPhotoBooth&lt;/a&gt;&lt;/div&gt;
 &lt;/div&gt;</textarea>
 <div class="acts"><button class="btn sec" data-copy="c2">Copy code</button></div>
 
@@ -36,6 +36,10 @@
 <textarea class="code" id="c3" readonly aria-label="Code for Option 3: a text link">&lt;a href=&quot;https://visaphotobooth.com/passport-photo-size-by-country/&quot;&gt;Passport and visa photo sizes by country&lt;/a&gt;</textarea>
 <div class="acts"><button class="btn sec" data-copy="c3">Copy code</button></div>
 
+<h2>Option 4: a free poster for your shop or office</h2>
+<p>Photo studios, cyber cafés, photocopy shops and visa offices: print this A4 poster of common passport and visa photo sizes and put it on your wall. Customers can scan the QR code to make their photo.</p>
+<div class="acts"><a class="btn pri" href="downloads/photo-size-poster-a4.pdf" download id="poster">Download the A4 poster (PDF)</a></div>
+
 <h2>Questions</h2>
 <h3>Does the code track my visitors?</h3>
 <p>No. It is a plain link with inline styles: no scripts, cookies or tracking pixels.</p>
@@ -44,5 +48,6 @@
 <h3>Can I use your photo size table on my site?</h3>
 <p>Yes. The <a href="passport-photo-size-by-country/">photo size table</a> is free to reuse under CC BY 4.0 with a link back, and you can download it as JSON or CSV.</p>
 <script>
+var pst=document.getElementById('poster');if(pst)pst.addEventListener('click',function(){if(window.VPB)VPB.track('poster-download');});
 document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.copy);t.select();try{navigator.clipboard.writeText(t.value);}catch(e){document.execCommand('copy');}b.textContent='Copied';if(window.VPB)VPB.track('embed-copy-'+b.dataset.copy);setTimeout(function(){b.textContent='Copy code';},1500);});});
 </script>

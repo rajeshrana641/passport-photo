@@ -3,7 +3,7 @@
    PICTURE: the live crop window itself, large, with the face oval and chin bands
    COLOUR and TYPE: burgundy passport-cover strip, white ground, teal accent; Archivo wide + Inter
    LAYOUT: thin title strip, booth window + steps column, outputs below */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#16131a,#f2eef3);--mut:light-dark(#5d5663,#b3aab8);--line:light-dark(#e3dde6,#332c38);--cover:#7a1f2b;--acc:#0f7f81;--soft:light-dark(#f6f2f4,#1c181f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#16131a,#f2eef3);--mut:light-dark(#5d5663,#b3aab8);--line:light-dark(#e3dde6,#332c38);--cover:#7a1f2b;--acc:#0f7f81;--link:light-dark(#0b6668,#4cc7c9);--soft:light-dark(#f6f2f4,#1c181f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -48,12 +48,12 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 .guide table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
 .guide th,.guide td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 .guide th{background:var(--soft);width:38%}
-.guide a{color:var(--acc)}
+.guide a{color:var(--link)}
 .foot{border-top:1px solid var(--line);padding:20px max(5vw,16px);font-size:14px;color:var(--mut);text-align:center}
 .foot a{color:var(--ink);margin:0 8px;display:inline-block;padding:6px 0}
 /* ---- everyday tools ---- */
 .everyday{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
-.everyday a{color:var(--acc);font-weight:600;padding:6px 0}
+.everyday a{color:var(--link);font-weight:600;padding:6px 0}
 .strip .home{margin:0 0 6px;font-size:14px;opacity:.85}.strip .home a{color:#fff}
 .strip .langs{margin:10px 0 0;font-size:14px;opacity:.9}.strip .langs a{color:#fff}
 .tool{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
@@ -67,7 +67,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 .chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 input[type=text]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
 .badge{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px;color:var(--ink);text-decoration:none}
-.badge u{color:var(--acc)}
+.badge u{color:var(--link)}
 .results{margin-top:24px}
 .flist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
 .fitem{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px}
@@ -89,7 +89,7 @@ input[type=text]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:
 .acts.top{margin-top:16px}
 .choose{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:16px}
 .pick{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:var(--soft)}
-.pick b{font:800 20px/1.1 Archivo,sans-serif;font-stretch:112%;color:var(--acc)}
+.pick b{font:800 20px/1.1 Archivo,sans-serif;font-stretch:112%;color:var(--link)}
 .rel{columns:2 220px}
 .foot .fh{margin:14px 0 2px;font-weight:600;color:var(--ink)}
 .installbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;max-width:620px;margin:0 auto;display:flex;gap:10px;align-items:center;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:15px}
@@ -134,3 +134,20 @@ input[type=text]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:
  .topnav .dd{position:static}.topnav .mm{left:8px;right:8px;width:auto;max-width:none;grid-template-columns:1fr}}
 .strip .pdfline{margin-top:10px;font-size:15px}.strip .pdfline a{color:#fff}
 .everyday p{margin:4px 0}
+/* photo checker */
+.checks{list-style:none;padding:0;margin:8px 0 14px}
+.checks .ck{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;margin:4px 0;background:var(--soft)}
+.checks .ic{flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+.checks .ok .ic{background:#1b7f3b}.checks .warn .ic{background:#a86200}.checks .bad .ic{background:#b3261e}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cpv{max-height:280px;object-fit:contain;width:100%}.drop.top{margin-top:12px}
+/* checklist */
+.clist{list-style:none;padding:0}.clist li{padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin:8px 0}
+.cl{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-weight:400;margin:0}
+.cl input{width:24px;height:24px;flex:0 0 24px;margin-top:2px;accent-color:var(--acc)}
+.cltool{display:inline-block;margin:6px 0 0 36px;font-size:14px}
+.jump a{white-space:nowrap}
+@media print{.topnav,.foot,.acts,.jump,.cltool,.badge{display:none!important}.strip{background:none;color:#000}.strip a{display:none}}
+
+a{color:var(--link)}
+.guide a.btn.pri,a.btn.pri{color:#fff}.guide a.btn.sec,a.btn.sec{color:var(--ink)}

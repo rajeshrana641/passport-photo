@@ -1,0 +1,106 @@
+/* Passport photo checker: opens a photo the visitor already has and checks it against the
+   chosen document's rules (pixels, shape, file size, format, one face, head size, tilt, centring,
+   background). Everything runs on this device. Rules come from window.CHECK_SPECS (build.py). */
+(function(){
+'use strict';
+const V=window.VPB,$=V.$,SPECS=window.CHECK_SPECS||{};
+let fd=null,last=null;
+
+// ---------- document picker ----------
+const sel=$('cdoc');
+Object.keys(SPECS).forEach(id=>{const o=document.createElement('option');o.value=id;o.textContent=SPECS[id].name;sel.appendChild(o);});
+const saved=V.settings.get('checker',{doc:Object.keys(SPECS)[0]});
+const q=new URLSearchParams(location.search).get('doc');
+sel.value=SPECS[q]?q:(SPECS[saved.doc]?saved.doc:Object.keys(SPECS)[0]);
+sel.addEventListener('change',()=>{V.settings.set('checker',{doc:sel.value});if(last)run(last);});
+
+// ---------- face detection (same local model as the photo maker) ----------
+function getFd(){
+  if(fd||!window.FaceDetection)return fd;
+  try{
+    const FM={'face_detection_short.binarypb':'fd_graph.txt','face_detection_short_range.tflite':'fd_model.txt'};
+    fd=new FaceDetection({locateFile:f=>'fd/'+(FM[f]||f)});
+    fd.setOptions({model:'short',minDetectionConfidence:0.5});
+  }catch(e){fd=null;}
+  return fd;
+}
+function detect(canvas){
+  return new Promise(res=>{
+    const f=getFd();if(!f)return res(null);
+    const t=setTimeout(()=>res(null),30000);
+    f.onResults(r=>{clearTimeout(t);res(r.detections||[]);});
+    f.send({image:canvas}).catch(()=>{clearTimeout(t);res(null);});
+  });
+}
+
+// ---------- background: brightness and evenness of the top corners ----------
+function background(c,face){
+  const g=c.getContext('2d'),W=c.width,H=c.height;
+  const zone=(x0,y0,x1,y1)=>{const d=g.getImageData(x0,y0,Math.max(1,x1-x0),Math.max(1,y1-y0)).data,L=[];
+    for(let i=0;i<d.length;i+=16)L.push(0.299*d[i]+0.587*d[i+1]+0.114*d[i+2]);return L;};
+  let top=Math.round(H*0.14);
+  if(face)top=Math.max(4,Math.min(top,Math.round((face.yMin)*H*0.6)));
+  const L=zone(0,0,Math.round(W*0.18),top).concat(zone(Math.round(W*0.82),0,W,top));
+  const m=L.reduce((a,b)=>a+b,0)/L.length,sd=Math.sqrt(L.reduce((a,b)=>a+(b-m)*(b-m),0)/L.length);
+  return {mean:m,sd};
+}
+
+// ---------- run all checks ----------
+async function run(file){
+  last=file;
+  const S=SPECS[sel.value];
+  $('res').classList.remove('hide');$('list').innerHTML='';$('st').textContent='Checking…';$('fix').classList.add('hide');
+  let im;
+  try{im=await V.loadImage(file,1600);}catch(e){$('st').textContent='This file could not be opened as an image.';return;}
+  $('pv').src=im.canvas.toDataURL('image/jpeg',0.85);$('pv').classList.remove('hide');
+  const out=[];const add=(lvl,txt)=>out.push([lvl,txt]);
+  const W=im.w,H=im.h,kb=file.size/1000;
+  const jpeg=/jpe?g$/i.test(file.type)||/\.jpe?g$/i.test(file.name||'');
+  // format
+  if(S.jpeg)add(jpeg?'ok':'bad',jpeg?'JPEG file':'Not a JPEG ('+(file.type||'unknown type')+'). This form needs a JPEG.');
+  // pixels and shape
+  if(S.exact){const ok=W===S.exact[0]&&H===S.exact[1];add(ok?'ok':'bad',`Size ${W}×${H} px`+(ok?'':` – must be exactly ${S.exact[0]}×${S.exact[1]} px`));}
+  else{
+    if(S.square){const ok=W===H;add(ok?'ok':'bad',ok?`Square (${W}×${H} px)`:`Not square (${W}×${H} px) – width and height must be equal`);}
+    if(S.ratio){const r=W/H,ok=Math.abs(r-S.ratio[0]/S.ratio[1])/(S.ratio[0]/S.ratio[1])<0.02;
+      add(ok?'ok':'bad',ok?`Shape ${S.ratio[0]}:${S.ratio[1]} (${W}×${H} px)`:`Wrong shape (${W}×${H} px) – it should be ${S.ratio[0]}:${S.ratio[1]}, like ${S.shapeName}`);}
+    if(S.min){const ok=W>=S.min[0]&&H>=S.min[1];add(ok?'ok':'bad',ok?`Big enough (at least ${S.min[0]}×${S.min[1]} px)`:`Too small: ${W}×${H} px – needs at least ${S.min[0]}×${S.min[1]} px`);}
+    if(S.max){const ok=W<=S.max[0]&&H<=S.max[1];if(!ok)add('bad',`Too large: ${W}×${H} px – at most ${S.max[0]}×${S.max[1]} px`);}
+  }
+  // file size
+  if(S.kb){const [mn,mx]=S.kb,ok=(!mn||kb>=mn)&&(!mx||kb<=mx);
+    add(ok?'ok':'bad',`File size ${kb<1000?kb.toFixed(0)+' KB':(kb/1000).toFixed(2)+' MB'}`+(ok?'':` – must be ${mn?mn+'–'+mx+' KB':'at most '+(mx>=1000?mx/1000+' MB':mx+' KB')}`));}
+  // face checks
+  $('st').textContent='Looking for the face…';
+  const det=await detect(im.canvas);
+  if(det===null){add('warn','Face check unavailable in this browser. Check the face size by eye.');}
+  else if(!det.length){add('bad','No face found. Use a clear, front-facing photo.');}
+  else if(det.length>1){add('bad',`${det.length} faces found. Only one person may be in the photo.`);}
+  else{
+    const b=det[0].boundingBox,Lm=det[0].landmarks||[];
+    const head=b.height*1.28; // chin to crown, estimated from the face box
+    if(S.head){const [a,z]=S.head,lo=a-0.04,hi=z+0.04;
+      const pct=Math.round(head*100),ok=head>=lo&&head<=hi,way=head<a-0.10||head>z+0.10;
+      add(ok?'ok':(way?'bad':'warn'),`Head is about ${pct}% of the photo height`+(ok?` (needs ${Math.round(a*100)}–${Math.round(z*100)}%)`:
+        ` – needs ${Math.round(a*100)}–${Math.round(z*100)}%. ${head<a?'Move closer or crop tighter.':'Step back or crop wider.'}`));}
+    const cx=b.xCenter;add(Math.abs(cx-0.5)<0.06?'ok':'warn',Math.abs(cx-0.5)<0.06?'Face centred':'Face is off-centre – centre it left to right');
+    if(Lm[0]&&Lm[1]){const ang=Math.abs(Math.atan2((Lm[1].y-Lm[0].y)*H,(Lm[1].x-Lm[0].x)*W)*180/Math.PI);
+      const a=ang>90?180-ang:ang;add(a<=4?'ok':'warn',a<=4?'Head straight':`Head tilted about ${Math.round(a)}° – keep it level`);}
+    const bg=background(im.canvas,{yMin:b.yCenter-b.height/2});
+    const light=bg.mean>=(S.white?205:170),plain=bg.sd<=24;
+    add(light&&plain?'ok':'warn',light&&plain?'Background looks plain and light':
+      (!light?`Background looks too dark${S.white?' – it must be white':''}`:'Background looks uneven or patterned (shadows?)'));
+  }
+  // show
+  const icon={ok:'✓',warn:'!',bad:'✗'},word={ok:'Pass',warn:'Check',bad:'Fail'};
+  $('list').innerHTML=out.map(([l,t])=>`<li class="ck ${l}"><span class="ic" aria-hidden="true">${icon[l]}</span><span><span class="sr">${word[l]}: </span>${V.esc?V.esc(t):t.replace(/</g,'&lt;')}</span></li>`).join('');
+  const bad=out.filter(x=>x[0]==='bad').length,warn=out.filter(x=>x[0]==='warn').length;
+  $('st').textContent=bad?`${bad} problem${bad>1?'s':''} found${warn?`, ${warn} to check`:''}. `:warn?`No hard failures, ${warn} thing${warn>1?'s':''} to check.`:'Looks good for this document.';
+  if(bad||warn){$('fix').href=S.page;$('fix').classList.remove('hide');}
+  V.track('checker-'+sel.value+'-'+(bad?'fail':warn?'warn':'pass'));
+  V.done('checker');
+}
+
+V.onFiles({input:$('files'),drop:$('drop'),accept:V.isImage,handler:fs=>run(fs[0])});
+V.takeShared().then(fs=>{const f=fs.find(V.isImage);if(f){run(f);V.clearShared();}}).catch(()=>{});
+})();

@@ -1,0 +1,52 @@
+<p>Tick off each document as you get it ready. Your ticks are saved on this device only, so you can come back later. Tools for the photo and scans are linked next to each item.</p>
+<p class="jump"><b>Choose your visa:</b> <a href="visa-document-checklist/#schengen">Schengen visa from India</a> · <a href="visa-document-checklist/#us">US visitor visa (B1/B2)</a></p>
+<div class="acts"><button class="btn sec" id="clprint">Print checklist</button><button class="btn sec" id="clreset">Clear ticks</button></div>
+<p class="meta" id="clcount" aria-live="polite"></p>
+
+<h2 id="schengen">Schengen tourist visa from India</h2>
+<p>Based on the German missions' tourism checklist for India. Other Schengen countries ask for very similar documents, but always check your own embassy's checklist.</p>
+<ul class="clist">
+<li><label class="cl"><input type="checkbox" data-k="sch-form"><span><b>Visa application form</b> – Filled in on the <a href="https://videx.diplo.de/" rel="nofollow">VIDEX</a> website, all pages printed including the barcodes, and signed.</span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="sch-decl"><span><b>Signed declarations</b> – Declaration of true and complete information, and declaration of travel with valid medical insurance.</span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="sch-pass"><span><b>Passport</b> – Issued within the last 10 years, valid at least 3 months after you return, with at least 2 empty pages. Add a copy of the photo page and the address page.</span></label> <a class="cltool" href="photos-to-pdf/">Turn passport page photos into a PDF →</a></li>
+<li><label class="cl"><input type="checkbox" data-k="sch-photo"><span><b>One biometric photo</b> – 35×45 mm, white background, face 70–80% of the photo, taken within the last 6 months.</span></label> <a class="cltool" href="schengen-visa-photo/">Make your Schengen photo →</a></li>
+<li><label class="cl"><input type="checkbox" data-k="sch-letter"><span><b>Covering letter and itinerary</b> – Your personal covering letter with the purpose, dates and travel plan.</span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="sch-flight"><span><b>Flight reservation</b></span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="sch-hotel"><span><b>Proof of accommodation</b> – Hotel booking, or a host letter with the host's signature, proof of address and passport/ID copy. One for each country you stay in.</span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="sch-ins"><span><b>Travel medical insurance</b> – At least €30,000 cover, valid in all Schengen countries for your whole trip. German missions accept only approved Indian insurers.</span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="sch-job"><span><b>Proof of job or business</b> – Employees: last 3 months' salary slips, employment contract and leave letter. Self-employed: company registration with GST number.</span></label> <a class="cltool" href="compress-pdf/">Compress scans to the size you need →</a></li>
+<li><label class="cl"><input type="checkbox" data-k="sch-bank"><span><b>Bank statements</b> – Last 3 months, stamped by the bank. Passbook copies are not accepted.</span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="sch-itr"><span><b>Income tax</b> – ITR acknowledgement for the last 2 assessment years, or Form 16.</span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="sch-civil"><span><b>Civil status documents</b> – Only if they apply: marriage certificate, divorce or custody decree, children's birth certificates.</span></label></li>
+</ul>
+<p class="note">Source: <a href="https://india.diplo.de/in-en/-/2674158" rel="nofollow">Checklist for a Schengen visa for Tourism – German missions in India</a>, checked on 6 Dec 2026. The mission may ask for more documents.</p>
+
+<h2 id="us">US visitor visa (B1/B2)</h2>
+<ul class="clist">
+<li><label class="cl"><input type="checkbox" data-k="us-pass"><span><b>Passport</b> – Valid for at least 6 months beyond your stay in the United States (unless your country is exempt).</span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="us-ds160"><span><b>DS-160 confirmation page</b> – Fill in the DS-160 online and print the confirmation page with the barcode.</span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="us-photo"><span><b>Digital photo for the DS-160</b> – Square, 600×600 to 1200×1200 px, 240 KB or less, white or off-white background. Bring a printed 2×2 inch photo if the upload fails.</span></label> <a class="cltool" href="us-visa-photo/">Make your DS-160 photo →</a></li>
+<li><label class="cl"><input type="checkbox" data-k="us-appt"><span><b>Appointment confirmation</b> – The confirmation and instructions page from your visa appointment booking.</span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="us-fee"><span><b>Visa fee receipt</b> – If your embassy or consulate asks you to pay before the interview.</span></label></li>
+<li><label class="cl"><input type="checkbox" data-k="us-support"><span><b>Supporting documents</b> – The officer may ask for more, such as the purpose of your trip, your plans to return home and how you will pay. Bring them to the interview.</span></label> <a class="cltool" href="photos-to-pdf/">Keep scans together in one PDF →</a></li>
+</ul>
+<p class="note">Source: <a href="https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html" rel="nofollow">Visitor Visa – travel.state.gov</a>, checked on 6 Dec 2026. Your embassy's website may list extra items.</p>
+
+<h2>Questions</h2>
+<h3>Are my ticks or documents sent anywhere?</h3>
+<p>No. Ticks are saved only in this browser, and no documents are uploaded.</p>
+<h3>Does this checklist guarantee a visa?</h3>
+<p>No. It helps you prepare the documents the official checklists ask for. The decision is the embassy's.</p>
+<script>
+(function(){
+  var V=window.VPB,boxes=[].slice.call(document.querySelectorAll('.clist input[type=checkbox]'));
+  function load(){try{return JSON.parse(localStorage.getItem('vpb.checklist')||'{}');}catch(e){return {};}}
+  function save(s){try{localStorage.setItem('vpb.checklist',JSON.stringify(s));}catch(e){}}
+  var st=load();
+  function count(){var n=boxes.filter(function(b){return b.checked;}).length;document.getElementById('clcount').textContent=n+' of '+boxes.length+' ticked';}
+  boxes.forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener('change',function(){st[b.dataset.k]=b.checked;save(st);count();if(V)V.track('checklist-tick');});});
+  count();
+  document.getElementById('clprint').addEventListener('click',function(){if(V)V.track('checklist-print');window.print();});
+  document.getElementById('clreset').addEventListener('click',function(){st={};save(st);boxes.forEach(function(b){b.checked=false;});count();});
+})();
+</script>

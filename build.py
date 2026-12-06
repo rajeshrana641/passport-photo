@@ -48,6 +48,11 @@ PAGES = [
   'Schengen visa photo maker (35×45 mm)',
   'For Germany, France, Switzerland, Italy, Spain and every Schengen country. Right size and framing, plus a print sheet for the visa centre.',
   'Schengen visa photo (35×45 mm)'),
+ ('baby-passport-photo', 'us', 'Baby Passport Photo at Home – Newborn & Infant Photo Maker, Free',
+  'Take a baby or newborn passport photo at home: lay them on a white sheet, shoot from above, and get the right size for the US, UK, Schengen or India. Free.',
+  'Baby &amp; newborn passport photo',
+  'Lay your baby on a plain sheet, take the photo from above, and let the tool do the sizing and background.',
+  'Baby passport photo'),
  ('canada-passport-photo', 'ca', 'Canadian Passport Photo 50×70 mm – Free Photo Maker',
   'Make a Canadian passport photo at 50×70 mm with the head 31–36 mm and a plain light background, plus a 4×6 print sheet. Free, and your photo stays on your device.',
   'Canadian passport photo maker (50×70 mm)',
@@ -103,6 +108,8 @@ PAGES = [
 INFO = [  # simple text pages: slug, title, description
  ('passport-photo-size-by-country', 'Passport & Visa Photo Size by Country (2026)',
   'Every passport and visa photo size in one table: print size in mm, digital pixels, file size in KB, face size and background, each linked to the official source.'),
+ ('visa-document-checklist', 'Visa Document Checklist – Schengen & US Visitor Visa',
+  'Tick-box document checklist for a Schengen tourist visa from India and a US B1/B2 visitor visa, from the official lists, with tools for the photo and scans.'),
  ('add-to-your-site', 'Add a Free Passport Photo Tool to Your Website',
   'Copy-paste button or card that sends your visitors to a free passport photo maker and file tools. For visa agents, travel blogs, schools and cyber cafés.'),
  ('privacy', 'Privacy Policy', 'How the passport photo maker handles your photo and data: photos are processed on your device and never uploaded.'),
@@ -170,6 +177,13 @@ TOOLS += [
   'Make your signature transparent',
   'Sign on white paper, take a photo, and get a clean signature to paste into documents – or resized for an upload form.',
   'Transparent signature', ['photos-to-pdf', 'compress-image-to-20kb', 'exam-form-photo-resizer']),
+]
+TOOLS += [
+ ('passport-photo-checker', 'checker', {}, 'Passport Photo Checker – Will Your Photo Be Rejected? Free',
+  'Check your passport or visa photo before you upload or print it: pixels, KB, shape, face size, tilt and background. Free, and the photo never leaves your device.',
+  'Passport photo checker',
+  'Upload the photo you already have and see what would get it rejected – before the portal or the officer does.',
+  'Photo checker', ['passport-photo-size-by-country', 'passport-seva-photo-upload', 'us-visa-photo']),
 ]
 TOOLS += [
  ('compress-pdf', 'compresspdf', {}, 'Compress PDF to Exact KB – 100 KB, 200 KB, 1 MB, Free & Private',
@@ -297,6 +311,22 @@ DROP = """<div class="drop" id="drop">
         <p class="note">JPG, PNG, WebP or HEIC · one or many</p>
       </div>"""
 
+# rules for the photo checker (official limits; head = chin-to-crown share of photo height, only where official)
+CHECK_SPECS = {
+ 'us': {'name': 'US visa – DS-160 digital photo', 'square': True, 'min': [600, 600], 'max': [1200, 1200], 'kb': [0, 240], 'jpeg': True, 'head': [0.50, 0.69], 'page': 'us-visa-photo/'},
+ 'in': {'name': 'Indian passport – Passport Seva upload', 'exact': [630, 810], 'kb': [0, 250], 'jpeg': True, 'head': [0.80, 0.85], 'white': True, 'page': 'passport-seva-photo-upload/'},
+ 'oci': {'name': 'OCI card – online upload', 'square': True, 'min': [200, 200], 'max': [900, 900], 'kb': [0, 200], 'jpeg': True, 'page': 'oci-photo/'},
+ 'inv': {'name': 'Indian e-Visa – online upload', 'square': True, 'kb': [10, 1000], 'jpeg': True, 'page': 'indian-visa-photo/'},
+ 'cnd': {'name': 'China visa – online form', 'min': [354, 472], 'max': [420, 560], 'ratio': [3, 4], 'shapeName': '354×472 px', 'kb': [40, 120], 'jpeg': True, 'white': True, 'page': 'china-visa-photo/'},
+ 'ukd': {'name': 'UK passport – online application', 'min': [600, 750], 'page': 'uk-passport-photo/'},
+ 'ied': {'name': 'Irish passport – Passport Online', 'min': [715, 951], 'jpeg': True, 'page': 'ireland-passport-photo-online/'},
+ 'uk': {'name': 'UK passport – printed 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.64, 0.76], 'page': 'uk-passport-photo/'},
+ 'sch': {'name': 'Schengen visa – printed 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.70, 0.80], 'page': 'schengen-visa-photo/'},
+ 'au': {'name': 'Australian passport – printed 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.71, 0.80], 'page': 'australia-passport-photo/'},
+ 'cav': {'name': 'Canada visa / PR – 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.69, 0.80], 'page': 'canada-visa-photo/'},
+ 'ca': {'name': 'Canadian passport – printed 50×70 mm', 'ratio': [5, 7], 'shapeName': '50×70 mm', 'min': [591, 827], 'head': [0.44, 0.51], 'page': 'canada-passport-photo/'},
+}
+
 TOOL_APPS = {
  'compress': f"""<main class="band">
   <div class="tool">
@@ -354,6 +384,30 @@ TOOL_APPS = {
       <p class="meta" id="meta" aria-live="polite"></p>
       <div class="acts"><button class="btn pri" id="dl">Download PDF</button><button class="btn sec hide" id="shr">Share…</button></div>
     </div>
+  </div>
+</main>""",
+ 'checker': f"""<main class="band">
+  <script>window.CHECK_SPECS={json.dumps(CHECK_SPECS, ensure_ascii=False)};</script>
+  <div class="tool">
+    <section class="pane">
+      <label for="cdoc">1. Check it for</label>
+      <select id="cdoc"></select>
+      <div class="drop top" id="drop">
+        <p><b>2. Drop your photo here</b><span class="nomob">, or paste with Ctrl+V</span></p>
+        <label class="btn pri" for="files">Choose photo to check<input id="files" type="file" accept="image/*,.heic,.heif"></label>
+        <p class="note">Use the exact file you plan to upload or print</p>
+      </div>
+      <img id="pv" class="pv cpv hide" alt="The photo being checked">
+      {BADGE}
+    </section>
+    <section aria-label="Results">
+      <p class="spec">Checks pixels, shape, file size, format, one face, head size, tilt, centring and background. Head size is an estimate.</p>
+      <div id="res" class="hide" aria-live="polite">
+        <p class="meta" id="st"></p>
+        <ul class="checks" id="list"></ul>
+        <a class="btn pri hide" id="fix" href="">Fix it automatically</a>
+      </div>
+    </section>
   </div>
 </main>""",
  'compresspdf': f"""<main class="band">
@@ -553,14 +607,15 @@ def footer():
 NAV_PHOTOS = [
  ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
                       'canada-visa-photo', 'australia-passport-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
-                      'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online']),
- ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature', 'passport-photo-size-by-country']),
+                      'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
+ ('Check & prepare', ['passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
+ ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature']),
 ]
 NAV_FILES = [
  ('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
  ('Images & ID copies', ['compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document']),
 ]
-NAV_LABEL = {'': 'Photo maker (all documents)', 'passport-photo-size-by-country': 'Photo sizes by country'}
+NAV_LABEL = {'': 'Photo maker (all documents)', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist'}
 
 
 def navbar():
@@ -684,7 +739,8 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'watermark': ['assets/jpgpdf.js', 'assets/watermark.js'], 'share': ['assets/share.js'],
            'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/signature.js'],
            'signpdf': ['assets/signpdf.js'],
-           'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js']}
+           'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
+           'checker': ['fd/face_detection.js', 'assets/checker.js']}
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -947,8 +1003,61 @@ def write_ref():
     return rows
 
 
+def write_poster(rows):
+    """A4 poster of photo sizes with a QR code, for shops to print (needs reportlab; skipped if missing)."""
+    try:
+        from reportlab.lib.pagesizes import A4
+        from reportlab.pdfgen import canvas as rl
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+        from reportlab.graphics.barcode.qr import QrCodeWidget
+        from reportlab.graphics.shapes import Drawing
+        from reportlab.graphics import renderPDF
+    except ImportError:
+        print('poster skipped: pip install reportlab')
+        return
+    fdir = '/usr/share/fonts/truetype/dejavu/'
+    try:
+        pdfmetrics.registerFont(TTFont('V', fdir + 'DejaVuSans.ttf')); pdfmetrics.registerFont(TTFont('VB', fdir + 'DejaVuSans-Bold.ttf'))
+        R, B = 'V', 'VB'
+    except Exception:
+        R, B = 'Helvetica', 'Helvetica-Bold'
+    path = os.path.join(ROOT, 'downloads', 'photo-size-poster-a4.pdf')
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    W, H = A4
+    c = rl.Canvas(path, pagesize=A4, invariant=1)
+    c.setTitle('Passport & visa photo sizes – VisaPhotoBooth')
+    c.setFillColorRGB(0.478, 0.122, 0.169); c.rect(0, H - 120, W, 120, fill=1, stroke=0)
+    c.setFillColorRGB(1, 1, 1); c.setFont(B, 26); c.drawString(40, H - 62, 'Passport & visa photo sizes')
+    c.setFont(R, 13); c.drawString(40, H - 88, 'Print size, upload pixels and file size for the most common documents')
+    y = H - 160
+    c.setFillColorRGB(0, 0, 0); c.setFont(B, 11)
+    cols = [36, 202, 302, 458]
+    for x, t in zip(cols, ['Document', 'Print size', 'Upload (px)', 'File size']):
+        c.drawString(x, y, t)
+    y -= 8; c.setLineWidth(0.6); c.line(40, y, W - 40, y); y -= 18
+    for r in rows:
+        c.setFont(B, 9); c.drawString(cols[0], y, r['document'][:32])
+        c.setFont(R, 9)
+        c.drawString(cols[1], y, (r['print_mm'] + ' mm').replace(' (2×2 in) mm', ' mm (2×2 in)') if r['print_mm'] else 'digital only')
+        up = (r['digital_upload_px'] or '–').replace(' to ', '–').replace(', square (visa)', ' square').replace(', square', ' square')
+        c.drawString(cols[2], y, up[:26])
+        c.drawString(cols[3], y, (r['file_size'] or '–')[:22])
+        y -= 8; c.setStrokeColorRGB(0.85, 0.85, 0.85); c.line(40, y, W - 40, y); y -= 18
+    c.setFillColorRGB(0, 0, 0); c.setFont(R, 9)
+    c.drawString(40, y, 'Always check the official rules for your document. Sizes checked ' + TODAY + '.')
+    q = QrCodeWidget(URL + '?ref=poster'); b = q.getBounds(); size = 130
+    d = Drawing(size, size, transform=[size / (b[2] - b[0]), 0, 0, size / (b[3] - b[1]), 0, 0]); d.add(q)
+    renderPDF.draw(d, c, W - 40 - size, 40)
+    c.setFont(B, 20); c.drawString(40, 120, 'Make your photo free at home')
+    c.setFont(R, 13); c.drawString(40, 98, 'Correct size and KB, plus a 4×6 print sheet.')
+    c.drawString(40, 80, 'Photos never leave your phone.')
+    c.setFont(B, 16); c.setFillColorRGB(0.059, 0.498, 0.506); c.drawString(40, 50, 'visaphotobooth.com')
+    c.showPage(); c.save()
+
+
 def main():
-    write_ref()
+    write_poster(write_ref())
     urls = []
     for p in PAGES:
         write((p[0] + '/' if p[0] else '') + 'index.html', tool_page(*p))
@@ -1004,7 +1113,7 @@ def write_pwa():
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]
