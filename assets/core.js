@@ -303,3 +303,12 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});
 }
 })();
+
+// ---- top menu: one dropdown open at a time; close on outside tap or Escape ----
+(function(){
+  const dds=[...document.querySelectorAll('.topnav .dd')];if(!dds.length)return;
+  dds.forEach(d=>d.addEventListener('toggle',()=>{if(d.open){dds.forEach(o=>{if(o!==d)o.open=false;});window.VPB.track("nav-open-"+d.dataset.nav);}}));
+  document.addEventListener('click',e=>{if(!e.target.closest('.topnav .dd'))dds.forEach(d=>d.open=false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')dds.forEach(d=>d.open=false);});
+  document.querySelectorAll('.topnav .mm a').forEach(a=>a.addEventListener("click",()=>window.VPB.track('nav-click-'+(a.getAttribute('href')||'home').replace(/\//g,'')||'home')));
+})();

@@ -550,9 +550,32 @@ def footer():
             '<p>Your files are processed on your own device and never uploaded.</p></footer>')
 
 
+NAV_PHOTOS = [
+ ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
+                      'canada-visa-photo', 'australia-passport-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
+                      'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online']),
+ ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature', 'passport-photo-size-by-country']),
+]
+NAV_FILES = [
+ ('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
+ ('Images & ID copies', ['compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document']),
+]
+NAV_LABEL = {'': 'Photo maker (all documents)', 'passport-photo-size-by-country': 'Photo sizes by country'}
+
+
+def navbar():
+    def menu(key, label, groups):
+        cols = ''.join('<div><p class="mh">' + e(h) + '</p>' + ''.join(
+            f'<a href="{link(s)}">{e(NAV_LABEL.get(s) or short_name(s))}</a>' for s in slugs) + '</div>' for h, slugs in groups)
+        return f'<details class="dd" data-nav="{key}"><summary>{label}</summary><div class="mm">{cols}</div></details>'
+    return ('<nav class="topnav" aria-label="Main menu"><a class="brand" href="">VisaPhotoBooth</a>'
+            + menu('photos', '📷 Photos', NAV_PHOTOS) + menu('files', '📄 PDF &amp; files', NAV_FILES) + '</nav>')
+
+
 def everyday_nav():
-    items = ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in EVERYDAY)
-    return f'<nav class="everyday" aria-label="Everyday tools"><b>Everyday tools:</b>{items}</nav>'
+    row = lambda title, slugs: f'<p><b>{title}:</b>' + ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in slugs) + '</p>'
+    return ('<nav class="everyday" aria-label="Everyday tools">' + row('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf'])
+            + row('Images &amp; ID copies', ['compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document', 'transparent-signature']) + '</nav>')
 
 
 def related(slugs):
@@ -635,9 +658,11 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
     extra = f'<script>window.DEFAULT_DOC="{doc}";</script>\n' if doc else ''
     return (head(title, desc, url, {'@context': 'https://schema.org', '@graph': graph}, extra) +
             f"""<body>
+{navbar()}
 <header class="strip">
   <h1>{h1}</h1>
   <p>{lede}</p>
+  {'<p class="pdfline">Need PDF tools? <a href="compress-pdf/">Compress PDF</a> · <a href="photos-to-pdf/">Photos to PDF</a> · <a href="sign-pdf/">Sign PDF</a></p>' if not slug else ''}
 </header>
 <div class="launch">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</div>
 {APP}
@@ -715,6 +740,7 @@ def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
     scripts = ''.join(f'<script src="{v(j)}"></script>\n' for j in ['assets/core.js'] + TOOL_JS[tool])
     return (head(title, desc, url, {'@context': 'https://schema.org', '@graph': graph}, extra) +
             f"""<body>
+{navbar()}
 <header class="strip">
   <p class="home"><a href="">VisaPhotoBooth</a> · Everyday tools</p>
   <h1>{h1}</h1>
@@ -738,6 +764,7 @@ def share_page():
     ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url}
     return (head(title, desc, url, ld, robots='\n<meta name="robots" content="noindex">') +
             f"""<body>
+{navbar()}
 <header class="strip"><p class="home"><a href="">VisaPhotoBooth</a></p><h1>What would you like to do?</h1><p id="got">Choose a tool for your files.</p></header>
 <main class="band">
   <div class="choose">
@@ -778,6 +805,7 @@ def info_page(slug, title, desc):
         ld = {'@context': 'https://schema.org', '@graph': (ld['@graph'] if '@graph' in ld else [{k: v for k, v in ld.items() if k != '@context'}]) + [ds]}
     return (head(title + ' – VisaPhotoBooth', desc, url, ld) +
             f"""<body>
+{navbar()}
 <header class="strip"><h1>{e(title)}</h1><p><a href="" style="color:#fff">← Back to the photo maker</a></p></header>
 <article class="guide">
 {body}</article>
