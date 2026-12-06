@@ -101,6 +101,10 @@ PAGES = [
 ]
 
 INFO = [  # simple text pages: slug, title, description
+ ('passport-photo-size-by-country', 'Passport & Visa Photo Size by Country (2026)',
+  'Every passport and visa photo size in one table: print size in mm, digital pixels, file size in KB, face size and background, each linked to the official source.'),
+ ('add-to-your-site', 'Add a Free Passport Photo Tool to Your Website',
+  'Copy-paste button or card that sends your visitors to a free passport photo maker and file tools. For visa agents, travel blogs, schools and cyber cafés.'),
  ('privacy', 'Privacy Policy', 'How the passport photo maker handles your photo and data: photos are processed on your device and never uploaded.'),
  ('terms', 'Terms of Use', 'Terms of use for the free passport and visa photo maker.'),
  ('why-no-upload', 'Why Your Files Never Leave Your Device',
@@ -541,7 +545,7 @@ def footer():
     tools = ''.join(f'<a href="{link(t[0])}">{e(t[7])}</a>' for t in TOOLS)
     return (f'<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides">{links}</nav>'
             f'<p class="fh">Everyday tools</p><nav aria-label="Everyday tools">{tools}</nav>'
-            f'<p><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="{ISSUES}" rel="nofollow">Contact / report a problem</a></p>'
+            f'<p><a href="passport-photo-size-by-country/">Photo sizes by country</a><a href="add-to-your-site/">Add to your website</a><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="{ISSUES}" rel="nofollow">Contact / report a problem</a></p>'
             '<p>Your files are processed on your own device and never uploaded.</p></footer>')
 
 
@@ -606,7 +610,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
                  '<p>Need to send other photos or documents? These tools work the same way – on your device, with nothing uploaded.</p>\n<ul>' +
                  ''.join(f'<li><a href="{t[0]}/">{e(t[7])}</a> – {e(html.unescape(t[5]))}</li>' for t in TOOLS if t[0] in EVERYDAY) + '</ul>\n'
                  '<h2>Which photo do you need?</h2>\n'
-                 '<p>Pick your document below for its exact rules, or choose it in the <b>Document</b> list above.</p>\n'
+                 '<p>Pick your document below for its exact rules, or choose it in the <b>Document</b> list above. All sizes side by side: <a href="passport-photo-size-by-country/">passport and visa photo size by country</a>.</p>\n'
                  f'<ul>{items}</ul>\n'
                  '<h2>Why use this photo maker?</h2>\n<ul>\n'
                  '<li><b>Private</b> – your photo is processed on your own device and is never uploaded.</li>\n'
@@ -764,6 +768,13 @@ def info_page(slug, title, desc):
             {'@type': 'WebPage', 'name': title, 'url': url},
             {'@type': 'FAQPage', 'mainEntity': [
                 {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}]}
+    if slug == REF:
+        ds = {'@type': 'Dataset', 'name': 'Passport and visa photo specifications by country', 'description': desc, 'url': url,
+              'license': 'https://creativecommons.org/licenses/by/4.0/', 'creator': {'@type': 'Organization', 'name': 'VisaPhotoBooth', 'url': URL},
+              'dateModified': TODAY, 'distribution': [
+                  {'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': URL + 'data/photo-specs.json'},
+                  {'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': URL + 'data/photo-specs.csv'}]}
+        ld = {'@context': 'https://schema.org', '@graph': (ld['@graph'] if '@graph' in ld else [{k: v for k, v in ld.items() if k != '@context'}]) + [ds]}
     return (head(title + ' – VisaPhotoBooth', desc, url, ld) +
             f"""<body>
 <header class="strip"><h1>{e(title)}</h1><p><a href="" style="color:#fff">← Back to the photo maker</a></p></header>
@@ -797,7 +808,118 @@ def write(path, text):
         f.write(text)
 
 
+# ---------- photo size reference (generated from the presets in assets/app.js) ----------
+REF = 'passport-photo-size-by-country'
+SOURCES = {
+ 'us': ('travel.state.gov', 'https://travel.state.gov/content/travel/en/passports/how-apply/photos.html'),
+ 'in': ('Indian mission checklist (Passport Seva)', 'https://cgimunich.gov.in/public_files/assets/pdf/Surrender_Certificate_30_3_26.pdf'),
+ 'oci': ('OCI services portal', 'https://ociservices.gov.in/'),
+ 'uk': ('GOV.UK', 'https://www.gov.uk/photos-for-passports'),
+ 'ukd': ('GOV.UK', 'https://www.gov.uk/photos-for-passports'),
+ 'sch': ('Czech MFA (Schengen)', 'https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html'),
+ 'ca': ('Canada.ca', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html'),
+ 'cav': ('Canada.ca (IRCC)', 'https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/temporary-resident-visa-application-photograph-specifications.html'),
+ 'au': ('passports.gov.au', 'https://www.passports.gov.au/passport-photos'),
+ 'cn': ('visaforchina.cn', 'https://www.visaforchina.cn/'),
+ 'cnd': ('visaforchina.cn', 'https://www.visaforchina.cn/'),
+ 'inv': ('indianvisaonline.gov.in', 'https://indianvisaonline.gov.in/evisa/tvoa.html'),
+ 'ied': ('Ireland DFA', 'https://dfa.ie/passports/photo-guidelines/'),
+}
+EXTRA_KB = {'us': 'max 240 KB (visa upload)'}
+# official digital-upload rules (from each document page's checked rules table); print-only documents get none
+OFFICIAL = {
+ 'us': ('600×600 to 1200×1200, square (visa)', 'max 240 KB (visa)'),
+ 'in': ('exactly 630×810', 'under 250 KB'),
+ 'oci': ('200×200 to 900×900, square', 'max 200 KB'),
+ 'uk': (None, None), 'sch': (None, None), 'ca': (None, None), 'au': (None, None), 'cn': (None, None),
+ 'cav': (None, None),
+ 'cnd': ('354×472 to 420×560', '40–120 KB'),
+ 'inv': ('square, no fixed size', '10 KB–1 MB'),
+ 'ukd': ('at least 600×750', None),
+ 'ied': ('at least 715×951', None),
+}
+NAMES = {'us': 'US passport & visa', 'in': 'Indian passport', 'oci': 'OCI card (India)', 'uk': 'UK passport (printed)',
+         'ukd': 'UK passport (online)', 'sch': 'Schengen visa (all countries)', 'ca': 'Canadian passport',
+         'cav': 'Canada visa, PR & citizenship', 'au': 'Australian passport', 'cn': 'China visa (printed)',
+         'cnd': 'China visa (online form)', 'inv': 'Indian e-Visa', 'ied': 'Irish passport (online)'}
+
+
+def read_docs():
+    src = open(os.path.join(ROOT, 'assets', 'app.js'), encoding='utf-8').read()
+    a = src.index('const DOCS=[') + len('const DOCS=')
+    t = src[a:src.index('];', a) + 1]
+    t = re.sub(r"'((?:[^'\\]|\\.)*)'", lambda m: json.dumps(m.group(1).replace("\\'", "'")), t)
+    t = re.sub(r'([{,]\s*)([A-Za-z_]\w*)\s*:', r'\1"\2":', t)
+    t = re.sub(r'(?<=[\[:,])\s*\.(\d)', r'0.\1', t)
+    return [d for d in json.loads(t) if d['id'] in SOURCES]
+
+
+def ref_rows():
+    pages = {}
+    for p in PAGES:
+        if p[1] and p[0] and p[1] not in pages:
+            pages[p[1]] = p[0]
+    pages.setdefault('ukd', 'uk-passport-photo')
+    pages.setdefault('cnd', 'china-visa-photo')
+    rows = []
+    for d in read_docs():
+        mn, mx = d.get('minKB'), d.get('maxKB')
+        kb = EXTRA_KB.get(d['id']) or (f'{mn}–{mx} KB' if mn and mx and mx < 9000 else f'max {mx} KB' if mx and mx < 9000 else '–')
+        rows.append({
+            'id': d['id'], 'document': NAMES[d['id']],
+            'print_mm': None if d.get('noPrint') else ('51×51 (2×2 in)' if d['mmW'] == 50.8 else f"{d['mmW']:g}×{d['mmH']:g}"),
+            'digital_upload_px': OFFICIAL[d['id']][0],
+            'file_size': OFFICIAL[d['id']][1],
+            'background': d['bg'], 'edited_background_allowed': not d.get('noEdit'),
+            'official_source': SOURCES[d['id']][1], 'tool_url': URL + pages.get(d['id'], '') + ('/' if pages.get(d['id']) else ''),
+        })
+    return rows
+
+
+def write_ref():
+    rows = ref_rows()
+    meta = {'name': 'Passport and visa photo specifications', 'publisher': 'VisaPhotoBooth', 'url': URL + REF + '/',
+            'license': 'CC BY 4.0 – free to reuse with a link to ' + URL + REF + '/', 'updated': TODAY,
+            'note': 'Always check the official source before applying.'}
+    write('data/photo-specs.json', json.dumps({'meta': meta, 'documents': rows}, ensure_ascii=False, indent=1) + '\n')
+    cols = list(rows[0].keys())
+    q = lambda v: '"' + ('' if v is None else str(v).lower() if isinstance(v, bool) else str(v)).replace('"', '""') + '"'
+    write('data/photo-specs.csv', ','.join(cols) + '\n' + ''.join(','.join(q(r[c]) for c in cols) + '\n' for r in rows))
+    tr = ''.join(
+        f'<tr><th><a href="{e(r["tool_url"].replace(URL, ""))}">{e(r["document"])}</a></th><td>{e((r["print_mm"].replace(" (", " mm (") if "(" in r["print_mm"] else r["print_mm"] + " mm") if r["print_mm"] else "digital only")}</td>'
+        f'<td>{e(r["digital_upload_px"] or "–")}</td><td>{e(r["file_size"] or "–")}</td><td>{e(r["background"])}</td>'
+        f'<td><a href="{e(r["official_source"])}" rel="nofollow">{e(SOURCES[r["id"]][0])}</a></td></tr>' for r in rows)
+    body = f"""<p>Every passport and visa photo format this site supports, in one table. Each row links to the official source and to a free tool already set to that size. Rules last checked: {TODAY}.</p>
+<div class="tablewrap"><table class="ref">
+<tr><th>Document</th><th>Print size</th><th>Digital upload (px)</th><th>File size</th><th>Background</th><th>Official source</th></tr>
+{tr}</table></div>
+<p class="note">“Digital only” means the photo is uploaded, not printed. A dash means the official rules set no limit, or the document is printed only. Open a document's page for its full rules, including face size.</p>
+
+<h2>Most common photo sizes</h2>
+<ul>
+<li><b>35×45 mm</b> (3.5×4.5 cm): UK, Schengen countries, Australia, India, Canadian visas and most of the world.</li>
+<li><b>2×2 inch</b> (51×51 mm): US passports and visas, OCI cards and Indian visas.</li>
+<li><b>50×70 mm</b>: Canadian passports only.</li>
+<li><b>33×48 mm</b>: Chinese visas.</li>
+</ul>
+
+<h2>Free data for your site or app</h2>
+<p>This table is free to reuse under CC BY 4.0. Please link to this page. Download it as <a href="data/photo-specs.json">JSON</a> or <a href="data/photo-specs.csv">CSV</a>. Want a button for your visitors instead? See <a href="add-to-your-site/">add the tool to your website</a>.</p>
+
+<h2>Questions</h2>
+<h3>What is the most common passport photo size?</h3>
+<p>35×45 mm. It is used by the UK, every Schengen country, Australia, India and many others. The US uses 2×2 inch instead.</p>
+<h3>How many pixels is a 35×45 mm photo?</h3>
+<p>413×531 pixels at 300 dpi. Some portals ask for a different exact size, such as 630×810 px for the Indian passport upload.</p>
+<h3>Is 2×2 inch the same as 51×51 mm?</h3>
+<p>Yes. 2 inches is 50.8 mm, usually rounded to 51 mm.</p>
+"""
+    write('content/' + REF + '.html', body)
+    return rows
+
+
 def main():
+    write_ref()
     urls = []
     for p in PAGES:
         write((p[0] + '/' if p[0] else '') + 'index.html', tool_page(*p))

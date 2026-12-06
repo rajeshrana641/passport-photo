@@ -1,0 +1,155 @@
+{
+ "meta": {
+  "name": "Passport and visa photo specifications",
+  "publisher": "VisaPhotoBooth",
+  "url": "https://visaphotobooth.com/passport-photo-size-by-country/",
+  "license": "CC BY 4.0 – free to reuse with a link to https://visaphotobooth.com/passport-photo-size-by-country/",
+  "updated": "2026-12-06",
+  "note": "Always check the official source before applying."
+ },
+ "documents": [
+  {
+   "id": "us",
+   "document": "US passport & visa",
+   "print_mm": "51×51 (2×2 in)",
+   "digital_upload_px": "600×600 to 1200×1200, square (visa)",
+   "file_size": "max 240 KB (visa)",
+   "background": "White or off-white",
+   "edited_background_allowed": true,
+   "official_source": "https://travel.state.gov/content/travel/en/passports/how-apply/photos.html",
+   "tool_url": "https://visaphotobooth.com/us-passport-photo/"
+  },
+  {
+   "id": "in",
+   "document": "Indian passport",
+   "print_mm": "35×45",
+   "digital_upload_px": "exactly 630×810",
+   "file_size": "under 250 KB",
+   "background": "White",
+   "edited_background_allowed": true,
+   "official_source": "https://cgimunich.gov.in/public_files/assets/pdf/Surrender_Certificate_30_3_26.pdf",
+   "tool_url": "https://visaphotobooth.com/india-passport-photo/"
+  },
+  {
+   "id": "oci",
+   "document": "OCI card (India)",
+   "print_mm": "51×51 (2×2 in)",
+   "digital_upload_px": "200×200 to 900×900, square",
+   "file_size": "max 200 KB",
+   "background": "White or light",
+   "edited_background_allowed": true,
+   "official_source": "https://ociservices.gov.in/",
+   "tool_url": "https://visaphotobooth.com/oci-photo/"
+  },
+  {
+   "id": "uk",
+   "document": "UK passport (printed)",
+   "print_mm": "35×45",
+   "digital_upload_px": null,
+   "file_size": null,
+   "background": "Light grey or cream",
+   "edited_background_allowed": true,
+   "official_source": "https://www.gov.uk/photos-for-passports",
+   "tool_url": "https://visaphotobooth.com/"
+  },
+  {
+   "id": "sch",
+   "document": "Schengen visa (all countries)",
+   "print_mm": "35×45",
+   "digital_upload_px": null,
+   "file_size": null,
+   "background": "Light, plain",
+   "edited_background_allowed": true,
+   "official_source": "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html",
+   "tool_url": "https://visaphotobooth.com/schengen-visa-photo/"
+  },
+  {
+   "id": "ca",
+   "document": "Canadian passport",
+   "print_mm": "50×70",
+   "digital_upload_px": null,
+   "file_size": null,
+   "background": "White or light",
+   "edited_background_allowed": true,
+   "official_source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html",
+   "tool_url": "https://visaphotobooth.com/canada-passport-photo/"
+  },
+  {
+   "id": "cav",
+   "document": "Canada visa, PR & citizenship",
+   "print_mm": "35×45",
+   "digital_upload_px": null,
+   "file_size": null,
+   "background": "Plain white or light",
+   "edited_background_allowed": true,
+   "official_source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/temporary-resident-visa-application-photograph-specifications.html",
+   "tool_url": "https://visaphotobooth.com/canada-visa-photo/"
+  },
+  {
+   "id": "au",
+   "document": "Australian passport",
+   "print_mm": "35×45",
+   "digital_upload_px": null,
+   "file_size": null,
+   "background": "Plain white or light grey",
+   "edited_background_allowed": true,
+   "official_source": "https://www.passports.gov.au/passport-photos",
+   "tool_url": "https://visaphotobooth.com/australia-passport-photo/"
+  },
+  {
+   "id": "cn",
+   "document": "China visa (printed)",
+   "print_mm": "33×48",
+   "digital_upload_px": null,
+   "file_size": null,
+   "background": "White",
+   "edited_background_allowed": true,
+   "official_source": "https://www.visaforchina.cn/",
+   "tool_url": "https://visaphotobooth.com/"
+  },
+  {
+   "id": "cnd",
+   "document": "China visa (online form)",
+   "print_mm": null,
+   "digital_upload_px": "354×472 to 420×560",
+   "file_size": "40–120 KB",
+   "background": "White",
+   "edited_background_allowed": true,
+   "official_source": "https://www.visaforchina.cn/",
+   "tool_url": "https://visaphotobooth.com/china-visa-photo/"
+  },
+  {
+   "id": "inv",
+   "document": "Indian e-Visa",
+   "print_mm": null,
+   "digital_upload_px": "square, no fixed size",
+   "file_size": "10 KB–1 MB",
+   "background": "White or light",
+   "edited_background_allowed": true,
+   "official_source": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+   "tool_url": "https://visaphotobooth.com/indian-visa-photo/"
+  },
+  {
+   "id": "ukd",
+   "document": "UK passport (online)",
+   "print_mm": null,
+   "digital_upload_px": "at least 600×750",
+   "file_size": null,
+   "background": "Plain light grey or cream wall (kept as taken)",
+   "edited_background_allowed": false,
+   "official_source": "https://www.gov.uk/photos-for-passports",
+   "tool_url": "https://visaphotobooth.com/uk-passport-photo/"
+  },
+  {
+   "id": "ied",
+   "document": "Irish passport (online)",
+   "print_mm": null,
+   "digital_upload_px": "at least 715×951",
+   "file_size": null,
+   "background": "Plain white, light grey or cream wall (kept as taken)",
+   "edited_background_allowed": false,
+   "official_source": "https://dfa.ie/passports/photo-guidelines/",
+   "tool_url": "https://visaphotobooth.com/ireland-passport-photo-online/"
+  }
+ ]
+}
