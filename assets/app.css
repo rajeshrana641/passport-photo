@@ -55,6 +55,7 @@ input[type=range]{width:100%;accent-color:var(--acc);min-height:44px}
 .everyday{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
 .everyday a{color:var(--acc);font-weight:600;padding:6px 0}
 .strip .home{margin:0 0 6px;font-size:14px;opacity:.85}.strip .home a{color:#fff}
+.strip .langs{margin:10px 0 0;font-size:14px;opacity:.9}.strip .langs a{color:#fff}
 .tool{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
 .pane{display:flex;flex-direction:column;gap:12px}
 .drop{border:2px dashed var(--line);border-radius:14px;background:var(--soft);padding:28px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;transition:border-color .15s}

@@ -268,6 +268,25 @@ function showBar(){
   if(deferred)$('vpb-inst').onclick=async()=>{V.track('pwa-install-click');deferred.prompt();try{await deferred.userChoice;}catch(e){}deferred=null;hideBar();};
   $('vpb-x').onclick=()=>{V.settings.set('app',Object.assign(V.settings.get('app',{}),{noInstall:1}));V.track('pwa-install-dismiss');hideBar();};
 }
+// ---- after the first finished file: offer to send the tool to a friend (once per device) ----
+function showInvite(){
+  if($('vpb-install')||$('vpb-invite'))return;
+  const s=V.settings.get('app',{});if(s.invited)return;
+  V.settings.set('app',Object.assign(s,{invited:1}));
+  const url=location.origin+location.pathname;
+  const msg='Free tool I just used – correct photo size and KB, PDFs too. Files never leave your phone: '+url;
+  const b=document.createElement('div');b.id='vpb-invite';b.className='installbar';b.setAttribute('role','dialog');b.setAttribute('aria-label','Share this tool');
+  b.innerHTML='<span><b>Know someone applying too?</b> Send them this free tool.</span>'+
+    '<a class="btn pri" id="vpb-wa" href="https://wa.me/?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">WhatsApp</a>'+
+    (navigator.share?'<button class="btn sec" id="vpb-sh">Share…</button>':'')+
+    '<button class="x" id="vpb-ix" aria-label="Close">×</button>';
+  document.body.appendChild(b);
+  V.track('invite-shown');
+  const close=()=>{const e=$('vpb-invite');if(e)e.remove();};
+  $('vpb-wa').onclick=()=>{V.track('invite-whatsapp');setTimeout(close,300);};
+  if($('vpb-sh'))$('vpb-sh').onclick=async()=>{try{await navigator.share({title:'VisaPhotoBooth',text:msg.replace(': '+url,''),url});V.track('invite-share');}catch(e){}close();};
+  $('vpb-ix').onclick=()=>{V.track('invite-dismiss');close();};
+}
 V.done=function(tool){
   const s=V.settings.get('app',{uses:0}),now=Date.now();
   if(s.last&&now-s.last>6*864e5)V.track('return-after-week');
@@ -275,7 +294,8 @@ V.done=function(tool){
   if(s.uses===2)V.track('repeat-user');
   if(standalone())V.track('use-in-app-'+tool);
   s.last=now;V.settings.set('app',s);
-  if(s.uses>=2)setTimeout(showBar,800);
+  if(s.uses===1)setTimeout(showInvite,1200);
+  else if(s.uses>=2)setTimeout(showBar,800);
 };
 
 // ---- offline support ----

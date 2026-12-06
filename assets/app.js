@@ -327,7 +327,7 @@ $('make').addEventListener('click',async()=>{
   paint(c.getContext('2d'),w,h,k);wm(c,w,h);
   const minKB=doc.px?(doc.minKB||0):+$('kmin').value,maxKB=doc.px?(doc.maxKB||240):+$('kmax').value;
   const b=await encode(c,minKB,maxKB),kb=Math.round(b.size/VPB.KB);
-  $('dimg').src=URL.createObjectURL(b);blobs.d=b;blobs.dn=`${doc.id}-photo-${w}x${h}.jpg`;
+  $('dimg').src=URL.createObjectURL(b);blobs.d=b;blobs.dn=`visaphotobooth-${doc.id}-photo-${w}x${h}.jpg`;
   $('dmeta').textContent=`${w}×${h} px · ${kb} KB`+(minKB&&kb<minKB?` (below the ${minKB} KB minimum — use a larger px size)`:'');
   // print sheet 6x4 in @300dpi
   const pw=Math.round(doc.mmW/25.4*300),ph=Math.round(doc.mmH/25.4*300);
@@ -344,9 +344,16 @@ $('make').addEventListener('click',async()=>{
   const one=document.createElement('canvas');one.width=pw;one.height=ph;paint(one.getContext('2d'),pw,ph,pw/stage.width);
   g.strokeStyle='#bbb';g.lineWidth=1;
   for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const x=ox+q*(pw+gap),y=oy+r*(ph+gap);g.drawImage(one,x,y);g.strokeRect(x-.5,y-.5,pw+1,ph+1);}
+  // small credit in the sheet margin, outside the photos and cut lines (skipped when there is no room)
+  const mb=Math.max(SH-(oy+rows*ph+(rows-1)*gap),oy);
+  if(mb>=22){
+    const fs=Math.min(26,Math.floor(mb*0.55));
+    g.fillStyle='#9a9a9a';g.font=`600 ${fs}px Inter,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';
+    g.fillText('Free passport & visa photos: visaphotobooth.com',SW/2,SH-mb/2);
+  }
   wm(P,SW,SH);
   const pb=await toBlob(P,0.92),pu=URL.createObjectURL(pb);
-  $('pimg').src=pu;blobs.p=pb;blobs.pn=`${doc.id}-print-sheet-4x6.jpg`;
+  $('pimg').src=pu;blobs.p=pb;blobs.pn=`visaphotobooth-${doc.id}-print-sheet-4x6.jpg`;
   $('pmeta').textContent=`${cols*rows} copies at ${doc.mmW}×${doc.mmH} mm · ${SW}×${SH} px (300 dpi)`;
   // for no-edit documents, warn if the real background is not plain
   if(doc.noEdit&&cut){

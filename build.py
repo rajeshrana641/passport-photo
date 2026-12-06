@@ -8,6 +8,7 @@ It rewrites each <slug>/index.html, the home page, sitemap.xml and robots.txt.
 Moving to your own domain later? Change SITE and BASE below and run it again.
 """
 import hashlib, html, json, os, re, datetime
+from i18n import LANGS, UI
 
 SITE = 'https://visaphotobooth.com'          # domain only, no trailing slash
 BASE = '/'                                 # path the site lives under ('/' on your own domain)
@@ -43,7 +44,7 @@ PAGES = [
   'A digital JPEG of at least 715×951 pixels for the online application, with your real background kept unedited.',
   'Irish passport photo (online)'),
  ('schengen-visa-photo', 'sch', 'Schengen Visa Photo 35×45 mm – Make It Free at Home',
-  'Make a Schengen visa photo (35×45 mm, face 70–80% of the photo, light background) for Germany, France, Switzerland, Italy and all Schengen countries. Free, in your browser.',
+  'Make a Schengen visa photo (35×45 mm, face 70–80%, light background) for Germany, France, Italy, Switzerland and every Schengen country. Free, in your browser.',
   'Schengen visa photo maker (35×45 mm)',
   'For Germany, France, Switzerland, Italy, Spain and every Schengen country. Right size and framing, plus a print sheet for the visa centre.',
   'Schengen visa photo (35×45 mm)'),
@@ -88,12 +89,12 @@ PAGES = [
   'Printed 33×48 mm photos or a digital photo for the online form, with a white background and the right head size.',
   'China visa photo'),
  ('exam-form-photo-resizer', 'ex', 'Exam & Job Form Photo Resizer – Exact Pixels and KB, Free',
-  'Resize your photo for SSC, UPSC, bank, railway and other exam or job forms. Enter the pixels and KB limit from the notice and get a photo that uploads first time. Free.',
+  'Resize your photo for SSC, UPSC, bank, railway and other exam or job forms. Enter the pixels and KB limit from the notice and upload first time. Free.',
   'Exam &amp; job form photo resizer',
   'Enter the size and KB limit from your form notice. Get a photo that uploads first time – free, and it never leaves your phone.',
   'Exam / job form photo resizer'),
  ('dl-pan-photo-resize', 'ex', 'Driving Licence & PAN Card Photo Resize – Fix Upload Errors',
-  "Resize your photo for the Sarathi Parivahan driving licence or PAN card (Protean / UTIITSL) upload. Enter the size and KB the portal asks for and fix 'file size' errors. Free.",
+  "Resize your photo for the Sarathi driving licence or PAN card (Protean / UTIITSL) upload. Enter the size and KB the portal asks for and fix 'file size' errors.",
   'Driving licence &amp; PAN photo resize',
   'Fix “file size should be between…” and “invalid dimensions” errors on the Sarathi (DL) and PAN portals. Free, and your photo stays on your phone.',
   'DL & PAN photo resize'),
@@ -109,7 +110,7 @@ INFO = [  # simple text pages: slug, title, description
 # Everyday tools: slug, tool, preset, <title>, meta description, h1, lede, link text, related slugs
 TOOLS = [
  ('compress-image', 'compress', {}, 'Compress Image to Exact KB – Free, Private, No Upload',
-  'Shrink JPG, PNG, WebP or HEIC photos to an exact size in KB (20, 50, 100, 200 KB or your own). Batch and ZIP download. Runs in your browser – files never leave your device.',
+  'Shrink JPG, PNG, WebP or HEIC photos to an exact size in KB: 20, 50, 100, 200 KB or your own. Batch and ZIP download. Files never leave your device.',
   'Compress images to an exact size in KB',
   'Pick a target like 50 KB or 200 KB and get a file that is just under it – one photo or a whole batch. Nothing is uploaded.',
   'Compress image (any KB)', ['compress-image-to-50kb', 'photos-to-pdf', 'heic-to-jpg', 'watermark-id-copy']),
@@ -144,7 +145,7 @@ TOOLS = [
   'Snap your pages with the phone camera, put them in order and get a clean PDF – under a size limit if the form has one.',
   'Photos to PDF', ['jpg-to-pdf-under-200kb', 'watermark-id-copy', 'compress-image']),
  ('jpg-to-pdf-under-200kb', 'pdf', {'kb': 200}, 'JPG to PDF Under 200 KB – Free, Private, No Upload',
-  'Combine JPG photos or scans into a PDF under 200 KB for portals with a strict file limit. Black-and-white scan option keeps text readable. Files never leave your device.',
+  'Combine JPG photos or scans into a PDF under 200 KB for portals with a strict limit. A black-and-white scan option keeps text readable. Nothing is uploaded.',
   'JPG to PDF under 200 KB',
   'For upload forms that reject anything over 200 KB. Add your pages and the PDF is squeezed to fit.',
   'JPG to PDF under 200 KB', ['photos-to-pdf', 'compress-image-to-200kb', 'watermark-id-copy']),
@@ -156,18 +157,18 @@ TOOLS = [
 ]
 TOOLS += [
  ('redact-document', 'redact', {}, 'Redact or Blur a Document – Black Out ID Numbers, Free & Private',
-  'Black out or pixelate ID numbers, addresses, signatures and faces on a photo or scan before you send it. The saved copy is flattened – nothing hidden underneath. No upload.',
+  'Black out or pixelate ID numbers, addresses, signatures and faces on a photo or scan before you send it. Nothing stays hidden underneath. No upload.',
   'Redact a document or photo',
   'Drag across what should stay private – account numbers, your address, a face. The saved copy has those parts truly removed.',
   'Redact / blur document', ['watermark-id-copy', 'photos-to-pdf', 'why-no-upload']),
  ('transparent-signature', 'signature', {}, 'Transparent Signature – Remove Background & Resize for Forms, Free',
-  'Turn a photo of your signature into a clean transparent PNG for documents, or a white JPG at the exact pixels and KB a form asks for (e.g. 140×60 px, 10–20 KB). No upload.',
+  'Turn a photo of your signature into a transparent PNG, or a white JPG at the exact pixels and KB a form asks for (e.g. 140×60 px, 10–20 KB). No upload.',
   'Make your signature transparent',
   'Sign on white paper, take a photo, and get a clean signature to paste into documents – or resized for an upload form.',
   'Transparent signature', ['photos-to-pdf', 'compress-image-to-20kb', 'exam-form-photo-resizer']),
 ]
 TOOLS += [
- ('compress-pdf', 'compresspdf', {}, 'Compress PDF to Exact KB – 100 KB, 200 KB, 500 KB, 1 MB, Free & Private',
+ ('compress-pdf', 'compresspdf', {}, 'Compress PDF to Exact KB – 100 KB, 200 KB, 1 MB, Free & Private',
   'Shrink a PDF to the size a form accepts: 100 KB, 200 KB, 500 KB, 1 MB or any KB you type. Runs in your browser – your documents are never uploaded.',
   'Compress a PDF to an exact size in KB',
   'Pick the limit from your form, drop the PDF, and get a file just under it. Nothing is uploaded.',
@@ -190,7 +191,7 @@ TOOLS += [
 ]
 TOOLS += [
  ('sign-pdf', 'signpdf', {}, 'Sign a PDF Free – Draw Your Signature, No Upload, No Account',
-  'Sign a PDF in your browser: draw your signature or use a photo of it, add the date, place it on any page and download. The original text stays intact. Files never leave your device.',
+  'Sign a PDF in your browser: draw your signature or use a photo of it, add the date and place it on any page. Text stays intact, and nothing is uploaded.',
   'Sign a PDF',
   'Draw your signature or use a photo of it, put it on the page, add the date – and download the signed PDF. No account, no upload.',
   'Sign a PDF', ['transparent-signature', 'photos-to-pdf', 'watermark-id-copy']),
@@ -656,6 +657,39 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js']}
 
 
+LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
+
+
+def lang_group(en_slug):
+    """[(lang, slug)] for an English tool page that has translations, else []."""
+    g = [('en', en_slug)] + [(k, v['pages'][en_slug][0]) for k, v in LANGS.items() if en_slug in v['pages']]
+    return g if len(g) > 1 else []
+
+
+def group_of(slug):
+    for k, v in LANGS.items():
+        for en, t in v['pages'].items():
+            if t[0] == slug:
+                return lang_group(en)
+    return lang_group(slug)
+
+
+def hreflang(slug):
+    g = group_of(slug)
+    if not g:
+        return ''
+    tags = ''.join(f'<link rel="alternate" hreflang="{l}" href="{URL}{s}/">\n' for l, s in g)
+    return tags + f'<link rel="alternate" hreflang="x-default" href="{URL}{g[0][1]}/">\n'
+
+
+def lang_switch(slug):
+    g = group_of(slug)
+    if not g:
+        return ''
+    items = ' · '.join(f'<b>{LANG_NAMES[l]}</b>' if s == slug else f'<a href="{s}/" lang="{l}" hreflang="{l}">{LANG_NAMES[l]}</a>' for l, s in g)
+    return f'<p class="langs">{items}</p>'
+
+
 def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
     url = URL + slug + '/'
     guide = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read() + related(rel)
@@ -672,6 +706,7 @@ def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
         graph.append({'@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]})
     extra = f'<script>window.TOOL_PRESET={json.dumps(preset)};</script>\n'
+    extra += hreflang(slug)
     scripts = ''.join(f'<script src="{v(j)}"></script>\n' for j in ['assets/core.js'] + TOOL_JS[tool])
     return (head(title, desc, url, {'@context': 'https://schema.org', '@graph': graph}, extra) +
             f"""<body>
@@ -679,6 +714,7 @@ def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
   <p class="home"><a href="">VisaPhotoBooth</a> · Everyday tools</p>
   <h1>{h1}</h1>
   <p>{lede}</p>
+  {lang_switch(slug)}
 </header>
 
 {TOOL_APPS[tool]}
@@ -740,6 +776,20 @@ def info_page(slug, title, desc):
 """)
 
 
+def translated_page(lang, en_slug):
+    slug, preset, title, desc, h1, lede, short = LANGS[lang]['pages'][en_slug]
+    tool = next(t for t in TOOLS if t[0] == en_slug)[1]
+    page = everyday_page(slug, tool, preset, title, desc, h1, lede, short, [])
+    page = page.replace('<html lang="en">', f'<html lang="{lang}">', 1)
+    page = page.replace('<h2>Related tools</h2>\n<ul class="rel"></ul>\n', '')
+    page = page.replace('</a> · Everyday tools</p>', f'</a> · {LANGS[lang]["home"]}</p>', 1)
+    a, b = page.index('<main class="band">'), page.index('</main>')
+    body = page[a:b]
+    for en, tr in UI[lang].items():
+        body = body.replace(en, tr)
+    return page[:a] + body + page[b:]
+
+
 def write(path, text):
     full = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
@@ -755,6 +805,10 @@ def main():
     for t in TOOLS:
         write(t[0] + '/index.html', everyday_page(*t))
         urls.append(URL + t[0] + '/')
+    for lang, v in LANGS.items():
+        for en_slug, t in v['pages'].items():
+            write(t[0] + '/index.html', translated_page(lang, en_slug))
+            urls.append(URL + t[0] + '/')
     for slug, title, desc in INFO:
         write(slug + '/index.html', info_page(slug, title, desc))
         urls.append(URL + slug + '/')
