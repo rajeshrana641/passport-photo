@@ -32,6 +32,10 @@
    "url": "/compress-image/"
   },
   {
+   "name": "Compress PDF",
+   "url": "/compress-pdf/"
+  },
+  {
    "name": "Photos to PDF",
    "url": "/photos-to-pdf/"
   },

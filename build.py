@@ -167,6 +167,28 @@ TOOLS += [
   'Transparent signature', ['photos-to-pdf', 'compress-image-to-20kb', 'exam-form-photo-resizer']),
 ]
 TOOLS += [
+ ('compress-pdf', 'compresspdf', {}, 'Compress PDF to Exact KB – 100 KB, 200 KB, 500 KB, 1 MB, Free & Private',
+  'Shrink a PDF to the size a form accepts: 100 KB, 200 KB, 500 KB, 1 MB or any KB you type. Runs in your browser – your documents are never uploaded.',
+  'Compress a PDF to an exact size in KB',
+  'Pick the limit from your form, drop the PDF, and get a file just under it. Nothing is uploaded.',
+  'Compress PDF (any KB)', ['compress-pdf-to-200kb', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'passport-seva-document-upload']),
+ ('compress-pdf-to-100kb', 'compresspdf', {'kb': 100}, 'Compress PDF to 100 KB – Free, Private, No Upload',
+  'Get a PDF under 100 KB for exam, scholarship and government portals with a strict limit. Greyscale option for scans. Your file never leaves your device.',
+  'Compress a PDF to 100 KB',
+  'For portals that reject anything over 100 KB – certificates, caste and income proofs, ID scans.',
+  'Compress PDF to 100 KB', ['compress-pdf-to-200kb', 'compress-pdf', 'jpg-to-pdf-under-200kb']),
+ ('compress-pdf-to-200kb', 'compresspdf', {'kb': 200}, 'Compress PDF to 200 KB – Free, Private, No Upload',
+  'Reduce a PDF to under 200 KB for job, exam and visa portals. Choose greyscale for text scans to keep them readable. Runs in your browser, nothing is uploaded.',
+  'Compress a PDF to 200 KB',
+  'The most common upload limit on application portals. Drop the PDF and get a file just under 200 KB.',
+  'Compress PDF to 200 KB', ['compress-pdf-to-100kb', 'compress-pdf-to-1mb', 'compress-pdf']),
+ ('compress-pdf-to-1mb', 'compresspdf', {'kb': 1000}, 'Compress PDF to 1 MB – Free, Private, No Upload',
+  'Shrink a large PDF to under 1 MB for email, visa and passport portals. Multi-page documents stay readable. Free, and your documents never leave your device.',
+  'Compress a PDF to 1 MB',
+  'For passport, visa and HR portals with a 1 MB limit, and email attachments that bounce.',
+  'Compress PDF to 1 MB', ['compress-pdf-to-200kb', 'passport-seva-document-upload', 'compress-pdf']),
+]
+TOOLS += [
  ('sign-pdf', 'signpdf', {}, 'Sign a PDF Free – Draw Your Signature, No Upload, No Account',
   'Sign a PDF in your browser: draw your signature or use a photo of it, add the date, place it on any page and download. The original text stays intact. Files never leave your device.',
   'Sign a PDF',
@@ -328,6 +350,39 @@ TOOL_APPS = {
     </div>
   </div>
 </main>""",
+ 'compresspdf': f"""<main class="band">
+  <div class="tool">
+    <section class="pane">
+      <div class="drop" id="drop">
+        <p><b>Drop a PDF here</b></p>
+        <label class="btn pri" for="files">Choose PDF<input id="files" type="file" accept="application/pdf,.pdf"></label>
+        <p class="note">The PDF is compressed on this device – it is not uploaded</p>
+      </div>
+      {BADGE}
+    </section>
+    <section aria-label="Settings">
+      <span class="lab" id="tlab">Target size</span>
+      <div class="chips" id="chips" role="group" aria-labelledby="tlab">
+        <button type="button" data-kb="100">100 KB</button><button type="button" data-kb="200">200 KB</button><button type="button" data-kb="300">300 KB</button><button type="button" data-kb="500">500 KB</button><button type="button" data-kb="1000">1 MB</button><button type="button" data-kb="2000">2 MB</button>
+      </div>
+      <div class="row">
+        <div><label for="kb">Max PDF size (KB)</label><input id="kb" type="number" min="20" max="100000" step="1" inputmode="numeric"></div>
+        <div><label for="look">Look</label><select id="look"><option value="color">Colour</option><option value="gray">Greyscale – smaller</option></select></div>
+      </div>
+      <label for="dpi">Sharpness</label>
+      <select id="dpi"><option value="110">Small – fine for most forms</option><option value="150">Standard</option><option value="200">Sharp – small text</option></select>
+      <p class="spec">1 KB = 1000 bytes, so the file also passes forms that count 1 KB as 1024 bytes. If the PDF already fits, you get the original back unchanged.</p>
+    </section>
+  </div>
+  <div id="res" class="results hide">
+    <p class="note" id="st" aria-live="polite"></p>
+    <div class="card hide" id="outc">
+      <h2>Your compressed PDF</h2>
+      <p class="meta" id="meta" aria-live="polite"></p>
+      <div class="acts"><button class="btn pri" id="dl">Download PDF</button><button class="btn sec hide" id="shr">Share…</button><button class="btn sec" id="clr">Clear</button></div>
+    </div>
+  </div>
+</main>""",
  'redact': f"""<main class="band">
   <div class="tool">
     <section class="pane">
@@ -477,7 +532,7 @@ def short_name(slug):
     raise KeyError(slug)
 
 
-EVERYDAY = ['compress-image', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg']
+EVERYDAY = ['compress-image', 'compress-pdf', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg']
 
 
 def footer():
@@ -597,7 +652,8 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'assets/topdf.js'],
            'watermark': ['assets/jpgpdf.js', 'assets/watermark.js'], 'share': ['assets/share.js'],
            'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/signature.js'],
-           'signpdf': ['assets/signpdf.js']}
+           'signpdf': ['assets/signpdf.js'],
+           'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js']}
 
 
 def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
@@ -645,6 +701,7 @@ def share_page():
 <main class="band">
   <div class="choose">
     <a class="pick" href="compress-image/?from=share"><b>Compress</b><span>Make the files smaller, to an exact KB</span></a>
+    <a class="pick" href="compress-pdf/?from=share"><b>Compress a PDF</b><span>Shrink a PDF to an exact KB limit</span></a>
     <a class="pick" href="photos-to-pdf/?from=share"><b>Make a PDF</b><span>Combine photos or scans into one PDF</span></a>
     <a class="pick" href="watermark-id-copy/?from=share"><b>Watermark an ID copy</b><span>Stamp who the copy is for, and the date</span></a>
     <a class="pick" href="sign-pdf/?from=share"><b>Sign a PDF</b><span>Add your signature and the date</span></a>
@@ -727,6 +784,7 @@ def write_pwa():
         ],
         'shortcuts': [
             {'name': 'Compress image', 'url': BASE + 'compress-image/'},
+            {'name': 'Compress PDF', 'url': BASE + 'compress-pdf/'},
             {'name': 'Photos to PDF', 'url': BASE + 'photos-to-pdf/'},
             {'name': 'Watermark ID copy', 'url': BASE + 'watermark-id-copy/'},
             {'name': 'Sign a PDF', 'url': BASE + 'sign-pdf/'},
@@ -741,7 +799,7 @@ def write_pwa():
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]
