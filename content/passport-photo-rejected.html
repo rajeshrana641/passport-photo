@@ -1,0 +1,73 @@
+<h2>Paste your error message</h2>
+<p>Copy the message the portal showed you (or describe the problem) and get the likely reason and the fix. Nothing you type is sent anywhere.</p>
+<div class="errbox">
+<label for="errq">Error message or problem</label>
+<textarea id="errq" rows="3" placeholder="e.g. Head size or position relative to image dimensions may be incorrect"></textarea>
+<button class="btn pri" id="errgo" type="button">Find the fix</button>
+<div id="errout" aria-live="polite"></div>
+</div>
+
+<h2>Common reasons and fixes</h2>
+<table>
+<tr><th>File too large / "file size must be…"</th><td>Phone photos are 2–5 MB, while most portals want a few hundred KB or less. Make the photo with the maker for your document, which hits the exact KB limit, or use <a href="compress-image/">compress image to exact KB</a> for other uploads.</td></tr>
+<tr><th>Wrong dimensions / "must be square" / invalid pixels</th><td>Each portal wants a specific shape: square for the US DS-160, OCI and Indian e-Visa, exactly 630×810 px for Passport Seva, 35×45 mm portrait for most others. See <a href="passport-photo-size-by-country/">photo size by country</a>.</td></tr>
+<tr><th>Head size or position incorrect</th><td>The head (chin to top of hair) must fill a set share of the photo, centred. The photo makers place it automatically. Check an existing photo with the <a href="passport-photo-checker/">photo checker</a>.</td></tr>
+<tr><th>Too dark, too bright or shadows</th><td>Retake facing a window in daylight, flash off, about 1 m from a plain light wall so your shadow doesn't fall on it.</td></tr>
+<tr><th>Blurry, grainy or "imperfections"</th><td>Use an original photo from the phone's main camera, not a scan, screenshot or WhatsApp copy (they are compressed). Hold the phone steady at eye level.</td></tr>
+<tr><th>Background not plain</th><td>Stand in front of a plain white, light grey or cream wall. Where the rules allow it, the maker replaces the background; for UK and Irish online photos it must be kept as taken.</td></tr>
+<tr><th>Not a JPEG / HEIC not accepted</th><td>iPhones save HEIC by default. Convert with <a href="heic-to-jpg/">HEIC to JPG</a>, or just upload the HEIC to the photo maker, which outputs JPEG.</td></tr>
+<tr><th>Glasses</th><td>US and Indian e-Visa photos must be taken without glasses. The UK allows them only if you must wear them, with no glare or frames over your eyes. Taking them off is the safest choice everywhere.</td></tr>
+</table>
+
+<h2>Fixes by portal</h2>
+<ul>
+<li><a href="ds-160-photo-upload-error/">US DS-160 photo upload error</a> – each reported error message explained.</li>
+<li><a href="passport-seva-photo-upload/">Passport Seva photo upload error (India)</a> – exactly 630×810 px, under 250 KB.</li>
+<li><a href="indian-visa-photo/">Indian e-Visa photo</a> – square JPEG, 10 KB to 1 MB.</li>
+<li><a href="oci-photo/">OCI photo</a> – square, up to 200 KB.</li>
+<li><a href="uk-passport-photo/">UK passport online</a> – original photo, not cropped or edited.</li>
+<li><a href="ireland-passport-photo-online/">Irish Passport Online</a> – at least 715×951 px, unedited.</li>
+<li><a href="canada-visa-photo/">Canada visa, PR and citizenship (IRCC)</a> and <a href="schengen-visa-photo/">Schengen visa</a>.</li>
+</ul>
+
+<h2>Questions</h2>
+<h3>Why was my passport photo rejected when it looked fine?</h3>
+<p>Most online rejections are technical: the wrong pixel size or shape, a file over the KB limit, a head that is too small, or an uneven background. These are invisible when you just look at the photo. Run it through the photo checker to see which one it is.</p>
+<h3>Can I use my US visa photo for a Schengen or UK application?</h3>
+<p>Usually not. US visa photos are square (2×2 inch), while Schengen, UK, Australian and Canadian visa photos are 35×45 mm portrait. The photo checker tests one photo against every document at once.</p>
+<h3>Will a corrected photo be accepted for sure?</h3>
+<p>No tool can promise that. Officers also check things software can't, such as how recent the photo is and whether it looks like you. Fixing the technical problems removes the most common reasons for rejection.</p>
+
+<script>
+(function(){
+var R=[
+ [/ds-?160|ceac|us visa/i,'<b>US DS-160:</b> see the <a href="ds-160-photo-upload-error/">DS-160 photo upload error</a> page for each message, then make a square 600×600 px JPEG under 240 KB with the <a href="us-visa-photo/">US visa photo maker</a>.'],
+ [/passport ?seva|psk|630|810/i,'<b>Passport Seva:</b> the photo must be exactly 630×810 px, under 250 KB, white background. Use the <a href="passport-seva-photo-upload/">Passport Seva photo fix</a>.'],
+ [/\boci\b/i,'<b>OCI:</b> square photo, up to 200 KB. Use the <a href="oci-photo/">OCI photo maker</a>.'],
+ [/e-?visa|indianvisaonline/i,'<b>Indian e-Visa:</b> square JPEG, 10 KB to 1 MB. Use the <a href="indian-visa-photo/">Indian e-Visa photo maker</a>.'],
+ [/hmpo|gov\.uk|\buk\b|british/i,'<b>UK online:</b> upload your original photo, not cropped or edited, at least 600×750 px and 50 KB to 10 MB. See <a href="uk-passport-photo/">UK passport photo</a>.'],
+ [/ircc|canad/i,'<b>Canada:</b> visas, PR and citizenship use 35×45 mm; passports use 50×70 mm. See <a href="canada-visa-photo/">Canada visa / PR photo</a>.'],
+ [/schengen|vfs|tls|bls/i,'<b>Schengen:</b> 35×45 mm, face 70–80% of the height, light background. Use the <a href="schengen-visa-photo/">Schengen visa photo maker</a>.'],
+ [/illumin|light|dark|bright|expos|shadow/i,'<b>Lighting:</b> retake facing a window in daylight, flash off, about 1 m from a plain light wall so no shadow falls on your face or behind you.'],
+ [/head|face (is )?too|chin|crown|position|crop|centr/i,'<b>Head size or position:</b> the head must fill a set share of the photo and be centred. The photo maker places it automatically; check an existing photo with the <a href="passport-photo-checker/">photo checker</a>.'],
+ [/imperfect|speckle|pattern|blur|pixel?at|grain|quality|focus|artefact|artifact/i,'<b>Image quality:</b> use the original photo from the phone\'s main camera, not a scan, screenshot or WhatsApp copy, and hold the phone steady.'],
+ [/\bkb\b|\bmb\b|file ?size|too (large|big)|exceed|maximum size|minimum size/i,'<b>File size:</b> the photo makers hit each portal\'s KB limit exactly. For other uploads use <a href="compress-image/">compress image to exact KB</a>.'],
+ [/dimension|pixel|\bpx\b|width|height|square|aspect|ratio/i,'<b>Dimensions:</b> each portal wants a specific shape and pixel size. Look yours up in <a href="passport-photo-size-by-country/">photo size by country</a> and make it with the matching maker.'],
+ [/jpe?g|format|heic|heif|png|file type|extension/i,'<b>File format:</b> most portals want JPEG. Convert iPhone photos with <a href="heic-to-jpg/">HEIC to JPG</a>, or upload the HEIC to the photo maker, which outputs JPEG.'],
+ [/background|white|plain|wall/i,'<b>Background:</b> stand in front of a plain white, light grey or cream wall. The maker can replace it where the rules allow.'],
+ [/glass|spectacle/i,'<b>Glasses:</b> take them off. US and Indian e-Visa rules don\'t allow them, and the UK only if you must wear them, with no glare.'],
+ [/signature|sign\b/i,'<b>Signature:</b> use the <a href="transparent-signature/">signature resizer</a> to crop it and hit the KB limit.'],
+ [/server|try again|processing|x instead|an x on|failed to upload|timeout|time out/i,'<b>Upload or server error:</b> if your photo passes the <a href="passport-photo-checker/">checker</a>, the portal may be busy. Try again later or in another browser.']
+];
+var q=document.getElementById('errq'),o=document.getElementById('errout');
+function go(){
+  var t=q.value.trim();if(!t){o.innerHTML='';return;}
+  var hits=R.filter(function(r){return r[0].test(t);}).slice(0,4).map(function(r){return '<li>'+r[1]+'</li>';});
+  o.innerHTML=hits.length?'<ul class="errhits">'+hits.join('')+'</ul><p class="note">Not sure? Run the photo through the <a href="passport-photo-checker/">photo checker</a> to see every problem at once.</p>'
+    :'<p>No match for that message yet. Run the photo through the <a href="passport-photo-checker/">photo checker</a>, which tests size, file, face and background.</p>';
+  try{window.VPB&&VPB.track&&VPB.track('errbox-'+(hits.length?'hit':'miss'));}catch(e){}
+}
+document.getElementById('errgo').addEventListener('click',go);
+q.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();go();}});
+})();
+</script>

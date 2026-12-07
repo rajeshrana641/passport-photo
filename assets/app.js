@@ -314,6 +314,7 @@ function wm(c,W,H){
 function lockUI(){
   const locked=!doc.free&&!unlocked;
   ['ulk1','ulk2'].forEach(i=>{$(i).classList.toggle('hide',!locked);$(i).textContent=MODE==='test'?'Remove watermark — free during launch':`Remove watermark — ${PRICE}`;});
+  $('lockmsg').textContent=locked?'Free preview: your photo has a light watermark. Remove it once to get the clean digital photo and print sheet for this document.':'';
   $('lockmsg').classList.toggle('hide',!locked);
   $('dlink').textContent=locked?'Download preview':'Download photo';
   $('plink').textContent=locked?'Download preview sheet':'Download print sheet';
@@ -371,6 +372,7 @@ $('make').addEventListener('click',async()=>{
     if(n>50){const mean=s1/n,sd=Math.sqrt(Math.max(0,s2/n-mean*mean));
       $('dmeta').textContent+= (sd>28||mean<150)?' · ⚠ Background is not plain and light — likely to be rejected. Retake against a plain light wall.':' · Background looks plain ✓';}
   }
+  showChecks();
   lockUI();$('pimg').closest('.card').classList.toggle('hide',!!doc.noPrint);$('outs').classList.remove('hide');$('outs').scrollIntoView({behavior:'smooth'});
 });
 // UK and Irish online applications: no cropping, no edits, no extra compression. Pass the original
@@ -391,6 +393,26 @@ async function keepOriginal(){
   $('dimg').src=URL.createObjectURL(b);blobs.d=b;blobs.dn=`visaphotobooth-${doc.id}-original-${orig.w}x${orig.h}.jpg`;
   $('dmeta').textContent=`${how} · ${orig.w}×${orig.h} px · ${kb} KB`+(warn.length?' · '+warn.join(' '):' · Size OK ✓');
   track('keep-'+doc.id+(warn.length?'-warn':'-ok'));
+}
+// pass/fail list under the finished photo, so people see why it should be accepted before they download
+function showChecks(){
+  const b=blobs.d,kb=b?b.size/VPB.KB:0,L=[],ok=(c,t,w)=>L.push([c?'ok':'warn',c?t:w]);
+  const minKB=doc.px?(doc.minKB||0):+$('kmin').value,maxKB=doc.px?(doc.maxKB||240):+$('kmax').value;
+  if(doc.keep&&orig){
+    const [mw,mh]=doc.px;ok(orig.w>=mw&&orig.h>=mh,`At least ${mw}×${mh} px`,`Smaller than ${mw}×${mh} px – retake with the main camera`);
+    ok(orig.h>=orig.w,'Portrait photo','Landscape photo – retake with the phone upright');
+    L.push(['ok','Not cropped or edited, as the rules require']);
+  }else{
+    const [w,h]=outPx();L.push(['ok',`Exactly ${w}×${h} px`]);
+    L.push(['ok',(doc.mmW?`${doc.mmW===50.8?'2×2 in':doc.mmW+'×'+doc.mmH+' mm'} shape`:'Requested shape')]);
+    ok(!!face,'Face found and placed at the right height','Face not detected – check your head sits inside the guide bands');
+    const rb=$('rmbg').value==='1'&&cut;ok(rb||doc.noEdit,rb?'Background replaced with a plain colour':'Background kept as taken','Background kept as taken – make sure the wall behind you is plain and light');
+  }
+  ok((!minKB||kb>=minKB)&&kb<=maxKB,`File size ${Math.round(kb)} KB (${minKB?minKB+'–':'up to '}${maxKB>=1000?maxKB/1000+' MB':maxKB+' KB'})`,`File size ${Math.round(kb)} KB – outside ${minKB}–${maxKB} KB`);
+  L.push(['ok','JPEG file']);
+  const ic={ok:'✓',warn:'!'};
+  $('dchk').innerHTML=L.map(([c,t])=>`<li class="ck ${c}"><span class="ic" aria-hidden="true">${ic[c]}</span><span>${t}</span></li>`).join('')+
+    '<li class="ck note"><span>Officers also check things software can\'t, like how recent the photo is. <a href="passport-photo-checker/">Check another photo</a></span></li>';
 }
 function famUI(){
   const k=family.length,full=slots&&k+2>slots;

@@ -116,6 +116,8 @@ INFO = [  # simple text pages: slug, title, description
   'Every passport and visa photo size in one table: print size in mm, digital pixels, file size in KB, face size and background, each linked to the official source.'),
  ('visa-document-checklist', 'Visa Document Checklist – Schengen & US Visitor Visa',
   'Tick-box document checklist for a Schengen tourist visa from India and a US B1/B2 visitor visa, from the official lists, with tools for the photo and scans.'),
+ ('passport-photo-rejected', 'Passport or Visa Photo Rejected? Find the Reason and Fix It',
+  'Paste your photo upload error and get the reason and fix: file size, dimensions, head size, lighting, background or format. DS-160, Passport Seva, UK, OCI and more.'),
  ('add-to-your-site', 'Add a Free Passport Photo Tool to Your Website',
   'Copy-paste button or card that sends your visitors to a free passport photo maker and file tools. For visa agents, travel blogs, schools and cyber cafés.'),
  ('privacy', 'Privacy Policy', 'How the passport photo maker handles your photo and data: photos are processed on your device and never uploaded.'),
@@ -186,7 +188,7 @@ TOOLS += [
 ]
 TOOLS += [
  ('passport-photo-checker', 'checker', {}, 'Passport Photo Checker – Will Your Photo Be Rejected? Free',
-  'Check your passport or visa photo before you upload or print it: pixels, KB, shape, face size, tilt and background. Free, and the photo never leaves your device.',
+  'Check your passport or visa photo before you upload it: pixels, KB, face size and background, then see which other countries it works for. Free, never uploaded.',
   'Passport photo checker',
   'Upload the photo you already have and see what would get it rejected – before the portal or the officer does.',
   'Photo checker', ['passport-photo-size-by-country', 'passport-seva-photo-upload', 'us-visa-photo']),
@@ -287,20 +289,21 @@ APP = """<main class="band">
     </section>
   </div>
 
-  <p class="lockmsg hide" id="lockmsg">Free preview: your photo has a light watermark. Remove it once to get the clean digital photo and print sheet for this document.</p>
+  <p class="lockmsg hide" id="lockmsg"></p>
   <div class="out hide" id="outs">
     <div class="card">
       <h2>Digital photo</h2>
       <div class="meta" id="dmeta"></div>
+      <ul class="checks dchk" id="dchk" aria-label="Checks on this photo"></ul>
       <img id="dimg" alt="Your digital photo">
-      <div class="acts"><button class="btn pri" id="dlink">Download photo</button><button class="btn gold hide" id="ulk1">Remove watermark</button></div>
+      <div class="acts"><button class="btn pri" id="dlink">Download photo</button><button class="btn gold hide" id="ulk1"></button></div>
       <p class="note">For online forms. Saved to your Downloads folder. On iPhone, you can also press and hold the photo and tap <b>Save to Photos</b>.</p>
     </div>
     <div class="card">
       <h2>Print sheet (4×6 in)</h2>
       <div class="meta" id="pmeta"></div>
       <img id="pimg" alt="Print sheet with several copies of your photo">
-      <div class="acts"><button class="btn pri" id="plink">Download print sheet</button><button class="btn gold hide" id="ulk2">Remove watermark</button></div>
+      <div class="acts"><button class="btn pri" id="plink">Download print sheet</button><button class="btn gold hide" id="ulk2"></button></div>
       <p class="note">Print it as a normal 4×6 photo at any shop or kiosk, then cut along the lines.</p>
       <div class="fam" id="fam"><button class="btn sec" id="famadd">+ Add another person to this sheet</button><button class="btn sec hide" id="famclr">Only this person</button><p class="note" id="famst">Family applying together? Put everyone on one print and pay for one 4×6 photo.</p></div>
     </div>
@@ -413,6 +416,11 @@ TOOL_APPS = {
         <p class="meta" id="st"></p>
         <ul class="checks" id="list"></ul>
         <a class="btn pri hide" id="fix" href="">Fix it automatically</a>
+        <div id="allw" class="allw hide">
+          <h2>Can I use this photo for other documents?</h2>
+          <table class="alltab"><tbody id="all"></tbody></table>
+          <p class="note">Technical checks only (size, file, face, background). The issuing office makes the final decision.</p>
+        </div>
       </div>
     </section>
   </div>
@@ -615,14 +623,14 @@ NAV_PHOTOS = [
  ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'ds-160-photo-upload-error', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
                       'canada-visa-photo', 'australia-passport-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
                       'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
- ('Check & prepare', ['passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
+ ('Check & prepare', ['passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
  ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature']),
 ]
 NAV_FILES = [
  ('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
  ('Images & ID copies', ['compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document']),
 ]
-NAV_LABEL = {'': 'Photo maker (all documents)', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist'}
+NAV_LABEL = {'': 'Photo maker (all documents)', 'passport-photo-rejected': 'Photo rejected? Find the fix', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist'}
 
 
 def navbar():
