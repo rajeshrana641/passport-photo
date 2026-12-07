@@ -680,7 +680,7 @@ def head(title, desc, url, ld, extra='', robots=''):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="{URL}og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#7a1f2b">
+<meta name="theme-color" content="#1f3a5f">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -1070,7 +1070,7 @@ def write_poster(rows):
     W, H = A4
     c = rl.Canvas(path, pagesize=A4, invariant=1)
     c.setTitle('Passport & visa photo sizes – VisaPhotoBooth')
-    c.setFillColorRGB(0.478, 0.122, 0.169); c.rect(0, H - 120, W, 120, fill=1, stroke=0)
+    c.setFillColorRGB(0.122, 0.227, 0.373); c.rect(0, H - 120, W, 120, fill=1, stroke=0)
     c.setFillColorRGB(1, 1, 1); c.setFont(B, 26); c.drawString(40, H - 62, 'Passport & visa photo sizes')
     c.setFont(R, 13); c.drawString(40, H - 88, 'Print size, upload pixels and file size for the most common documents')
     y = H - 160
@@ -1158,7 +1158,7 @@ def write_pwa():
         'short_name': 'PhotoBooth',
         'description': 'Passport photos, compress to exact KB, photos to PDF, ID watermarks, redaction and PDF signing. Files never leave your device.',
         'id': BASE, 'start_url': BASE + '?source=app', 'scope': BASE, 'display': 'standalone',
-        'background_color': '#ffffff', 'theme_color': '#7a1f2b',
+        'background_color': '#ffffff', 'theme_color': '#1f3a5f',
         'icons': [
             {'src': BASE + 'assets/icon-192.png', 'sizes': '192x192', 'type': 'image/png'},
             {'src': BASE + 'assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},

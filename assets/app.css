@@ -1,9 +1,9 @@
 /* VOICE: calm, exact, trustworthy — a government form that is pleasant to use
    IDEA: the passport photo booth — a framed booth window with head guides
    PICTURE: the live crop window itself, large, with the face oval and chin bands
-   COLOUR and TYPE: burgundy passport-cover strip, white ground, teal accent; Archivo wide + Inter
+   COLOUR and TYPE: navy passport-cover strip, white ground, teal accent; Archivo wide + Inter
    LAYOUT: thin title strip, booth window + steps column, outputs below */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#16131a,#f2eef3);--mut:light-dark(#5d5663,#b3aab8);--line:light-dark(#e3dde6,#332c38);--cover:#7a1f2b;--acc:#0f7f81;--link:light-dark(#0b6668,#4cc7c9);--soft:light-dark(#f6f2f4,#1c181f)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#141a21,#eef2f6);--mut:light-dark(#56606b,#a9b3bd);--line:light-dark(#dde3ea,#2a3440);--cover:#1f3a5f;--acc:#0f7f81;--link:light-dark(#0b6668,#4cc7c9);--soft:light-dark(#f2f5f9,#18202a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -119,7 +119,7 @@ input[type=text]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:
 @media(min-width:900px){.tablewrap{width:min(1120px,94vw);position:relative;left:50%;transform:translateX(-50%)}.ref{width:100%;min-width:0}}.ref th,.ref td{vertical-align:top}
 .embedpv{padding:18px;border:1px dashed var(--line);border-radius:12px;margin:8px 0}.code{width:100%;min-height:120px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:10px;background:#fafafa;color:#222}
 /* top menu */
-.topnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#5c1520;padding:6px max(5vw,16px);position:relative;z-index:20}
+.topnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#162b47;padding:6px max(5vw,16px);position:relative;z-index:20}
 .topnav .brand{color:#fff;font:800 17px Archivo,sans-serif;font-stretch:112%;text-decoration:none;margin-right:auto;padding:8px 0}
 .topnav .dd{position:relative}
 .topnav summary{list-style:none;cursor:pointer;color:#fff;font:600 15px Inter,sans-serif;padding:10px 14px;border-radius:999px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;gap:6px;user-select:none}
