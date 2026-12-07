@@ -19,8 +19,8 @@ Full table with official sources: https://visaphotobooth.com/passport-photo-size
 - China visa (printed): print 33×48 mm; background: White – tool: https://visaphotobooth.com/china-visa-photo/ – source: https://www.visaforchina.cn/
 - China visa (online form): digital 354×472 to 420×560 px; 40–120 KB; background: White – tool: https://visaphotobooth.com/china-visa-photo/ – source: https://www.visaforchina.cn/
 - Indian e-Visa: digital square, no fixed size px; 10 KB–1 MB; background: White or light – tool: https://visaphotobooth.com/indian-visa-photo/ – source: https://indianvisaonline.gov.in/evisa/tvoa.html
-- UK passport (online): digital at least 600×750 px; background: Plain light grey or cream wall (kept as taken) – tool: https://visaphotobooth.com/uk-passport-photo/ – source: https://www.gov.uk/photos-for-passports
-- Irish passport (online): digital at least 715×951 px; background: Plain white, light grey or cream wall (kept as taken) – tool: https://visaphotobooth.com/ireland-passport-photo-online/ – source: https://dfa.ie/passports/photo-guidelines/
+- UK passport (online): digital at least 600×750 px, original photo (no cropping); 50 KB–10 MB; background: Plain light grey or cream wall (kept as taken) – tool: https://visaphotobooth.com/uk-passport-photo/ – source: https://www.gov.uk/photos-for-passports
+- Irish passport (online): digital at least 715×951 px, original photo (no cropping); max 9 MB; background: Plain white, light grey or cream wall (kept as taken) – tool: https://visaphotobooth.com/ireland-passport-photo-online/ – source: https://dfa.ie/passports/photo-guidelines/
 
 ## Photo guides
 

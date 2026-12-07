@@ -14,8 +14,8 @@ const DOCS=[
  {id:'cn',name:'China visa – printed (33×48 mm)',mmW:33,mmH:48,px:[390,567],head:[.58,.69],bg:'White',tips:['White background','Ears and eyebrows visible, no hair over face','Neutral expression, no glasses']},
  {id:'cnd',name:'China visa – online form (420×560 px, 40–120 KB)',mmW:33,mmH:44,px:[420,560],minKB:40,maxKB:120,noPrint:true,head:[.58,.69],bg:'White',tips:['White background','Ears and eyebrows visible, no hair over face','Neutral expression, no glasses']},
  {id:'inv',name:'India e-Visa (square, 600×600 px)',mmW:50.8,mmH:50.8,px:[600,600],maxKB:300,noPrint:true,head:[.50,.69],bg:'White or light',tips:['Square photo, full face, front view','Plain white or light background, no borders','No shadows on face or background']},
- {id:'ukd',name:'UK passport online (digital, 600×750 px)',mmW:35,mmH:45,px:[600,750],minKB:50,maxKB:9000,noEdit:true,noPrint:true,head:[.50,.60],bg:'Plain light grey or cream wall (kept as taken)',tips:['Ask someone to take it, no selfies','Stand in front of a plain light grey or cream wall','UK rules forbid edited photos, so the background is kept as taken']},
- {id:'ied',name:'Ireland passport online (digital, 715×951 px)',mmW:35,mmH:45,px:[715,951],maxKB:9000,noEdit:true,noPrint:true,head:[.50,.60],bg:'Plain white, light grey or cream wall (kept as taken)',tips:['Ask someone to take it, no selfies or webcams','Stand in front of a plain white or light grey wall','Irish rules forbid edited photos, so the background is kept as taken']},
+ {id:'ukd',name:'UK passport online (digital, original photo, at least 600×750 px)',mmW:35,mmH:45,px:[600,750],minKB:50,maxKB:10000,noEdit:true,keep:true,noPrint:true,head:[.50,.60],bg:'Plain light grey or cream wall (kept as taken)',tips:['Ask someone to take it, no selfies','Stand in front of a plain light grey or cream wall','Include your head, shoulders and upper body – do not crop, GOV.UK crops it for you']},
+ {id:'ied',name:'Ireland passport online (digital, original photo, at least 715×951 px)',mmW:35,mmH:45,px:[715,951],maxKB:9000,noEdit:true,keep:true,noPrint:true,head:[.50,.60],bg:'Plain white, light grey or cream wall (kept as taken)',tips:['Ask someone to take it, no selfies or webcams','Stand in front of a plain white or light grey wall','Frame head to mid-torso with space around you – the photo is kept as taken, unedited']},
  {id:'ex',free:true,name:'Exam / job form photo (custom px & KB) — free',mmW:35,mmH:45,px:null,head:[.60,.75],bg:'White or light',tips:['Check the size and KB limit in the form notice','Plain light background','Recent photo, front view']}
 ];
 const $=id=>document.getElementById(id);
@@ -29,7 +29,7 @@ const INDIA=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().time
 const PRICE=INDIA?'₹49':'$1.99';
 let unlocked=(MODE==='test'); // free launch: no watermark, no extra click. Watermark returns when MODE='live'.
 let doc=DOCS[0],img=null,cut=null,face=null,st={x:0,y:0,s:1},blobs={};
-let family=[],lastOne=null,slots=0; // family sheet: earlier people's photos for this document, kept on this device only
+let family=[],lastOne=null,slots=0,orig=null; // family sheet: earlier people's photos for this document, kept on this device only
 let fd=null;
 try{
   if(window.FaceDetection){
@@ -201,11 +201,13 @@ function setDoc(){
   if(family.length&&family[0].id!==doc.id){family=[];famUI();}
   $('custom').classList.toggle('hide',!!doc.px);
   const [w,h]=outPx();
-  $('spec').textContent=doc.px?`${doc.noPrint?'Digital only':doc.mmW+'×'+doc.mmH+' mm'} · ${w}×${h} px · head ${Math.round(doc.head[0]*100)}–${Math.round(doc.head[1]*100)}% of height${doc.maxKB&&doc.maxKB<1000?` · ${doc.minKB?doc.minKB+'–':'up to '}${doc.maxKB} KB`:''} · background: ${doc.bg}`:'Enter the size and KB limit from your form notice.';
+  $('spec').textContent=doc.keep?`Digital only · your original photo, uncropped · at least ${w}×${h} px · ${doc.minKB?doc.minKB+' KB–':'up to '}${doc.maxKB/1000} MB · JPEG · background: ${doc.bg}`:doc.px?`${doc.noPrint?'Digital only':doc.mmW+'×'+doc.mmH+' mm'} · ${w}×${h} px · head ${Math.round(doc.head[0]*100)}–${Math.round(doc.head[1]*100)}% of height${doc.maxKB&&doc.maxKB<1000?` · ${doc.minKB?doc.minKB+'–':'up to '}${doc.maxKB} KB`:''} · background: ${doc.bg}`:'Enter the size and KB limit from your form notice.';
   $('tips').innerHTML=doc.tips.map(t=>`<li>${t}</li>`).join('');
   const lock=!!doc.noEdit;
   if(lock){$('rmbg').value='0';$('bri').value=100;}
-  ['rmbg','bgc','bri'].forEach(i=>$(i).disabled=lock);
+  if(doc.keep)$('rot').value=0;
+  ['rmbg','bgc','bri'].forEach(i=>$(i).disabled=lock);$('rot').disabled=!!doc.keep;
+  $('hint').textContent=doc.keep?'The frame is only a guide: check that your head, shoulders and upper body are in shot. Your original photo is used uncropped and unedited, because the passport service crops it itself.':'Fit the top of your head and your chin inside the shaded bands.';
   sizeStage();fit();draw();
 }
 function fit(){
@@ -255,7 +257,7 @@ async function loadFile(f){
   {
     // keep large photos manageable (also opens iPhone HEIC photos in browsers that cannot)
     let src;
-    try{src=(await VPB.loadImage(f,1600)).canvas;}
+    try{const L=await VPB.loadImage(f,1600);src=L.canvas;orig={file:f,w:L.w,h:L.h};}
     catch(e){alertBox('This file could not be opened. Choose a JPG, PNG or HEIC photo.');return;}
     img=src;cut=null;$('empty').classList.add('hide');stage.classList.remove('hide');$('make').disabled=false;$('make').classList.remove('hide');$('upl').classList.replace('pri','sec');$('upltxt').textContent='Change photo';fit();draw();
     $('segst').textContent='Removing background…';
@@ -328,9 +330,10 @@ $('make').addEventListener('click',async()=>{
   const c=document.createElement('canvas');c.width=w;c.height=h;
   paint(c.getContext('2d'),w,h,k);wm(c,w,h);
   const minKB=doc.px?(doc.minKB||0):+$('kmin').value,maxKB=doc.px?(doc.maxKB||240):+$('kmax').value;
+  if(doc.keep&&orig){await keepOriginal();}else{
   const b=await encode(c,minKB,maxKB),kb=Math.round(b.size/VPB.KB);
   $('dimg').src=URL.createObjectURL(b);blobs.d=b;blobs.dn=`visaphotobooth-${doc.id}-photo-${w}x${h}.jpg`;
-  $('dmeta').textContent=`${w}×${h} px · ${kb} KB`+(minKB&&kb<minKB?` (below the ${minKB} KB minimum — use a larger px size)`:'');
+  $('dmeta').textContent=`${w}×${h} px · ${kb} KB`+(minKB&&kb<minKB?` (below the ${minKB} KB minimum — use a larger px size)`:'');}
   // print sheet 6x4 in @300dpi
   const pw=Math.round(doc.mmW/25.4*300),ph=Math.round(doc.mmH/25.4*300);
   // pick orientation + gap that fits the most copies (prefer a bigger gap on ties)
@@ -370,6 +373,25 @@ $('make').addEventListener('click',async()=>{
   }
   lockUI();$('pimg').closest('.card').classList.toggle('hide',!!doc.noPrint);$('outs').classList.remove('hide');$('outs').scrollIntoView({behavior:'smooth'});
 });
+// UK and Irish online applications: no cropping, no edits, no extra compression. Pass the original
+// JPEG through byte for byte when it already fits; otherwise convert to JPEG at full size, still uncropped.
+async function keepOriginal(){
+  const f=orig.file,[mw,mh]=doc.px,maxB=doc.maxKB*VPB.KB,minB=(doc.minKB||0)*VPB.KB;
+  const jpeg=/image\/jpe?g/i.test(f.type||'')||/\.jpe?g$/i.test(f.name||'');
+  let b=f,how='Your original photo, unchanged (not cropped or edited)';
+  if(!jpeg||f.size>maxB||f.size<minB){
+    const L=await VPB.loadImage(f);
+    b=(await VPB.encode(L.canvas,{type:'image/jpeg',maxBytes:maxB,quality:0.95})).blob;
+    if(minB&&b.size<minB)b=await VPB.padJpeg(b,minB+10*VPB.KB); // adds empty bytes only; the picture is unchanged
+    how='Converted to JPEG at full size (not cropped or edited)';
+  }
+  const kb=Math.round(b.size/VPB.KB),warn=[];
+  if(orig.w<mw||orig.h<mh)warn.push(`⚠ Too small: needs at least ${mw}×${mh} px. Use your phone's main (back) camera.`);
+  else if(orig.w>orig.h)warn.push('⚠ Landscape photo: take it with the phone upright so your head, shoulders and upper body fill a portrait frame.');
+  $('dimg').src=URL.createObjectURL(b);blobs.d=b;blobs.dn=`visaphotobooth-${doc.id}-original-${orig.w}x${orig.h}.jpg`;
+  $('dmeta').textContent=`${how} · ${orig.w}×${orig.h} px · ${kb} KB`+(warn.length?' · '+warn.join(' '):' · Size OK ✓');
+  track('keep-'+doc.id+(warn.length?'-warn':'-ok'));
+}
 function famUI(){
   const k=family.length,full=slots&&k+2>slots;
   $('famadd').disabled=!lastOne||full;$('famclr').classList.toggle('hide',!k);

@@ -10,5 +10,5 @@ id,document,print_mm,digital_upload_px,file_size,background,edited_background_al
 "cn","China visa (printed)","33×48","","","White","true","https://www.visaforchina.cn/","https://visaphotobooth.com/china-visa-photo/"
 "cnd","China visa (online form)","","354×472 to 420×560","40–120 KB","White","true","https://www.visaforchina.cn/","https://visaphotobooth.com/china-visa-photo/"
 "inv","Indian e-Visa","","square, no fixed size","10 KB–1 MB","White or light","true","https://indianvisaonline.gov.in/evisa/tvoa.html","https://visaphotobooth.com/indian-visa-photo/"
-"ukd","UK passport (online)","","at least 600×750","","Plain light grey or cream wall (kept as taken)","false","https://www.gov.uk/photos-for-passports","https://visaphotobooth.com/uk-passport-photo/"
-"ied","Irish passport (online)","","at least 715×951","","Plain white, light grey or cream wall (kept as taken)","false","https://dfa.ie/passports/photo-guidelines/","https://visaphotobooth.com/ireland-passport-photo-online/"
+"ukd","UK passport (online)","","at least 600×750 px, original photo (no cropping)","50 KB–10 MB","Plain light grey or cream wall (kept as taken)","false","https://www.gov.uk/photos-for-passports","https://visaphotobooth.com/uk-passport-photo/"
+"ied","Irish passport (online)","","at least 715×951 px, original photo (no cropping)","max 9 MB","Plain white, light grey or cream wall (kept as taken)","false","https://dfa.ie/passports/photo-guidelines/","https://visaphotobooth.com/ireland-passport-photo-online/"

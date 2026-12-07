@@ -325,8 +325,8 @@ CHECK_SPECS = {
  'oci': {'name': 'OCI card – online upload', 'square': True, 'min': [200, 200], 'max': [900, 900], 'kb': [0, 200], 'jpeg': True, 'page': 'oci-photo/'},
  'inv': {'name': 'Indian e-Visa – online upload', 'square': True, 'kb': [10, 1000], 'jpeg': True, 'page': 'indian-visa-photo/'},
  'cnd': {'name': 'China visa – online form', 'min': [354, 472], 'max': [420, 560], 'ratio': [3, 4], 'shapeName': '354×472 px', 'kb': [40, 120], 'jpeg': True, 'white': True, 'page': 'china-visa-photo/'},
- 'ukd': {'name': 'UK passport – online application', 'min': [600, 750], 'page': 'uk-passport-photo/'},
- 'ied': {'name': 'Irish passport – Passport Online', 'min': [715, 951], 'jpeg': True, 'page': 'ireland-passport-photo-online/'},
+ 'ukd': {'name': 'UK passport – online application', 'min': [600, 750], 'kb': [50, 10000], 'page': 'uk-passport-photo/'},
+ 'ied': {'name': 'Irish passport – Passport Online', 'min': [715, 951], 'kb': [0, 9000], 'jpeg': True, 'page': 'ireland-passport-photo-online/'},
  'uk': {'name': 'UK passport – printed 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.64, 0.76], 'page': 'uk-passport-photo/'},
  'sch': {'name': 'Schengen visa – printed 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.70, 0.80], 'page': 'schengen-visa-photo/'},
  'au': {'name': 'Australian passport – printed 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.71, 0.80], 'page': 'australia-passport-photo/'},
@@ -953,8 +953,8 @@ OFFICIAL = {
  'cav': (None, None),
  'cnd': ('354×472 to 420×560', '40–120 KB'),
  'inv': ('square, no fixed size', '10 KB–1 MB'),
- 'ukd': ('at least 600×750', None),
- 'ied': ('at least 715×951', None),
+ 'ukd': ('at least 600×750 px, original photo (no cropping)', '50 KB–10 MB'),
+ 'ied': ('at least 715×951 px, original photo (no cropping)', 'max 9 MB'),
 }
 NAMES = {'us': 'US passport & visa', 'in': 'Indian passport', 'oci': 'OCI card (India)', 'uk': 'UK passport (printed)',
          'ukd': 'UK passport (online)', 'sch': 'Schengen visa (all countries)', 'ca': 'Canadian passport',
@@ -1131,7 +1131,7 @@ def write_llms():
            f'Full table with official sources: {URL}passport-photo-size-by-country/ (JSON: {URL}data/photo-specs.json, '
            f'CSV: {URL}data/photo-specs.csv). Rules checked {RULES_CHECKED}; always confirm with the official source.', '']
     for r in ref_rows():
-        bits = [f"print {r['print_mm']}" + ('' if 'in)' in r['print_mm'] else ' mm') if r['print_mm'] else '', f"digital {r['digital_upload_px']} px" if r['digital_upload_px'] else '',
+        bits = [f"print {r['print_mm']}" + ('' if 'in)' in r['print_mm'] else ' mm') if r['print_mm'] else '', f"digital {r['digital_upload_px']}" + ('' if 'px' in r['digital_upload_px'] else ' px') if r['digital_upload_px'] else '',
                 r['file_size'] or '', f"background: {r['background']}" if r['background'] else '']
         out.append(f"- {r['document']}: " + '; '.join(b for b in bits if b) + f" – tool: {r['tool_url']} – source: {r['official_source']}")
     out += ['', '## Photo guides', '']
