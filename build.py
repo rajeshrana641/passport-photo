@@ -44,14 +44,14 @@ PAGES = [
   'UK passport photo maker',
   'For the online application or a paper form. Checks your framing and background against HM Passport Office rules.',
   'UK passport photo'),
- ('ireland-passport-photo-online', 'ied', 'Irish Passport Photo Online – Free Checker & Maker (715×951 px)',
-  'Check or make your Irish Passport Online photo free: colour JPEG at least 715×951 px, unedited, plain light background. Works on your phone, never uploaded.',
-  'Irish passport photo for Passport Online',
+ ('ireland-passport-photo-online', 'ied', 'Irish Passport Photo Checker & Maker – Free, Online (715×951 px)',
+  'Free Irish passport photo checker: test your Passport Online photo (colour JPEG, at least 715×951 px, unedited, plain light background) or make a new one. Never uploaded.',
+  'Irish passport photo checker &amp; maker',
   'A digital JPEG of at least 715×951 pixels for the online application, with your real background kept unedited.',
   'Irish passport photo (online)'),
  ('schengen-visa-photo', 'sch', 'Schengen Visa Photo Size 35×45 mm – Free Online Photo Maker',
   'Schengen visa photo size is 35×45 mm, face 70–80%, light background. Make yours free online for Germany, France, Italy, Switzerland and all Schengen countries.',
-  'Schengen visa photo maker (35×45 mm)',
+  'Schengen visa photo size (35×45 mm) – free online maker',
   'For Germany, France, Switzerland, Italy, Spain and every Schengen country. Right size and framing, plus a print sheet for the visa centre.',
   'Schengen visa photo (35×45 mm)'),
  ('baby-passport-photo', 'us', 'Baby Passport Photo at Home – Newborn & Infant Photo Maker, Free',
@@ -732,7 +732,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 <header class="strip">
   <h1>{h1}</h1>
   <p>{lede}</p>
-  {'<p class="pdfline">Need PDF tools? <a href="compress-pdf/">Compress PDF</a> · <a href="photos-to-pdf/">Photos to PDF</a> · <a href="sign-pdf/">Sign PDF</a></p>' if not slug else ''}
+  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a></p>\n  <p class="pdfline">Need PDF tools? <a href="compress-pdf/">Compress PDF</a> · <a href="photos-to-pdf/">Photos to PDF</a> · <a href="sign-pdf/">Sign PDF</a></p>' if not slug else ''}
 </header>
 <div class="launch">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</div>
 {APP}
