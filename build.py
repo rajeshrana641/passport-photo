@@ -14,6 +14,7 @@ SITE = 'https://visaphotobooth.com'          # domain only, no trailing slash
 BASE = '/'                                 # path the site lives under ('/' on your own domain)
 URL = SITE + BASE
 TODAY = datetime.date.today().isoformat()
+RULES_CHECKED = '2026-12-06'   # change only after re-checking every document's rules against its official source
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # slug, document preset, <title>, meta description, h1, lede, link text for the hub/footer
@@ -33,6 +34,11 @@ PAGES = [
   'US visa photo maker for the DS-160',
   'A square JPEG under 240 KB with a white background, sized the way the DS-160 checker expects.',
   'US visa photo (DS-160)'),
+ ('ds-160-photo-upload-error', 'us', 'DS-160 Photo Upload Error? Fix "Head Size" & "Illumination" Fails, Free',
+  'DS-160 photo rejected or showing an X? What each error means (head size, illumination, imperfections) and a free fix: square 600×600 px JPEG under 240 KB.',
+  'Fix a DS-160 photo upload error',
+  'Find out why the DS-160 rejected your photo and make one that passes: square, 600×600 px, under 240 KB, head centred on white.',
+  'DS-160 photo upload error fix'),
  ('uk-passport-photo', 'ukd', 'UK Passport Photo Free – Online (600×750 px) or Print 35×45 mm at Home',
   'Make a free UK passport photo: digital 600×750 px for the online application, or print passport size photos (35×45 mm) at home on a 4×6 sheet. In your browser.',
   'UK passport photo maker',
@@ -296,6 +302,7 @@ APP = """<main class="band">
       <img id="pimg" alt="Print sheet with several copies of your photo">
       <div class="acts"><button class="btn pri" id="plink">Download print sheet</button><button class="btn gold hide" id="ulk2">Remove watermark</button></div>
       <p class="note">Print it as a normal 4×6 photo at any shop or kiosk, then cut along the lines.</p>
+      <div class="fam" id="fam"><button class="btn sec" id="famadd">+ Add another person to this sheet</button><button class="btn sec hide" id="famclr">Only this person</button><p class="note" id="famst">Family applying together? Put everyone on one print and pay for one 4×6 photo.</p></div>
     </div>
   </div>
 </main>"""
@@ -605,7 +612,7 @@ def footer():
 
 
 NAV_PHOTOS = [
- ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
+ ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'ds-160-photo-upload-error', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
                       'canada-visa-photo', 'australia-passport-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
                       'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
  ('Check & prepare', ['passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
@@ -855,7 +862,7 @@ def info_page(slug, title, desc):
     if slug == REF:
         ds = {'@type': 'Dataset', 'name': 'Passport and visa photo specifications by country', 'description': desc, 'url': url,
               'license': 'https://creativecommons.org/licenses/by/4.0/', 'creator': {'@type': 'Organization', 'name': 'VisaPhotoBooth', 'url': URL},
-              'dateModified': TODAY, 'distribution': [
+              'dateModified': RULES_CHECKED, 'distribution': [
                   {'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': URL + 'data/photo-specs.json'},
                   {'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': URL + 'data/photo-specs.csv'}]}
         ld = {'@context': 'https://schema.org', '@graph': (ld['@graph'] if '@graph' in ld else [{k: v for k, v in ld.items() if k != '@context'}]) + [ds]}
@@ -884,6 +891,32 @@ def translated_page(lang, en_slug):
     for en, tr in UI[lang].items():
         body = body.replace(en, tr)
     return page[:a] + body + page[b:]
+
+
+LASTMOD_FILE = os.path.join(ROOT, 'data', 'lastmod.json')
+_lastmod_cache = {}
+
+
+def lastmods(urls):
+    """Sitemap dates that change only when a page's text changes (asset version hashes ignored),
+    so search engines can trust them. Kept in data/lastmod.json."""
+    if _lastmod_cache:
+        return _lastmod_cache
+    try:
+        rec = json.load(open(LASTMOD_FILE, encoding='utf-8'))
+    except (OSError, ValueError):
+        rec = {}
+    for u in urls:
+        path = os.path.join(ROOT, u[len(URL):], 'index.html')
+        text = re.sub(r'\?v=[0-9a-f]{8}', '', open(path, encoding='utf-8').read())
+        h = hashlib.sha1(text.encode('utf-8')).hexdigest()[:12]
+        if rec.get(u, {}).get('hash') != h:
+            rec[u] = {'hash': h, 'date': TODAY}
+        _lastmod_cache[u] = rec[u]['date']
+    with open(LASTMOD_FILE, 'w', encoding='utf-8') as f:
+        json.dump(rec, f, indent=1, sort_keys=True)
+        f.write('\n')
+    return _lastmod_cache
 
 
 def write(path, text):
@@ -946,6 +979,8 @@ def ref_rows():
             pages[p[1]] = p[0]
     pages.setdefault('ukd', 'uk-passport-photo')
     pages.setdefault('cnd', 'china-visa-photo')
+    pages.setdefault('uk', 'uk-passport-photo')
+    pages.setdefault('cn', 'china-visa-photo')
     rows = []
     for d in read_docs():
         mn, mx = d.get('minKB'), d.get('maxKB')
@@ -964,7 +999,7 @@ def ref_rows():
 def write_ref():
     rows = ref_rows()
     meta = {'name': 'Passport and visa photo specifications', 'publisher': 'VisaPhotoBooth', 'url': URL + REF + '/',
-            'license': 'CC BY 4.0 – free to reuse with a link to ' + URL + REF + '/', 'updated': TODAY,
+            'license': 'CC BY 4.0 – free to reuse with a link to ' + URL + REF + '/', 'updated': RULES_CHECKED,
             'note': 'Always check the official source before applying.'}
     write('data/photo-specs.json', json.dumps({'meta': meta, 'documents': rows}, ensure_ascii=False, indent=1) + '\n')
     cols = list(rows[0].keys())
@@ -974,7 +1009,7 @@ def write_ref():
         f'<tr><th><a href="{e(r["tool_url"].replace(URL, ""))}">{e(r["document"])}</a></th><td>{e((r["print_mm"].replace(" (", " mm (") if "(" in r["print_mm"] else r["print_mm"] + " mm") if r["print_mm"] else "digital only")}</td>'
         f'<td>{e(r["digital_upload_px"] or "–")}</td><td>{e(r["file_size"] or "–")}</td><td>{e(r["background"])}</td>'
         f'<td><a href="{e(r["official_source"])}" rel="nofollow">{e(SOURCES[r["id"]][0])}</a></td></tr>' for r in rows)
-    body = f"""<p>Every passport and visa photo format this site supports, in one table. Each row links to the official source and to a free tool already set to that size. Rules last checked: {TODAY}.</p>
+    body = f"""<p>Every passport and visa photo format this site supports, in one table. Each row links to the official source and to a free tool already set to that size. Rules last checked: {RULES_CHECKED}.</p>
 <div class="tablewrap"><table class="ref">
 <tr><th>Document</th><th>Print size</th><th>Digital upload (px)</th><th>File size</th><th>Background</th><th>Official source</th></tr>
 {tr}</table></div>
@@ -1045,7 +1080,7 @@ def write_poster(rows):
         c.drawString(cols[3], y, (r['file_size'] or '–')[:22])
         y -= 8; c.setStrokeColorRGB(0.85, 0.85, 0.85); c.line(40, y, W - 40, y); y -= 18
     c.setFillColorRGB(0, 0, 0); c.setFont(R, 9)
-    c.drawString(40, y, 'Always check the official rules for your document. Sizes checked ' + TODAY + '.')
+    c.drawString(40, y, 'Always check the official rules for your document. Sizes checked ' + RULES_CHECKED + '.')
     q = QrCodeWidget(URL + '?ref=poster'); b = q.getBounds(); size = 130
     d = Drawing(size, size, transform=[size / (b[2] - b[0]), 0, 0, size / (b[3] - b[1]), 0, 0]); d.add(q)
     renderPDF.draw(d, c, W - 40 - size, 40)
@@ -1073,14 +1108,39 @@ def main():
         write(slug + '/index.html', info_page(slug, title, desc))
         urls.append(URL + slug + '/')
     write('share/index.html', share_page())
+    write_llms()
     write_pwa()
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-          ''.join(f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+          ''.join(f'  <url><loc>{u}</loc><lastmod>{lastmods(urls)[u]}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     # Search engines only read robots.txt at the domain root. On github.io that is a separate
     # repository, so this file starts working once the site moves to its own domain.
     write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n')
     print(f'Built {len(urls)} pages.')
+
+
+def write_llms():
+    """llms.txt: a plain-text map of the site and the key photo rules, for AI assistants and answer engines."""
+    t = lambda x: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', x))).strip()
+    out = ['# VisaPhotoBooth', '',
+           '> Free passport, visa and ID photo maker plus everyday document tools (compress to exact KB, photos to PDF, '
+           'sign, watermark and redact). Everything runs in the browser: photos and files are never uploaded.', '',
+           'Correct pixel size, head height and file size (KB) for each document, plus a 4×6 inch print sheet '
+           '(several people can share one sheet). Free, no sign-up.', '',
+           '## Photo size rules (summary, CC BY 4.0)', '',
+           f'Full table with official sources: {URL}passport-photo-size-by-country/ (JSON: {URL}data/photo-specs.json, '
+           f'CSV: {URL}data/photo-specs.csv). Rules checked {RULES_CHECKED}; always confirm with the official source.', '']
+    for r in ref_rows():
+        bits = [f"print {r['print_mm']}" + ('' if 'in)' in r['print_mm'] else ' mm') if r['print_mm'] else '', f"digital {r['digital_upload_px']} px" if r['digital_upload_px'] else '',
+                r['file_size'] or '', f"background: {r['background']}" if r['background'] else '']
+        out.append(f"- {r['document']}: " + '; '.join(b for b in bits if b) + f" – tool: {r['tool_url']} – source: {r['official_source']}")
+    out += ['', '## Photo guides', '']
+    out += [f'- [{t(p[6])}]({URL}{link(p[0])}): {t(p[3])}' for p in PAGES]
+    out += ['', '## Everyday tools', '']
+    out += [f'- [{t(x[7])}]({URL}{x[0]}/): {t(x[4])}' for x in TOOLS]
+    out += ['', '## About', '']
+    out += [f'- [{t(i[1])}]({URL}{i[0]}/): {t(i[2])}' for i in INFO if i[0] not in ('terms',)]
+    write('llms.txt', '\n'.join(out) + '\n')
 
 
 def write_pwa():

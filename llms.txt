@@ -1,0 +1,73 @@
+# VisaPhotoBooth
+
+> Free passport, visa and ID photo maker plus everyday document tools (compress to exact KB, photos to PDF, sign, watermark and redact). Everything runs in the browser: photos and files are never uploaded.
+
+Correct pixel size, head height and file size (KB) for each document, plus a 4×6 inch print sheet (several people can share one sheet). Free, no sign-up.
+
+## Photo size rules (summary, CC BY 4.0)
+
+Full table with official sources: https://visaphotobooth.com/passport-photo-size-by-country/ (JSON: https://visaphotobooth.com/data/photo-specs.json, CSV: https://visaphotobooth.com/data/photo-specs.csv). Rules checked 2026-12-06; always confirm with the official source.
+
+- US passport & visa: print 51×51 (2×2 in); digital 600×600 to 1200×1200, square (visa) px; max 240 KB (visa); background: White or off-white – tool: https://visaphotobooth.com/us-passport-photo/ – source: https://travel.state.gov/content/travel/en/passports/how-apply/photos.html
+- Indian passport: print 35×45 mm; digital exactly 630×810 px; under 250 KB; background: White – tool: https://visaphotobooth.com/india-passport-photo/ – source: https://cgimunich.gov.in/public_files/assets/pdf/Surrender_Certificate_30_3_26.pdf
+- OCI card (India): print 51×51 (2×2 in); digital 200×200 to 900×900, square px; max 200 KB; background: White or light – tool: https://visaphotobooth.com/oci-photo/ – source: https://ociservices.gov.in/
+- UK passport (printed): print 35×45 mm; background: Light grey or cream – tool: https://visaphotobooth.com/uk-passport-photo/ – source: https://www.gov.uk/photos-for-passports
+- Schengen visa (all countries): print 35×45 mm; background: Light, plain – tool: https://visaphotobooth.com/schengen-visa-photo/ – source: https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html
+- Canadian passport: print 50×70 mm; background: White or light – tool: https://visaphotobooth.com/canada-passport-photo/ – source: https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html
+- Canada visa, PR & citizenship: print 35×45 mm; background: Plain white or light – tool: https://visaphotobooth.com/canada-visa-photo/ – source: https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/temporary-resident-visa-application-photograph-specifications.html
+- Australian passport: print 35×45 mm; background: Plain white or light grey – tool: https://visaphotobooth.com/australia-passport-photo/ – source: https://www.passports.gov.au/passport-photos
+- China visa (printed): print 33×48 mm; background: White – tool: https://visaphotobooth.com/china-visa-photo/ – source: https://www.visaforchina.cn/
+- China visa (online form): digital 354×472 to 420×560 px; 40–120 KB; background: White – tool: https://visaphotobooth.com/china-visa-photo/ – source: https://www.visaforchina.cn/
+- Indian e-Visa: digital square, no fixed size px; 10 KB–1 MB; background: White or light – tool: https://visaphotobooth.com/indian-visa-photo/ – source: https://indianvisaonline.gov.in/evisa/tvoa.html
+- UK passport (online): digital at least 600×750 px; background: Plain light grey or cream wall (kept as taken) – tool: https://visaphotobooth.com/uk-passport-photo/ – source: https://www.gov.uk/photos-for-passports
+- Irish passport (online): digital at least 715×951 px; background: Plain white, light grey or cream wall (kept as taken) – tool: https://visaphotobooth.com/ireland-passport-photo-online/ – source: https://dfa.ie/passports/photo-guidelines/
+
+## Photo guides
+
+- [Passport & visa photo maker](https://visaphotobooth.com/): Make a passport photo online for free: US, UK, Canada, Schengen, India and more. Correct size and KB, plus a 4×6 print sheet. Your photo never leaves your device.
+- [US passport photo (2×2 in)](https://visaphotobooth.com/us-passport-photo/): Make a US passport photo (2×2 in, head 1–1 3/8 in, white background) at home. Get a digital photo and a 4×6 print sheet for any pharmacy. Free, in your browser.
+- [US visa photo (DS-160)](https://visaphotobooth.com/us-visa-photo/): Make a US visa photo or picture for the DS-160 online: square 600×600 px JPEG under 240 KB, white background, plus a 2×2 inch print. Free, never uploaded.
+- [DS-160 photo upload error fix](https://visaphotobooth.com/ds-160-photo-upload-error/): DS-160 photo rejected or showing an X? What each error means (head size, illumination, imperfections) and a free fix: square 600×600 px JPEG under 240 KB.
+- [UK passport photo](https://visaphotobooth.com/uk-passport-photo/): Make a free UK passport photo: digital 600×750 px for the online application, or print passport size photos (35×45 mm) at home on a 4×6 sheet. In your browser.
+- [Irish passport photo (online)](https://visaphotobooth.com/ireland-passport-photo-online/): Check or make your Irish Passport Online photo free: colour JPEG at least 715×951 px, unedited, plain light background. Works on your phone, never uploaded.
+- [Schengen visa photo (35×45 mm)](https://visaphotobooth.com/schengen-visa-photo/): Schengen visa photo size is 35×45 mm, face 70–80%, light background. Make yours free online for Germany, France, Italy, Switzerland and all Schengen countries.
+- [Baby passport photo](https://visaphotobooth.com/baby-passport-photo/): Take a baby or newborn passport photo at home: lay them on a white sheet, shoot from above, and get the right size for the US, UK, Schengen or India. Free.
+- [Canadian passport photo (50×70 mm)](https://visaphotobooth.com/canada-passport-photo/): Free Canadian passport photo template: 50×70 mm, head 31–36 mm, plain light background, laid out on a 4×6 print sheet. Your photo stays on your device.
+- [Canada visa / PR photo (IRCC)](https://visaphotobooth.com/canada-visa-photo/): Make an IRCC photo for a Canadian visitor visa, study or work permit, PR or citizenship: 35×45 mm, head 31–36 mm, light background. Digital and print. Free.
+- [Australian passport photo](https://visaphotobooth.com/australia-passport-photo/): Make an Australian passport photo: 35×45 mm, head 32–36 mm, plain white or light grey background, plus a 4×6 print sheet. Free, in your browser.
+- [Indian passport photo](https://visaphotobooth.com/india-passport-photo/): New Indian passport photo rules: 35×45 mm, exactly 630×810 px JPEG under 250 KB, white background, face 80–85%. Make yours free – it never leaves your phone.
+- [Passport Seva photo upload fix](https://visaphotobooth.com/passport-seva-photo-upload/): Photo rejected on the Passport Seva portal? Make a JPEG of exactly 630×810 px, under 250 KB, white background. Only 12 upload tries – get it right first time.
+- [Indian e-Visa photo](https://visaphotobooth.com/indian-visa-photo/): Make a photo for the Indian e-Visa: square JPEG, 350–1000 px, plain white background, no borders. Fix upload errors in a minute. Free, in your browser.
+- [OCI photo](https://visaphotobooth.com/oci-photo/): Make a square photo for the OCI (Overseas Citizen of India) application with a plain light background and the right file size. Free, in your browser.
+- [China visa photo](https://visaphotobooth.com/china-visa-photo/): Make a Chinese visa photo: 33×48 mm print or 354×472 to 420×560 px digital at 40–120 KB, white background. Free, and your photo never leaves your device.
+- [Exam / job form photo resizer](https://visaphotobooth.com/exam-form-photo-resizer/): Resize your photo for SSC, UPSC, bank, railway and other exam or job forms. Enter the pixels and KB limit from the notice and upload first time. Free.
+- [DL & PAN photo resize](https://visaphotobooth.com/dl-pan-photo-resize/): Resize your photo for the Sarathi driving licence or PAN card (Protean / UTIITSL) upload. Enter the size and KB the portal asks for and fix 'file size' errors.
+
+## Everyday tools
+
+- [Compress image (any KB)](https://visaphotobooth.com/compress-image/): Shrink JPG, PNG, WebP or HEIC photos to an exact size in KB: 20, 50, 100, 200 KB or your own. Batch and ZIP download. Files never leave your device.
+- [Compress to 20 KB](https://visaphotobooth.com/compress-image-to-20kb/): Make a JPG under 20 KB for signature uploads, exam and government forms. Keeps it as sharp as 20 KB allows. Free, works offline, files never leave your device.
+- [Compress to 50 KB](https://visaphotobooth.com/compress-image-to-50kb/): Reduce a photo to under 50 KB for ID photo uploads, job portals and application forms. Choose a max width if the form asks for one. Free, no upload.
+- [Compress to 100 KB](https://visaphotobooth.com/compress-image-to-100kb/): Get a JPG under 100 KB for visa, school, rental and benefits portals. Batch several photos and download a ZIP. Runs in your browser, nothing is uploaded.
+- [Compress to 200 KB](https://visaphotobooth.com/compress-image-to-200kb/): Shrink large phone photos to under 200 KB for email attachments, insurance claims, landlord and HR forms. Sharp results, batch ZIP. Files never leave your device.
+- [HEIC to JPG](https://visaphotobooth.com/heic-to-jpg/): Convert iPhone HEIC photos to JPG in your browser. Batch convert, download a ZIP, and remove GPS location data. Free, private, files never leave your device.
+- [Photos to PDF](https://visaphotobooth.com/photos-to-pdf/): Turn photos of documents into one PDF: reorder pages, rotate, A4 or US Letter, black-and-white scan look, and an optional size limit like 500 KB. No upload.
+- [JPG to PDF under 200 KB](https://visaphotobooth.com/jpg-to-pdf-under-200kb/): Combine JPG photos or scans into a PDF under 200 KB for portals with a strict limit. A black-and-white scan option keeps text readable. Nothing is uploaded.
+- [Watermark ID copy](https://visaphotobooth.com/watermark-id-copy/): Add a repeated "For XYZ only – date" watermark across a copy of your passport, licence or ID before you send it, so it cannot be reused. Image or PDF. No upload.
+- [Redact / blur document](https://visaphotobooth.com/redact-document/): Black out or pixelate ID numbers, addresses, signatures and faces on a photo or scan before you send it. Nothing stays hidden underneath. No upload.
+- [Transparent signature](https://visaphotobooth.com/transparent-signature/): Turn a photo of your signature into a transparent PNG, or a white JPG at the exact pixels and KB a form asks for (e.g. 140×60 px, 10–20 KB). No upload.
+- [Photo checker](https://visaphotobooth.com/passport-photo-checker/): Check your passport or visa photo before you upload or print it: pixels, KB, shape, face size, tilt and background. Free, and the photo never leaves your device.
+- [Compress PDF (any KB)](https://visaphotobooth.com/compress-pdf/): Shrink a PDF to the size a form accepts: 100 KB, 200 KB, 500 KB, 1 MB or any KB you type. Runs in your browser – your documents are never uploaded.
+- [Compress PDF to 100 KB](https://visaphotobooth.com/compress-pdf-to-100kb/): Get a PDF under 100 KB for exam, scholarship and government portals with a strict limit. Greyscale option for scans. Your file never leaves your device.
+- [Compress PDF to 200 KB](https://visaphotobooth.com/compress-pdf-to-200kb/): Reduce a PDF to under 200 KB for job, exam and visa portals. Choose greyscale for text scans to keep them readable. Runs in your browser, nothing is uploaded.
+- [Compress PDF to 1 MB](https://visaphotobooth.com/compress-pdf-to-1mb/): Shrink a large PDF to under 1 MB for email, visa and passport portals. Multi-page documents stay readable. Free, and your documents never leave your device.
+- [Sign a PDF](https://visaphotobooth.com/sign-pdf/): Sign a PDF in your browser: draw your signature or use a photo of it, add the date and place it on any page. Text stays intact, and nothing is uploaded.
+- [Passport documents PDF (under 1 MB)](https://visaphotobooth.com/passport-seva-document-upload/): Combine photos or scans of your old passport, address proof and other papers into one PDF under 1 MB for the Passport Seva upload. Free, and nothing is uploaded.
+
+## About
+
+- [Passport & Visa Photo Size by Country (2026)](https://visaphotobooth.com/passport-photo-size-by-country/): Every passport and visa photo size in one table: print size in mm, digital pixels, file size in KB, face size and background, each linked to the official source.
+- [Visa Document Checklist – Schengen & US Visitor Visa](https://visaphotobooth.com/visa-document-checklist/): Tick-box document checklist for a Schengen tourist visa from India and a US B1/B2 visitor visa, from the official lists, with tools for the photo and scans.
+- [Add a Free Passport Photo Tool to Your Website](https://visaphotobooth.com/add-to-your-site/): Copy-paste button or card that sends your visitors to a free passport photo maker and file tools. For visa agents, travel blogs, schools and cyber cafés.
+- [Privacy Policy](https://visaphotobooth.com/privacy/): How the passport photo maker handles your photo and data: photos are processed on your device and never uploaded.
+- [Why Your Files Never Leave Your Device](https://visaphotobooth.com/why-no-upload/): How VisaPhotoBooth processes photos and documents inside your browser, why uploading ID documents to online converters is risky, and how to check it yourself.

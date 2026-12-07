@@ -29,6 +29,7 @@ const INDIA=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().time
 const PRICE=INDIA?'₹49':'$1.99';
 let unlocked=(MODE==='test'); // free launch: no watermark, no extra click. Watermark returns when MODE='live'.
 let doc=DOCS[0],img=null,cut=null,face=null,st={x:0,y:0,s:1},blobs={};
+let family=[],lastOne=null,slots=0; // family sheet: earlier people's photos for this document, kept on this device only
 let fd=null;
 try{
   if(window.FaceDetection){
@@ -197,6 +198,7 @@ function sizeStage(){
 }
 function setDoc(){
   doc=DOCS.find(d=>d.id===$('doc').value);
+  if(family.length&&family[0].id!==doc.id){family=[];famUI();}
   $('custom').classList.toggle('hide',!!doc.px);
   const [w,h]=outPx();
   $('spec').textContent=doc.px?`${doc.noPrint?'Digital only':doc.mmW+'×'+doc.mmH+' mm'} · ${w}×${h} px · head ${Math.round(doc.head[0]*100)}–${Math.round(doc.head[1]*100)}% of height${doc.maxKB&&doc.maxKB<1000?` · ${doc.minKB?doc.minKB+'–':'up to '}${doc.maxKB} KB`:''} · background: ${doc.bg}`:'Enter the size and KB limit from your form notice.';
@@ -343,7 +345,9 @@ $('make').addEventListener('click',async()=>{
   const ox=(SW-(cols*pw+(cols-1)*gap))/2,oy=(SH-(rows*ph+(rows-1)*gap))/2;
   const one=document.createElement('canvas');one.width=pw;one.height=ph;paint(one.getContext('2d'),pw,ph,pw/stage.width);
   g.strokeStyle='#bbb';g.lineWidth=1;
-  for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const x=ox+q*(pw+gap),y=oy+r*(ph+gap);g.drawImage(one,x,y);g.strokeRect(x-.5,y-.5,pw+1,ph+1);}
+  lastOne=one;slots=cols*rows;
+  const people=family.filter(p=>p.id===doc.id).map(p=>p.c).concat([one]),np=people.length;
+  for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const i=r*cols+q,x=ox+q*(pw+gap),y=oy+r*(ph+gap);g.drawImage(people[Math.floor(i*np/slots)],x,y);g.strokeRect(x-.5,y-.5,pw+1,ph+1);}
   // small credit in the sheet margin, outside the photos and cut lines (skipped when there is no room)
   const mb=Math.max(SH-(oy+rows*ph+(rows-1)*gap),oy);
   if(mb>=22){
@@ -353,8 +357,9 @@ $('make').addEventListener('click',async()=>{
   }
   wm(P,SW,SH);
   const pb=await toBlob(P,0.92),pu=URL.createObjectURL(pb);
-  $('pimg').src=pu;blobs.p=pb;blobs.pn=`visaphotobooth-${doc.id}-print-sheet-4x6.jpg`;
-  $('pmeta').textContent=`${cols*rows} copies at ${doc.mmW}×${doc.mmH} mm · ${SW}×${SH} px (300 dpi)`;
+  $('pimg').src=pu;blobs.p=pb;blobs.pn=`visaphotobooth-${doc.id}-${np>1?'family-':''}print-sheet-4x6.jpg`;
+  $('pmeta').textContent=(np>1?`${np} people · `:'')+`${cols*rows} copies at ${doc.mmW}×${doc.mmH} mm · ${SW}×${SH} px (300 dpi)`;
+  famUI();
   // for no-edit documents, warn if the real background is not plain
   if(doc.noEdit&&cut){
     const W0=img.width,H0=img.height,c1=document.createElement('canvas');c1.width=W0;c1.height=H0;const g1=c1.getContext('2d');g1.drawImage(img,0,0);
@@ -365,5 +370,17 @@ $('make').addEventListener('click',async()=>{
   }
   lockUI();$('pimg').closest('.card').classList.toggle('hide',!!doc.noPrint);$('outs').classList.remove('hide');$('outs').scrollIntoView({behavior:'smooth'});
 });
+function famUI(){
+  const k=family.length,full=slots&&k+2>slots;
+  $('famadd').disabled=!lastOne||full;$('famclr').classList.toggle('hide',!k);
+  $('famst').textContent=k?`${k+1} people on this sheet. Add the next person, or download it now.`+(full?' The sheet is full.':'')
+    :'Family applying together? Put everyone on one print and pay for one 4×6 photo.';
+}
+$('famadd').addEventListener('click',()=>{
+  if(!lastOne)return;family.push({c:lastOne,id:doc.id});lastOne=null;track('family-add-'+(family.length+1));famUI();
+  $('famst').textContent=`Saved. Now upload the next person's photo and tap Make my photo. Their copies are added to this sheet (${family.length+1} people).`;
+  document.querySelector('.booth').scrollIntoView({behavior:'smooth'});$('file').click();
+});
+$('famclr').addEventListener('click',()=>{family=[];track('family-clear');window.__regen=true;$('make').click();});
 setDoc();
 }

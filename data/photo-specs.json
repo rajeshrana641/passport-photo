@@ -50,7 +50,7 @@
    "background": "Light grey or cream",
    "edited_background_allowed": true,
    "official_source": "https://www.gov.uk/photos-for-passports",
-   "tool_url": "https://visaphotobooth.com/"
+   "tool_url": "https://visaphotobooth.com/uk-passport-photo/"
   },
   {
    "id": "sch",
@@ -105,7 +105,7 @@
    "background": "White",
    "edited_background_allowed": true,
    "official_source": "https://www.visaforchina.cn/",
-   "tool_url": "https://visaphotobooth.com/"
+   "tool_url": "https://visaphotobooth.com/china-visa-photo/"
   },
   {
    "id": "cnd",

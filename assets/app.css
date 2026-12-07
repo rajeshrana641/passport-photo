@@ -151,3 +151,4 @@ input[type=text]{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:
 
 a{color:var(--link)}
 .guide a.btn.pri,a.btn.pri{color:#fff}.guide a.btn.sec,a.btn.sec{color:var(--ink)}
+.fam{margin-top:12px;padding-top:12px;border-top:1px dashed #ddd;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fam .note{flex-basis:100%;margin:0}
