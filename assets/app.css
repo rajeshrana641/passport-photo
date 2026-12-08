@@ -158,3 +158,19 @@ a{color:var(--link)}
 .errbox{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0 20px}.errbox textarea{width:100%;box-sizing:border-box;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:10px}.errhits{padding-left:18px}.errhits li{margin:6px 0}
 .alltab .ic{width:20px;min-width:20px;height:20px;line-height:20px;vertical-align:middle;flex:none}.alltab td:last-child{white-space:nowrap}.alltab td.ck{white-space:nowrap}
 .alltab .ic{min-height:0;border:0;padding:0}
+/* visa letters */
+[hidden]{display:none!important}
+.lform fieldset{border:1px solid var(--line);border-radius:14px;padding:4px 14px 14px;margin:0 0 14px}
+.lform legend{font:800 18px Archivo,sans-serif;font-stretch:112%;padding:0 6px}
+.lform input[type=date],.lform textarea,.ltxt{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+.lform .opt{font-weight:400;color:var(--mut)}
+.stays{list-style:none;padding:0;margin:0 0 10px}
+.stay{border:1px solid var(--line);border-radius:12px;padding:2px 12px 12px;margin:0 0 10px;background:var(--soft)}
+.stay .sh{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin:8px 0 0}
+.stay .rm{background:none;border:0;color:var(--link);font:600 14px Inter,sans-serif;cursor:pointer;min-height:44px;padding:0 4px}
+.lchk{list-style:none;padding:0;margin:12px 0 0}.lchk li{padding:8px 10px 8px 34px;border-radius:10px;margin:6px 0;position:relative;background:var(--soft);font-size:15px}
+.lchk li::before{position:absolute;left:10px;top:8px}.lchk .ok::before{content:"✓";color:#0f7a3d}.lchk .bad::before{content:"!";color:#c0182b;font-weight:800}.lchk .info::before{content:"i";color:var(--link);font-weight:800}
+.ltxt{font:15px/1.5 Georgia,'Times New Roman',serif;resize:vertical;margin-top:8px}
+.itw{overflow-x:auto;margin-top:8px}.itab{border-collapse:collapse;width:100%;font-size:14px}.itab th{background:var(--cover);color:#fff;text-align:left;padding:6px}.itab td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}.itab textarea{width:100%;min-width:130px;font:14px Inter,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}.itab td:last-child{font-size:13px;color:var(--mut);min-width:90px}.itab td:nth-child(2){white-space:normal;min-width:84px}
+
+

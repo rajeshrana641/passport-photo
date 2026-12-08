@@ -227,6 +227,28 @@ TOOLS += [
   'For Indian passport applications from abroad: put each document into one PDF that fits the 1 MB upload limit.',
   'Passport documents PDF (under 1 MB)', ['passport-seva-photo-upload', 'india-passport-photo', 'watermark-id-copy']),
 ]
+TOOLS += [
+ ('visa-cover-letter', 'letters', {'doc': 'cover', 'dest': 'sch'}, 'Visa Cover Letter Generator – Free PDF for Schengen & UK',
+  'Make a visa cover letter in 2 minutes: trip, dates, job and who pays, worded for the embassy. Checks which Schengen embassy to apply to. PDF or Word, free.',
+  'Visa cover letter generator',
+  'Answer a few questions and get a clear, signed-ready cover letter for your Schengen, UK or other visitor visa. Free, and nothing is uploaded.',
+  'Visa cover letter', ['schengen-travel-itinerary', 'leave-letter-for-visa', 'visa-document-checklist']),
+ ('schengen-travel-itinerary', 'letters', {'doc': 'itin', 'dest': 'sch'}, 'Travel Itinerary for Schengen Visa – Free Generator & PDF',
+  'Turn your cities, dates and hotels into a day-by-day travel itinerary PDF for your Schengen visa. Checks 90/180 days and which embassy to apply to. Free.',
+  'Travel itinerary for a Schengen visa',
+  'Add your stops and get a clean day-by-day itinerary the embassy can read in a minute – matched to your dates and hotels.',
+  'Schengen travel itinerary', ['visa-cover-letter', 'schengen-visa-photo', 'visa-document-checklist']),
+ ('leave-letter-for-visa', 'letters', {'doc': 'leave', 'dest': 'sch'}, 'Leave Letter for Visa (NOC from Employer) – Free Template & PDF',
+  'Draft the leave approval and no objection letter your employer signs for your visa: dates, designation and return to work. Word file for letterhead, or PDF.',
+  'Leave letter / NOC for a visa',
+  'Prepare the leave sanction letter for your HR to print on the company letterhead, sign and stamp. Takes two minutes.',
+  'Leave letter / NOC for visa', ['visa-cover-letter', 'sign-pdf', 'compress-pdf-to-1mb']),
+ ('sponsorship-letter-for-visa', 'letters', {'doc': 'sponsor', 'dest': 'sch'}, 'Sponsorship Letter for Visa – Free Generator & PDF',
+  'Write the letter your sponsor signs to pay for your visa trip: who they are, what they cover and what is enclosed. For Schengen, UK and other visas. Free.',
+  'Sponsorship letter for a visa',
+  'When a parent, relative or friend pays for your trip, they sign this letter and add their bank statements.',
+  'Sponsorship letter for visa', ['visa-cover-letter', 'schengen-travel-itinerary', 'photos-to-pdf']),
+]
 SHARE_PAGE = ('share', 'Open shared files – VisaPhotoBooth', 'Choose what to do with the files you shared.')
 
 COUNTER = """<script>
@@ -577,6 +599,80 @@ TOOL_APPS = {
     </section>
   </div>
 </main>""",
+ 'letters': f"""<main class="band">
+  <div class="tool">
+    <section class="pane">
+      <span class="lab" id="ltlab">What do you need?</span>
+      <div class="chips" id="ltype" role="group" aria-labelledby="ltlab"><button type="button" data-t="cover">Cover letter</button><button type="button" data-t="itin">Itinerary</button><button type="button" data-t="leave">Leave letter / NOC</button><button type="button" data-t="sponsor">Sponsorship letter</button></div>
+      <form id="lform" class="lform" novalidate>
+        <fieldset><legend>Your trip</legend>
+          <div class="row">
+            <div><label for="l-dest">Visa for</label><select id="l-dest"><option value="sch">Schengen area (Europe)</option><option value="uk">United Kingdom</option><option value="us">United States</option><option value="ca">Canada</option><option value="other">Other country</option></select></div>
+            <div><label for="l-purpose">Purpose</label><select id="l-purpose"><option value="tourism">Tourism</option><option value="family">Visiting family / friends</option><option value="business">Business</option></select></div>
+          </div>
+          <div id="l-hostw"><label for="l-host">Who you are visiting</label><input id="l-host" type="text" placeholder="my brother Amit Rana in Munich"></div>
+          <div data-for="cover"><label for="l-why">In a few words, why this trip? <span class="opt">(optional)</span></label><input id="l-why" type="text" placeholder="a family holiday to see the Swiss Alps and Paris"></div>
+          <div data-for="cover itin"><label for="l-with">Travelling with <span class="opt">(leave empty if alone)</span></label><input id="l-with" type="text" placeholder="my wife Priya Rana and our son Aarav (8)"></div>
+          <span class="lab">Your stops, in order</span>
+          <ol class="stays" id="stays"></ol>
+          <datalist id="l-countries"></datalist>
+          <button type="button" class="btn sec" id="addstay">+ Add a stop</button>
+          <ul class="lchk" id="chk" aria-live="polite"></ul>
+        </fieldset>
+        <fieldset><legend>Applicant</legend>
+          <div class="row">
+            <div><label for="l-name">Full name (as in passport)</label><input id="l-name" type="text" autocomplete="name"></div>
+            <div><label for="l-pass">Passport number</label><input id="l-pass" type="text" autocomplete="off"></div>
+          </div>
+          <div class="row">
+            <div><label for="l-nat">Nationality</label><input id="l-nat" type="text" placeholder="India"></div>
+            <div><label for="l-home">Home city you travel from</label><input id="l-home" type="text" placeholder="New Delhi"></div>
+          </div>
+          <div data-for="cover itin"><label for="l-pexp">Passport valid until <span class="opt">(to check it)</span></label><input id="l-pexp" type="date"></div>
+          <div data-for="cover"><label for="l-addr">Your address</label><textarea id="l-addr" rows="2" autocomplete="street-address"></textarea>
+          <div class="row"><div><label for="l-phone">Phone</label><input id="l-phone" type="text" inputmode="tel" autocomplete="tel"></div><div><label for="l-email">Email</label><input id="l-email" type="text" inputmode="email" autocomplete="email"></div></div></div>
+        </fieldset>
+        <fieldset data-for="cover leave"><legend>Work or study</legend>
+          <label for="l-job">You are</label><select id="l-job"><option value="employed">Employed</option><option value="self">Self-employed / business owner</option><option value="student">Student</option><option value="retired">Retired</option><option value="home">Homemaker</option></select>
+          <div class="row" data-job="employed self student retired"><div><label for="l-org">Company / school name</label><input id="l-org" type="text"></div><div data-job="employed self student"><label for="l-title">Job title / course</label><input id="l-title" type="text"></div></div>
+          <div data-job="employed self"><label for="l-since">Working there since</label><input id="l-since" type="text" placeholder="March 2019"></div>
+        </fieldset>
+        <fieldset data-for="leave"><legend>Employer (they sign this letter)</legend>
+          <div class="row"><div><label for="l-cname">Company name</label><input id="l-cname" type="text"></div><div><label for="l-salary">Salary <span class="opt">(optional)</span></label><input id="l-salary" type="text" placeholder="INR 12,00,000 a year"></div></div>
+          <div class="row"><div><label for="l-sign">Name of person signing</label><input id="l-sign" type="text"></div><div><label for="l-sdesig">Their designation</label><input id="l-sdesig" type="text" placeholder="HR Manager"></div></div>
+          <label for="l-caddr">Company address and phone</label><textarea id="l-caddr" rows="2"></textarea>
+          <label class="chk"><input type="checkbox" id="l-letterhead" checked> Leave space at the top for the company letterhead</label>
+        </fieldset>
+        <fieldset data-for="cover sponsor"><legend>Who pays for the trip?</legend>
+          <div data-for="cover"><select id="l-fund" aria-label="Who pays for the trip"><option value="self">I pay myself</option><option value="sponsor">A sponsor pays (family member, friend or company)</option></select></div>
+          <div id="l-sp">
+            <div class="row"><div><label for="l-sname">Sponsor's full name</label><input id="l-sname" type="text"></div><div><label for="l-srel">Sponsor is my…</label><input id="l-srel" type="text" placeholder="father / brother / friend"></div></div>
+            <div data-for="sponsor"><div class="row"><div><label for="l-sid">Sponsor's passport / ID no.</label><input id="l-sid" type="text"></div><div><label for="l-socc">Sponsor's occupation</label><input id="l-socc" type="text"></div></div>
+            <label for="l-saddr">Sponsor's address</label><textarea id="l-saddr" rows="2"></textarea></div>
+            <label for="l-spay">They will pay for <span class="opt">(optional)</span></label><input id="l-spay" type="text" placeholder="all costs: flights, hotels, insurance and daily expenses">
+          </div>
+        </fieldset>
+        <fieldset data-for="cover"><legend>Why you will come back <span class="opt">(optional)</span></legend>
+          <label for="l-ties">Family, home or work that you return to</label><input id="l-ties" type="text" placeholder="My parents live with me and I own our family home in Noida">
+        </fieldset>
+        <div class="acts top"><button class="btn pri" id="go" type="submit">Create cover letter</button><button class="btn sec" id="clr" type="button">Clear form</button></div>
+        <p class="note">Your details stay in this browser so you can come back later. Nothing is uploaded.</p>
+      </form>
+      {BADGE}
+    </section>
+    <section aria-label="Result">
+      <div class="card hide" id="outc">
+        <h2 id="outh">Your letter</h2>
+        <p class="meta" id="meta" aria-live="polite"></p>
+        <label for="txt" class="sr">Letter text (you can edit it)</label>
+        <textarea id="txt" class="ltxt" rows="22"></textarea>
+        <div id="itw" class="itw" hidden><table id="it" class="itab"></table></div>
+        <div class="acts top"><button class="btn pri" id="dl" type="button">Download PDF</button><button class="btn sec" id="rtf" type="button" data-for="cover leave sponsor">Word file (.rtf)</button><button class="btn sec" id="cp" type="button">Copy text</button></div>
+        <p class="note">Print it, sign it in ink and add it to your application. Check every detail against your passport and bookings.</p>
+      </div>
+    </section>
+  </div>
+</main>""",
 }
 
 
@@ -629,6 +725,7 @@ NAV_PHOTOS = [
 NAV_FILES = [
  ('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
  ('Images & ID copies', ['compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document']),
+ ('Visa letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
 ]
 NAV_LABEL = {'': 'Photo maker (all documents)', 'passport-photo-rejected': 'Photo rejected? Find the fix', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist'}
 
@@ -732,7 +829,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 <header class="strip">
   <h1>{h1}</h1>
   <p>{lede}</p>
-  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a></p>\n  <p class="pdfline">Need PDF tools? <a href="compress-pdf/">Compress PDF</a> · <a href="photos-to-pdf/">Photos to PDF</a> · <a href="sign-pdf/">Sign PDF</a></p>' if not slug else ''}
+  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a> · <a href="visa-cover-letter/">Visa cover letter</a></p>\n  <p class="pdfline">Need PDF tools? <a href="compress-pdf/">Compress PDF</a> · <a href="photos-to-pdf/">Photos to PDF</a> · <a href="sign-pdf/">Sign PDF</a></p>' if not slug else ''}
 </header>
 <div class="launch">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</div>
 {APP}
@@ -755,7 +852,7 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/signature.js'],
            'signpdf': ['assets/signpdf.js'],
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
-           'checker': ['fd/face_detection.js', 'assets/checker.js']}
+           'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js']}
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -1181,7 +1278,7 @@ def write_pwa():
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]

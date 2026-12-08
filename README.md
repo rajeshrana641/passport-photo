@@ -29,6 +29,7 @@ Your photo never leaves your device: background removal and face detection run e
 - [Sign a PDF](https://visaphotobooth.com/sign-pdf/)
 - [Redact or blur a document](https://visaphotobooth.com/redact-document/)
 - [Transparent signature / signature for forms](https://visaphotobooth.com/transparent-signature/)
+- Visa letters: [cover letter](https://visaphotobooth.com/visa-cover-letter/), [Schengen travel itinerary](https://visaphotobooth.com/schengen-travel-itinerary/), [leave letter / NOC](https://visaphotobooth.com/leave-letter-for-visa/), [sponsorship letter](https://visaphotobooth.com/sponsorship-letter-for-visa/) (`assets/letters.js`; pdf-lib loads only when a PDF is made)
 - [Why your files never leave your device](https://visaphotobooth.com/why-no-upload/)
 
 The site installs as an app (works offline; on Android it appears in the Share menu).
