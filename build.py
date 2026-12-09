@@ -251,9 +251,9 @@ TOOLS += [
 ]
 TOOLS += [
  ('scam-message-checker', 'scam', {}, 'Is This Message a Scam? Free Scam Checker – SMS, WhatsApp (Hindi & English)',
-  'Paste a suspicious SMS, WhatsApp message or email and see the warning signs: fake KYC, digital arrest, part-time jobs, UPI PIN tricks and fake links. Private, free.',
+  'Upload a screenshot or paste a suspicious SMS, WhatsApp message or email to see the warning signs: fake KYC, digital arrest, task jobs, UPI PIN tricks, fake links. Free.',
   'Is this message a scam?',
-  'Paste the SMS, WhatsApp message or email you got. See the warning signs in plain words, check its links, and warn your family in one tap. Nothing is uploaded.',
+  'Upload a screenshot or paste the SMS, WhatsApp message or email you got. See the warning signs in plain words, check its links, and warn your family in one tap. Nothing is uploaded.',
   'Scam message checker', ['redact-document', 'watermark-id-copy', 'why-no-upload']),
 ]
 SHARE_PAGE = ('share', 'Open shared files – VisaPhotoBooth', 'Choose what to do with the files you shared.')
@@ -858,7 +858,12 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 TOOL_APPS['scam'] = """<main class="band">
   <div class="tool">
     <section class="pane">
-      <label class="lab" for="msg">Paste the message</label>
+      <div class="drop shotdrop" id="drop">
+        <p><b>Upload a screenshot or photo of the message</b><span class="nomob"> – or drop / paste it here</span></p>
+        <label class="btn pri" for="shot">📷 Choose screenshot<input id="shot" type="file" accept="image/*,.heic,.heif" multiple></label>
+        <p class="note" id="ost" aria-live="polite">WhatsApp, SMS, email or a photo of a letter · read on this device</p>
+      </div>
+      <label class="lab" for="msg">Or paste the message text</label>
       <textarea id="msg" class="scamin" rows="7" placeholder="Paste or type the SMS, WhatsApp message or email here…" spellcheck="false" autocomplete="off"></textarea>
       <div class="acts top"><button class="btn pri" id="go">Check message</button><button class="btn sec" id="paste">Paste</button><button class="btn sec" id="clr">Clear</button></div>
       <p class="note">Try an example: <button type="button" class="linkbtn" data-ex="kyc">KYC block</button> · <button type="button" class="linkbtn" data-ex="arrest">Digital arrest</button> · <button type="button" class="linkbtn" data-ex="job">Part-time job</button> · <button type="button" class="linkbtn" data-ex="hi">बिजली कटेगी</button></p>
@@ -880,7 +885,7 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'signpdf': ['assets/signpdf.js'],
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
            'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
-           'scam': ['assets/scamcheck.js']}
+           'scam': ['assets/scamcheck.js']}  # vendor/tesseract loads only when a screenshot is chosen
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -969,6 +974,7 @@ def share_page():
     <a class="pick" href="photos-to-pdf/?from=share"><b>Make a PDF</b><span>Combine photos or scans into one PDF</span></a>
     <a class="pick" href="watermark-id-copy/?from=share"><b>Watermark an ID copy</b><span>Stamp who the copy is for, and the date</span></a>
     <a class="pick" href="sign-pdf/?from=share"><b>Sign a PDF</b><span>Add your signature and the date</span></a>
+    <a class="pick" href="scam-message-checker/?from=share"><b>Is it a scam?</b><span>Read a screenshot and check it for scam warning signs</span></a>
     <a class="pick" href="redact-document/?from=share"><b>Hide details</b><span>Black out ID numbers, addresses or faces</span></a>
     <a class="pick" href="?from=share" id="pp"><b>Passport or visa photo</b><span>Correct size, background and print sheet</span></a>
   </div>

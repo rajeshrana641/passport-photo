@@ -14,7 +14,8 @@ _(none yet – all queries so far have an existing page)_
 - Facts: I4C advisory (no arrest on video call), NPCI UPI Safety Shield (PIN never needed to receive), DoT Sanchar Saathi/Chakshu (report suspected fraud; 1930 / cybercrime.gov.in if money lost). Checked 9 Dec 2026.
 - Linked from homepage Popular row, PDF & files menu ("Stay safe"), footer, app shortcuts.
 - Watch: "is this message a scam", "scam message checker", "fraud message check", "digital arrest", "kyc update sms fake", Hindi "फ्रॉड मैसेज". GoatCounter events: scam-check-high/med/low/none, scam-warn-share, scam-shared-in.
-- Next ideas: screenshot text reading (OCR, on-device); pages per scam type (digital arrest, task job, electricity bill, KYC SMS) each with the checker; Hinglish/regional examples.
+- Same day: screenshot / photo reading added – Tesseract.js 7.0.0 (Apache-2.0) vendored in vendor/tesseract (LSTM cores, eng+hin best_int data, ~8 MB first download, then cached by the service worker), loaded only when a picture is chosen. Dark-mode screenshots are inverted first. Images shared via the Android share sheet → "Is it a scam?" pick on /share/. Event: scam-ocr, scam-ocr-fail.
+- Next ideas: pages per scam type (digital arrest, task job, electricity bill, KYC SMS) each with the checker; Hinglish/regional examples.
 
 ### 2026-12-08 – Visa letters tool (manual)
 - New tool `letters` (assets/letters.js) with 4 pages: /visa-cover-letter/, /schengen-travel-itinerary/, /leave-letter-for-visa/, /sponsorship-letter-for-visa/. One form → cover letter, day-by-day itinerary, employer leave letter/NOC, sponsor letter; PDF (pdf-lib), Word (.rtf), copy. Checks: Schengen embassy by longest stay (tie → first country), 90/180, apply 15 days–6 months before, passport 3 months after return.

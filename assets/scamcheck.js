@@ -243,6 +243,71 @@ $('wa').addEventListener('click',async()=>{
 $('cp').addEventListener('click',async()=>{
   if(!last)return;try{await navigator.clipboard.writeText(T[L].msg(reasons(last)));$('cp').textContent=T[L].copied;V.track('scam-warn-copy');setTimeout(()=>$('cp').textContent=T[L].copy,1800);}catch(e){}
 });
+// ---- screenshots: read the text on this device with Tesseract (open source, loaded only when needed) ----
+const OT={en:{load:'Getting the text reader ready (first time only, about 8 MB)…',read:(i,n,p)=>`Reading screenshot${n>1?` ${i} of ${n}`:''}… ${p}%`,
+   none:'No text found in that picture. Try a sharper screenshot, or paste the text.',fail:'Could not read the picture on this device. Please paste the text instead.',
+   done:'Text read from your screenshot – check it below, fix any wrong words, and tap Check again if needed.'},
+ hi:{load:'टेक्स्ट पढ़ने वाला टूल तैयार हो रहा है (सिर्फ़ पहली बार, लगभग 8 MB)…',read:(i,n,p)=>`स्क्रीनशॉट पढ़ा जा रहा है${n>1?` (${i}/${n})`:''}… ${p}%`,
+   none:'फोटो में कोई टेक्स्ट नहीं मिला. साफ़ स्क्रीनशॉट डालें या टेक्स्ट पेस्ट करें.',fail:'इस फ़ोन पर फोटो पढ़ी नहीं जा सकी. कृपया टेक्स्ट पेस्ट करें.',
+   done:'स्क्रीनशॉट से टेक्स्ट पढ़ लिया – नीचे देखें, कोई शब्द गलत हो तो ठीक करें और ज़रूरत हो तो फिर जाँचें.'}};
+let worker=null,workerP=null,curImg=0,nImg=0;
+const ost=$('ost'),base=new URL('vendor/tesseract/',document.baseURI).href;
+const say=t=>{if(ost)ost.textContent=t;};
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+function getWorker(){
+  if(workerP)return workerP;
+  workerP=(async()=>{
+    say(OT[L].load);
+    if(!window.Tesseract)await loadScript(base+'tesseract.min.js');
+    worker=await window.Tesseract.createWorker(['eng','hin'],1,{workerPath:base+'worker.min.js',corePath:base,langPath:base+'lang',workerBlobURL:false,
+      logger:m=>{if(m.status==='recognizing text')say(OT[L].read(curImg,nImg,Math.round(m.progress*100)));}});
+    return worker;
+  })();
+  workerP.catch(()=>{workerP=null;});
+  return workerP;
+}
+// greyscale, white background, dark text; small screenshots are enlarged so letters are big enough
+async function prep(file){
+  let src;
+  if(V.loadImage){src=(await V.loadImage(file,2400)).canvas;}
+  else{const bm=await createImageBitmap(file);src=document.createElement('canvas');src.width=bm.width;src.height=bm.height;src.getContext('2d').drawImage(bm,0,0);}
+  const k=src.width<1000?2:1,c=document.createElement('canvas');c.width=src.width*k;c.height=src.height*k;
+  const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,c.width,c.height);
+  const d=g.getImageData(0,0,c.width,c.height),p=d.data;let sum=0;
+  for(let i=0;i<p.length;i+=4){const y=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];p[i]=p[i+1]=p[i+2]=y;sum+=y;}
+  if(sum/(p.length/4)<128)for(let i=0;i<p.length;i+=4)p[i]=p[i+1]=p[i+2]=255-p[i]; // dark mode → light
+  g.putImageData(d,0,0);return c;
+}
+// drop the phone's status bar and chat chrome that only add noise
+const tidy=t=>t.split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter(l=>l&&!/^[\d:.\s]+(am|pm)?\s*[✓✔vV]*$/i.test(l)&&!/^(type a message|message|text message|today|yesterday)$/i.test(l)).join('\n');
+async function readShots(files){
+  files=[...files].filter(f=>f&&(/^image\//.test(f.type)||/\.(heic|heif|jpe?g|png|webp)$/i.test(f.name||'')));
+  if(!files.length)return;
+  V.track('scam-ocr');$('go').disabled=true;
+  try{
+    const w=await getWorker(),parts=[];nImg=files.length;
+    for(let i=0;i<files.length;i++){
+      curImg=i+1;say(OT[L].read(curImg,nImg,0));
+      const r=await w.recognize(await prep(files[i]));
+      parts.push(tidy(r.data.text||''));
+    }
+    const text=parts.filter(Boolean).join('\n\n');
+    if(!text.trim()){say(OT[L].none);return;}
+    const box=$('msg');box.value=(box.value.trim()?box.value.trim()+'\n\n':'')+text;
+    say(OT[L].done);run();
+  }catch(e){console.error(e);say(OT[L].fail);V.track('scam-ocr-fail');}
+  finally{$('go').disabled=false;}
+}
+$('shot').addEventListener('change',e=>{readShots(e.target.files);e.target.value='';});
+const drop=$('drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.remove('over')));
+drop.addEventListener('drop',e=>{e.preventDefault();readShots(e.dataTransfer.files);});
+window.addEventListener('dragover',e=>e.preventDefault());window.addEventListener('drop',e=>{if(!drop.contains(e.target)){e.preventDefault();readShots(e.dataTransfer.files);}});
+document.addEventListener('paste',e=>{const f=[...(e.clipboardData&&e.clipboardData.files||[])];if(f.length){e.preventDefault();readShots(f);}});
+// screenshots shared from the gallery / WhatsApp through the Android share sheet
+if(V.takeShared)V.takeShared().then(f=>{if(f.length){readShots(f).finally(()=>V.clearShared&&V.clearShared());}});
+
 // text shared from another app (Android share sheet) or a link with #t=
 function fromHash(){
   const h=location.hash.match(/[#&]t=([^&]*)/);

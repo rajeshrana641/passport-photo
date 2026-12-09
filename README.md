@@ -41,6 +41,7 @@ The site installs as an app (works offline; on Android it appears in the Share m
 - Shared helpers (exact-KB encoder, image loading incl. HEIC, ZIP, share, settings, install prompt) are in `assets/core.js`.
 - Everyday tools: `assets/compress.js`, `assets/topdf.js` + `assets/jpgpdf.js` (tiny PDF writer), `assets/watermark.js`, `assets/redact.js`, `assets/signature.js`, `assets/signpdf.js`, `assets/share.js`.
 - Offline/service worker: edit `assets/sw-template.js`; `build.py` writes `sw.js` and `manifest.webmanifest`.
+- `vendor/tesseract/` (tesseract.js 7.0.0 + core + eng/hin data, Apache-2.0) reads screenshots on the scam checker page; loads only when a picture is chosen.
 - `vendor/heic2any.min.js` (MIT) is loaded only when a browser cannot open a HEIC photo itself.
 - `vendor/pdfjs/` (pdf.js 4.10.38 legacy build, Apache-2.0) shows PDF pages and `vendor/pdf-lib.min.js` (pdf-lib 1.17.1, MIT) writes the signed PDF; both load only on the Sign a PDF page, when needed.
 - Everyday tool pages are listed in `TOOLS` in `build.py`; their text is in `content/<page>.html`.

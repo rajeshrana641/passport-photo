@@ -67,7 +67,7 @@ Full table with official sources: https://visaphotobooth.com/passport-photo-size
 - [Schengen travel itinerary](https://visaphotobooth.com/schengen-travel-itinerary/): Turn your cities, dates and hotels into a day-by-day travel itinerary PDF for your Schengen visa. Checks 90/180 days and which embassy to apply to. Free.
 - [Leave letter / NOC for visa](https://visaphotobooth.com/leave-letter-for-visa/): Draft the leave approval and no objection letter your employer signs for your visa: dates, designation and return to work. Word file for letterhead, or PDF.
 - [Sponsorship letter for visa](https://visaphotobooth.com/sponsorship-letter-for-visa/): Write the letter your sponsor signs to pay for your visa trip: who they are, what they cover and what is enclosed. For Schengen, UK and other visas. Free.
-- [Scam message checker](https://visaphotobooth.com/scam-message-checker/): Paste a suspicious SMS, WhatsApp message or email and see the warning signs: fake KYC, digital arrest, part-time jobs, UPI PIN tricks and fake links. Private, free.
+- [Scam message checker](https://visaphotobooth.com/scam-message-checker/): Upload a screenshot or paste a suspicious SMS, WhatsApp message or email to see the warning signs: fake KYC, digital arrest, task jobs, UPI PIN tricks, fake links. Free.
 
 ## About
 

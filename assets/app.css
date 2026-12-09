@@ -186,3 +186,4 @@ a{color:var(--link)}
 .flags li.bad{border-left-color:#b3261e}.flags li.ok{border-left-color:#1b7f3b}.flags li span{font-size:14px;color:var(--mut)}
 .flags .host{word-break:break-all;font-family:ui-monospace,Menlo,monospace}
 .todo{margin-top:18px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.todo ul{margin:6px 0 0;padding-left:18px}.todo li{margin:5px 0}
+.shotdrop{margin-bottom:6px}.shotdrop.over{outline:3px dashed var(--acc);outline-offset:3px}

@@ -50,8 +50,8 @@ LANGS = {
     'दस्तावेज़ों की फोटो से एक PDF बनाएँ: पेज का क्रम बदलें, A4 साइज़, ब्लैक-एंड-व्हाइट स्कैन लुक और साइज़ की सीमा. कोई फ़ाइल अपलोड नहीं होती.',
     'फोटो और स्कैन से एक PDF बनाएँ', 'मोबाइल से पेज की फोटो लें, क्रम ठीक करें और साफ़ PDF पाएँ, फ़ॉर्म की साइज़ सीमा के अंदर.', 'फोटो से PDF'),
   'scam-message-checker': ('hi/scam-message-check', {}, 'क्या यह मैसेज फ्रॉड है? मुफ़्त स्कैम चेकर – SMS, WhatsApp',
-    'संदिग्ध SMS, WhatsApp मैसेज या ईमेल पेस्ट करें और ठगी के संकेत देखें: नकली KYC, डिजिटल अरेस्ट, पार्ट टाइम जॉब, UPI PIN की चाल और नकली लिंक. मुफ़्त, कुछ अपलोड नहीं होता.',
-    'क्या यह मैसेज फ्रॉड है?', 'जो SMS, WhatsApp मैसेज या ईमेल आया है, उसे पेस्ट करें. ठगी के संकेत आसान शब्दों में देखें, लिंक जाँचें और एक बटन से परिवार को सावधान करें.', 'स्कैम मैसेज चेकर'),
+    'स्क्रीनशॉट डालें या संदिग्ध SMS, WhatsApp मैसेज या ईमेल पेस्ट करें और ठगी के संकेत देखें: नकली KYC, डिजिटल अरेस्ट, पार्ट टाइम जॉब, UPI PIN की चाल और नकली लिंक. मुफ़्त, कुछ अपलोड नहीं होता.',
+    'क्या यह मैसेज फ्रॉड है?', 'जो SMS, WhatsApp मैसेज या ईमेल आया है, उसका स्क्रीनशॉट डालें या टेक्स्ट पेस्ट करें. ठगी के संकेत आसान शब्दों में देखें, लिंक जाँचें और एक बटन से परिवार को सावधान करें.', 'स्कैम मैसेज चेकर'),
  }},
 }
 
@@ -144,7 +144,9 @@ UI = {
   'The <b>scan</b> look evens out shadows and makes paper white – best for text pages, and the smallest files.': '<b>स्कैन</b> लुक छाया हटाता है और कागज़ सफ़ेद करता है – लिखे हुए पेज के लिए सबसे अच्छा, और फ़ाइल सबसे छोटी.',
   '>Pages <': '>पेज <', 'or use the arrows to change the order.': 'या तीरों से क्रम बदलें.', '>Drag <': '>खींचें <',
   'Make PDF': 'PDF बनाएँ', 'Your PDF': 'आपकी PDF',
-  'Paste the message': 'मैसेज पेस्ट करें', 'Paste or type the SMS, WhatsApp message or email here…': 'SMS, WhatsApp मैसेज या ईमेल यहाँ पेस्ट करें…',
+  'Upload a screenshot or photo of the message': 'मैसेज का स्क्रीनशॉट या फोटो डालें', ' – or drop / paste it here': ' – या यहाँ खींचकर / पेस्ट करके डालें',
+  '📷 Choose screenshot': '📷 स्क्रीनशॉट चुनें', 'WhatsApp, SMS, email or a photo of a letter · read on this device': 'WhatsApp, SMS, ईमेल या चिट्ठी की फोटो · इसी फ़ोन पर पढ़ा जाता है',
+  'Or paste the message text': 'या मैसेज का टेक्स्ट पेस्ट करें', 'Paste or type the SMS, WhatsApp message or email here…': 'SMS, WhatsApp मैसेज या ईमेल यहाँ पेस्ट करें…',
   'Check message': 'मैसेज जाँचें', '>Paste<': '>पेस्ट<', 'Try an example:': 'उदाहरण देखें:', '>KYC block<': '>KYC बंद<', '>Digital arrest<': '>डिजिटल अरेस्ट<', '>Part-time job<': '>पार्ट टाइम जॉब<',
   '<b>Your message never leaves this device.</b> Checked in your browser, nothing is uploaded or saved.': '<b>आपका मैसेज इस डिवाइस से बाहर नहीं जाता.</b> जाँच आपके ब्राउज़र में होती है, कुछ अपलोड या सेव नहीं होता.',
  },
