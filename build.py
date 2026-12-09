@@ -733,9 +733,12 @@ NAV_FILES = [
  ('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
  ('Images & ID copies', ['compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document']),
  ('Visa letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
- ('Stay safe', ['scam-message-checker', 'redact-document', 'watermark-id-copy']),
 ]
-NAV_LABEL = {'': 'Photo maker (all documents)', 'passport-photo-rejected': 'Photo rejected? Find the fix', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist'}
+NAV_SAFE = [
+ ('Scams', ['scam-message-checker', 'hi/scam-message-check']),
+ ('Protect your documents', ['redact-document', 'watermark-id-copy', 'why-no-upload']),
+]
+NAV_LABEL = {'scam-message-checker': 'Is this message a scam?', 'hi/scam-message-check': 'स्कैम मैसेज चेकर (हिन्दी)', 'why-no-upload': 'Why nothing is uploaded', '': 'Photo maker (all documents)', 'passport-photo-rejected': 'Photo rejected? Find the fix', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist'}
 
 
 def navbar():
@@ -744,7 +747,9 @@ def navbar():
             f'<a href="{link(s)}">{e(NAV_LABEL.get(s) or short_name(s))}</a>' for s in slugs) + '</div>' for h, slugs in groups)
         return f'<details class="dd" data-nav="{key}"><summary>{label}</summary><div class="mm">{cols}</div></details>'
     return ('<nav class="topnav" aria-label="Main menu"><a class="brand" href="">VisaPhotoBooth</a>'
-            + menu('photos', '📷 Photos', NAV_PHOTOS) + menu('files', '📄 PDF &amp; files', NAV_FILES) + '</nav>')
+            + menu('photos', '📷 Photos', NAV_PHOTOS)
+            + menu('files', '📄 <span class="lg">PDF &amp; files</span><span class="sm">Files</span>', NAV_FILES)
+            + menu('safe', '🛡️ <span class="lg">Stay safe</span><span class="sm">Safety</span>', NAV_SAFE) + '</nav>')
 
 
 def everyday_nav():
