@@ -4,7 +4,7 @@
    - Versioned scripts/styles (?v=hash): saved copy first, they never change.
    - Big libraries (face detection, background removal, HEIC): saved the first time a page uses them.
    - Shared files are kept in this browser's cache only until the tool opens them. */
-const VERSION='eec175f5af';
+const VERSION='4b3e959a9c';
 const CORE=[
  "/",
  "/compress-image/",
@@ -15,9 +15,10 @@ const CORE=[
  "/transparent-signature/",
  "/compress-pdf/",
  "/sign-pdf/",
+ "/scam-message-checker/",
  "/share/",
  "/why-no-upload/",
- "/assets/app.css?v=63ee852f",
+ "/assets/app.css?v=99ccc449",
  "/assets/core.js?v=8cae4202",
  "/assets/app.js?v=74f032f3",
  "/assets/compress.js?v=76b0370f",
@@ -31,6 +32,7 @@ const CORE=[
  "/assets/compresspdf.js?v=251aaf06",
  "/assets/checker.js?v=e2a9d717",
  "/assets/letters.js?v=2e33d7a4",
+ "/assets/scamcheck.js?v=91b66c58",
  "/assets/icon.svg",
  "/assets/icon-192.png",
  "/manifest.webmanifest",
@@ -51,6 +53,9 @@ self.addEventListener('activate',e=>{
 async function shareTarget(req){
   try{
     const form=await req.formData(),files=form.getAll('files').filter(f=>f&&f.size);
+    // a text message shared from WhatsApp / SMS goes to the scam checker (kept in the #hash, never sent to a server)
+    const text=['title','text','url'].map(k=>String(form.get(k)||'').trim()).filter(Boolean).join('\n');
+    if(!files.length&&text)return Response.redirect(BASE+'scam-message-checker/#t='+encodeURIComponent(text.slice(0,4000)),303);
     await caches.delete(SHARE);
     const c=await caches.open(SHARE);
     await Promise.all(files.map((f,i)=>c.put(new Request(BASE+'__shared/'+i),new Response(f,{headers:{'content-type':f.type||'application/octet-stream','x-name':encodeURIComponent(f.name||('shared-'+(i+1)))}}))));

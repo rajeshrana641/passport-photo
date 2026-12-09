@@ -19,6 +19,9 @@ self.addEventListener('activate',e=>{
 async function shareTarget(req){
   try{
     const form=await req.formData(),files=form.getAll('files').filter(f=>f&&f.size);
+    // a text message shared from WhatsApp / SMS goes to the scam checker (kept in the #hash, never sent to a server)
+    const text=['title','text','url'].map(k=>String(form.get(k)||'').trim()).filter(Boolean).join('\n');
+    if(!files.length&&text)return Response.redirect(BASE+'scam-message-checker/#t='+encodeURIComponent(text.slice(0,4000)),303);
     await caches.delete(SHARE);
     const c=await caches.open(SHARE);
     await Promise.all(files.map((f,i)=>c.put(new Request(BASE+'__shared/'+i),new Response(f,{headers:{'content-type':f.type||'application/octet-stream','x-name':encodeURIComponent(f.name||('shared-'+(i+1)))}}))));

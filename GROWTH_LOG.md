@@ -9,6 +9,13 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-09 – Scam message checker (manual)
+- New tool `scam` (assets/scamcheck.js): /scam-message-checker/ and Hindi /hi/scam-message-check/. Paste an SMS/WhatsApp/email → rule-based warning signs (digital arrest, OTP/PIN, PIN-to-receive, APK/screen share, secrecy, task jobs, guaranteed returns, electricity cut, KYC/SIM block, prize, advance fee, job abroad/guaranteed visa, parcel, family new number, sent by mistake, instant loan, refund, pay to personal UPI, urgency) + link check (short links, look-alike brand domains, IP, punycode, odd TLDs, http) + foreign numbers. English/Hindi/Hinglish; result toggles EN/हिन्दी. "Warn family on WhatsApp" shares only the warning signs + link (sharing loop). Android share sheet: shared text opens the checker (#t= hash, never sent to a server). Nothing uploaded.
+- Facts: I4C advisory (no arrest on video call), NPCI UPI Safety Shield (PIN never needed to receive), DoT Sanchar Saathi/Chakshu (report suspected fraud; 1930 / cybercrime.gov.in if money lost). Checked 9 Dec 2026.
+- Linked from homepage Popular row, PDF & files menu ("Stay safe"), footer, app shortcuts.
+- Watch: "is this message a scam", "scam message checker", "fraud message check", "digital arrest", "kyc update sms fake", Hindi "फ्रॉड मैसेज". GoatCounter events: scam-check-high/med/low/none, scam-warn-share, scam-shared-in.
+- Next ideas: screenshot text reading (OCR, on-device); pages per scam type (digital arrest, task job, electricity bill, KYC SMS) each with the checker; Hinglish/regional examples.
+
 ### 2026-12-08 – Visa letters tool (manual)
 - New tool `letters` (assets/letters.js) with 4 pages: /visa-cover-letter/, /schengen-travel-itinerary/, /leave-letter-for-visa/, /sponsorship-letter-for-visa/. One form → cover letter, day-by-day itinerary, employer leave letter/NOC, sponsor letter; PDF (pdf-lib), Word (.rtf), copy. Checks: Schengen embassy by longest stay (tie → first country), 90/180, apply 15 days–6 months before, passport 3 months after return.
 - Facts from German missions in India tourism checklist, European Commission "Applying for a Schengen visa", Slovakia VFS India checklist, GOV.UK Standard Visitor apply page (checked 8 Dec 2026).

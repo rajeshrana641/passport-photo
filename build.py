@@ -249,6 +249,13 @@ TOOLS += [
   'When a parent, relative or friend pays for your trip, they sign this letter and add their bank statements.',
   'Sponsorship letter for visa', ['visa-cover-letter', 'schengen-travel-itinerary', 'photos-to-pdf']),
 ]
+TOOLS += [
+ ('scam-message-checker', 'scam', {}, 'Is This Message a Scam? Free Scam Checker – SMS, WhatsApp (Hindi & English)',
+  'Paste a suspicious SMS, WhatsApp message or email and see the warning signs: fake KYC, digital arrest, part-time jobs, UPI PIN tricks and fake links. Private, free.',
+  'Is this message a scam?',
+  'Paste the SMS, WhatsApp message or email you got. See the warning signs in plain words, check its links, and warn your family in one tap. Nothing is uploaded.',
+  'Scam message checker', ['redact-document', 'watermark-id-copy', 'why-no-upload']),
+]
 SHARE_PAGE = ('share', 'Open shared files – VisaPhotoBooth', 'Choose what to do with the files you shared.')
 
 COUNTER = """<script>
@@ -703,7 +710,7 @@ def short_name(slug):
     raise KeyError(slug)
 
 
-EVERYDAY = ['compress-image', 'compress-pdf', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg']
+EVERYDAY = ['compress-image', 'compress-pdf', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
 
 
 def footer():
@@ -726,6 +733,7 @@ NAV_FILES = [
  ('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
  ('Images & ID copies', ['compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document']),
  ('Visa letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
+ ('Stay safe', ['scam-message-checker', 'redact-document', 'watermark-id-copy']),
 ]
 NAV_LABEL = {'': 'Photo maker (all documents)', 'passport-photo-rejected': 'Photo rejected? Find the fix', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist'}
 
@@ -829,7 +837,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 <header class="strip">
   <h1>{h1}</h1>
   <p>{lede}</p>
-  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a> · <a href="visa-cover-letter/">Visa cover letter</a></p>\n  <p class="pdfline">Need PDF tools? <a href="compress-pdf/">Compress PDF</a> · <a href="photos-to-pdf/">Photos to PDF</a> · <a href="sign-pdf/">Sign PDF</a></p>' if not slug else ''}
+  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a> · <a href="visa-cover-letter/">Visa cover letter</a> · <a href="scam-message-checker/">Is this message a scam?</a></p>\n  <p class="pdfline">Need PDF tools? <a href="compress-pdf/">Compress PDF</a> · <a href="photos-to-pdf/">Photos to PDF</a> · <a href="sign-pdf/">Sign PDF</a></p>' if not slug else ''}
 </header>
 <div class="launch">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</div>
 {APP}
@@ -847,12 +855,32 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 """)
 
 
+TOOL_APPS['scam'] = """<main class="band">
+  <div class="tool">
+    <section class="pane">
+      <label class="lab" for="msg">Paste the message</label>
+      <textarea id="msg" class="scamin" rows="7" placeholder="Paste or type the SMS, WhatsApp message or email here…" spellcheck="false" autocomplete="off"></textarea>
+      <div class="acts top"><button class="btn pri" id="go">Check message</button><button class="btn sec" id="paste">Paste</button><button class="btn sec" id="clr">Clear</button></div>
+      <p class="note">Try an example: <button type="button" class="linkbtn" data-ex="kyc">KYC block</button> · <button type="button" class="linkbtn" data-ex="arrest">Digital arrest</button> · <button type="button" class="linkbtn" data-ex="job">Part-time job</button> · <button type="button" class="linkbtn" data-ex="hi">बिजली कटेगी</button></p>
+      <a class="badge" href="why-no-upload/"><span aria-hidden="true">🔒</span><span><b>Your message never leaves this device.</b> Checked in your browser, nothing is uploaded or saved. <u>How to check</u></span></a>
+    </section>
+    <section aria-label="Result">
+      <div class="chips" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="hi">हिन्दी</button></div>
+      <div id="res" class="scamres" aria-live="polite"></div>
+      <div class="acts top hide" id="acts2"><button class="btn pri" id="wa">Warn family on WhatsApp</button><button class="btn sec" id="cp">Copy warning</button></div>
+      <div class="todo" id="todo"></div>
+    </section>
+  </div>
+</main>"""
+
+
 TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'assets/topdf.js'],
            'watermark': ['assets/jpgpdf.js', 'assets/watermark.js'], 'share': ['assets/share.js'],
            'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/signature.js'],
            'signpdf': ['assets/signpdf.js'],
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
-           'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js']}
+           'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
+           'scam': ['assets/scamcheck.js']}
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -1267,18 +1295,19 @@ def write_pwa():
             {'name': 'Photos to PDF', 'url': BASE + 'photos-to-pdf/'},
             {'name': 'Watermark ID copy', 'url': BASE + 'watermark-id-copy/'},
             {'name': 'Sign a PDF', 'url': BASE + 'sign-pdf/'},
+            {'name': 'Scam message checker', 'url': BASE + 'scam-message-checker/'},
             {'name': 'Passport photo', 'url': BASE},
         ],
         'share_target': {
             'action': BASE + 'share/', 'method': 'POST', 'enctype': 'multipart/form-data',
-            'params': {'files': [{'name': 'files', 'accept': ['image/*', '.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', 'application/pdf', '.pdf']}]},
+            'params': {'title': 'title', 'text': 'text', 'url': 'url', 'files': [{'name': 'files', 'accept': ['image/*', '.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', 'application/pdf', '.pdf']}]},
         },
     }
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]

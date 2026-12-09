@@ -174,3 +174,15 @@ a{color:var(--link)}
 .itw{overflow-x:auto;margin-top:8px}.itab{border-collapse:collapse;width:100%;font-size:14px}.itab th{background:var(--cover);color:#fff;text-align:left;padding:6px}.itab td{border-bottom:1px solid var(--line);padding:6px;vertical-align:top}.itab textarea{width:100%;min-width:130px;font:14px Inter,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}.itab td:last-child{font-size:13px;color:var(--mut);min-width:90px}.itab td:nth-child(2){white-space:normal;min-width:84px}
 
 
+/* scam message checker */
+.scamin{width:100%;box-sizing:border-box;font:16px/1.45 Inter,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical;min-height:150px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--link);text-decoration:underline;cursor:pointer}
+.scamres{margin-top:14px}.scamres h3{font:700 16px Inter,sans-serif;margin:16px 0 6px}
+.verdict{border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:#fff;background:#56606b}
+.verdict b{font:800 21px/1.15 Archivo,sans-serif;font-stretch:112%}.verdict span{font-size:14px;opacity:.95}
+.verdict.high{background:#b3261e}.verdict.med{background:#a85a00}.verdict.low{background:#8a6d00}.verdict.none{background:#1f3a5f}
+.flags{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.flags li{border:1px solid var(--line);border-left:5px solid #a86200;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.flags li.bad{border-left-color:#b3261e}.flags li.ok{border-left-color:#1b7f3b}.flags li span{font-size:14px;color:var(--mut)}
+.flags .host{word-break:break-all;font-family:ui-monospace,Menlo,monospace}
+.todo{margin-top:18px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.todo ul{margin:6px 0 0;padding-left:18px}.todo li{margin:5px 0}
