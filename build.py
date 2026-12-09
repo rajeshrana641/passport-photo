@@ -271,7 +271,24 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 APP = """<main class="band">
   <div class="app">
     <section class="booth" aria-label="Photo window">
-      <div id="empty" class="empty">Upload a front-facing photo taken against a plain, light wall.<br>Then drag to move and use the slider to zoom.</div>
+      <div class="step1">
+        <label for="doc" class="stepl"><span class="num" aria-hidden="true">1</span>Which photo do you need?</label>
+        <select id="doc"></select>
+        <div class="spec" id="spec"></div>
+        <p class="note docpick hide" id="docpick" aria-live="polite"></p>
+        <div id="custom" class="hide">
+          <div class="row">
+            <div><label for="cw">Width (px)</label><input id="cw" type="number" value="200" min="50" max="3000"></div>
+            <div><label for="ch">Height (px)</label><input id="ch" type="number" value="230" min="50" max="3000"></div>
+          </div>
+          <div class="row">
+            <div><label for="kmin">Min size (KB)</label><input id="kmin" type="number" value="20" min="0"></div>
+            <div><label for="kmax">Max size (KB)</label><input id="kmax" type="number" value="50" min="5"></div>
+          </div>
+        </div>
+        <p class="note"><a href="passport-photo-size-by-country/">Compare photo sizes for every country →</a></p>
+      </div>
+      <label id="empty" class="empty" for="file"><span class="stepl"><span class="num" aria-hidden="true">2</span>Upload or take a photo</span><span class="tapup">📷 Tap here to choose a photo</span><span>Front-facing, against a plain light wall. Then drag to move and pinch or use the slider to zoom.</span></label>
       <canvas id="stage" class="hide" width="420" height="540" aria-label="Drag to position your face inside the oval"></canvas>
       <p class="howto"><b>Best results:</b> ask someone to take the photo from about 1–1.5 m away at eye level, facing a plain light wall, in even light. No selfies.</p>
       <div class="boothacts">
@@ -282,22 +299,7 @@ APP = """<main class="band">
     </section>
 
     <section aria-label="Settings">
-      <label for="doc">Document</label>
-      <select id="doc"></select>
-      <div class="spec" id="spec"></div>
-      <p class="note"><a href="passport-photo-size-by-country/">Compare photo sizes for every country →</a></p>
-
-      <div id="custom" class="hide">
-        <div class="row">
-          <div><label for="cw">Width (px)</label><input id="cw" type="number" value="200" min="50" max="3000"></div>
-          <div><label for="ch">Height (px)</label><input id="ch" type="number" value="230" min="50" max="3000"></div>
-        </div>
-        <div class="row">
-          <div><label for="kmin">Min size (KB)</label><input id="kmin" type="number" value="20" min="0"></div>
-          <div><label for="kmax">Max size (KB)</label><input id="kmax" type="number" value="50" min="5"></div>
-        </div>
-      </div>
-
+      <p class="stepl"><span class="num" aria-hidden="true">3</span>Adjust if needed</p>
       <div class="row">
         <div><label for="rmbg">Background</label>
           <select id="rmbg"><option value="1">Remove &amp; replace</option><option value="0">Keep original</option></select></div>
@@ -810,11 +812,9 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
         guide = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read()
     else:
         items = ''.join(f'<li><a href="{p[0]}/">{e(p[6])}</a></li>' for p in PAGES[1:])
-        guide = ('<h2>Everyday tools</h2>\n'
-                 '<p>Need to send other photos or documents? These tools work the same way – on your device, with nothing uploaded.</p>\n<ul>' +
-                 ''.join(f'<li><a href="{t[0]}/">{e(t[7])}</a> – {e(html.unescape(t[5]))}</li>' for t in TOOLS if t[0] in EVERYDAY) + '</ul>\n'
+        guide = (
                  '<h2>Which photo do you need?</h2>\n'
-                 '<p>Pick your document below for its exact rules, or choose it in the <b>Document</b> list above. All sizes side by side: <a href="passport-photo-size-by-country/">passport and visa photo size by country</a>.</p>\n'
+                 '<p>Pick your document below for its exact rules, or choose it in step 1 above. All sizes side by side: <a href="passport-photo-size-by-country/">passport and visa photo size by country</a>.</p>\n'
                  f'<ul>{items}</ul>\n'
                  '<h2>Why use this photo maker?</h2>\n<ul>\n'
                  '<li><b>Private</b> – your photo is processed on your own device and is never uploaded.</li>\n'
@@ -842,7 +842,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 <header class="strip">
   <h1>{h1}</h1>
   <p>{lede}</p>
-  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a> · <a href="visa-cover-letter/">Visa cover letter</a> · <a href="scam-message-checker/">Is this message a scam?</a></p>\n  <p class="pdfline">Need PDF tools? <a href="compress-pdf/">Compress PDF</a> · <a href="photos-to-pdf/">Photos to PDF</a> · <a href="sign-pdf/">Sign PDF</a></p>' if not slug else ''}
+  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a></p>' if not slug else ''}
 </header>
 <div class="launch">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</div>
 {APP}

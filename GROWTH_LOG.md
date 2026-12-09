@@ -9,6 +9,13 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-09 – Usability pass on the photo maker (manual)
+- Step 1 first: "Which photo do you need?" now sits above the upload area on every photo page. Home page preselects by region (India timezone → India passport, UK → UK online, Ireland → Irish online, Australia, Canada) or the visitor's last choice (saved on their device), with a note to change it; otherwise asks them to choose first.
+- Step 2: the whole dashed upload box is now a tap target with a "📷 Tap here to choose a photo" button, visible in the first phone screen (was ~50 px below it). Box height capped on phones.
+- Home page trimmed: Popular row cut to US visa, Canada visa, Schengen (top Search Console pages); PDF line and duplicate "Everyday tools" list removed (still in menus, footer and the row under the tool). Larger tap targets for list links on touch screens.
+- Step 3 checklist: verdict line ("✅ Ready – passed all N checks" / "⚠ N things to fix"), new checks for head height %, centring, space above head, tilt, uneven light/shadow and face brightness; UK/Irish background check moved into the list; passed checks folded under "See all checks"; "Check yourself" line from the document's tips. GoatCounter events: checks-pass-<doc>, checks-warn-<doc>.
+- Watch: upload → download rate (events 1-upload, 2-made, 3-download-*), and share of checks-warn vs checks-pass.
+
 ### 2026-12-09 – Scam message checker (manual)
 - New tool `scam` (assets/scamcheck.js): /scam-message-checker/ and Hindi /hi/scam-message-check/. Paste an SMS/WhatsApp/email → rule-based warning signs (digital arrest, OTP/PIN, PIN-to-receive, APK/screen share, secrecy, task jobs, guaranteed returns, electricity cut, KYC/SIM block, prize, advance fee, job abroad/guaranteed visa, parcel, family new number, sent by mistake, instant loan, refund, pay to personal UPI, urgency) + link check (short links, look-alike brand domains, IP, punycode, odd TLDs, http) + foreign numbers. English/Hindi/Hinglish; result toggles EN/हिन्दी. "Warn family on WhatsApp" shares only the warning signs + link (sharing loop). Android share sheet: shared text opens the checker (#t= hash, never sent to a server). Nothing uploaded.
 - Facts: I4C advisory (no arrest on video call), NPCI UPI Safety Shield (PIN never needed to receive), DoT Sanchar Saathi/Chakshu (report suspected fraud; 1930 / cybercrime.gov.in if money lost). Checked 9 Dec 2026.

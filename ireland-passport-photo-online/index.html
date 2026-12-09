@@ -21,7 +21,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=04101c7f">
+<link rel="stylesheet" href="assets/app.css?v=16809b28">
 <script>
 // ---- visitor counter (GoatCounter: no cookies, no personal data, photos are never sent) ----
 window.GC_CODE='passportphotorr'; // your GoatCounter site code
@@ -45,7 +45,24 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 <main class="band">
   <div class="app">
     <section class="booth" aria-label="Photo window">
-      <div id="empty" class="empty">Upload a front-facing photo taken against a plain, light wall.<br>Then drag to move and use the slider to zoom.</div>
+      <div class="step1">
+        <label for="doc" class="stepl"><span class="num" aria-hidden="true">1</span>Which photo do you need?</label>
+        <select id="doc"></select>
+        <div class="spec" id="spec"></div>
+        <p class="note docpick hide" id="docpick" aria-live="polite"></p>
+        <div id="custom" class="hide">
+          <div class="row">
+            <div><label for="cw">Width (px)</label><input id="cw" type="number" value="200" min="50" max="3000"></div>
+            <div><label for="ch">Height (px)</label><input id="ch" type="number" value="230" min="50" max="3000"></div>
+          </div>
+          <div class="row">
+            <div><label for="kmin">Min size (KB)</label><input id="kmin" type="number" value="20" min="0"></div>
+            <div><label for="kmax">Max size (KB)</label><input id="kmax" type="number" value="50" min="5"></div>
+          </div>
+        </div>
+        <p class="note"><a href="passport-photo-size-by-country/">Compare photo sizes for every country →</a></p>
+      </div>
+      <label id="empty" class="empty" for="file"><span class="stepl"><span class="num" aria-hidden="true">2</span>Upload or take a photo</span><span class="tapup">📷 Tap here to choose a photo</span><span>Front-facing, against a plain light wall. Then drag to move and pinch or use the slider to zoom.</span></label>
       <canvas id="stage" class="hide" width="420" height="540" aria-label="Drag to position your face inside the oval"></canvas>
       <p class="howto"><b>Best results:</b> ask someone to take the photo from about 1–1.5 m away at eye level, facing a plain light wall, in even light. No selfies.</p>
       <div class="boothacts">
@@ -56,22 +73,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
     </section>
 
     <section aria-label="Settings">
-      <label for="doc">Document</label>
-      <select id="doc"></select>
-      <div class="spec" id="spec"></div>
-      <p class="note"><a href="passport-photo-size-by-country/">Compare photo sizes for every country →</a></p>
-
-      <div id="custom" class="hide">
-        <div class="row">
-          <div><label for="cw">Width (px)</label><input id="cw" type="number" value="200" min="50" max="3000"></div>
-          <div><label for="ch">Height (px)</label><input id="ch" type="number" value="230" min="50" max="3000"></div>
-        </div>
-        <div class="row">
-          <div><label for="kmin">Min size (KB)</label><input id="kmin" type="number" value="20" min="0"></div>
-          <div><label for="kmax">Max size (KB)</label><input id="kmax" type="number" value="50" min="5"></div>
-        </div>
-      </div>
-
+      <p class="stepl"><span class="num" aria-hidden="true">3</span>Adjust if needed</p>
       <div class="row">
         <div><label for="rmbg">Background</label>
           <select id="rmbg"><option value="1">Remove &amp; replace</option><option value="0">Keep original</option></select></div>
@@ -151,6 +153,6 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 <script src="seg/selfie_segmentation.js"></script>
 <script src="fd/face_detection.js"></script>
 <script src="assets/core.js?v=8cae4202"></script>
-<script src="assets/app.js?v=74f032f3"></script>
+<script src="assets/app.js?v=a5e43493"></script>
 </body>
 </html>

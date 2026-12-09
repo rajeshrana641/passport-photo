@@ -29,7 +29,7 @@ const INDIA=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().time
 const PRICE=INDIA?'₹49':'$1.99';
 let unlocked=(MODE==='test'); // free launch: no watermark, no extra click. Watermark returns when MODE='live'.
 let doc=DOCS[0],img=null,cut=null,face=null,st={x:0,y:0,s:1},blobs={};
-let family=[],lastOne=null,slots=0,orig=null; // family sheet: earlier people's photos for this document, kept on this device only
+let family=[],lastOne=null,slots=0,orig=null,bgPlain=null; // family sheet: earlier people's photos for this document, kept on this device only
 let fd=null;
 try{
   if(window.FaceDetection){
@@ -59,7 +59,7 @@ function measure(det){
   }
   let ang=0;
   if(L[0]&&L[1])ang=Math.atan2((L[1].y-L[0].y)*H,(L[1].x-L[0].x)*W)*180/Math.PI;
-  return {cx:bx,crown,chin,ang};
+  return {cx:bx,crown,chin,ang,box:[bx-bw/2,by-bh/2,bw,bh]};
 }
 // background removal (MediaPipe selfie segmentation, runs in the browser)
 let seg=null;
@@ -189,7 +189,28 @@ async function save(name,blob){
 }
 function alertBox(t){$('segst').textContent=t}
 $('doc').innerHTML=DOCS.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
-{const q=new URLSearchParams(location.search).get('doc')||window.DEFAULT_DOC;if(q&&DOCS.some(d=>d.id===q))$('doc').value=q;}
+// document first: the page's own document, else the visitor's last choice, else a guess from their region (home page only)
+{
+  const has=id=>id&&DOCS.some(d=>d.id===id);
+  const q=new URLSearchParams(location.search).get('doc')||window.DEFAULT_DOC;
+  let pick=has(q)?q:null,why='';
+  if(!pick){
+    let saved=null;try{saved=localStorage.getItem('vpb-doc')}catch(e){}
+    if(has(saved)){pick=saved;why='Your last choice is selected – change it if you need a different photo.';}
+    else{
+      const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',lg=(navigator.language||'').toLowerCase();
+      const R=[[/Kolkata|Calcutta/.test(tz)||lg.endsWith('-in'),'in','India passport'],[tz==='Europe/London'||lg==='en-gb','ukd','UK passport (online)'],
+        [tz==='Europe/Dublin'||lg==='en-ie','ied','Irish passport (online)'],[/^Australia\//.test(tz)||lg==='en-au','au','Australian passport'],
+        [lg.endsWith('-ca')||/^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton)$/.test(tz),'ca','Canadian passport']];
+      const m=R.find(r=>r[0]);
+      if(m){pick=m[1];why=`Picked ${m[2]} for your region – change it if you need a different photo.`;}
+      else why='Choose your document first – the size, KB limit and head height change with it.';
+    }
+  }
+  if(pick)$('doc').value=pick;
+  if(why&&!q){$('docpick').textContent=why;$('docpick').classList.remove('hide');}
+  $('doc').addEventListener('change',()=>{$('docpick').classList.add('hide');try{if(!window.DEFAULT_DOC)localStorage.setItem('vpb-doc',$('doc').value)}catch(e){}});
+}
 
 const outPx=()=>doc.px?doc.px:[+$('cw').value||200,+$('ch').value||230];
 function sizeStage(){
@@ -365,12 +386,13 @@ $('make').addEventListener('click',async()=>{
   $('pmeta').textContent=(np>1?`${np} people · `:'')+`${cols*rows} copies at ${doc.mmW}×${doc.mmH} mm · ${SW}×${SH} px (300 dpi)`;
   famUI();
   // for no-edit documents, warn if the real background is not plain
+  bgPlain=null;
   if(doc.noEdit&&cut){
     const W0=img.width,H0=img.height,c1=document.createElement('canvas');c1.width=W0;c1.height=H0;const g1=c1.getContext('2d');g1.drawImage(img,0,0);
     const A=g1.getImageData(0,0,W0,H0).data,M=cut.getContext('2d').getImageData(0,0,W0,H0).data;let n=0,s1=0,s2=0,lum=0;
     for(let y=0;y<H0;y+=6)for(let x=0;x<W0;x+=6){const i=(y*W0+x)*4;if(M[i+3]>20)continue;const v=0.3*A[i]+0.59*A[i+1]+0.11*A[i+2];n++;s1+=v;s2+=v*v;}
     if(n>50){const mean=s1/n,sd=Math.sqrt(Math.max(0,s2/n-mean*mean));
-      $('dmeta').textContent+= (sd>28||mean<150)?' · ⚠ Background is not plain and light — likely to be rejected. Retake against a plain light wall.':' · Background looks plain ✓';}
+      bgPlain=!(sd>28||mean<150);}
   }
   showChecks();
   lockUI();$('pimg').closest('.card').classList.toggle('hide',!!doc.noPrint);$('outs').classList.remove('hide');$('outs').scrollIntoView({behavior:'smooth'});
@@ -394,6 +416,19 @@ async function keepOriginal(){
   $('dmeta').textContent=`${how} · ${orig.w}×${orig.h} px · ${kb} KB`+(warn.length?' · '+warn.join(' '):' · Size OK ✓');
   track('keep-'+doc.id+(warn.length?'-warn':'-ok'));
 }
+// even light on the face: compare the left and right halves of the face box in the original photo
+function faceLight(){
+  if(!face||!face.box||!img)return null;
+  try{
+    const [x,y,w,h]=face.box.map(Math.round),X=Math.max(0,x),Y=Math.max(0,y),W=Math.min(img.width-X,w),H=Math.min(img.height-Y,h);
+    if(W<20||H<20)return null;
+    const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(img,X,Y,W,H,0,0,W,H);
+    const d=g.getImageData(0,0,W,H).data;let l=0,r=0,nl=0,nr=0;
+    for(let j=Math.round(H*.2);j<H*.8;j+=3)for(let i=Math.round(W*.1);i<W*.9;i+=3){const k=(j*W+i)*4,v=.3*d[k]+.59*d[k+1]+.11*d[k+2];if(i<W/2){l+=v;nl++}else{r+=v;nr++}}
+    l/=nl;r/=nr;const b=+$('bri').value/100;
+    return {mean:(l+r)/2*b,diff:Math.abs(l-r)/Math.max(l,r,1)};
+  }catch(e){return null}
+}
 // pass/fail list under the finished photo, so people see why it should be accepted before they download
 function showChecks(){
   const b=blobs.d,kb=b?b.size/VPB.KB:0,L=[],ok=(c,t,w)=>L.push([c?'ok':'warn',c?t:w]);
@@ -405,13 +440,29 @@ function showChecks(){
   }else{
     const [w,h]=outPx();L.push(['ok',`Exactly ${w}×${h} px`]);
     L.push(['ok',(doc.mmW?`${doc.mmW===50.8?'2×2 in':doc.mmW+'×'+doc.mmH+' mm'} shape`:'Requested shape')]);
-    ok(!!face,'Face found and placed at the right height','Face not detected – check your head sits inside the guide bands');
+    ok(!!face,'Face found','Face not detected – check your head sits inside the guide bands');
+    if(face){
+      const W=stage.width,H=stage.height,[a,b]=doc.head,hf=st.s*(face.chin-face.crown)/H,pc=Math.round(hf*100),A=Math.round(a*100),B=Math.round(b*100);
+      ok(hf>=a-0.02&&hf<=b+0.02,`Head height about ${pc}% of the photo (rule: ${A}–${B}%)`,hf<a?`Head too small (about ${pc}%, rule ${A}–${B}%) – zoom in until your chin sits in the band`:`Head too big (about ${pc}%, rule ${A}–${B}%) – zoom out until your chin sits in the band`);
+      const cx=st.x+st.s*(face.cx-img.width/2);ok(Math.abs(cx-W/2)/W<=0.06,'Face centred','Face is off-centre – drag it onto the middle line');
+      ok(st.y+st.s*(face.crown-img.height/2)>=H*0.02,'Space above the head','Top of the head is cut off – drag the photo down a little');
+      const tilt=face.ang+(+$('rot').value);ok(Math.abs(tilt)<=4,'Head straight',`Head tilted about ${Math.round(Math.abs(tilt))}° – use Straighten`);
+      const li=faceLight();
+      if(li){ok(li.diff<=0.25,'Even light on the face','One side of the face is darker (shadow) – face a window or lamp straight on and retake');
+        ok(li.mean>=75&&li.mean<=225,'Face brightness OK',li.mean<75?'Face looks too dark – add light or raise Brightness':'Face looks washed out – lower Brightness or avoid direct flash');}
+    }
     const rb=$('rmbg').value==='1'&&cut;ok(rb||doc.noEdit,rb?'Background replaced with a plain colour':'Background kept as taken','Background kept as taken – make sure the wall behind you is plain and light');
   }
-  ok((!minKB||kb>=minKB)&&kb<=maxKB,`File size ${Math.round(kb)} KB (${minKB?minKB+'–':'up to '}${maxKB>=1000?maxKB/1000+' MB':maxKB+' KB'})`,`File size ${Math.round(kb)} KB – outside ${minKB}–${maxKB} KB`);
+  if(doc.keep&&bgPlain!==null)ok(bgPlain,'Background looks plain and light','Background is not plain and light – likely to be rejected. Retake against a plain light wall');
+  ok((!minKB||kb>=minKB)&&kb<=maxKB,`File size ${Math.round(kb)} KB (${minKB?minKB+(maxKB>=1000?' KB':'')+'–':'up to '}${maxKB>=1000?maxKB/1000+' MB':maxKB+' KB'})`,`File size ${Math.round(kb)} KB – outside ${minKB}–${maxKB} KB`);
   L.push(['ok','JPEG file']);
-  const ic={ok:'✓',warn:'!'};
-  $('dchk').innerHTML=L.map(([c,t])=>`<li class="ck ${c}"><span class="ic" aria-hidden="true">${ic[c]}</span><span>${t}</span></li>`).join('')+
+  const ic={ok:'✓',warn:'!'},nw=L.filter(x=>x[0]==='warn').length;
+  const verdict=nw?`<li class="ck verdict warn">⚠ ${nw} thing${nw>1?'s':''} to fix before you submit</li>`:`<li class="ck verdict ok">✅ Ready – passed all ${L.length} automatic checks</li>`;
+  track(nw?'checks-warn-'+doc.id:'checks-pass-'+doc.id);
+  const li=([c,t])=>`<li class="ck ${c}"><span class="ic" aria-hidden="true">${ic[c]}</span><span>${t}</span></li>`,pass=L.filter(x=>x[0]==='ok');
+  $('dchk').innerHTML=verdict+L.filter(x=>x[0]==='warn').map(li).join('')+
+    (pass.length?`<li class="ck more"><details><summary>${nw?'See the '+pass.length+' checks it passed':'See all '+pass.length+' checks'}</summary><ul class="checks">${pass.map(li).join('')}</ul></details></li>`:'')+
+    `<li class="ck self"><span><b>Check yourself:</b> ${doc.tips.join(' · ')}.</span></li>`+
     '<li class="ck note"><span>Officers also check things software can\'t, like how recent the photo is. <a href="passport-photo-checker/">Check another photo</a></span></li>';
 }
 function famUI(){

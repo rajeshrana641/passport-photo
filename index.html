@@ -21,7 +21,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/app.css?v=04101c7f">
+<link rel="stylesheet" href="assets/app.css?v=16809b28">
 <script>
 // ---- visitor counter (GoatCounter: no cookies, no personal data, photos are never sent) ----
 window.GC_CODE='passportphotorr'; // your GoatCounter site code
@@ -38,14 +38,30 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 <header class="strip">
   <h1>Passport &amp; visa photo maker</h1>
   <p>Correct size, correct KB, and a print sheet you can take to any photo shop. Takes about a minute.</p>
-  <p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="jpg-to-pdf-under-200kb/">JPG to PDF under 200 KB</a> · <a href="visa-cover-letter/">Visa cover letter</a> · <a href="scam-message-checker/">Is this message a scam?</a></p>
-  <p class="pdfline">Need PDF tools? <a href="compress-pdf/">Compress PDF</a> · <a href="photos-to-pdf/">Photos to PDF</a> · <a href="sign-pdf/">Sign PDF</a></p>
+  <p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a></p>
 </header>
 <div class="launch">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</div>
 <main class="band">
   <div class="app">
     <section class="booth" aria-label="Photo window">
-      <div id="empty" class="empty">Upload a front-facing photo taken against a plain, light wall.<br>Then drag to move and use the slider to zoom.</div>
+      <div class="step1">
+        <label for="doc" class="stepl"><span class="num" aria-hidden="true">1</span>Which photo do you need?</label>
+        <select id="doc"></select>
+        <div class="spec" id="spec"></div>
+        <p class="note docpick hide" id="docpick" aria-live="polite"></p>
+        <div id="custom" class="hide">
+          <div class="row">
+            <div><label for="cw">Width (px)</label><input id="cw" type="number" value="200" min="50" max="3000"></div>
+            <div><label for="ch">Height (px)</label><input id="ch" type="number" value="230" min="50" max="3000"></div>
+          </div>
+          <div class="row">
+            <div><label for="kmin">Min size (KB)</label><input id="kmin" type="number" value="20" min="0"></div>
+            <div><label for="kmax">Max size (KB)</label><input id="kmax" type="number" value="50" min="5"></div>
+          </div>
+        </div>
+        <p class="note"><a href="passport-photo-size-by-country/">Compare photo sizes for every country →</a></p>
+      </div>
+      <label id="empty" class="empty" for="file"><span class="stepl"><span class="num" aria-hidden="true">2</span>Upload or take a photo</span><span class="tapup">📷 Tap here to choose a photo</span><span>Front-facing, against a plain light wall. Then drag to move and pinch or use the slider to zoom.</span></label>
       <canvas id="stage" class="hide" width="420" height="540" aria-label="Drag to position your face inside the oval"></canvas>
       <p class="howto"><b>Best results:</b> ask someone to take the photo from about 1–1.5 m away at eye level, facing a plain light wall, in even light. No selfies.</p>
       <div class="boothacts">
@@ -56,22 +72,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
     </section>
 
     <section aria-label="Settings">
-      <label for="doc">Document</label>
-      <select id="doc"></select>
-      <div class="spec" id="spec"></div>
-      <p class="note"><a href="passport-photo-size-by-country/">Compare photo sizes for every country →</a></p>
-
-      <div id="custom" class="hide">
-        <div class="row">
-          <div><label for="cw">Width (px)</label><input id="cw" type="number" value="200" min="50" max="3000"></div>
-          <div><label for="ch">Height (px)</label><input id="ch" type="number" value="230" min="50" max="3000"></div>
-        </div>
-        <div class="row">
-          <div><label for="kmin">Min size (KB)</label><input id="kmin" type="number" value="20" min="0"></div>
-          <div><label for="kmax">Max size (KB)</label><input id="kmax" type="number" value="50" min="5"></div>
-        </div>
-      </div>
-
+      <p class="stepl"><span class="num" aria-hidden="true">3</span>Adjust if needed</p>
       <div class="row">
         <div><label for="rmbg">Background</label>
           <select id="rmbg"><option value="1">Remove &amp; replace</option><option value="0">Keep original</option></select></div>
@@ -114,11 +115,8 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 </main>
 <nav class="everyday" aria-label="Everyday tools"><p><b>PDF:</b><a href="compress-pdf/">Compress PDF (any KB)</a><a href="photos-to-pdf/">Photos to PDF</a><a href="sign-pdf/">Sign a PDF</a></p><p><b>Images &amp; ID copies:</b><a href="compress-image/">Compress image (any KB)</a><a href="heic-to-jpg/">HEIC to JPG</a><a href="watermark-id-copy/">Watermark ID copy</a><a href="redact-document/">Redact / blur document</a><a href="transparent-signature/">Transparent signature</a></p></nav>
 <article class="guide">
-<h2>Everyday tools</h2>
-<p>Need to send other photos or documents? These tools work the same way – on your device, with nothing uploaded.</p>
-<ul><li><a href="compress-image/">Compress image (any KB)</a> – Compress images to an exact size in KB</li><li><a href="heic-to-jpg/">HEIC to JPG</a> – HEIC to JPG converter</li><li><a href="photos-to-pdf/">Photos to PDF</a> – Photos &amp; scans to one PDF</li><li><a href="watermark-id-copy/">Watermark ID copy</a> – Watermark a copy of your ID</li><li><a href="redact-document/">Redact / blur document</a> – Redact a document or photo</li><li><a href="transparent-signature/">Transparent signature</a> – Make your signature transparent</li><li><a href="compress-pdf/">Compress PDF (any KB)</a> – Compress a PDF to an exact size in KB</li><li><a href="sign-pdf/">Sign a PDF</a> – Sign a PDF</li><li><a href="scam-message-checker/">Scam message checker</a> – Is this message a scam?</li></ul>
 <h2>Which photo do you need?</h2>
-<p>Pick your document below for its exact rules, or choose it in the <b>Document</b> list above. All sizes side by side: <a href="passport-photo-size-by-country/">passport and visa photo size by country</a>.</p>
+<p>Pick your document below for its exact rules, or choose it in step 1 above. All sizes side by side: <a href="passport-photo-size-by-country/">passport and visa photo size by country</a>.</p>
 <ul><li><a href="us-passport-photo/">US passport photo (2×2 in)</a></li><li><a href="us-visa-photo/">US visa photo (DS-160)</a></li><li><a href="ds-160-photo-upload-error/">DS-160 photo upload error fix</a></li><li><a href="uk-passport-photo/">UK passport photo</a></li><li><a href="ireland-passport-photo-online/">Irish passport photo (online)</a></li><li><a href="schengen-visa-photo/">Schengen visa photo (35×45 mm)</a></li><li><a href="baby-passport-photo/">Baby passport photo</a></li><li><a href="canada-passport-photo/">Canadian passport photo (50×70 mm)</a></li><li><a href="canada-visa-photo/">Canada visa / PR photo (IRCC)</a></li><li><a href="australia-passport-photo/">Australian passport photo</a></li><li><a href="india-passport-photo/">Indian passport photo</a></li><li><a href="passport-seva-photo-upload/">Passport Seva photo upload fix</a></li><li><a href="indian-visa-photo/">Indian e-Visa photo</a></li><li><a href="oci-photo/">OCI photo</a></li><li><a href="china-visa-photo/">China visa photo</a></li><li><a href="exam-form-photo-resizer/">Exam / job form photo resizer</a></li><li><a href="dl-pan-photo-resize/">DL &amp; PAN photo resize</a></li></ul>
 <h2>Why use this photo maker?</h2>
 <ul>
@@ -133,6 +131,6 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 <script src="seg/selfie_segmentation.js"></script>
 <script src="fd/face_detection.js"></script>
 <script src="assets/core.js?v=8cae4202"></script>
-<script src="assets/app.js?v=74f032f3"></script>
+<script src="assets/app.js?v=a5e43493"></script>
 </body>
 </html>
