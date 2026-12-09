@@ -756,7 +756,7 @@ def navbar():
 
 def everyday_nav():
     row = lambda title, slugs: f'<p><b>{title}:</b>' + ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in slugs) + '</p>'
-    return ('<nav class="everyday" aria-label="Everyday tools">' + row('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf'])
+    return ('<nav class="everyday" aria-label="Other free tools for your application"><p class="evh">Other free tools for your application</p>' + row('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf'])
             + row('Images &amp; ID copies', ['compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document', 'transparent-signature']) + '</nav>')
 
 
@@ -806,6 +806,42 @@ def head(title, desc, url, ld, extra='', robots=''):
 """
 
 
+HOME_EXTRA = """<h2>What the photo maker does</h2>
+<figure class="ba">
+<svg viewBox="0 0 560 310" role="img" aria-labelledby="ba-t" xmlns="http://www.w3.org/2000/svg"><title id="ba-t">Illustration: a phone photo with a busy background and the head off-centre becomes a 35×45 mm photo with a white background, the head centred and sized, and a print sheet with several copies</title>
+<rect x="10" y="20" width="200" height="260" rx="10" fill="#cfd8c4"/><rect x="10" y="20" width="200" height="90" fill="#9fb3c8"/><rect x="150" y="40" width="40" height="70" fill="#7a5c3e"/><circle cx="40" cy="60" r="16" fill="#f1d27a"/>
+<g transform="translate(78 120) rotate(-8)"><ellipse cx="40" cy="62" rx="30" ry="38" fill="#c98f6b"/><path d="M8 52c0-34 64-34 64 0 0-18-12-30-32-30S8 34 8 52z" fill="#3b2a20"/><path d="M-20 160c4-40 30-54 60-54s56 14 60 54z" fill="#2f6f9f"/></g>
+<text x="110" y="300" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">Before</text>
+<path d="M228 150h60" stroke="#0f7f81" stroke-width="6" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0f7f81"/></marker></defs>
+<rect x="310" y="40" width="140" height="180" fill="#fff" stroke="#999"/><ellipse cx="380" cy="118" rx="38" ry="48" fill="#c98f6b"/><path d="M340 106c0-44 80-44 80 0 0-22-16-38-40-38s-40 16-40 38z" fill="#3b2a20"/><path d="M318 220c4-36 30-48 62-48s58 12 62 48z" fill="#2f6f9f"/>
+<line x1="310" y1="66" x2="450" y2="66" stroke="#0f7f81" stroke-dasharray="4 3"/><line x1="310" y1="166" x2="450" y2="166" stroke="#0f7f81" stroke-dasharray="4 3"/>
+<g fill="#fff" stroke="#999"><rect x="470" y="40" width="36" height="46"/><rect x="514" y="40" width="36" height="46"/><rect x="470" y="94" width="36" height="46"/><rect x="514" y="94" width="36" height="46"/></g>
+<g fill="#c98f6b"><circle cx="488" cy="60" r="9"/><circle cx="532" cy="60" r="9"/><circle cx="488" cy="114" r="9"/><circle cx="532" cy="114" r="9"/></g>
+<text x="430" y="258" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">After</text><text x="430" y="286" text-anchor="middle" font-size="18" fill="currentColor">photo + 4×6 print sheet</text>
+</svg>
+<figcaption>Your phone photo becomes the right size, with a plain background, the head centred and sized, plus a print sheet. Illustration only – your own photo stays on your device.</figcaption>
+</figure>
+<h2>Questions</h2>
+<h3>Is it really free?</h3>
+<p>Yes. You can download the digital photo and the 4×6 print sheet with no watermark and no sign-up.</p>
+<h3>Is my photo uploaded anywhere?</h3>
+<p>No. Background removal, face placement and resizing run in your own browser, so your photo never leaves your phone or computer. <a href="why-no-upload/">How to check this yourself</a>.</p>
+<h3>Will my photo be accepted?</h3>
+<p>The tool sets the size, file size (KB) and head height from each document's official rules and checks your photo before you download it. The passport or visa office makes the final decision, so also follow the lighting and expression tips, and use a recent photo.</p>
+<h3>How do I print passport photos at a shop?</h3>
+<p>Download the print sheet and print it as a normal 4×6 inch (10×15 cm) photo at any photo shop, pharmacy or kiosk, then cut along the lines. One print gives you several copies.</p>
+<h3>Can I take the photo with my phone?</h3>
+<p>Yes. For best results, ask someone to take it from about 1–1.5 m away at eye level, against a plain light wall, in even daylight. Selfies held at arm's length often distort the face.</p>
+<h3>Which documents does it cover?</h3>
+<p>US passport and visa (DS-160), UK, Irish online, Schengen, Canadian passport and IRCC visa, Australian, Indian passport, Passport Seva, OCI, Indian e-Visa, China visa, baby passport photos and exam or job form photos with any size and KB limit.</p>
+"""
+
+
+def checked_date():
+    d = datetime.date.fromisoformat(RULES_CHECKED)
+    return f'{d.day} {d.strftime("%b %Y")}'
+
+
 def tool_page(slug, doc, title, desc, h1, lede, short):
     url = URL + (slug + '/' if slug else '')
     if slug:
@@ -820,7 +856,8 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
                  '<li><b>Private</b> – your photo is processed on your own device and is never uploaded.</li>\n'
                  '<li><b>Correct size</b> – head height, pixels and file size (KB) set for each document.</li>\n'
                  '<li><b>Print at any shop</b> – a 4×6 inch sheet with several copies at the exact size.</li>\n'
-                 '<li><b>Background removal</b> – replaced with white, cream or light grey where the rules allow it.</li>\n</ul>\n')
+                 '<li><b>Background removal</b> – replaced with white, cream or light grey where the rules allow it.</li>\n</ul>\n'
+                 + HOME_EXTRA)
     graph = [{
         '@type': 'WebApplication', 'name': re.sub(r' –.*', '', title), 'url': url, 'description': desc,
         'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Any (runs in the browser)',
@@ -842,6 +879,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 <header class="strip">
   <h1>{h1}</h1>
   <p>{lede}</p>
+  <p class="checked">✓ Sizes checked against official government sources on {checked_date()} · <a href="passport-photo-size-by-country/">See the sources</a></p>
   {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a></p>' if not slug else ''}
 </header>
 <div class="launch">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</div>
@@ -955,6 +993,7 @@ def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
 </header>
 
 {TOOL_APPS[tool]}
+<p class="herolink">📷 Applying for a passport or visa? <a href="">Make your photo free – right size and KB →</a></p>
 <article class="guide">
 {guide}</article>
 {footer()}
@@ -1030,6 +1069,12 @@ def translated_page(lang, en_slug):
     page = page.replace('<html lang="en">', f'<html lang="{lang}">', 1)
     page = page.replace('<h2>Related tools</h2>\n<ul class="rel"></ul>\n', '')
     page = page.replace('</a> · Everyday tools</p>', f'</a> · {LANGS[lang]["home"]}</p>', 1)
+    HERO = {'hi': '📷 पासपोर्ट या वीज़ा के लिए आवेदन कर रहे हैं? <a href="">अपनी फ़ोटो मुफ़्त बनाएं – सही साइज़ और KB →</a>',
+            'es': '📷 ¿Solicitas pasaporte o visado? <a href="">Haz tu foto gratis, con el tamaño y los KB correctos →</a>',
+            'pt': '📷 Vai pedir passaporte ou visto? <a href="">Faça sua foto grátis, no tamanho e KB certos →</a>',
+            'id': '📷 Mengurus paspor atau visa? <a href="">Buat foto gratis dengan ukuran dan KB yang tepat →</a>'}
+    if lang in HERO:
+        page = re.sub(r'(<p class="herolink">).*?(</p>)', lambda m: m.group(1) + HERO[lang] + m.group(2), page, count=1)
     a, b = page.index('<main class="band">'), page.index('</main>')
     body = page[a:b]
     for en, tr in UI[lang].items():

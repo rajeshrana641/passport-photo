@@ -9,6 +9,13 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-09 – Trust signals + photo maker as the hero (manual)
+- Home page: before/after illustration (SVG, no real person) and a 6-question FAQ (free, nothing uploaded, acceptance, printing at a shop, phone photos, documents covered) → FAQPage structured data.
+- Every photo page: "✓ Sizes checked against official government sources on <RULES_CHECKED>" line under the lede, linking the size table with sources. Updates automatically when the monthly rules task changes RULES_CHECKED.
+- Every everyday tool page (EN + hi/es/pt/id): "📷 Applying for a passport or visa? Make your photo free" link under the tool. Home page row under the tool now titled "Other free tools for your application". Stay safe menu tab kept (owner's choice, 9 Dec).
+- Still to do: plain email contact (owner to choose an address) to replace the GitHub issues link.
+- Monday-evening task now also reads the GoatCounter funnel (1-upload → 2-made → 3-download, checks-pass/warn) and logs it here.
+
 ### 2026-12-09 – Usability pass on the photo maker (manual)
 - Step 1 first: "Which photo do you need?" now sits above the upload area on every photo page. Home page preselects by region (India timezone → India passport, UK → UK online, Ireland → Irish online, Australia, Canada) or the visitor's last choice (saved on their device), with a note to change it; otherwise asks them to choose first.
 - Step 2: the whole dashed upload box is now a tap target with a "📷 Tap here to choose a photo" button, visible in the first phone screen (was ~50 px below it). Box height capped on phones.
