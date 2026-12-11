@@ -230,3 +230,16 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offse
 .recent{margin:10px 0 0;font-size:15px}.recent a{color:#fff;font-weight:600}
 .mailbox{font-size:20px}.mail.big{font-weight:600}
 .fmail .mail{margin:0}
+/* merge / split PDF, image to text, age calculator */
+.flist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fitem{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.fnum{font-weight:700;color:var(--mut);min-width:1.4em;text-align:center}
+.fname{flex:1;min-width:0;display:flex;flex-direction:column}.fname b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.fname small{color:var(--mut);font-size:14px}
+.btn.ic{min-width:44px;min-height:44px;padding:0 10px}.btn.ic:disabled{opacity:.35;cursor:default}
+.opts{border:0;margin:0;padding:0;display:grid;gap:6px}.opts label{display:flex;gap:10px;align-items:center;min-height:44px;padding:4px 10px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:var(--acc)}
+.ageout{padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.agebig{font:800 clamp(22px,4vw,30px)/1.15 Archivo,sans-serif;font-stretch:112%;margin:0 0 4px}
+.agelist{margin:12px 0 0;padding-left:20px}.agelist li{margin:4px 0}
+.ageout .good{color:light-dark(#0a6b3a,#6fd69a);font-weight:600}.ageout .bad,.fitem .bad{color:light-dark(#a3231a,#ff9b8f);font-weight:600}
+.fitem .bad{font-weight:400}

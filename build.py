@@ -257,6 +257,28 @@ TOOLS += [
   'Upload a screenshot or paste the SMS, WhatsApp message or email you got. See the warning signs in plain words, check its links, and warn your family in one tap. Nothing is uploaded.',
   'Scam message checker', ['redact-document', 'watermark-id-copy', 'why-no-upload']),
 ]
+TOOLS += [
+ ('merge-pdf', 'merge', {'mode': 'merge'}, 'Merge PDF Free – Combine PDFs & Photos Into One, No Upload',
+  'Combine several PDFs and photos into one PDF in the order you choose. Free, no sign-up, no watermark, and your files never leave your device.',
+  'Merge PDF files',
+  'Add your PDFs and photos, put them in order and download one PDF. Nothing is uploaded.',
+  'Merge PDF', ['split-pdf', 'compress-pdf', 'photos-to-pdf', 'sign-pdf']),
+ ('split-pdf', 'split', {'mode': 'split'}, 'Split PDF Free – Extract or Remove Pages, No Upload',
+  'Pick the pages you need from a PDF, delete pages, or save every page as its own PDF. Free, no sign-up, and your file never leaves your device.',
+  'Split a PDF – extract or remove pages',
+  'Keep only the pages a form asks for, drop blank or extra pages, or split a PDF into single pages. Nothing is uploaded.',
+  'Split PDF / extract pages', ['merge-pdf', 'compress-pdf', 'sign-pdf']),
+ ('image-to-text', 'ocr', {}, 'Image to Text – Copy Text From Photo or PDF Free (English & Hindi)',
+  'Copy the text from a photo, screenshot or scanned PDF – English or Hindi. Edit it, copy it or save it as a .txt file. Free, and the file never leaves your device.',
+  'Image to text (OCR)',
+  'Get the words out of a photo of a document, a screenshot or a scanned PDF, ready to copy and edit. English and Hindi. Nothing is uploaded.',
+  'Image to text', ['photos-to-pdf', 'redact-document', 'scam-message-checker']),
+ ('age-calculator', 'age', {}, 'Age Calculator – Exact Age on Any Date for Exam & Job Forms',
+  'Find your exact age in years, months and days on any date – the "age as on" date in exam and job notices – and check it against the age limit. Free.',
+  'Age calculator – age on any date',
+  'Enter your date of birth and the date from the notice. See your exact age and whether you are within the age limit.',
+  'Age calculator', ['exam-form-photo-resizer', 'transparent-signature', 'compress-pdf-to-200kb']),
+]
 SHARE_PAGE = ('share', 'Open shared files – VisaPhotoBooth', 'Choose what to do with the files you shared.')
 
 COUNTER = """<script>
@@ -717,7 +739,7 @@ def short_name(slug):
     raise KeyError(slug)
 
 
-EVERYDAY = ['compress-image', 'compress-pdf', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
+EVERYDAY = ['compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
 
 
 def footer():
@@ -738,8 +760,9 @@ NAV_PHOTOS = [
  ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature']),
 ]
 NAV_FILES = [
- ('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
- ('Images & ID copies', ['compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document']),
+ ('PDF', ['compress-pdf', 'merge-pdf', 'split-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
+ ('Images & ID copies', ['compress-image', 'heic-to-jpg', 'image-to-text', 'watermark-id-copy', 'redact-document']),
+ ('Forms', ['age-calculator']),
  ('Visa letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
 ]
 NAV_SAFE = [
@@ -769,10 +792,10 @@ def everyday_nav():
 
 # "Your next steps" card, shown under the tool once a file has been downloaded (core.js V.done reveals it)
 NEXT_US = ['ds-160-photo-upload-error', 'visa-document-checklist', 'compress-pdf', 'scam-message-checker']
-NEXT_SCH = ['visa-document-checklist', 'visa-cover-letter', 'schengen-travel-itinerary', 'compress-pdf']
+NEXT_SCH = ['visa-document-checklist', 'visa-cover-letter', 'schengen-travel-itinerary', 'merge-pdf']
 NEXT_IN = ['passport-seva-document-upload', 'compress-pdf', 'watermark-id-copy', 'scam-message-checker']
 NEXT_OTHER = ['passport-photo-checker', 'photos-to-pdf', 'compress-pdf', 'sponsorship-letter-for-visa']
-NEXT_FORM = ['transparent-signature', 'jpg-to-pdf-under-200kb', 'compress-image', 'photos-to-pdf']
+NEXT_FORM = ['age-calculator', 'transparent-signature', 'jpg-to-pdf-under-200kb', 'compress-image']
 NEXT_PHOTO = {'': ['visa-document-checklist', 'visa-cover-letter', 'compress-pdf', 'scam-message-checker'],
               'us-passport-photo': NEXT_US, 'us-visa-photo': NEXT_US, 'ds-160-photo-upload-error': ['visa-document-checklist', 'compress-pdf', 'passport-photo-checker', 'scam-message-checker'],
               'schengen-visa-photo': NEXT_SCH, 'india-passport-photo': NEXT_IN, 'passport-seva-photo-upload': NEXT_IN, 'oci-photo': NEXT_IN, 'indian-visa-photo': NEXT_IN,
@@ -783,7 +806,11 @@ NEXT_WHY = {'visa-document-checklist': 'Tick off every document you need', 'visa
             'passport-seva-document-upload': 'Your documents as one PDF under 1 MB', 'watermark-id-copy': 'Stamp ID copies so they can\'t be misused',
             'passport-photo-checker': 'Check a photo you already have', 'photos-to-pdf': 'Turn document photos into one PDF',
             'sponsorship-letter-for-visa': 'If someone else pays for your trip', 'transparent-signature': 'Signature at the right size and KB',
-            'jpg-to-pdf-under-200kb': 'Certificates as a PDF under 200 KB', 'compress-image': 'Any image to an exact KB'}
+            'jpg-to-pdf-under-200kb': 'Certificates as a PDF under 200 KB', 'compress-image': 'Any image to an exact KB',
+            'merge-pdf': 'Put all your documents in one PDF', 'split-pdf': 'Keep only the pages a form needs',
+            'image-to-text': 'Copy text from a photo or scan', 'age-calculator': 'Your exact age on the notice date',
+            'sign-pdf': 'Sign a form without printing it', 'exam-form-photo-resizer': 'Photo at the form\'s px and KB',
+            'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share'}
 
 
 def next_steps(slugs, here):
@@ -964,13 +991,91 @@ TOOL_APPS['scam'] = """<main class="band" id="content">
 </main>"""
 
 
+TOOL_APPS['merge'] = f"""<main class="band" id="content">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='PDFs or photos', btn='Choose PDFs or photos').replace('accept="image/*,.heic,.heif"', 'accept="application/pdf,.pdf,image/*,.heic,.heif"').replace('JPG, PNG, WebP or HEIC · one or many', 'PDF, JPG, PNG or HEIC · add as many as you need')}
+      {BADGE}
+    </section>
+    <section aria-label="Files to merge">
+      <div id="res" class="hide">
+        <ol class="flist" id="list"></ol>
+        <div class="acts top"><button class="btn pri" id="go">Merge into one PDF</button><button class="btn sec" id="clr">Clear</button></div>
+      </div>
+      <p class="note" id="st" aria-live="polite">Your files are put together in the order shown. Photos become A4 pages.</p>
+    </section>
+  </div>
+</main>"""
+
+TOOL_APPS['split'] = f"""<main class="band" id="content">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='a PDF', btn='Choose PDF').replace('accept="image/*,.heic,.heif" multiple', 'accept="application/pdf,.pdf"').replace('JPG, PNG, WebP or HEIC · one or many', 'One PDF file')}
+      {BADGE}
+    </section>
+    <section aria-label="What to do with the pages">
+      <div id="res" class="hide">
+        <p class="meta" id="info"></p>
+        <fieldset class="opts"><legend class="lab">What do you need?</legend>
+          <label><input type="radio" name="sm" value="pick" checked> Pick pages → one new PDF</label>
+          <label><input type="radio" name="sm" value="remove"> Remove pages</label>
+          <label><input type="radio" name="sm" value="each"> Every page as its own PDF</label>
+        </fieldset>
+        <div id="rngrow"><label class="lab" for="rng" id="rngl">Pages to keep, in this order</label><input type="text" id="rng" placeholder="e.g. 1-3, 5, 8" inputmode="text" autocomplete="off"></div>
+        <div class="acts top"><button class="btn pri" id="go">Extract pages &amp; download</button></div>
+      </div>
+      <p class="note" id="st" aria-live="polite"></p>
+    </section>
+  </div>
+</main>"""
+
+TOOL_APPS['ocr'] = f"""<main class="band" id="content">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='a photo, screenshot or scanned PDF', btn='Choose photo or PDF').replace('accept="image/*,.heic,.heif"', 'accept="image/*,.heic,.heif,application/pdf,.pdf"').replace('JPG, PNG, WebP or HEIC · one or many', 'JPG, PNG, HEIC or PDF · one or many')}
+      <label class="lab" for="lang">Language of the text</label>
+      <select id="lang"><option value="eng">English</option><option value="hin">हिन्दी (Hindi)</option><option value="eng+hin">English + हिन्दी</option></select>
+      {BADGE}
+    </section>
+    <section aria-label="Text found">
+      <label class="lab" for="out">Text from your file</label>
+      <textarea id="out" class="scamin" rows="10" placeholder="The text appears here. You can edit it before copying." spellcheck="false"></textarea>
+      <div class="acts top"><button class="btn pri" id="copy">Copy text</button><button class="btn sec" id="txt">Download .txt</button><button class="btn sec" id="clr">Clear</button></div>
+      <div id="res" class="hide"></div>
+      <p class="note" id="st" aria-live="polite">The first time, the text reader (about 8 MB) downloads once – after that it works offline.</p>
+    </section>
+  </div>
+</main>"""
+
+TOOL_APPS['age'] = """<main class="band" id="content">
+  <div class="tool">
+    <section class="pane">
+      <label class="lab" for="dob">Date of birth</label>
+      <input type="date" id="dob" class="ltxt" autocomplete="bday">
+      <label class="lab" for="asof">Age on this date</label>
+      <input type="date" id="asof" class="ltxt">
+      <p class="note">Quick pick: <button type="button" class="linkbtn" data-asof="today">Today</button> · <button type="button" class="linkbtn" data-asof="01-01">1 January</button> · <button type="button" class="linkbtn" data-asof="08-01">1 August</button> (this year)</p>
+      <h2 class="sub top">Age limit in your notice <span class="note">(optional)</span></h2>
+      <div class="row">
+        <div><label for="amin">Minimum age</label><input id="amin" type="number" min="0" max="100" placeholder="e.g. 18" inputmode="numeric"></div>
+        <div><label for="amax">Maximum age</label><input id="amax" type="number" min="0" max="100" placeholder="e.g. 30" inputmode="numeric"></div>
+      </div>
+    </section>
+    <section aria-label="Your age">
+      <div id="out" class="ageout" aria-live="polite"></div>
+    </section>
+  </div>
+</main>"""
+
+
 TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'assets/topdf.js'],
            'watermark': ['assets/jpgpdf.js', 'assets/watermark.js'], 'share': ['assets/share.js'],
            'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/signature.js'],
            'signpdf': ['assets/signpdf.js'],
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
            'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
-           'scam': ['assets/scamcheck.js']}  # vendor/tesseract loads only when a screenshot is chosen
+           'scam': ['assets/scamcheck.js'], 'merge': ['assets/pdftools.js'], 'split': ['assets/pdftools.js'],
+           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js']}  # vendor/tesseract loads only when a screenshot is chosen
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -1061,6 +1166,8 @@ def share_page():
     <a class="pick" href="photos-to-pdf/?from=share"><b>Make a PDF</b><span>Combine photos or scans into one PDF</span></a>
     <a class="pick" href="watermark-id-copy/?from=share"><b>Watermark an ID copy</b><span>Stamp who the copy is for, and the date</span></a>
     <a class="pick" href="sign-pdf/?from=share"><b>Sign a PDF</b><span>Add your signature and the date</span></a>
+    <a class="pick" href="merge-pdf/?from=share"><b>Merge into one PDF</b><span>Combine PDFs and photos in your order</span></a>
+    <a class="pick" href="image-to-text/?from=share"><b>Copy the text</b><span>Read the words in a photo or scan</span></a>
     <a class="pick" href="scam-message-checker/?from=share"><b>Is it a scam?</b><span>Read a screenshot and check it for scam warning signs</span></a>
     <a class="pick" href="redact-document/?from=share"><b>Hide details</b><span>Black out ID numbers, addresses or faces</span></a>
     <a class="pick" href="?from=share" id="pp"><b>Passport or visa photo</b><span>Correct size, background and print sheet</span></a>
@@ -1408,7 +1515,7 @@ def write_pwa():
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'assets/fonts/archivo-800.woff2', 'assets/fonts/inter-400.woff2', 'assets/fonts/inter-600.woff2', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]
