@@ -29,9 +29,9 @@ PAGES = [
   'US passport photo maker (2×2 inch)',
   'Right size, white background and correct head height, plus a 4×6 print sheet you can print at any pharmacy or photo kiosk.',
   'US passport photo (2×2 in)'),
- ('us-visa-photo', 'us', 'US Visa Photo Maker – Free DS-160 Picture, 600×600 px Under 240 KB',
-  'Make a US visa photo or picture for the DS-160 online: square 600×600 px JPEG under 240 KB, white background, plus a 2×2 inch print. Free, never uploaded.',
-  'US visa photo maker for the DS-160',
+ ('us-visa-photo', 'us', 'US Visa Photo Online Free – DS-160 Picture 600×600 px (2×2 in)',
+  'Make your US visa photo or picture online free for the DS-160: square 600×600 px JPEG under 240 KB, white background, plus a 2×2 inch print. Works on phone, never uploaded.',
+  'US visa photo online – free DS-160 picture maker',
   'A square JPEG under 240 KB with a white background, sized the way the DS-160 checker expects.',
   'US visa photo (DS-160)'),
  ('ds-160-photo-upload-error', 'us', 'DS-160 Photo Upload Error? Fix "Head Size" & "Illumination" Fails, Free',
@@ -164,8 +164,8 @@ TOOLS = [
   'Photos &amp; scans to one PDF',
   'Snap your pages with the phone camera, put them in order and get a clean PDF – under a size limit if the form has one.',
   'Photos to PDF', ['jpg-to-pdf-under-200kb', 'watermark-id-copy', 'compress-image']),
- ('jpg-to-pdf-under-200kb', 'pdf', {'kb': 200}, 'JPG to PDF Under 200 KB – Free, Private, No Upload',
-  'Combine JPG photos or scans into a PDF under 200 KB for portals with a strict limit. A black-and-white scan option keeps text readable. Nothing is uploaded.',
+ ('jpg-to-pdf-under-200kb', 'pdf', {'kb': 200}, 'JPG to PDF Under 200 KB – Free Converter, No Sign-up',
+  'Convert JPG photos or scans to one PDF below 200 KB, free online in seconds. No sign-up, no watermark, works on your phone. A black-and-white scan option keeps text readable. Nothing is uploaded.',
   'JPG to PDF under 200 KB',
   'For upload forms that reject anything over 200 KB. Add your pages and the PDF is squeezed to fit.',
   'JPG to PDF under 200 KB', ['photos-to-pdf', 'compress-image-to-200kb', 'watermark-id-copy']),
@@ -188,15 +188,15 @@ TOOLS += [
   'Transparent signature', ['photos-to-pdf', 'compress-image-to-20kb', 'exam-form-photo-resizer']),
 ]
 TOOLS += [
- ('passport-photo-checker', 'checker', {}, 'Passport Photo Checker – Will Your Photo Be Rejected? Free',
-  'Check your passport or visa photo before you upload it: pixels, KB, face size and background, then see which other countries it works for. Free, never uploaded.',
-  'Passport photo checker',
+ ('passport-photo-checker', 'checker', {}, 'Free Passport Photo Checker – Check Your Photo Online',
+  'Digital passport and visa photo checker: check size, KB, face and background online free before you upload. US, UK, India, Canada and more. Your photo is never uploaded.',
+  'Free passport photo checker – check your photo online',
   'Upload the photo you already have and see what would get it rejected – before the portal or the officer does.',
   'Photo checker', ['passport-photo-size-by-country', 'passport-seva-photo-upload', 'us-visa-photo']),
 ]
 TOOLS += [
- ('compress-pdf', 'compresspdf', {}, 'Compress PDF to Exact KB – 100 KB, 200 KB, 1 MB, Free & Private',
-  'Shrink a PDF to the size a form accepts: 100 KB, 200 KB, 500 KB, 1 MB or any KB you type. Runs in your browser – your documents are never uploaded.',
+ ('compress-pdf', 'compresspdf', {}, 'Compress PDF to 100 KB, 200 KB or Any Size – Free Online, No Upload',
+  'Free PDF compressor: reduce PDF size to 100 KB, 200 KB, 500 KB, 1 MB or any KB in seconds. No sign-up, no watermark, works on phone. Your files never leave your device.',
   'Compress a PDF to an exact size in KB',
   'Pick the limit from your form, drop the PDF, and get a file just under it. Nothing is uploaded.',
   'Compress PDF (any KB)', ['compress-pdf-to-200kb', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'passport-seva-document-upload']),
@@ -947,7 +947,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   <h1>{h1}</h1>
   <p>{lede}</p>
   <p class="checked">✓ Sizes checked against official government sources on {checked_date()} · <a href="passport-photo-size-by-country/">See the sources</a></p>
-  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a></p>' if not slug else ''}
+  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="passport-photo-checker/">Passport photo checker</a> · <a href="compress-pdf/">Compress PDF</a></p>' if not slug else ''}
   {recent_row() if not slug else ''}
 </header>
 <aside class="launch" aria-label="Free to use">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</aside>

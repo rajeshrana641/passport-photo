@@ -9,6 +9,12 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-11 – Search Console tune-up (manual)
+- Data: ~8 days, 268 impressions, 1 click (India, homepage), avg position 33.6. US most impressions (53, pos 32.7); India best position (19.2). Snapshot: data/gsc/2026-12-11.md.
+- Changed titles/descriptions for click-through: /compress-pdf/ (pos 7.1) and /jpg-to-pdf-under-200kb/ (pos 10.0) now lead with "free online, no sign-up, no watermark, works on phone". /passport-photo-checker/ (49 impressions, pos 22.8) title + h1 → "Free passport photo checker – check your photo online" (queries "free passport photo checker", "check passport photo online free", "digital passport photo checker"). /us-visa-photo/ (pos 46.6) title + h1 → "US visa photo online … DS-160 picture" (queries "us visa photo", "us visa pics", "us visa picture").
+- Homepage Popular row: added Passport photo checker and Compress PDF.
+- Watch next week: CTR on compress-pdf and jpg-to-pdf; positions for the checker and US visa queries; the 5 "crawled – currently not indexed" pages.
+
 ### 2026-12-09 – Trust signals + photo maker as the hero (manual)
 - Home page: before/after illustration (SVG, no real person) and a 6-question FAQ (free, nothing uploaded, acceptance, printing at a shop, phone photos, documents covered) → FAQPage structured data.
 - Every photo page: "✓ Sizes checked against official government sources on <RULES_CHECKED>" line under the lede, linking the size table with sources. Updates automatically when the monthly rules task changes RULES_CHECKED.
