@@ -46,4 +46,7 @@ The site installs as an app (works offline; on Android it appears in the Share m
 - `vendor/pdfjs/` (pdf.js 4.10.38 legacy build, Apache-2.0) shows PDF pages and `vendor/pdf-lib.min.js` (pdf-lib 1.17.1, MIT) writes the signed PDF; both load only on the Sign a PDF page, when needed.
 - Everyday tool pages are listed in `TOOLS` in `build.py`; their text is in `content/<page>.html`.
 - Each guide page's text is in `content/<page>.html`; the page list, titles and descriptions are in `build.py`.
+- Fonts are self-hosted in `assets/fonts/` (SIL Open Font License): Archivo 800 at 112% width and Inter 400/600, Latin only.
+- Contact address: `CONTACT` in `build.py` (contact@visaphotobooth.com, forwarded by Cloudflare Email Routing); write `{EMAIL}` in a content page to insert it.
+- "Your next steps" after a download: `NEXT_PHOTO` / `NEXT_WHY` in `build.py`.
 - After a change, run `python3 build.py` to regenerate every page, `sitemap.xml` and `robots.txt`, then commit.

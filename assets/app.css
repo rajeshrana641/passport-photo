@@ -3,6 +3,9 @@
    PICTURE: the live crop window itself, large, with the face oval and chin bands
    COLOUR and TYPE: navy passport-cover strip, white ground, teal accent; Archivo wide + Inter
    LAYOUT: thin title strip, booth window + steps column, outputs below */
+@font-face{font-family:Archivo;font-style:normal;font-weight:800;font-stretch:112%;font-display:swap;src:url(fonts/archivo-800.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format('woff2')}
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1419);--ink:light-dark(#141a21,#eef2f6);--mut:light-dark(#56606b,#a9b3bd);--line:light-dark(#dde3ea,#2a3440);--cover:#1f3a5f;--acc:#0f7f81;--link:light-dark(#0b6668,#4cc7c9);--soft:light-dark(#f2f5f9,#18202a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -195,7 +198,7 @@ a{color:var(--link)}
 .stepl{display:flex;align-items:center;gap:8px;font-weight:700;margin:0}
 .stepl .num,.num{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
 .step1 select{min-height:46px;font-size:16px}
-.docpick{margin:0;color:var(--acc)}
+.docpick{margin:0;color:var(--link)}
 label.empty{cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 label.empty:hover,label.empty:focus-within{border-color:var(--acc)}
 .empty .stepl{align-self:center}
@@ -214,3 +217,16 @@ label.empty:hover,label.empty:focus-within{border-color:var(--acc)}
 .herolink a{color:var(--link);font-weight:700}
 .everyday .evh{font-weight:700;margin:0 0 4px}
 .everyday .evh{flex-basis:100%;text-align:center}
+
+/* skip link, next steps, recent tools, contact */
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--bg);color:var(--ink);padding:10px 14px;border-radius:8px;border:2px solid var(--acc);font-weight:600}
+.skip:focus{top:8px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nextsteps{max-width:1100px;margin:18px auto 6px;padding:18px 20px;border:2px solid var(--acc);border-radius:14px;background:var(--soft);box-sizing:border-box;width:calc(100% - 32px)}
+.nextsteps h2{font:800 22px/1.15 Archivo,sans-serif;font-stretch:112%;margin:0 0 2px}
+.nextsteps ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.nextsteps a{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none}
+.nextsteps a:hover{border-color:var(--acc)}.nextsteps a b{color:var(--link)}.nextsteps a span{font-size:14px;color:var(--mut)}
+.recent{margin:10px 0 0;font-size:15px}.recent a{color:#fff;font-weight:600}
+.mailbox{font-size:20px}.mail.big{font-weight:600}
+.fmail .mail{margin:0}

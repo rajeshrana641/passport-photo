@@ -287,6 +287,19 @@ function showInvite(){
   if($('vpb-sh'))$('vpb-sh').onclick=async()=>{try{await navigator.share({title:'VisaPhotoBooth',text:msg.replace(': '+url,''),url});V.track('invite-share');}catch(e){}close();};
   $('vpb-ix').onclick=()=>{V.track('invite-dismiss');close();};
 }
+// ---- "Your next steps" card under the tool, shown once something has been downloaded ----
+function showNext(){
+  const n=$('vpb-next');if(!n||!n.classList.contains('hide'))return;
+  n.classList.remove('hide');V.track('next-shown');
+}
+// ---- tools this visitor used recently (kept on this device only) → "Pick up where you left off" ----
+function remember(){
+  const path=location.pathname.replace(/^\/+/,''),h=document.querySelector('h1');
+  if(!h||/^share\//.test(path))return;
+  const name=(document.title.split(' – ')[0]||h.textContent).trim().slice(0,60);
+  const r=V.settings.get('recent',{list:[]}),list=(r.list||[]).filter(x=>x.p!==path);
+  list.unshift({p:path,n:name});V.settings.set('recent',{list:list.slice(0,4)});
+}
 V.done=function(tool){
   const s=V.settings.get('app',{uses:0}),now=Date.now();
   if(s.last&&now-s.last>6*864e5)V.track('return-after-week');
@@ -294,6 +307,7 @@ V.done=function(tool){
   if(s.uses===2)V.track('repeat-user');
   if(standalone())V.track('use-in-app-'+tool);
   s.last=now;V.settings.set('app',s);
+  remember();showNext();
   if(s.uses===1)setTimeout(showInvite,1200);
   else if(s.uses>=2)setTimeout(showBar,800);
 };
@@ -311,4 +325,21 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   document.addEventListener('click',e=>{if(!e.target.closest('.topnav .dd'))dds.forEach(d=>d.open=false);});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')dds.forEach(d=>d.open=false);});
   document.querySelectorAll('.topnav .mm a').forEach(a=>a.addEventListener("click",()=>window.VPB.track('nav-click-'+(a.getAttribute('href')||'home').replace(/\//g,'')||'home')));
+})();
+
+// ---- contact address (put together here so simple spam bots can't read it), recent tools, next-step clicks ----
+(function(){
+  document.querySelectorAll('a.mail[data-u]').forEach(a=>{const m=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+m;a.textContent=m;
+    a.addEventListener('click',()=>window.VPB.track('contact-email'));});
+  const rc=document.getElementById('vpb-recent');
+  if(rc){
+    const list=(window.VPB.settings.get('recent',{list:[]}).list||[]).filter(x=>x&&x.p&&x.p!==location.pathname.replace(/^\/+/,'')).slice(0,3);
+    if(list.length){
+      rc.textContent='Pick up where you left off: ';
+      list.forEach((x,i)=>{if(i)rc.append(' · ');const a=document.createElement('a');a.href=x.p;a.textContent=x.n;
+        a.addEventListener('click',()=>window.VPB.track('recent-click'));rc.append(a);});
+      rc.classList.remove('hide');
+    }
+  }
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-next]');if(a)window.VPB.track('next-click-'+a.dataset.next);});
 })();

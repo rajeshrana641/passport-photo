@@ -4,7 +4,7 @@
    - Versioned scripts/styles (?v=hash): saved copy first, they never change.
    - Big libraries (face detection, background removal, HEIC): saved the first time a page uses them.
    - Shared files are kept in this browser's cache only until the tool opens them. */
-const VERSION='b0acb9820d';
+const VERSION='65fcf9383d';
 const CORE=[
  "/",
  "/compress-image/",
@@ -18,8 +18,8 @@ const CORE=[
  "/scam-message-checker/",
  "/share/",
  "/why-no-upload/",
- "/assets/app.css?v=dfca2656",
- "/assets/core.js?v=8cae4202",
+ "/assets/app.css?v=9263f119",
+ "/assets/core.js?v=6252f499",
  "/assets/app.js?v=a5e43493",
  "/assets/compress.js?v=76b0370f",
  "/assets/jpgpdf.js?v=f130b73b",
@@ -35,6 +35,9 @@ const CORE=[
  "/assets/scamcheck.js?v=ecec56d3",
  "/assets/icon.svg",
  "/assets/icon-192.png",
+ "/assets/fonts/archivo-800.woff2",
+ "/assets/fonts/inter-400.woff2",
+ "/assets/fonts/inter-600.woff2",
  "/manifest.webmanifest",
  "/seg/selfie_segmentation.js",
  "/fd/face_detection.js"

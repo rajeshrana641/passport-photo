@@ -122,6 +122,7 @@ INFO = [  # simple text pages: slug, title, description
   'Copy-paste button or card that sends your visitors to a free passport photo maker and file tools. For visa agents, travel blogs, schools and cyber cafés.'),
  ('privacy', 'Privacy Policy', 'How the passport photo maker handles your photo and data: photos are processed on your device and never uploaded.'),
  ('terms', 'Terms of Use', 'Terms of use for the free passport and visa photo maker.'),
+ ('contact', 'Contact Us', 'Contact VisaPhotoBooth: email us about a photo that was rejected, a size that has changed, a bug, or an idea for a new free tool.'),
  ('why-no-upload', 'Why Your Files Never Leave Your Device',
   'How VisaPhotoBooth processes photos and documents inside your browser, why uploading ID documents to online converters is risky, and how to check it yourself.'),
 ]
@@ -268,7 +269,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 })();
 </script>"""
 
-APP = """<main class="band">
+APP = """<main class="band" id="content">
   <div class="app">
     <section class="booth" aria-label="Photo window">
       <div class="step1">
@@ -341,7 +342,11 @@ APP = """<main class="band">
   </div>
 </main>"""
 
-ISSUES = 'https://github.com/rajeshrana641/passport-photo/issues'
+CONTACT = ('contact', 'visaphotobooth.com')  # contact@visaphotobooth.com, forwarded to the owner's Gmail by Cloudflare Email Routing
+def email_link(cls=''):
+    """Address built in the browser so simple spam bots can't read it from the HTML."""
+    u, d = CONTACT
+    return (f'<a class="mail {cls}" data-u="{u}" data-d="{d}" href="contact/">{u} [at] {d.replace(".", " [dot] ")}</a>')
 
 BADGE = ('<a class="badge" href="why-no-upload/"><span aria-hidden="true">🔒</span>'
          '<span><b>Files never leave this device.</b> Processed in your browser, nothing is uploaded. <u>How to check</u></span></a>')
@@ -369,7 +374,7 @@ CHECK_SPECS = {
 }
 
 TOOL_APPS = {
- 'compress': f"""<main class="band">
+ 'compress': f"""<main class="band" id="content">
   <div class="tool">
     <section class="pane">
       {DROP.format(what='images', btn='Choose images')}
@@ -397,7 +402,7 @@ TOOL_APPS = {
     <ul class="flist" id="list"></ul>
   </div>
 </main>""",
- 'pdf': f"""<main class="band">
+ 'pdf': f"""<main class="band" id="content">
   <div class="tool">
     <section class="pane">
       {DROP.format(what='photos or scans', btn='Add pages')}
@@ -427,7 +432,7 @@ TOOL_APPS = {
     </div>
   </div>
 </main>""",
- 'checker': f"""<main class="band">
+ 'checker': f"""<main class="band" id="content">
   <script>window.CHECK_SPECS={json.dumps(CHECK_SPECS, ensure_ascii=False)};</script>
   <div class="tool">
     <section class="pane">
@@ -456,7 +461,7 @@ TOOL_APPS = {
     </section>
   </div>
 </main>""",
- 'compresspdf': f"""<main class="band">
+ 'compresspdf': f"""<main class="band" id="content">
   <div class="tool">
     <section class="pane">
       <div class="drop" id="drop">
@@ -489,7 +494,7 @@ TOOL_APPS = {
     </div>
   </div>
 </main>""",
- 'redact': f"""<main class="band">
+ 'redact': f"""<main class="band" id="content">
   <div class="tool">
     <section class="pane">
       {DROP.format(what='documents or photos', btn='Choose files')}
@@ -513,7 +518,7 @@ TOOL_APPS = {
     </section>
   </div>
 </main>""",
- 'signature': f"""<main class="band">
+ 'signature': f"""<main class="band" id="content">
   <div class="tool">
     <section class="pane">
       {DROP.format(what='a photo of your signature', btn='Choose photo').replace(' multiple>', '>').replace('one or many', 'one photo')}
@@ -545,7 +550,7 @@ TOOL_APPS = {
     </section>
   </div>
 </main>""",
- 'signpdf': f"""<main class="band">
+ 'signpdf': f"""<main class="band" id="content">
   <div class="tool">
     <section class="pane">
       <div class="drop" id="drop">
@@ -578,7 +583,7 @@ TOOL_APPS = {
     <div class="sbar"><button class="btn sec" id="addsig" disabled>+ Signature</button><button class="btn sec" id="addtxt" disabled>+ Text</button><button class="btn pri" id="save" disabled>Download<span class="nomob"> signed PDF</span></button><button class="btn sec hide" id="shr">Share…</button></div>
   </div>
 </main>""",
- 'watermark': f"""<main class="band">
+ 'watermark': f"""<main class="band" id="content">
   <div class="tool">
     <section class="pane">
       {DROP.format(what='ID photos or scans', btn='Choose ID copy')}
@@ -608,7 +613,7 @@ TOOL_APPS = {
     </section>
   </div>
 </main>""",
- 'letters': f"""<main class="band">
+ 'letters': f"""<main class="band" id="content">
   <div class="tool">
     <section class="pane">
       <span class="lab" id="ltlab">What do you need?</span>
@@ -720,7 +725,8 @@ def footer():
     tools = ''.join(f'<a href="{link(t[0])}">{e(t[7])}</a>' for t in TOOLS)
     return (f'<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides">{links}</nav>'
             f'<p class="fh">Everyday tools</p><nav aria-label="Everyday tools">{tools}</nav>'
-            f'<p><a href="passport-photo-size-by-country/">Photo sizes by country</a><a href="add-to-your-site/">Add to your website</a><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="{ISSUES}" rel="nofollow">Contact / report a problem</a></p>'
+            f'<p><a href="passport-photo-size-by-country/">Photo sizes by country</a><a href="add-to-your-site/">Add to your website</a><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="contact/">Contact / report a problem</a></p>'
+            f'<p class="fmail">Questions or a rejected photo? Email {email_link()}</p>'
             '<p>Your files are processed on your own device and never uploaded.</p></footer>')
 
 
@@ -748,7 +754,8 @@ def navbar():
         cols = ''.join('<div><p class="mh">' + e(h) + '</p>' + ''.join(
             f'<a href="{link(s)}">{e(NAV_LABEL.get(s) or short_name(s))}</a>' for s in slugs) + '</div>' for h, slugs in groups)
         return f'<details class="dd" data-nav="{key}"><summary>{label}</summary><div class="mm">{cols}</div></details>'
-    return ('<nav class="topnav" aria-label="Main menu"><a class="brand" href="">VisaPhotoBooth</a>'
+    return ('<a class="skip" href="#content">Skip to main content</a>'
+            '<nav class="topnav" aria-label="Main menu"><a class="brand" href="">VisaPhotoBooth</a>'
             + menu('photos', '📷 Photos', NAV_PHOTOS)
             + menu('files', '📄 <span class="lg">PDF &amp; files</span><span class="sm">Files</span>', NAV_FILES)
             + menu('safe', '🛡️ <span class="lg">Stay safe</span><span class="sm">Safety</span>', NAV_SAFE) + '</nav>')
@@ -758,6 +765,39 @@ def everyday_nav():
     row = lambda title, slugs: f'<p><b>{title}:</b>' + ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in slugs) + '</p>'
     return ('<nav class="everyday" aria-label="Other free tools for your application"><p class="evh">Other free tools for your application</p>' + row('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf'])
             + row('Images &amp; ID copies', ['compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document', 'transparent-signature']) + '</nav>')
+
+
+# "Your next steps" card, shown under the tool once a file has been downloaded (core.js V.done reveals it)
+NEXT_US = ['ds-160-photo-upload-error', 'visa-document-checklist', 'compress-pdf', 'scam-message-checker']
+NEXT_SCH = ['visa-document-checklist', 'visa-cover-letter', 'schengen-travel-itinerary', 'compress-pdf']
+NEXT_IN = ['passport-seva-document-upload', 'compress-pdf', 'watermark-id-copy', 'scam-message-checker']
+NEXT_OTHER = ['passport-photo-checker', 'photos-to-pdf', 'compress-pdf', 'sponsorship-letter-for-visa']
+NEXT_FORM = ['transparent-signature', 'jpg-to-pdf-under-200kb', 'compress-image', 'photos-to-pdf']
+NEXT_PHOTO = {'': ['visa-document-checklist', 'visa-cover-letter', 'compress-pdf', 'scam-message-checker'],
+              'us-passport-photo': NEXT_US, 'us-visa-photo': NEXT_US, 'ds-160-photo-upload-error': ['visa-document-checklist', 'compress-pdf', 'passport-photo-checker', 'scam-message-checker'],
+              'schengen-visa-photo': NEXT_SCH, 'india-passport-photo': NEXT_IN, 'passport-seva-photo-upload': NEXT_IN, 'oci-photo': NEXT_IN, 'indian-visa-photo': NEXT_IN,
+              'exam-form-photo-resizer': NEXT_FORM, 'dl-pan-photo-resize': NEXT_FORM}
+NEXT_WHY = {'visa-document-checklist': 'Tick off every document you need', 'visa-cover-letter': 'Write your cover letter in 2 minutes',
+            'schengen-travel-itinerary': 'Day-by-day plan the embassy asks for', 'compress-pdf': 'Get scans under the upload limit',
+            'scam-message-checker': 'Got a "visa agent" or KYC message? Check it', 'ds-160-photo-upload-error': 'If the DS-160 rejects the photo',
+            'passport-seva-document-upload': 'Your documents as one PDF under 1 MB', 'watermark-id-copy': 'Stamp ID copies so they can\'t be misused',
+            'passport-photo-checker': 'Check a photo you already have', 'photos-to-pdf': 'Turn document photos into one PDF',
+            'sponsorship-letter-for-visa': 'If someone else pays for your trip', 'transparent-signature': 'Signature at the right size and KB',
+            'jpg-to-pdf-under-200kb': 'Certificates as a PDF under 200 KB', 'compress-image': 'Any image to an exact KB'}
+
+
+def next_steps(slugs, here):
+    items = ''.join(f'<li><a href="{s}/" data-next="{s}"><b>{e(NAV_LABEL.get(s) or short_name(s))}</b>'
+                    + (f'<span>{e(NEXT_WHY[s])}</span>' if s in NEXT_WHY else '') + '</a></li>'
+                    for s in slugs if s != here)
+    return (f'<section class="nextsteps hide" id="vpb-next" aria-labelledby="vpb-next-h" tabindex="-1">'
+            f'<h2 id="vpb-next-h">✅ Done! Your next steps</h2><p class="note">Free, and your files stay on this device.</p>'
+            f'<ul>{items}</ul></section>')
+
+
+def recent_row():
+    """Filled by core.js from this device's history (nothing is sent anywhere)."""
+    return '<p class="recent hide" id="vpb-recent"></p>'
 
 
 def related(slugs):
@@ -797,8 +837,8 @@ def head(title, desc, url, ld, extra='', robots=''):
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{v('assets/app.css')}">
 {COUNTER}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -881,24 +921,26 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   <p>{lede}</p>
   <p class="checked">✓ Sizes checked against official government sources on {checked_date()} · <a href="passport-photo-size-by-country/">See the sources</a></p>
   {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a></p>' if not slug else ''}
+  {recent_row() if not slug else ''}
 </header>
-<div class="launch">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</div>
+<aside class="launch" aria-label="Free to use">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</aside>
 {APP}
+{next_steps(NEXT_PHOTO.get(slug, NEXT_PHOTO['']), slug)}
 {everyday_nav() if not slug else ''}
-<article class="guide">
+<article class="guide" role="region" aria-label="Guide">
 {guide}</article>
 {footer()}
 
-<script src="seg/selfie_segmentation.js"></script>
-<script src="fd/face_detection.js"></script>
-<script src="{v('assets/core.js')}"></script>
-<script src="{v('assets/app.js')}"></script>
+<script defer src="seg/selfie_segmentation.js"></script>
+<script defer src="fd/face_detection.js"></script>
+<script defer src="{v('assets/core.js')}"></script>
+<script defer src="{v('assets/app.js')}"></script>
 </body>
 </html>
 """)
 
 
-TOOL_APPS['scam'] = """<main class="band">
+TOOL_APPS['scam'] = """<main class="band" id="content">
   <div class="tool">
     <section class="pane">
       <div class="drop shotdrop" id="drop">
@@ -981,7 +1023,7 @@ def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]})
     extra = f'<script>window.TOOL_PRESET={json.dumps(preset)};</script>\n'
     extra += hreflang(slug)
-    scripts = ''.join(f'<script src="{v(j)}"></script>\n' for j in ['assets/core.js'] + TOOL_JS[tool])
+    scripts = ''.join(f'<script defer src="{v(j)}"></script>\n' for j in ['assets/core.js'] + TOOL_JS[tool])
     return (head(title, desc, url, {'@context': 'https://schema.org', '@graph': graph}, extra) +
             f"""<body>
 {navbar()}
@@ -993,8 +1035,9 @@ def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
 </header>
 
 {TOOL_APPS[tool]}
-<p class="herolink">📷 Applying for a passport or visa? <a href="">Make your photo free – right size and KB →</a></p>
-<article class="guide">
+{next_steps(rel, slug) if rel else ''}
+<aside class="herolink" aria-label="Photo maker">📷 Applying for a passport or visa? <a href="">Make your photo free – right size and KB →</a></aside>
+<article class="guide" role="region" aria-label="Guide">
 {guide}</article>
 {footer()}
 
@@ -1011,7 +1054,7 @@ def share_page():
             f"""<body>
 {navbar()}
 <header class="strip"><p class="home"><a href="">VisaPhotoBooth</a></p><h1>What would you like to do?</h1><p id="got">Choose a tool for your files.</p></header>
-<main class="band">
+<main class="band" id="content">
   <div class="choose">
     <a class="pick" href="compress-image/?from=share"><b>Compress</b><span>Make the files smaller, to an exact KB</span></a>
     <a class="pick" href="compress-pdf/?from=share"><b>Compress a PDF</b><span>Shrink a PDF to an exact KB limit</span></a>
@@ -1034,8 +1077,8 @@ def share_page():
 
 def info_page(slug, title, desc):
     url = URL + slug + '/'
-    body = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read()
-    ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'url': url}
+    body = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read().replace('{EMAIL}', email_link('big'))
+    ld = {'@context': 'https://schema.org', '@type': 'ContactPage' if slug == 'contact' else 'WebPage', 'name': title, 'url': url}
     qa = faqs(body)
     if qa:
         ld = {'@context': 'https://schema.org', '@graph': [
@@ -1053,8 +1096,10 @@ def info_page(slug, title, desc):
             f"""<body>
 {navbar()}
 <header class="strip"><h1>{e(title)}</h1><p><a href="" style="color:#fff">← Back to the photo maker</a></p></header>
-<article class="guide">
+<main id="content">
+<article class="guide" role="region" aria-label="Guide">
 {body}</article>
+</main>
 {footer()}
 <script src="{v('assets/core.js')}"></script>
 </body>
@@ -1074,8 +1119,8 @@ def translated_page(lang, en_slug):
             'pt': '📷 Vai pedir passaporte ou visto? <a href="">Faça sua foto grátis, no tamanho e KB certos →</a>',
             'id': '📷 Mengurus paspor atau visa? <a href="">Buat foto gratis dengan ukuran dan KB yang tepat →</a>'}
     if lang in HERO:
-        page = re.sub(r'(<p class="herolink">).*?(</p>)', lambda m: m.group(1) + HERO[lang] + m.group(2), page, count=1)
-    a, b = page.index('<main class="band">'), page.index('</main>')
+        page = re.sub(r'(<aside class="herolink" aria-label="Photo maker">).*?(</aside>)', lambda m: m.group(1) + HERO[lang] + m.group(2), page, count=1)
+    a, b = page.index('<main class="band" id="content">'), page.index('</main>')
     body = page[a:b]
     for en, tr in UI[lang].items():
         body = body.replace(en, tr)
@@ -1364,7 +1409,7 @@ def write_pwa():
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
                              'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js']] + [
-        'assets/icon.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
+        'assets/icon.svg', 'assets/icon-192.png', 'assets/fonts/archivo-800.woff2', 'assets/fonts/inter-400.woff2', 'assets/fonts/inter-600.woff2', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]
     sw = open(os.path.join(ROOT, 'assets', 'sw-template.js'), encoding='utf-8').read()
