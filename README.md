@@ -22,6 +22,9 @@ Your photo never leaves your device: background removal and face detection run e
 
 ## Everyday tools
 
+- [AI image upscaler 2×/4×](https://visaphotobooth.com/image-upscaler/) (`assets/upscale.js`; UpscalerJS ESRGAN medium/thick models (MIT) in `vendor/upscale/`, TensorFlow.js 4.22 in `vendor/tfjs/`; load on first use, tiled 96 px)
+- [PDF to Word](https://visaphotobooth.com/pdf-to-word/) (`assets/pdfword.js`; pdf.js text layer → lines/paragraphs/headings/bold → .docx via `V.zip`; scanned pages via Tesseract)
+- [QR code generator – static, never expires](https://visaphotobooth.com/qr-code-generator/) (`assets/qr.js` + `vendor/qrcode/qrcode.js`, qrcode-generator 2.0.4 MIT): link, text, UPI, Wi-Fi, WhatsApp, phone, SMS, email, vCard; logo, caption, PNG/SVG
 - [Remove background from an image](https://visaphotobooth.com/remove-background/) – free remove.bg alternative (`assets/bgremove.js`; IS-Net general, 8-bit, run by onnxruntime-web in `vendor/ort/`, model in `vendor/bg/`; both load only when a photo is chosen)
 - [Compress image to exact KB](https://visaphotobooth.com/compress-image/) – also [20 KB](https://visaphotobooth.com/compress-image-to-20kb/), [50 KB](https://visaphotobooth.com/compress-image-to-50kb/), [100 KB](https://visaphotobooth.com/compress-image-to-100kb/), [200 KB](https://visaphotobooth.com/compress-image-to-200kb/)
 - [HEIC to JPG](https://visaphotobooth.com/heic-to-jpg/)

@@ -244,3 +244,6 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offse
 .ageout .good{color:light-dark(#0a6b3a,#6fd69a);font-weight:600}.ageout .bad,.fitem .bad{color:light-dark(#a3231a,#ff9b8f);font-weight:600}
 .fitem .bad{font-weight:400}
 .pv.working{opacity:.55;transition:opacity .3s}
+.prevtext{white-space:pre-wrap;font:14px/1.5 Inter,sans-serif;max-height:260px;overflow:auto;background:var(--bg);padding:10px;border-radius:8px}
+.qrfields textarea{width:100%}
+.note.warn{color:#b45309}

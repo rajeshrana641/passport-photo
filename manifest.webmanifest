@@ -32,6 +32,14 @@
    "url": "/remove-background/"
   },
   {
+   "name": "PDF to Word",
+   "url": "/pdf-to-word/"
+  },
+  {
+   "name": "QR code",
+   "url": "/qr-code-generator/"
+  },
+  {
    "name": "Compress image",
    "url": "/compress-image/"
   },

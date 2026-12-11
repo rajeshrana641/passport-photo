@@ -4,7 +4,7 @@
    - Versioned scripts/styles (?v=hash): saved copy first, they never change.
    - Big libraries (face detection, background removal, HEIC): saved the first time a page uses them.
    - Shared files are kept in this browser's cache only until the tool opens them. */
-const VERSION='0b1c8485ea';
+const VERSION='a9dce51fe0';
 const CORE=[
  "/",
  "/compress-image/",
@@ -16,6 +16,9 @@ const CORE=[
  "/compress-pdf/",
  "/sign-pdf/",
  "/scam-message-checker/",
+ "/image-upscaler/",
+ "/pdf-to-word/",
+ "/qr-code-generator/",
  "/remove-background/",
  "/merge-pdf/",
  "/split-pdf/",
@@ -23,7 +26,7 @@ const CORE=[
  "/age-calculator/",
  "/share/",
  "/why-no-upload/",
- "/assets/app.css?v=aca00f32",
+ "/assets/app.css?v=200e7d2a",
  "/assets/core.js?v=6252f499",
  "/assets/app.js?v=a5e43493",
  "/assets/compress.js?v=76b0370f",
@@ -42,6 +45,9 @@ const CORE=[
  "/assets/ocr.js?v=73367a78",
  "/assets/age.js?v=5f8228d8",
  "/assets/bgremove.js?v=d1e05819",
+ "/assets/upscale.js?v=1176da2e",
+ "/assets/pdfword.js?v=7ff242df",
+ "/assets/qr.js?v=3784f954",
  "/assets/icon.svg",
  "/assets/icon-192.png",
  "/assets/fonts/archivo-800.woff2",

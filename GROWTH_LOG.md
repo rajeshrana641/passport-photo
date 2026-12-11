@@ -9,6 +9,15 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-11 – Image upscaler, PDF to Word, QR code generator (manual)
+- /image-upscaler/ (`upscale`): 2× or 4×, Standard (UpscalerJS esrgan-medium, RDN, 3 MB) or Best detail (esrgan-thick, RRDN, 28 MB), TensorFlow.js WebGL, 96 px tiles, output capped at 4096 px, hold-to-compare, PNG/JPG. Models MIT, tfjs Apache-2.0. Tested in headless Chrome (software GL): medium 160→320 px in 23 s; thick is much slower without a GPU, so Standard is the default.
+- /pdf-to-word/ (`pdfword`): pdf.js text layer → lines → paragraphs (hyphen joins, list items, short-line breaks), Heading 1/2 from font size, bold/italic from font names, tabs for column gaps, page breaks, page size from the PDF; scanned pages (<15 chars) read with Tesseract eng/hin (up to 30); 200-page cap; password-protected PDFs get a clear message. Output checked with python-docx: headings, bold and italic runs correct.
+- /qr-code-generator/ (`qr`): static codes that never expire (main complaint about dynamic-QR sites). Types: link, text, UPI payment (upi://pay pa/pn/am/cu/tn), Wi-Fi (WIFI:T;S;P;H), WhatsApp (wa.me), phone, SMS, email, vCard 3.0. Colours with contrast warning, caption under the code, centre logo (forces ECC H), PNG 512/1024/2048 and SVG. Wi-Fi password never saved to the device. Generated UPI codes decode correctly with OpenCV.
+- Why: biggest everyday-tool searches after background removal ("pdf to word", "qr code generator", "image upscaler"); QRCodeChimp alone ~30M visits/month (Semrush).
+- Linked from homepage Popular row, Files menu, footer, other-tools rows, app shortcuts, Android share sheet (PDF to Word, Make photo sharper).
+- Watch: "pdf to word", "pdf to word converter free", "qr code generator", "upi qr code generator", "wifi qr code", "image upscaler", "increase image resolution", "unblur image". Events: upscale-run-*, upscale-done/fail, pdfword-done(-ocr)/fail/locked, qr-type-*, qr-download-png/svg-*.
+- Next ideas: UPI QR page in Hindi; "QR code for Google review" page; PDF to Word keeps images; upscaler WebGPU path.
+
 ### 2026-12-11 – Remove background tool (manual)
 - New tool `bgremove` (assets/bgremove.js): /remove-background/ – free remove.bg alternative. Any subject (people, products, pets, logos) → transparent PNG, or white / light grey / blue / black / any colour (PNG + JPG); edge setting (soft for hair → sharp for logos); crop to subject. Full size up to 2500 px, no watermark, no sign-up, nothing uploaded.
 - Model: IS-Net general-use (DIS, Apache-2.0) from rembg's ONNX export, side outputs removed, 8-bit dynamic quantization (179 MB → 46 MB; mask IoU vs full model 0.986–0.9995 on test photos). Runtime onnxruntime-web 1.31.1 (MIT) wasm build in vendor/ort (15 MB), run in a worker (proxy). Both download on first use, then cached by the service worker. ~10 s per photo on a 2-core desktop.

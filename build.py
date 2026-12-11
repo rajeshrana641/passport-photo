@@ -258,6 +258,21 @@ TOOLS += [
   'Scam message checker', ['redact-document', 'watermark-id-copy', 'why-no-upload']),
 ]
 TOOLS += [
+ ('image-upscaler', 'upscale', {}, 'AI Image Upscaler Free – Enhance & Unblur Photos 2× or 4×, No Upload',
+  'Make small or blurry photos bigger and sharper with AI: upscale 2× or 4× up to 4096 px. Free, no sign-up, no watermark, works on phone. Your photo never leaves your device.',
+  'AI image upscaler – make photos bigger and sharper',
+  'Turn a small, blurry or old photo into a larger, sharper one – 2× or 4×, free and without a watermark. The AI runs on your device; nothing is uploaded.',
+  'Image upscaler (2×/4×)', ['remove-background', 'compress-image', 'heic-to-jpg', 'passport-photo-checker']),
+ ('pdf-to-word', 'pdfword', {}, 'PDF to Word Converter Free – Editable DOCX, No Upload, No Email',
+  'Convert PDF to an editable Word file (.docx) free: headings, paragraphs, bold text and scanned pages (English & Hindi). No sign-up, no email, and your PDF never leaves your device.',
+  'PDF to Word converter – free, editable DOCX',
+  'Turn a PDF into a Word document you can edit – in Word, Google Docs or WPS. Scanned pages are read too. Your file stays on your device.',
+  'PDF to Word', ['compress-pdf', 'merge-pdf', 'image-to-text', 'sign-pdf']),
+ ('qr-code-generator', 'qr', {}, 'Free QR Code Generator – Never Expires: Link, UPI, Wi-Fi, WhatsApp',
+  'Make a free QR code that never expires: website link, UPI payment, Wi-Fi password, WhatsApp, contact card. Add your logo and colours, download PNG or SVG. No sign-up.',
+  'Free QR code generator – codes that never expire',
+  'A QR code for a link, UPI payments, your Wi-Fi, WhatsApp or a contact card. Static codes that keep working forever – no account, no subscription, no tracking.',
+  'QR code generator', ['remove-background', 'image-upscaler', 'compress-image']),
  ('remove-background', 'bgremove', {}, 'Remove Background From Image Free – remove.bg Alternative, No Upload',
   'Remove the background from any photo free: people, products, pets, logos. Transparent PNG or a white or colour background. No sign-up, no watermark, and nothing is uploaded.',
   'Remove background from an image – free',
@@ -744,7 +759,7 @@ def short_name(slug):
     raise KeyError(slug)
 
 
-EVERYDAY = ['remove-background', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
+EVERYDAY = ['remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
 
 
 def footer():
@@ -765,8 +780,8 @@ NAV_PHOTOS = [
  ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature']),
 ]
 NAV_FILES = [
- ('PDF', ['compress-pdf', 'merge-pdf', 'split-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
- ('Images & ID copies', ['remove-background', 'compress-image', 'heic-to-jpg', 'image-to-text', 'watermark-id-copy', 'redact-document']),
+ ('PDF', ['pdf-to-word', 'compress-pdf', 'merge-pdf', 'split-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
+ ('Images & ID copies', ['remove-background', 'image-upscaler', 'qr-code-generator', 'compress-image', 'heic-to-jpg', 'image-to-text', 'watermark-id-copy', 'redact-document']),
  ('Forms', ['age-calculator']),
  ('Visa letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
 ]
@@ -791,8 +806,8 @@ def navbar():
 
 def everyday_nav():
     row = lambda title, slugs: f'<p><b>{title}:</b>' + ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in slugs) + '</p>'
-    return ('<nav class="everyday" aria-label="Other free tools for your application"><p class="evh">Other free tools for your application</p>' + row('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf'])
-            + row('Images &amp; ID copies', ['remove-background', 'compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document', 'transparent-signature']) + '</nav>')
+    return ('<nav class="everyday" aria-label="Other free tools for your application"><p class="evh">Other free tools for your application</p>' + row('PDF', ['pdf-to-word', 'compress-pdf', 'photos-to-pdf', 'sign-pdf'])
+            + row('Images &amp; ID copies', ['remove-background', 'image-upscaler', 'qr-code-generator', 'compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document', 'transparent-signature']) + '</nav>')
 
 
 # "Your next steps" card, shown under the tool once a file has been downloaded (core.js V.done reveals it)
@@ -815,7 +830,7 @@ NEXT_WHY = {'visa-document-checklist': 'Tick off every document you need', 'visa
             'merge-pdf': 'Put all your documents in one PDF', 'split-pdf': 'Keep only the pages a form needs',
             'image-to-text': 'Copy text from a photo or scan', 'age-calculator': 'Your exact age on the notice date',
             'sign-pdf': 'Sign a form without printing it', 'exam-form-photo-resizer': 'Photo at the form\'s px and KB',
-            'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share', 'remove-background': 'Cut out any photo, transparent PNG'}
+            'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share', 'remove-background': 'Cut out any photo, transparent PNG', 'pdf-to-word': 'Edit a PDF in Word', 'image-upscaler': 'Make a small photo sharper', 'qr-code-generator': 'QR for a link, UPI or Wi-Fi'}
 
 
 def next_steps(slugs, here):
@@ -952,7 +967,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   <h1>{h1}</h1>
   <p>{lede}</p>
   <p class="checked">✓ Sizes checked against official government sources on {checked_date()} · <a href="passport-photo-size-by-country/">See the sources</a></p>
-  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="passport-photo-checker/">Passport photo checker</a> · <a href="compress-pdf/">Compress PDF</a> · <a href="remove-background/">Remove background</a></p>' if not slug else ''}
+  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="passport-photo-checker/">Passport photo checker</a> · <a href="compress-pdf/">Compress PDF</a> · <a href="remove-background/">Remove background</a> · <a href="pdf-to-word/">PDF to Word</a> · <a href="qr-code-generator/">QR code</a></p>' if not slug else ''}
   {recent_row() if not slug else ''}
 </header>
 <aside class="launch" aria-label="Free to use">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</aside>
@@ -995,6 +1010,88 @@ TOOL_APPS['scam'] = """<main class="band" id="content">
   </div>
 </main>"""
 
+
+TOOL_APPS['upscale'] = f"""<main class="band" id="content">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='a photo', btn='Choose photo').replace(' multiple>', '>').replace('one or many', 'small, blurry or old photos')}
+      <canvas id="pv" class="pv checker hide" aria-label="Your upscaled image"></canvas>
+      {BADGE}
+    </section>
+    <section aria-label="Settings">
+      <span class="lab" id="slab">Make it</span>
+      <div class="chips" id="sc" role="group" aria-labelledby="slab"><button type="button" data-s="2">2× bigger</button><button type="button" data-s="4">4× bigger</button></div>
+      <div class="row">
+        <div><label for="q">Quality</label><select id="q"><option value="medium">Standard – fast (3 MB model)</option><option value="thick">Best detail – slower (28 MB model)</option></select></div>
+        <div><label for="fmt">Save as</label><select id="fmt"><option value="png">PNG – best quality</option><option value="jpg">JPG – smaller file</option></select></div>
+      </div>
+      <div class="acts top"><button class="btn pri" id="go" disabled>Upscale</button></div>
+      <p class="spec">Works best on photos up to about 1000 px. Results are capped at 4096 px on the longest side.</p>
+      <div id="acts" class="hide">
+        <p class="meta" id="meta" aria-live="polite"></p>
+        <div class="acts"><button class="btn pri" id="dl">Download</button><button class="btn sec" id="cmp">Compare (hold)</button><button class="btn sec hide" id="shr">Share…</button></div>
+      </div>
+      <p class="note" id="st" aria-live="polite"></p>
+    </section>
+  </div>
+</main>"""
+
+TOOL_APPS['pdfword'] = f"""<main class="band" id="content">
+  <div class="tool">
+    <section class="pane">
+      <div class="drop" id="drop">
+        <p><b>Drop a PDF here</b></p>
+        <label class="btn pri" for="files">Choose PDF<input id="files" type="file" accept="application/pdf,.pdf"></label>
+        <p class="note">The PDF is converted on this device – it is not uploaded</p>
+      </div>
+      {BADGE}
+    </section>
+    <section aria-label="Settings">
+      <label class="chk"><input type="checkbox" id="ocr" checked> Read scanned pages (photos of paper)</label>
+      <label for="lang">Language of scanned pages</label>
+      <select id="lang"><option value="eng">English</option><option value="hin">हिन्दी (Hindi)</option><option value="eng+hin">English + हिन्दी</option></select>
+      <p class="spec">Text, headings, paragraphs, bold and italic are kept. Pictures and complex tables are not copied.</p>
+    </section>
+  </div>
+  <div id="res" class="results hide">
+    <p class="note" id="st" aria-live="polite"></p>
+    <div class="card hide" id="outc">
+      <h2>Your Word file</h2>
+      <p class="meta" id="meta" aria-live="polite"></p>
+      <div class="acts"><button class="btn pri" id="dl">Download Word (.docx)</button><button class="btn sec hide" id="shr">Share…</button><button class="btn sec" id="clr">Clear</button></div>
+      <details><summary>Preview the text</summary><pre id="prev" class="prevtext"></pre></details>
+    </div>
+  </div>
+</main>"""
+
+TOOL_APPS['qr'] = """<main class="band" id="content">
+  <div class="tool">
+    <section aria-label="What the QR code opens">
+      <span class="lab" id="tlab">QR code for</span>
+      <div class="chips" id="types" role="group" aria-labelledby="tlab"></div>
+      <div id="fields" class="qrfields"></div>
+      <p class="note warn" id="warn" aria-live="polite"></p>
+      <h2 class="sub top">Look</h2>
+      <div class="row">
+        <div><label for="fg">Code colour</label><input id="fg" type="color" value="#000000"></div>
+        <div><label for="bg">Background</label><input id="bg" type="color" value="#ffffff"></div>
+      </div>
+      <label for="cap">Text under the code <span class="note">(optional)</span></label>
+      <input id="cap" type="text" maxlength="40" placeholder="e.g. Scan to pay · Free Wi-Fi · Menu">
+      <div class="row">
+        <div><label for="logo">Logo in the middle <span class="note">(optional)</span></label><input id="logo" type="file" accept="image/*"> <button type="button" class="btn sec hide" id="nologo">Remove logo</button></div>
+        <div><label for="ecc">Damage tolerance</label><select id="ecc"><option value="L">Low – smallest code</option><option value="M">Medium</option><option value="Q">High</option><option value="H">Highest – for print and logos</option></select></div>
+      </div>
+      <label for="px">PNG size</label>
+      <select id="px"><option value="512">512 px – screens, WhatsApp</option><option value="1024">1024 px – print up to 10 cm</option><option value="2048">2048 px – posters, banners</option></select>
+    </section>
+    <section class="pane" aria-label="Your QR code">
+      <canvas id="pv" class="pv hide" aria-label="Your QR code"></canvas>
+      <div id="acts" class="hide"><div class="acts"><button class="btn pri" id="dpng">Download PNG</button><button class="btn sec" id="dsvg">Download SVG (print)</button><button class="btn sec hide" id="shr">Share…</button></div></div>
+      <p class="note" id="st" aria-live="polite"></p>
+    </section>
+  </div>
+</main>"""
 
 TOOL_APPS['bgremove'] = f"""<main class="band" id="content">
   <div class="tool">
@@ -1107,7 +1204,7 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
            'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
            'scam': ['assets/scamcheck.js'], 'merge': ['assets/pdftools.js'], 'split': ['assets/pdftools.js'],
-           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js']}  # vendor/tesseract loads only when a screenshot is chosen
+           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js']}  # vendor/tesseract loads only when a screenshot is chosen
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -1198,6 +1295,8 @@ def share_page():
     <a class="pick" href="photos-to-pdf/?from=share"><b>Make a PDF</b><span>Combine photos or scans into one PDF</span></a>
     <a class="pick" href="watermark-id-copy/?from=share"><b>Watermark an ID copy</b><span>Stamp who the copy is for, and the date</span></a>
     <a class="pick" href="remove-background/?from=share"><b>Remove background</b><span>Cut out the photo – transparent PNG</span></a>
+    <a class="pick" href="pdf-to-word/?from=share"><b>PDF to Word</b><span>Make the PDF editable</span></a>
+    <a class="pick" href="image-upscaler/?from=share"><b>Make photo sharper</b><span>Upscale 2× or 4×</span></a>
     <a class="pick" href="sign-pdf/?from=share"><b>Sign a PDF</b><span>Add your signature and the date</span></a>
     <a class="pick" href="merge-pdf/?from=share"><b>Merge into one PDF</b><span>Combine PDFs and photos in your order</span></a>
     <a class="pick" href="image-to-text/?from=share"><b>Copy the text</b><span>Read the words in a photo or scan</span></a>
@@ -1532,6 +1631,8 @@ def write_pwa():
         ],
         'shortcuts': [
             {'name': 'Remove background', 'url': BASE + 'remove-background/'},
+            {'name': 'PDF to Word', 'url': BASE + 'pdf-to-word/'},
+            {'name': 'QR code', 'url': BASE + 'qr-code-generator/'},
             {'name': 'Compress image', 'url': BASE + 'compress-image/'},
             {'name': 'Compress PDF', 'url': BASE + 'compress-pdf/'},
             {'name': 'Photos to PDF', 'url': BASE + 'photos-to-pdf/'},
@@ -1549,7 +1650,7 @@ def write_pwa():
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'assets/fonts/archivo-800.woff2', 'assets/fonts/inter-400.woff2', 'assets/fonts/inter-600.woff2', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]
