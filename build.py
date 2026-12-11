@@ -258,6 +258,11 @@ TOOLS += [
   'Scam message checker', ['redact-document', 'watermark-id-copy', 'why-no-upload']),
 ]
 TOOLS += [
+ ('remove-background', 'bgremove', {}, 'Remove Background From Image Free – remove.bg Alternative, No Upload',
+  'Remove the background from any photo free: people, products, pets, logos. Transparent PNG or a white or colour background. No sign-up, no watermark, and nothing is uploaded.',
+  'Remove background from an image – free',
+  'Drop a photo and get a clean cut-out in seconds – transparent PNG, or a white or coloured background. Full size, no watermark, no account. Your photo never leaves your device.',
+  'Remove background', ['transparent-signature', 'compress-image', 'passport-photo-checker', 'heic-to-jpg']),
  ('merge-pdf', 'merge', {'mode': 'merge'}, 'Merge PDF Free – Combine PDFs & Photos Into One, No Upload',
   'Combine several PDFs and photos into one PDF in the order you choose. Free, no sign-up, no watermark, and your files never leave your device.',
   'Merge PDF files',
@@ -739,7 +744,7 @@ def short_name(slug):
     raise KeyError(slug)
 
 
-EVERYDAY = ['compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
+EVERYDAY = ['remove-background', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
 
 
 def footer():
@@ -761,7 +766,7 @@ NAV_PHOTOS = [
 ]
 NAV_FILES = [
  ('PDF', ['compress-pdf', 'merge-pdf', 'split-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
- ('Images & ID copies', ['compress-image', 'heic-to-jpg', 'image-to-text', 'watermark-id-copy', 'redact-document']),
+ ('Images & ID copies', ['remove-background', 'compress-image', 'heic-to-jpg', 'image-to-text', 'watermark-id-copy', 'redact-document']),
  ('Forms', ['age-calculator']),
  ('Visa letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
 ]
@@ -787,7 +792,7 @@ def navbar():
 def everyday_nav():
     row = lambda title, slugs: f'<p><b>{title}:</b>' + ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in slugs) + '</p>'
     return ('<nav class="everyday" aria-label="Other free tools for your application"><p class="evh">Other free tools for your application</p>' + row('PDF', ['compress-pdf', 'photos-to-pdf', 'sign-pdf'])
-            + row('Images &amp; ID copies', ['compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document', 'transparent-signature']) + '</nav>')
+            + row('Images &amp; ID copies', ['remove-background', 'compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document', 'transparent-signature']) + '</nav>')
 
 
 # "Your next steps" card, shown under the tool once a file has been downloaded (core.js V.done reveals it)
@@ -810,7 +815,7 @@ NEXT_WHY = {'visa-document-checklist': 'Tick off every document you need', 'visa
             'merge-pdf': 'Put all your documents in one PDF', 'split-pdf': 'Keep only the pages a form needs',
             'image-to-text': 'Copy text from a photo or scan', 'age-calculator': 'Your exact age on the notice date',
             'sign-pdf': 'Sign a form without printing it', 'exam-form-photo-resizer': 'Photo at the form\'s px and KB',
-            'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share'}
+            'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share', 'remove-background': 'Cut out any photo, transparent PNG'}
 
 
 def next_steps(slugs, here):
@@ -947,7 +952,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   <h1>{h1}</h1>
   <p>{lede}</p>
   <p class="checked">✓ Sizes checked against official government sources on {checked_date()} · <a href="passport-photo-size-by-country/">See the sources</a></p>
-  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="passport-photo-checker/">Passport photo checker</a> · <a href="compress-pdf/">Compress PDF</a></p>' if not slug else ''}
+  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="passport-photo-checker/">Passport photo checker</a> · <a href="compress-pdf/">Compress PDF</a> · <a href="remove-background/">Remove background</a></p>' if not slug else ''}
   {recent_row() if not slug else ''}
 </header>
 <aside class="launch" aria-label="Free to use">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</aside>
@@ -990,6 +995,33 @@ TOOL_APPS['scam'] = """<main class="band" id="content">
   </div>
 </main>"""
 
+
+TOOL_APPS['bgremove'] = f"""<main class="band" id="content">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='a photo', btn='Choose photo').replace(' multiple>', '>').replace('one or many', 'people, products, pets, logos')}
+      <canvas id="pv" class="pv checker hide" aria-label="Your image with the background removed"></canvas>
+      {BADGE}
+    </section>
+    <section aria-label="Settings">
+      <span class="lab" id="blab">New background</span>
+      <div class="chips" id="bgs" role="group" aria-labelledby="blab">
+        <button type="button" data-bg="none">Transparent</button><button type="button" data-bg="white">White</button><button type="button" data-bg="grey">Light grey</button><button type="button" data-bg="blue">Blue</button><button type="button" data-bg="black">Black</button><button type="button" data-bg="custom">Colour…</button>
+      </div>
+      <div class="row">
+        <div><label for="col">Your colour</label><input id="col" type="color" value="#2563eb"></div>
+        <div><label for="soft">Edges</label><select id="soft"><option value="0">Softer – hair, fur</option><option value="1">Natural</option><option value="2">Clean</option><option value="3">Sharp – logos, products</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="crop"> Crop to the subject</label>
+      <p class="spec">The first time, your browser downloads the AI model once (about 60 MB). After that it works even offline.</p>
+      <div id="acts" class="hide">
+        <p class="meta" id="meta" aria-live="polite"></p>
+        <div class="acts"><button class="btn pri" id="dpng">Download PNG</button><button class="btn sec hide" id="djpg">Download JPG</button><button class="btn sec hide" id="shr">Share…</button><button class="btn sec" id="clr">Clear</button></div>
+      </div>
+      <p class="note" id="st" aria-live="polite"></p>
+    </section>
+  </div>
+</main>"""
 
 TOOL_APPS['merge'] = f"""<main class="band" id="content">
   <div class="tool">
@@ -1075,7 +1107,7 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
            'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
            'scam': ['assets/scamcheck.js'], 'merge': ['assets/pdftools.js'], 'split': ['assets/pdftools.js'],
-           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js']}  # vendor/tesseract loads only when a screenshot is chosen
+           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js']}  # vendor/tesseract loads only when a screenshot is chosen
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -1165,6 +1197,7 @@ def share_page():
     <a class="pick" href="compress-pdf/?from=share"><b>Compress a PDF</b><span>Shrink a PDF to an exact KB limit</span></a>
     <a class="pick" href="photos-to-pdf/?from=share"><b>Make a PDF</b><span>Combine photos or scans into one PDF</span></a>
     <a class="pick" href="watermark-id-copy/?from=share"><b>Watermark an ID copy</b><span>Stamp who the copy is for, and the date</span></a>
+    <a class="pick" href="remove-background/?from=share"><b>Remove background</b><span>Cut out the photo – transparent PNG</span></a>
     <a class="pick" href="sign-pdf/?from=share"><b>Sign a PDF</b><span>Add your signature and the date</span></a>
     <a class="pick" href="merge-pdf/?from=share"><b>Merge into one PDF</b><span>Combine PDFs and photos in your order</span></a>
     <a class="pick" href="image-to-text/?from=share"><b>Copy the text</b><span>Read the words in a photo or scan</span></a>
@@ -1498,6 +1531,7 @@ def write_pwa():
             {'src': BASE + 'assets/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'},
         ],
         'shortcuts': [
+            {'name': 'Remove background', 'url': BASE + 'remove-background/'},
             {'name': 'Compress image', 'url': BASE + 'compress-image/'},
             {'name': 'Compress PDF', 'url': BASE + 'compress-pdf/'},
             {'name': 'Photos to PDF', 'url': BASE + 'photos-to-pdf/'},
@@ -1515,7 +1549,7 @@ def write_pwa():
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'assets/fonts/archivo-800.woff2', 'assets/fonts/inter-400.woff2', 'assets/fonts/inter-600.woff2', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]

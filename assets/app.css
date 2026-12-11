@@ -243,3 +243,4 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offse
 .agelist{margin:12px 0 0;padding-left:20px}.agelist li{margin:4px 0}
 .ageout .good{color:light-dark(#0a6b3a,#6fd69a);font-weight:600}.ageout .bad,.fitem .bad{color:light-dark(#a3231a,#ff9b8f);font-weight:600}
 .fitem .bad{font-weight:400}
+.pv.working{opacity:.55;transition:opacity .3s}

@@ -22,6 +22,7 @@ Your photo never leaves your device: background removal and face detection run e
 
 ## Everyday tools
 
+- [Remove background from an image](https://visaphotobooth.com/remove-background/) – free remove.bg alternative (`assets/bgremove.js`; IS-Net general, 8-bit, run by onnxruntime-web in `vendor/ort/`, model in `vendor/bg/`; both load only when a photo is chosen)
 - [Compress image to exact KB](https://visaphotobooth.com/compress-image/) – also [20 KB](https://visaphotobooth.com/compress-image-to-20kb/), [50 KB](https://visaphotobooth.com/compress-image-to-50kb/), [100 KB](https://visaphotobooth.com/compress-image-to-100kb/), [200 KB](https://visaphotobooth.com/compress-image-to-200kb/)
 - [HEIC to JPG](https://visaphotobooth.com/heic-to-jpg/)
 - [Photos & scans to one PDF](https://visaphotobooth.com/photos-to-pdf/) – also [JPG to PDF under 200 KB](https://visaphotobooth.com/jpg-to-pdf-under-200kb/)

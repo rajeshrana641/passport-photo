@@ -28,6 +28,10 @@
  ],
  "shortcuts": [
   {
+   "name": "Remove background",
+   "url": "/remove-background/"
+  },
+  {
    "name": "Compress image",
    "url": "/compress-image/"
   },

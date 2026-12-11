@@ -9,6 +9,14 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-11 – Remove background tool (manual)
+- New tool `bgremove` (assets/bgremove.js): /remove-background/ – free remove.bg alternative. Any subject (people, products, pets, logos) → transparent PNG, or white / light grey / blue / black / any colour (PNG + JPG); edge setting (soft for hair → sharp for logos); crop to subject. Full size up to 2500 px, no watermark, no sign-up, nothing uploaded.
+- Model: IS-Net general-use (DIS, Apache-2.0) from rembg's ONNX export, side outputs removed, 8-bit dynamic quantization (179 MB → 46 MB; mask IoU vs full model 0.986–0.9995 on test photos). Runtime onnxruntime-web 1.31.1 (MIT) wasm build in vendor/ort (15 MB), run in a worker (proxy). Both download on first use, then cached by the service worker. ~10 s per photo on a 2-core desktop.
+- Why: remove.bg's standalone site and self-serve API closed on 1 Dec 2026 (moved into Canva, which needs an account) – Canva help page "remove.bg officially migrated to Canva". remove.bg had ~74M visits/month (Semrush, Jan 2026).
+- Linked from homepage Popular row, Files menu (Images), footer, "other tools" row, app shortcuts, Android share sheet.
+- Watch: "remove background", "remove bg", "remove.bg alternative", "background remover free", "remove background from image". GoatCounter events: bgremove-add, bgremove-done, bgremove-fail, bgremove-download-png/jpg.
+- Next ideas: brush to erase/restore, batch, Hindi/Spanish versions of the page, "white background for Amazon/Flipkart product photo" page.
+
 ### 2026-12-11 – Search Console tune-up (manual)
 - Data: ~8 days, 268 impressions, 1 click (India, homepage), avg position 33.6. US most impressions (53, pos 32.7); India best position (19.2). Snapshot: data/gsc/2026-12-11.md.
 - Changed titles/descriptions for click-through: /compress-pdf/ (pos 7.1) and /jpg-to-pdf-under-200kb/ (pos 10.0) now lead with "free online, no sign-up, no watermark, works on phone". /passport-photo-checker/ (49 impressions, pos 22.8) title + h1 → "Free passport photo checker – check your photo online" (queries "free passport photo checker", "check passport photo online free", "digital passport photo checker"). /us-visa-photo/ (pos 46.6) title + h1 → "US visa photo online … DS-160 picture" (queries "us visa photo", "us visa pics", "us visa picture").
