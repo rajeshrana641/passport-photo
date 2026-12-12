@@ -91,6 +91,34 @@
    "title": "Irish passport photo rules (online) – free photo maker",
    "description": "Irish passport photo rules (online): digital size at least 715×951 px, original photo (no cropping), file size max 9 MB, background: plain white, light grey or cream wall (kept as taken). Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
    "link": "https://visaphotobooth.com/ireland-passport-photo-online/"
+  },
+  {
+   "id": "tool-pdf200",
+   "title": "Compress PDF under 200 KB for visa & job forms – free",
+   "link": "https://visaphotobooth.com/compress-pdf/",
+   "description": "Visa, passport, exam or job portal rejecting your PDF? Compress it to just under 100 KB, 200 KB, 1 MB or any limit you type. Free at VisaPhotoBooth, and the PDF is opened in your own browser, never uploaded.",
+   "image": "https://visaphotobooth.com/pins/tool-pdf200.png"
+  },
+  {
+   "id": "tool-jpg2pdf",
+   "title": "Phone photos to one PDF under 200 KB – free",
+   "link": "https://visaphotobooth.com/jpg-to-pdf-under-200kb/",
+   "description": "Turn phone photos or scans of certificates, ID or bank papers into one PDF under 200 KB for online application forms. Free at VisaPhotoBooth, made on your device with nothing uploaded.",
+   "image": "https://visaphotobooth.com/pins/tool-jpg2pdf.png"
+  },
+  {
+   "id": "tool-sign",
+   "title": "Signature for online forms: exact pixels & KB – free",
+   "link": "https://visaphotobooth.com/transparent-signature/",
+   "description": "Turn a photo of your signature into a transparent PNG, or a white JPG at the exact size a form asks for (e.g. 140×60 px, 10–20 KB). Free at VisaPhotoBooth, resized in your browser with no upload.",
+   "image": "https://visaphotobooth.com/pins/tool-sign.png"
+  },
+  {
+   "id": "tool-toolbox",
+   "title": "Free file tools that never upload your files",
+   "link": "https://visaphotobooth.com/",
+   "description": "PDF to Word, merge, split and compress PDF, remove background, compress images to an exact KB, upscale, QR codes and more. All free at VisaPhotoBooth, with no sign-up, and your files stay on your device.",
+   "image": "https://visaphotobooth.com/pins/tool-toolbox.png"
   }
  ]
 }
