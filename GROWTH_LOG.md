@@ -9,6 +9,17 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-12 – Strengthen near-page-1 pages (manual, owner asked)
+- Data: see data/gsc/2026-12-12.md. 374 impressions, 1 click, avg pos 34.1; impressions/day 17 → 106 in a week. File tools rank best (compress-pdf 7.4, compress-image-to-50kb 7.8, jpg-to-pdf-under-200kb 8.1, exam-form 3); ~20 "passport photo checker" query variants (8.5–67); country photo pages 44–61. Mobile pos 47.8 vs desktop 24.6.
+- /passport-photo-checker/: new "Check a photo for your country" table (US visa, UK online, Irish online, Indian passport, 35×45 mm countries, babies) with links to each maker; FAQs "Is this a free passport photo checker?" and "Does it check the ICAO photo standard?". Numbers taken from CHECK_SPECS / OFFICIAL (verified on official sources, monthly task).
+- /compress-pdf/: "Common PDF size limits" table (100 KB, 200 KB, 1 MB, under 2 MB e.g. 1950 KB) linking the fixed-size pages; FAQ "How do I reduce a PDF from MB to KB?".
+- /jpg-to-pdf-under-200kb/: replaced the outdated "Can I combine an existing PDF? Not yet" FAQ with links to compress PDF to 200 KB and merge PDF; FAQ for 150–200 KB forms; links to 100 KB / 1 MB / any-size PDF pages.
+- /compress-image-to-50kb/: section "50 KB passport size photo for a form" → exam-form resizer, 20 KB signature.
+- /exam-form-photo-resizer/: section "Works for any government or job form" (query "government form photo resizer", pos 3) with links to DL/PAN, signature, compress PDF, JPG to PDF.
+- Visa letters: Word download is now a real .docx (was .rtf) built with V.zip – checked in python-docx and LibreOffice. /leave-letter-for-visa/ title/h1/description now say "leave sanction", "Word & PDF" (queries "leave sanction letter for visa in word" 10.5, "leave approval letter for visa pdf" 10.0) + 2 FAQs. GoatCounter event renamed letters-rtf-* → letters-docx-*.
+- Homepage "Other free tools" row: Photos to PDF → JPG to PDF under 200 KB (page-1 page).
+- Watch next week: checker queries (free/online/US/Irish/baby checker), leave letter queries, compress-pdf / jpg-to-pdf positions and first clicks. Still to try: translate top file tools (id/pt/hi already rank 8–18); look into the mobile ranking gap.
+
 ### 2026-12-12 – Off-site promotion starts (manual)
 - Owner asked for free, end-to-end promotion. Search work is already covered by the two Monday tasks; the gap is links and listings from other sites.
 - Added promo/LAUNCH_KIT.md (listing copy, Show HN / Product Hunt text, directory queue) and 13 Pinterest pins (pins/<id>.png, 1000×1500, made by promo/make_pins.py from data/photo-specs.json; captions in promo/pins.json). Re-run make_pins.py after any rule change.

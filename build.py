@@ -239,9 +239,9 @@ TOOLS += [
   'Travel itinerary for a Schengen visa',
   'Add your stops and get a clean day-by-day itinerary the embassy can read in a minute – matched to your dates and hotels.',
   'Schengen travel itinerary', ['visa-cover-letter', 'schengen-visa-photo', 'visa-document-checklist']),
- ('leave-letter-for-visa', 'letters', {'doc': 'leave', 'dest': 'sch'}, 'Leave Letter for Visa (NOC from Employer) – Free Template & PDF',
-  'Draft the leave approval and no objection letter your employer signs for your visa: dates, designation and return to work. Word file for letterhead, or PDF.',
-  'Leave letter / NOC for a visa',
+ ('leave-letter-for-visa', 'letters', {'doc': 'leave', 'dest': 'sch'}, 'Leave Letter for Visa – Leave Sanction & NOC, Word & PDF Free',
+  'Free leave sanction / leave approval letter and NOC from employer for your visa: fill in dates and designation, download in Word (.docx) for letterhead, or PDF.',
+  'Leave letter / NOC for a visa – in Word &amp; PDF',
   'Prepare the leave sanction letter for your HR to print on the company letterhead, sign and stamp. Takes two minutes.',
   'Leave letter / NOC for visa', ['visa-cover-letter', 'sign-pdf', 'compress-pdf-to-1mb']),
  ('sponsorship-letter-for-visa', 'letters', {'doc': 'sponsor', 'dest': 'sch'}, 'Sponsorship Letter for Visa – Free Generator & PDF',
@@ -723,7 +723,7 @@ TOOL_APPS = {
         <label for="txt" class="sr">Letter text (you can edit it)</label>
         <textarea id="txt" class="ltxt" rows="22"></textarea>
         <div id="itw" class="itw" hidden><table id="it" class="itab"></table></div>
-        <div class="acts top"><button class="btn pri" id="dl" type="button">Download PDF</button><button class="btn sec" id="rtf" type="button" data-for="cover leave sponsor">Word file (.rtf)</button><button class="btn sec" id="cp" type="button">Copy text</button></div>
+        <div class="acts top"><button class="btn pri" id="dl" type="button">Download PDF</button><button class="btn sec" id="rtf" type="button" data-for="cover leave sponsor">Word file (.docx)</button><button class="btn sec" id="cp" type="button">Copy text</button></div>
         <p class="note">Print it, sign it in ink and add it to your application. Check every detail against your passport and bookings.</p>
       </div>
     </section>
@@ -806,7 +806,7 @@ def navbar():
 
 def everyday_nav():
     row = ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in
-                  ['compress-pdf', 'photos-to-pdf', 'pdf-to-word', 'remove-background', 'compress-image', 'qr-code-generator'])
+                  ['compress-pdf', 'jpg-to-pdf-under-200kb', 'pdf-to-word', 'remove-background', 'compress-image', 'qr-code-generator'])
     return ('<nav class="everyday" aria-label="Other free tools"><p class="evh">Other free tools</p><p>' + row
             + '<a href="#vpb-foot-tools"><b>All tools ↓</b></a></p></nav>')
 

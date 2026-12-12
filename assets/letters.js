@@ -312,11 +312,23 @@ async function pdf(){
   }
   return new Blob([await doc.save()],{type:'application/pdf'});
 }
-// RTF opens in Word, Google Docs, LibreOffice and Pages – for printing on a company letterhead
-function rtf(text){
-  const e=s=>s.replace(/[\\{}]/g,'\\$&').replace(/[^\x00-\x7f]/g,c=>{const n=c.charCodeAt(0);return '\\u'+(n>32767?n-65536:n)+'?';});
-  const body=text.replace(/\r/g,'').split('\n').map(l=>/^Subject:/.test(l)?'{\\b '+e(l)+'}':(/^- /.test(l)?'\\bullet  '+e(l.slice(2)):e(l))).join('\\par\n');
-  return new Blob(['{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Times New Roman;}}\\paperw11906\\paperh16838\\margl1440\\margr1440\\margt1440\\margb1440\\f0\\fs23\n'+body+'\n}'],{type:'application/rtf'});
+// Real Word file (.docx) – opens in Word, Google Docs, LibreOffice and Pages, for printing on a company letterhead
+function docx(text){
+  const x=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const run=(t,bold)=>`<w:r>${bold?'<w:rPr><w:b/></w:rPr>':''}<w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const body=text.replace(/\r/g,'').split('\n').map(l=>{
+    const bold=/^Subject:/.test(l)||/^Enclosed documents:/.test(l),bullet=/^- /.test(l);
+    const ppr=bullet?'<w:pPr><w:ind w:left="567" w:hanging="283"/></w:pPr>':'';
+    return `<w:p>${ppr}${l?run(bullet?'\u2022\t'+l.slice(2):l,bold):''}</w:p>`;
+  }).join('');
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="23"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>';
+  const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>';
+  const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  const drels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  const b=t=>new Blob([t],{type:'text/xml'});
+  return V.zip([{name:'[Content_Types].xml',blob:b(ct)},{name:'_rels/.rels',blob:b(rels)},{name:'word/document.xml',blob:b(doc)},{name:'word/_rels/document.xml.rels',blob:b(drels)},{name:'word/styles.xml',blob:b(styles)}])
+    .then(z=>new Blob([z],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
 }
 function fileBase(){const n=($('l-name').value||'').trim().replace(/[^\w\- ]+/g,'').replace(/\s+/g,'-');return {cover:'visa-cover-letter',itin:'travel-itinerary',leave:'leave-letter-noc',sponsor:'sponsorship-letter'}[type]+(n?'-'+n:'');}
 function plain(){
@@ -339,7 +351,7 @@ function init(){
   $('lform').addEventListener('input',changed);$('lform').addEventListener('change',changed);
   $('lform').addEventListener('submit',ev=>{ev.preventDefault();make();});
   $('dl').onclick=async()=>{const btn=$('dl');btn.disabled=true;try{const b=await pdf();await V.save(fileBase()+'.pdf',b);$('meta').textContent=`PDF ready (${V.fmt(b.size)}). Print it, sign it, and add it to your application.`;V.track('letters-pdf-'+type);V.done&&V.done('letters');}catch(e){$('meta').textContent='Could not make the PDF: '+e.message;}btn.disabled=false;};
-  $('rtf').onclick=()=>{V.save(fileBase()+'.rtf',rtf($('txt').value));V.track('letters-rtf-'+type);};
+  $('rtf').onclick=async()=>{try{await V.save(fileBase()+'.docx',await docx($('txt').value));V.track('letters-docx-'+type);}catch(e){$('meta').textContent='Could not make the Word file: '+e.message;}};
   $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(plain());$('meta').textContent='Copied. Paste it into an email or document.';}catch(e){$('meta').textContent='Copy did not work here – select the text and copy it.';}};
   $('clr').onclick=()=>{if(!confirmClear())return;V.settings.set(KEY,{});location.reload();};
   setType(type);
