@@ -48,3 +48,4 @@ VisaPhotoBooth makes passport, visa and ID photos at home in about a minute. Pic
 ## Log
 - 2026-12-12: Bing verified + sitemap; AlternativeTo submitted; SaaSHub left for Rajesh (site asks AI agents not to submit). Pinterest not yet connected in Metricool.
 - 2026-12-12: Pinterest connected in Metricool (account rajeshrana641, board "Passport & Visa Photo Sizes" id 140667257050590769). Scheduled pins: us 13 Dec, in 14 Dec, sch 15 Dec, uk 16 Dec, ca 17 Dec (20:07 IST). Next in rotation: cav, au, cn, cnd, inv, ukd, ied, oci.
+- 2026-12-12: added 4 file-tool pins (promo/make_tool_pins.py). Scheduled at 20:07 IST: tool-pdf200 18 Dec, cav 19, au 20, inv 21, tool-jpg2pdf 22, oci 23, ukd 24, ied 25, tool-sign 26, cn 27, cnd 28, tool-toolbox 29 Dec. All 17 pins used once by 29 Dec; repeats allowed from ~10 Jan (4-week gap), keeping ~1 file-tool pin per 3 photo pins.
