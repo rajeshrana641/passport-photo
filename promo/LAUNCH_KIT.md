@@ -47,3 +47,4 @@ VisaPhotoBooth makes passport, visa and ID photos at home in about a minute. Pic
 
 ## Log
 - 2026-12-12: Bing verified + sitemap; AlternativeTo submitted; SaaSHub left for Rajesh (site asks AI agents not to submit). Pinterest not yet connected in Metricool.
+- 2026-12-12: Pinterest connected in Metricool (account rajeshrana641, board "Passport & Visa Photo Sizes" id 140667257050590769). Scheduled pins: us 13 Dec, in 14 Dec, sch 15 Dec, uk 16 Dec, ca 17 Dec (20:07 IST). Next in rotation: cav, au, cn, cnd, inv, ukd, ied, oci.
