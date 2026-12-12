@@ -192,7 +192,11 @@ a{color:var(--link)}
 .shotdrop{margin-bottom:6px}.shotdrop.over{outline:3px dashed var(--acc);outline-offset:3px}
 .topnav .sm{display:none}
 @media(max-width:600px){.topnav .lg{display:none}.topnav .sm{display:inline}}
-@media(max-width:380px){.topnav .brand{font-size:13px}.topnav summary{padding:8px 6px;font-size:13px}.topnav summary::after{display:none}}
+@media(max-width:600px){.topnav .brand{padding-right:12px}}
+@media(max-width:440px){.topnav summary{padding:8px 7px}.topnav summary::after{display:none}}
+@media(max-width:380px){.topnav .brand{font-size:13px;padding-right:8px}.topnav summary{padding:8px 5px;font-size:13px}}
+/* two dropdowns side by side get cut off on phones: stack them */
+@media(max-width:480px){.row:has(> div > select){grid-template-columns:1fr}}
 /* steps: choose document first, then upload (Dec 2026 usability pass) */
 .step1{width:100%;max-width:420px;display:flex;flex-direction:column;gap:6px}
 .stepl{display:flex;align-items:center;gap:8px;font-weight:700;margin:0}
