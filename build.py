@@ -863,6 +863,10 @@ def faqs(guide):
     return [(strip(q), strip(a)) for q, a in re.findall(r'<h3>(.*?)</h3>\s*<p>(.*?)</p>', m.group(1), re.S)]
 
 
+# Pinterest website claim (12 Dec 2026). Keep: removing it unclaims the site. Homepage only.
+PINTEREST_VERIFY = '<meta name="p:domain_verify" content="e09864159d0d1b8b3391f1eb1a52cab6"/>\n'
+
+
 def head(title, desc, url, ld, extra='', robots=''):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -881,7 +885,7 @@ def head(title, desc, url, ld, extra='', robots=''):
 <meta property="og:image" content="{URL}og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f3a5f">
-<link rel="icon" href="favicon.ico" sizes="32x32">
+{PINTEREST_VERIFY if url == URL else ''}<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
