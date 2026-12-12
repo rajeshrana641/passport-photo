@@ -2,7 +2,7 @@
 
 Owner approval (12 Dec 2026, in chat): Rajesh asked Claude to promote the site for free, end to end. He approved Claude creating free accounts with his Google sign-in in Chrome and publishing listings and one-off launch posts (Show HN, Product Hunt) under VisaPhotoBooth, and running a Pinterest account through Metricool.
 
-Rules for whoever works this list: free listings only (skip anything that needs payment, a paid "fast track", a reciprocal backlink badge on every page, or a phone number). Never solve a CAPTCHA – if one appears, leave the item for Rajesh and note it. Never post the same text twice on one site, never comment-spam, never post on Reddit or Quora (new-account self-promotion gets removed and can get the domain flagged). Facts only from this file or the live site; no invented user numbers or reviews.
+Rules for whoever works this list: free listings only (skip anything that needs payment, a paid "fast track", a reciprocal backlink badge on every page, or a phone number). Skip any site that asks AI agents/automation not to submit (leave it for Rajesh). Never solve a CAPTCHA – if one appears, leave the item for Rajesh and note it. Never post the same text twice on one site, never comment-spam, never post on Reddit or Quora (new-account self-promotion gets removed and can get the domain flagged). Facts only from this file or the live site; no invented user numbers or reviews.
 
 ## Copy
 
@@ -31,9 +31,9 @@ VisaPhotoBooth makes passport, visa and ID photos at home in about a minute. Pic
 
 ## Queue (work top to bottom, 2–3 per weekly run; mark [x] with date and listing URL)
 
-- [ ] Bing Webmaster Tools – sign in, "Import from Google Search Console" for visaphotobooth.com, submit sitemap https://visaphotobooth.com/sitemap.xml (Bing also feeds DuckDuckGo, Yahoo and ChatGPT search)
-- [ ] AlternativeTo – add VisaPhotoBooth, then "suggest as alternative" to the apps listed above
-- [ ] SaaSHub – submit product (free)
+- [x] 2026-12-12 Bing Webmaster Tools – verified with /BingSiteAuth.xml (keep that file), sitemap submitted (no Google Search Console access granted)
+- [x] 2026-12-12 AlternativeTo – submitted (account Rajesh-Rana, free review queue, can take weeks); once approved, "suggest as alternative" to the apps listed above
+- [ ] SaaSHub – NEEDS RAJESH: its submit page asks AI agents not to submit; Rajesh submits himself (verify with the visaphotobooth.com contact email)
 - [ ] Product Hunt – create product and schedule a launch for a Tuesday 00:01 PT, with the first comment above
 - [ ] Hacker News – Show HN post (title/text above), posted Tue–Thu around 08:00–10:00 US Eastern; check the account is older than a few days first, otherwise wait
 - [ ] Uneed – free submission (free queue)
@@ -46,3 +46,4 @@ VisaPhotoBooth makes passport, visa and ID photos at home in about a minute. Pic
 - [ ] BetaList – only if free submission is still offered
 
 ## Log
+- 2026-12-12: Bing verified + sitemap; AlternativeTo submitted; SaaSHub left for Rajesh (site asks AI agents not to submit). Pinterest not yet connected in Metricool.
