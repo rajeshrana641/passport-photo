@@ -23,7 +23,7 @@ async function fetchModel(){
   const rd=res.body.getReader(),buf=new Uint8Array(total);let got=0;const parts=[];
   for(;;){const {done,value}=await rd.read();if(done)break;
     if(got+value.length<=buf.length)buf.set(value,got);else parts.push(value);
-    got+=value.length;status(`Getting the background remover ready (one time, ${MODEL_MB} MB)… ${Math.min(99,Math.round(got*100/total))}%`);}
+    got+=value.length;status(`Getting the background remover ready (one time, about 60 MB)… ${Math.min(99,Math.round(got*100/total))}%`);}
   if(!parts.length&&got===buf.length)return buf;
   const all=new Uint8Array(got);let o=0;for(const p of [buf.subarray(0,Math.min(got,buf.length)),...parts]){all.set(p,o);o+=p.length;}return all;
 }
@@ -106,7 +106,10 @@ async function add(fs){
   $('drop').classList.add('small');
   const pv=$('pv');pv.width=src.width;pv.height=src.height;pv.getContext('2d').drawImage(src,0,0);pv.classList.remove('hide');pv.classList.add('working');
   try{
-    await ready();
+    status('');
+    if(!session&&!(await V.bigDownload('bgremove',60,'background remover',[MODEL,ORT+'ort-wasm-simd-threaded.wasm'],$('st')))){
+      status('OK – open this page on Wi-Fi and choose the photo again. Your photo stays on this device.');return;}
+    await ready();V.bigDone('bgremove');
     status('Removing the background… (10–40 seconds on a phone)');
     const t=performance.now();
     mask=await segment(src);

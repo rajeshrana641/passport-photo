@@ -16,6 +16,28 @@ V.settings={
   set(key,val){try{localStorage.setItem('vpb.'+key,JSON.stringify(val));}catch(e){}}
 };
 
+// ---- big one-time downloads (AI models) ----
+// On mobile data, data saver or a phone with unknown connection, ask before a large first download.
+// Skipped when the files are already cached (service worker) or were downloaded before on this device.
+V.bigDownload=async function(key,mb,what,urls,before){
+  if(V.settings.get('dl',{})[key])return true;
+  try{if('caches' in window){let all=true;for(const u of urls){if(!(await caches.match(new URL(u,document.baseURI).href))){all=false;break;}}if(all)return true;}}catch(e){}
+  const c=navigator.connection||{};
+  const metered=c.saveData||c.type==='cellular'||/2g|3g/.test(c.effectiveType||'')||
+    (!c.type&&window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+  if(!metered)return true;
+  return new Promise(ok=>{
+    const box=document.createElement('div');box.className='bigdl';box.setAttribute('role','alert');
+    box.innerHTML=`<p><b>📶 One-time download: about ${mb} MB</b><br>The ${what} runs on your own device, so it needs to download once. On mobile data, Wi-Fi is better. After this it works offline and nothing is uploaded.</p>
+<div class="acts"><button type="button" class="btn pri">Download now (${mb} MB)</button><button type="button" class="btn sec">Later, on Wi-Fi</button></div>`;
+    const [yes,no]=box.querySelectorAll('button');
+    const end=v=>{box.remove();V.track('bigdl-'+key+(v?'-yes':'-later'));ok(v);};
+    yes.onclick=()=>end(true);no.onclick=()=>end(false);
+    before.parentNode.insertBefore(box,before);yes.focus();
+  });
+};
+V.bigDone=function(key){const d=V.settings.get('dl',{});d[key]=1;V.settings.set('dl',d);};
+
 // ---- sizes ----
 V.fmt=function(bytes){return bytes<1e6?(bytes/1000).toFixed(bytes<1e4?1:0)+' KB':(bytes/1e6).toFixed(2)+' MB';};
 

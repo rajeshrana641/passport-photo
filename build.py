@@ -336,7 +336,7 @@ APP = """<main class="band" id="content">
       <p class="howto"><b>Best results:</b> ask someone to take the photo from about 1–1.5 m away at eye level, facing a plain light wall, in even light. No selfies.</p>
       <div class="boothacts">
         <button class="btn pri hide" id="make" disabled>Make my photo</button>
-        <label class="btn pri" id="upl" for="file"><span id="upltxt">Upload or take a photo</span><input id="file" type="file" accept="image/*,.heic,.heif"></label>
+        <label class="btn pri hide" id="upl" for="file"><span id="upltxt">Upload or take a photo</span><input id="file" type="file" accept="image/*,.heic,.heif"></label>
       </div>
       <p class="note" id="hint">Fit the top of your head and your chin inside the shaded bands.</p>
     </section>
@@ -379,7 +379,7 @@ APP = """<main class="band" id="content">
       <img id="pimg" alt="Print sheet with several copies of your photo">
       <div class="acts"><button class="btn pri" id="plink">Download print sheet</button><button class="btn gold hide" id="ulk2"></button></div>
       <p class="note">Print it as a normal 4×6 photo at any shop or kiosk, then cut along the lines.</p>
-      <div class="fam" id="fam"><button class="btn sec" id="famadd">+ Add another person to this sheet</button><button class="btn sec hide" id="famclr">Only this person</button><p class="note" id="famst">Family applying together? Put everyone on one print and pay for one 4×6 photo.</p></div>
+      <div class="fam" id="fam"><button class="btn sec" id="famadd">+ Add another person to this sheet</button><button class="btn sec hide" id="famclr">Remove the others</button><p class="note" id="famst">Family applying together? Put everyone on one print and pay for one 4×6 photo.</p></div>
     </div>
   </div>
 </main>"""
@@ -766,7 +766,7 @@ def footer():
     links = ''.join(f'<a href="{link(p[0])}">{e(p[6])}</a>' for p in PAGES)
     tools = ''.join(f'<a href="{link(t[0])}">{e(t[7])}</a>' for t in TOOLS)
     return (f'<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides">{links}</nav>'
-            f'<p class="fh">Everyday tools</p><nav aria-label="Everyday tools">{tools}</nav>'
+            f'<p class="fh" id="vpb-foot-tools">Everyday tools</p><nav aria-label="Everyday tools">{tools}</nav>'
             f'<p><a href="passport-photo-size-by-country/">Photo sizes by country</a><a href="add-to-your-site/">Add to your website</a><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="contact/">Contact / report a problem</a></p>'
             f'<p class="fmail">Questions or a rejected photo? Email {email_link()}</p>'
             '<p>Your files are processed on your own device and never uploaded.</p></footer>')
@@ -805,9 +805,10 @@ def navbar():
 
 
 def everyday_nav():
-    row = lambda title, slugs: f'<p><b>{title}:</b>' + ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in slugs) + '</p>'
-    return ('<nav class="everyday" aria-label="Other free tools for your application"><p class="evh">Other free tools for your application</p>' + row('PDF', ['pdf-to-word', 'compress-pdf', 'photos-to-pdf', 'sign-pdf'])
-            + row('Images &amp; ID copies', ['remove-background', 'image-upscaler', 'qr-code-generator', 'compress-image', 'heic-to-jpg', 'watermark-id-copy', 'redact-document', 'transparent-signature']) + '</nav>')
+    row = ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in
+                  ['compress-pdf', 'photos-to-pdf', 'pdf-to-word', 'remove-background', 'compress-image', 'qr-code-generator'])
+    return ('<nav class="everyday" aria-label="Other free tools"><p class="evh">Other free tools</p><p>' + row
+            + '<a href="#vpb-foot-tools"><b>All tools ↓</b></a></p></nav>')
 
 
 # "Your next steps" card, shown under the tool once a file has been downloaded (core.js V.done reveals it)
@@ -938,7 +939,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
         guide = (
                  '<h2>Which photo do you need?</h2>\n'
                  '<p>Pick your document below for its exact rules, or choose it in step 1 above. All sizes side by side: <a href="passport-photo-size-by-country/">passport and visa photo size by country</a>.</p>\n'
-                 f'<ul>{items}</ul>\n'
+                 f'<details class="alldocs"><summary>See all {len(PAGES)-1} photo guides</summary><ul>{items}</ul></details>\n'
                  '<h2>Why use this photo maker?</h2>\n<ul>\n'
                  '<li><b>Private</b> – your photo is processed on your own device and is never uploaded.</li>\n'
                  '<li><b>Correct size</b> – head height, pixels and file size (KB) set for each document.</li>\n'
@@ -967,7 +968,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   <h1>{h1}</h1>
   <p>{lede}</p>
   <p class="checked">✓ Sizes checked against official government sources on {checked_date()} · <a href="passport-photo-size-by-country/">See the sources</a></p>
-  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="passport-photo-checker/">Passport photo checker</a> · <a href="compress-pdf/">Compress PDF</a> · <a href="remove-background/">Remove background</a> · <a href="pdf-to-word/">PDF to Word</a> · <a href="qr-code-generator/">QR code</a></p>' if not slug else ''}
+  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="india-passport-photo/">Indian passport photo</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="passport-photo-checker/">Photo checker</a></p>' if not slug else ''}
   {recent_row() if not slug else ''}
 </header>
 <aside class="launch" aria-label="Free to use">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</aside>

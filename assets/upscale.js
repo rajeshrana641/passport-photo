@@ -73,10 +73,13 @@ async function run(){
   let inp=src,shrunk=false;
   const maxIn=Math.floor(MAX_OUT/scale);
   if(Math.max(src.width,src.height)>maxIn){const k=maxIn/Math.max(src.width,src.height);inp=V.scaled(src,src.width*k,src.height*k);shrunk=true;}
+  if(q==='thick'&&!models['thick-x'+scale]&&!(await V.bigDownload('upscale-thick-x'+scale,30,'“Best detail” AI model',[LIB+'upscale/thick-x'+scale+'/model.json'],$('st')))){
+    status('OK – “Standard” quality needs only a 4 MB download. Switch to it, or come back on Wi-Fi.');busy=false;$('go').disabled=false;return;}
   try{
     V.track('upscale-run-'+q+'-x'+scale);
     const t=performance.now();
     out=await upscale(inp,scale,q);
+    if(q==='thick')V.bigDone('upscale-thick-x'+scale);
     const pv=$('pv');pv.width=out.width;pv.height=out.height;pv.getContext('2d').drawImage(out,0,0);
     const type=S.fmt==='jpg'?'image/jpeg':'image/png';
     const blob=await V.toBlob(out,type,0.93);

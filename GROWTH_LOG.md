@@ -9,6 +9,13 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-12 – Homepage cleanup + big-download warning (manual)
+- Home: Popular row cut to 5 photo pages (US visa, Schengen, Indian passport, Canada visa, Photo checker); "Other free tools" row cut from 12 links to 6 + "All tools ↓" (jumps to the footer list); the list of all 17 photo guides folded under "See all 17 photo guides" (still in the page for Google). Visible body links ~45 → ~12.
+- Photo maker: the second "Upload or take a photo" button is hidden until a photo is chosen (then it shows as "Change photo") – the dashed box is the one upload target. Family sheet button "Only this person" → "Remove the others".
+- New V.bigDownload in core.js: on mobile data / data saver / phones with unknown connection, asks before a large first download ("One-time download: about 60 MB … Download now / Later, on Wi-Fi"); skipped if the files are already cached or were downloaded before. Used by Remove background (60 MB) and the upscaler's Best detail (30 MB). Events: bigdl-<key>-yes / -later.
+- Page weight checked: home and photo pages 0.28 MB / 9 requests, tool pages 0.14 MB – no speed work needed.
+- Watch: bigdl-bgremove-later share vs bgremove-done.
+
 ### 2026-12-11 – Image upscaler, PDF to Word, QR code generator (manual)
 - /image-upscaler/ (`upscale`): 2× or 4×, Standard (UpscalerJS esrgan-medium, RDN, 3 MB) or Best detail (esrgan-thick, RRDN, 28 MB), TensorFlow.js WebGL, 96 px tiles, output capped at 4096 px, hold-to-compare, PNG/JPG. Models MIT, tfjs Apache-2.0. Tested in headless Chrome (software GL): medium 160→320 px in 23 s; thick is much slower without a GPU, so Standard is the default.
 - /pdf-to-word/ (`pdfword`): pdf.js text layer → lines → paragraphs (hyphen joins, list items, short-line breaks), Heading 1/2 from font size, bold/italic from font names, tabs for column gaps, page breaks, page size from the PDF; scanned pages (<15 chars) read with Tesseract eng/hin (up to 30); 200-page cap; password-protected PDFs get a clear message. Output checked with python-docx: headings, bold and italic runs correct.

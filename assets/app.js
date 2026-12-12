@@ -280,7 +280,7 @@ async function loadFile(f){
     let src;
     try{const L=await VPB.loadImage(f,1600);src=L.canvas;orig={file:f,w:L.w,h:L.h};}
     catch(e){alertBox('This file could not be opened. Choose a JPG, PNG or HEIC photo.');return;}
-    img=src;cut=null;$('empty').classList.add('hide');stage.classList.remove('hide');$('make').disabled=false;$('make').classList.remove('hide');$('upl').classList.replace('pri','sec');$('upltxt').textContent='Change photo';fit();draw();
+    img=src;cut=null;$('empty').classList.add('hide');stage.classList.remove('hide');$('make').disabled=false;$('make').classList.remove('hide');$('upl').classList.replace('pri','sec');$('upl').classList.remove('hide');$('upltxt').textContent='Change photo';fit();draw();
     $('segst').textContent='Removing background…';
     face=null;$('rot').value=0;
     let msg='';
