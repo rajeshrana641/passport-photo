@@ -251,3 +251,4 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offse
 .bigdl{margin:12px 0;padding:14px 16px;border:2px solid #0f7f81;border-radius:12px;background:#eef8f8}.bigdl p{margin:0 0 10px;font-size:15px;line-height:1.45}.bigdl .acts{margin:0}
 .everyday p{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:center}
 .alldocs{margin:8px 0 18px}.alldocs summary{cursor:pointer;font-weight:600;color:var(--link);padding:8px 0}
+.sample{border:1px solid var(--line);border-left:4px solid #0f7f81;border-radius:10px;padding:14px 18px;margin:12px 0 16px;background:#fafbfc;font-size:15px}.sample p{margin:0 0 10px}.sample table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}.sample th,.sample td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
