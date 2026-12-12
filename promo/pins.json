@@ -1,0 +1,96 @@
+{
+ "board": "Passport & Visa Photo Sizes",
+ "pins": [
+  {
+   "id": "us",
+   "image": "https://visaphotobooth.com/pins/us.png",
+   "title": "US passport & visa photo size – free photo maker",
+   "description": "US passport & visa photo size: print size 51x51 mm (2x2 in), digital size 600×600 to 1200×1200 px, square (visa), file size max 240 KB (visa), background: white or off-white. Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/us-passport-photo/"
+  },
+  {
+   "id": "in",
+   "image": "https://visaphotobooth.com/pins/in.png",
+   "title": "Indian passport photo size – free photo maker",
+   "description": "Indian passport photo size: print size 35x45 mm, digital size exactly 630×810 px, file size under 250 KB, background: white. Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/india-passport-photo/"
+  },
+  {
+   "id": "oci",
+   "image": "https://visaphotobooth.com/pins/oci.png",
+   "title": "OCI card photo size – free photo maker",
+   "description": "OCI card photo size: print size 51x51 mm (2x2 in), digital size 200×200 to 900×900 px, square, file size max 200 KB, background: white or light. Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/oci-photo/"
+  },
+  {
+   "id": "uk",
+   "image": "https://visaphotobooth.com/pins/uk.png",
+   "title": "UK passport photo size (printed) – free photo maker",
+   "description": "UK passport photo size (printed): print size 35x45 mm, background: light grey or cream. Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/uk-passport-photo/"
+  },
+  {
+   "id": "sch",
+   "image": "https://visaphotobooth.com/pins/sch.png",
+   "title": "Schengen visa photo size – free photo maker",
+   "description": "Schengen visa photo size: print size 35x45 mm, background: light, plain. Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/schengen-visa-photo/"
+  },
+  {
+   "id": "ca",
+   "image": "https://visaphotobooth.com/pins/ca.png",
+   "title": "Canadian passport photo size – free photo maker",
+   "description": "Canadian passport photo size: print size 50x70 mm, background: white or light. Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/canada-passport-photo/"
+  },
+  {
+   "id": "cav",
+   "image": "https://visaphotobooth.com/pins/cav.png",
+   "title": "Canada visa & PR photo size – free photo maker",
+   "description": "Canada visa & PR photo size: print size 35x45 mm, background: plain white or light. Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/canada-visa-photo/"
+  },
+  {
+   "id": "au",
+   "image": "https://visaphotobooth.com/pins/au.png",
+   "title": "Australian passport photo size – free photo maker",
+   "description": "Australian passport photo size: print size 35x45 mm, background: plain white or light grey. Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/australia-passport-photo/"
+  },
+  {
+   "id": "cn",
+   "image": "https://visaphotobooth.com/pins/cn.png",
+   "title": "China visa photo size – free photo maker",
+   "description": "China visa photo size: print size 33x48 mm, background: white. Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/china-visa-photo/"
+  },
+  {
+   "id": "cnd",
+   "image": "https://visaphotobooth.com/pins/cnd.png",
+   "title": "China visa photo size for the online form – free photo maker",
+   "description": "China visa photo size for the online form: digital size 354×472 to 420×560 px, file size 40–120 KB, background: white. Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/china-visa-photo/"
+  },
+  {
+   "id": "inv",
+   "image": "https://visaphotobooth.com/pins/inv.png",
+   "title": "Indian e-Visa photo size – free photo maker",
+   "description": "Indian e-Visa photo size: digital size square, no fixed size, file size 10 KB–1 MB, background: white or light. Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/indian-visa-photo/"
+  },
+  {
+   "id": "ukd",
+   "image": "https://visaphotobooth.com/pins/ukd.png",
+   "title": "UK online passport photo rules – free photo maker",
+   "description": "UK online passport photo rules: digital size at least 600×750 px, original photo (no cropping), file size 50 KB–10 MB, background: plain light grey or cream wall (kept as taken). Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/uk-passport-photo/"
+  },
+  {
+   "id": "ied",
+   "image": "https://visaphotobooth.com/pins/ied.png",
+   "title": "Irish passport photo rules (online) – free photo maker",
+   "description": "Irish passport photo rules (online): digital size at least 715×951 px, original photo (no cropping), file size max 9 MB, background: plain white, light grey or cream wall (kept as taken). Make yours free at VisaPhotoBooth – correct size and KB plus a 4x6 print sheet, and your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/ireland-passport-photo-online/"
+  }
+ ]
+}

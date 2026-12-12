@@ -1,0 +1,48 @@
+# VisaPhotoBooth – free promotion kit
+
+Owner approval (12 Dec 2026, in chat): Rajesh asked Claude to promote the site for free, end to end. He approved Claude creating free accounts with his Google sign-in in Chrome and publishing listings and one-off launch posts (Show HN, Product Hunt) under VisaPhotoBooth, and running a Pinterest account through Metricool.
+
+Rules for whoever works this list: free listings only (skip anything that needs payment, a paid "fast track", a reciprocal backlink badge on every page, or a phone number). Never solve a CAPTCHA – if one appears, leave the item for Rajesh and note it. Never post the same text twice on one site, never comment-spam, never post on Reddit or Quora (new-account self-promotion gets removed and can get the domain flagged). Facts only from this file or the live site; no invented user numbers or reviews.
+
+## Copy
+
+**Name:** VisaPhotoBooth
+**URL:** https://visaphotobooth.com/
+**Tagline (≤60):** Free passport photo maker – your photo never leaves your phone
+**Short description (≤160):** Make passport, visa and ID photos at home: right size, head height and KB, plus a 4×6 print sheet. Free, no sign-up, works in your browser.
+**Categories / tags:** passport photo, visa photo, photo editor, background remover, PDF tools, privacy, productivity, travel, free, web app
+**Logo:** https://visaphotobooth.com/assets/icon-512.png · **Social image:** https://visaphotobooth.com/og.png · **Screens:** https://visaphotobooth.com/pins/us.png, /pins/in.png, /pins/sch.png
+**Maker:** Rajesh Rana (India) · **Price:** Free · **Platforms:** Web (installs as an app, works offline)
+
+**Long description (~120 words):**
+VisaPhotoBooth makes passport, visa and ID photos at home in about a minute. Pick the document (US 2×2, UK, Schengen, Canada, Australia, India, OCI, China and more), upload a phone photo, and it removes the background, centres the face at the right head height, checks the photo against the official rules and exports the exact pixel size and file size (KB) that online forms ask for, plus a 4×6 inch sheet you can print at any photo shop. Everything runs in your browser: the photo is never uploaded to a server. The site also has free everyday tools – background remover (a remove.bg alternative), image compressor to an exact KB, PDF to Word, merge/split/compress PDF, image upscaler, QR code generator and visa cover letter templates. No sign-up, no watermark.
+
+**Why it's different (for Show HN / Product Hunt):**
+- Fully client-side: background removal (IS-Net model via onnxruntime-web), face detection and the exact-KB JPEG encoder all run in the browser; nothing is uploaded.
+- Sizes are checked against official government sources and re-checked monthly; each page links its source.
+- Paid competitors charge per photo or add watermarks; this is free with no account.
+
+**Show HN title:** Show HN: Passport and visa photo maker that runs entirely in your browser
+**Show HN text:** I built a free passport/visa photo maker because the sites I found either uploaded my face to their servers or charged per photo. VisaPhotoBooth does background removal, face centring and the exact pixel/KB export in the browser, so the photo never leaves your device. It covers US, UK, Schengen, Canada, Australia, India, OCI and China photos, with sources linked on each page and a monthly re-check of the official rules. There are also a few client-side file tools (PDF to Word, compress to exact KB, background remover). Feedback on accuracy for your country's rules is very welcome. https://visaphotobooth.com/
+
+**Product Hunt first comment:** Hi Product Hunt! I'm Rajesh. Getting a passport photo right is weirdly hard – size, head height, background and file-size limits differ by country, and most online makers upload your face or charge per photo. VisaPhotoBooth does it all in your browser for free, checked against official sources. I'd love to hear which document or country I should add next.
+
+**AlternativeTo:** list as an alternative to remove.bg (standalone site moved into Canva on 1 Dec 2026, see GROWTH_LOG.md), PhotoAiD / Passport Photo Online, Persofoto, 123PassportPhoto, iLovePDF, Smallpdf.
+
+## Queue (work top to bottom, 2–3 per weekly run; mark [x] with date and listing URL)
+
+- [ ] Bing Webmaster Tools – sign in, "Import from Google Search Console" for visaphotobooth.com, submit sitemap https://visaphotobooth.com/sitemap.xml (Bing also feeds DuckDuckGo, Yahoo and ChatGPT search)
+- [ ] AlternativeTo – add VisaPhotoBooth, then "suggest as alternative" to the apps listed above
+- [ ] SaaSHub – submit product (free)
+- [ ] Product Hunt – create product and schedule a launch for a Tuesday 00:01 PT, with the first comment above
+- [ ] Hacker News – Show HN post (title/text above), posted Tue–Thu around 08:00–10:00 US Eastern; check the account is older than a few days first, otherwise wait
+- [ ] Uneed – free submission (free queue)
+- [ ] Microlaunch – free submission
+- [ ] Fazier – free launch
+- [ ] Indie Hackers – product page
+- [ ] There's An AI For That – submit only the background remover and image upscaler pages if free
+- [ ] Toolify / Futurepedia / other AI-tool directories – only if a free listing exists
+- [ ] Peerlist Launchpad – free launch
+- [ ] BetaList – only if free submission is still offered
+
+## Log

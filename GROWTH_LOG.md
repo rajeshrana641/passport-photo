@@ -73,3 +73,8 @@ _(none yet – all queries so far have an existing page)_
 - Data: 3 days, 40 impressions, 0 clicks, avg position 37.5. India ranks best (avg 10.4); US 52.7. Snapshot: data/gsc/2026-12-07.md.
 - Changed: Irish page title/h1 → "Irish passport photo checker & maker" (query "irish passport photo checker", pos 11); Schengen h1 adds "size … free online" (query pos 13); "Applying from India" sections on /us-visa-photo/ and /canada-visa-photo/ (India steps verified on travel.state.gov New Delhi page and VFS Global Canada India); homepage "Popular" link row (US visa, Canada visa, Schengen, JPG to PDF under 200 KB).
 - Watch next week: positions for "irish passport photo checker", "schengen visa photo size online free", "jpg to pdf converter below 200kb", "us visa photo".
+
+### 2026-12-12 – Off-site promotion starts (manual)
+- Owner asked for free, end-to-end promotion. Search work is already covered by the two Monday tasks; the gap is links and listings from other sites.
+- Added promo/LAUNCH_KIT.md (listing copy, Show HN / Product Hunt text, directory queue) and 13 Pinterest pins (pins/<id>.png, 1000×1500, made by promo/make_pins.py from data/photo-specs.json; captions in promo/pins.json). Re-run make_pins.py after any rule change.
+- New weekly task (Monday night): 2–3 directory listings per week via Chrome, plus up to 5 Pinterest pins scheduled through Metricool once Rajesh connects Pinterest.
