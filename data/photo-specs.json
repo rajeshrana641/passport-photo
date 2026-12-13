@@ -14,8 +14,8 @@
    "print_mm": "51×51 (2×2 in)",
    "digital_upload_px": "600×600 to 1200×1200, square (visa)",
    "file_size": "max 240 KB (visa)",
-   "background": "White or off-white",
-   "edited_background_allowed": true,
+   "background": "White or off-white (no editing allowed)",
+   "edited_background_allowed": false,
    "official_source": "https://travel.state.gov/content/travel/en/passports/how-apply/photos.html",
    "tool_url": "https://visaphotobooth.com/us-passport-photo/"
   },

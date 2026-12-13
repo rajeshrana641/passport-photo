@@ -256,3 +256,20 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offse
 .everyday p{display:flex;flex-wrap:wrap;gap:2px 18px;justify-content:center}
 .alldocs{margin:8px 0 18px}.alldocs summary{cursor:pointer;font-weight:600;color:var(--link);padding:8px 0}
 .sample{border:1px solid var(--line);border-left:4px solid #0f7f81;border-radius:10px;padding:14px 18px;margin:12px 0 16px;background:#fafbfc;font-size:15px}.sample p{margin:0 0 10px}.sample table{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 10px}.sample th,.sample td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+/* live camera guide */
+.cam{position:fixed;inset:0;z-index:100;background:#0d1626;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));overflow:auto}
+.cam.hide{display:none}
+body.camopen{overflow:hidden}
+.camtop{width:100%;max-width:560px;display:flex;align-items:center;gap:10px}
+.camdoc{flex:1;font:600 14px Inter,sans-serif;opacity:.85}
+.camx{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.camview{position:relative;width:100%;max-width:560px;display:flex;justify-content:center}
+.camview video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.camview canvas{max-width:100%;max-height:62vh;border-radius:10px;background:#000}
+.camhint{margin:0;min-height:2.6em;max-width:560px;text-align:center;font:600 17px Inter,sans-serif;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.1)}
+.camhint.good{background:#1e7d46}
+.camacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%;max-width:560px}
+.camacts .btn{flex:1 1 150px}
+.cam .btn.sec{background:rgba(255,255,255,.15);color:#fff;border:0}
+.cam .btn:focus-visible,.camx:focus-visible{outline:3px solid #7fd8d9;outline-offset:2px}
+.camnote{margin:0;max-width:560px;text-align:center;font-size:14px;opacity:.8}

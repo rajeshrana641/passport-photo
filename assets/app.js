@@ -1,9 +1,10 @@
 {
 // Document specs. head = head height (crown to chin) as share of photo height [min,max].
+// us: noEdit since 13 Dec 2026 – travel.state.gov: do not change your photo with software, apps, filters or AI.
 // Checked against official sources on 30 Nov 2026 (travel.state.gov, gov.uk, canada.ca, Indian missions' ICAO notice);
 // cav/au/cn/cnd/inv added 3 Dec 2026 (IRCC photo spec sheet, passports.gov.au, visaforchina.cn notices, indianvisaonline.gov.in).
 const DOCS=[
- {id:'us',name:'USA passport / visa (2×2 in)',mmW:50.8,mmH:50.8,px:[600,600],head:[.50,.69],bg:'White or off-white',tips:['No glasses','Neutral face, both eyes open','Plain white or off-white background']},
+ {id:'us',name:'USA passport / visa (2×2 in)',mmW:50.8,mmH:50.8,px:[600,600],head:[.50,.69],noEdit:true,bg:'White or off-white (no editing allowed)',tips:['No glasses','Neutral face, both eyes open','Stand in front of a plain white or off-white wall – the US does not allow the background to be edited']},
  {id:'in',name:'India passport (35×45 mm, Passport Seva)',mmW:35,mmH:45,px:[630,810],minKB:10,maxKB:250,head:[.80,.85],bg:'White',tips:['White background','Face straight, ears visible if possible','No shadows on face or background']},
  {id:'oci',name:'India OCI (2×2 in square)',mmW:50.8,mmH:50.8,px:[600,600],maxKB:200,head:[.50,.69],bg:'White or light',tips:['Square photo','Plain light background','Full face, front view']},
  {id:'uk',name:'UK passport (35×45 mm)',mmW:35,mmH:45,px:[413,531],head:[.64,.76],bg:'Light grey or cream',tips:['Plain light grey or cream background','No glasses glare, eyes clearly visible','Neutral expression, mouth closed']},
@@ -30,7 +31,7 @@ const PRICE=INDIA?'₹49':'$1.99';
 let unlocked=(MODE==='test'); // free launch: no watermark, no extra click. Watermark returns when MODE='live'.
 let doc=DOCS[0],img=null,cut=null,face=null,st={x:0,y:0,s:1},blobs={};
 let family=[],lastOne=null,slots=0,orig=null,bgPlain=null; // family sheet: earlier people's photos for this document, kept on this device only
-let fd=null;
+let fd=null,fq=null;
 try{
   if(window.FaceDetection){
     const FM={'face_detection_short.binarypb':'fd_graph.txt','face_detection_short_range.tflite':'fd_model.txt'};
@@ -225,10 +226,10 @@ function setDoc(){
   $('spec').textContent=doc.keep?`Digital only · your original photo, uncropped · at least ${w}×${h} px · ${doc.minKB?doc.minKB+' KB–':'up to '}${doc.maxKB/1000} MB · JPEG · background: ${doc.bg}`:doc.px?`${doc.noPrint?'Digital only':doc.mmW+'×'+doc.mmH+' mm'} · ${w}×${h} px · head ${Math.round(doc.head[0]*100)}–${Math.round(doc.head[1]*100)}% of height${doc.maxKB&&doc.maxKB<1000?` · ${doc.minKB?doc.minKB+'–':'up to '}${doc.maxKB} KB`:''} · background: ${doc.bg}`:'Enter the size and KB limit from your form notice.';
   $('tips').innerHTML=doc.tips.map(t=>`<li>${t}</li>`).join('');
   const lock=!!doc.noEdit;
-  if(lock){$('rmbg').value='0';$('bri').value=100;}
+  if(lock){$('rmbg').value='0';$('bri').value=100;}else if($('rmbg').disabled)$('rmbg').value='1';
   if(doc.keep)$('rot').value=0;
   ['rmbg','bgc','bri'].forEach(i=>$(i).disabled=lock);$('rot').disabled=!!doc.keep;
-  $('hint').textContent=doc.keep?'The frame is only a guide: check that your head, shoulders and upper body are in shot. Your original photo is used uncropped and unedited, because the passport service crops it itself.':'Fit the top of your head and your chin inside the shaded bands.';
+  $('hint').textContent=doc.keep?'The frame is only a guide: check that your head, shoulders and upper body are in shot. Your original photo is used uncropped and unedited, because the passport service crops it itself.':doc.noEdit?'Fit the top of your head and your chin inside the shaded bands. Your background is kept as taken, because these rules do not allow edited photos – stand in front of a plain white or off-white wall.':'Fit the top of your head and your chin inside the shaded bands.';
   sizeStage();fit();draw();
 }
 function fit(){
@@ -284,10 +285,11 @@ async function loadFile(f){
     $('segst').textContent='Removing background…';
     face=null;$('rot').value=0;
     let msg='';
-    try{cut=await removeBg(src);msg='Background removed. ';draw();}
+    try{cut=await removeBg(src);msg=doc.noEdit?'Background kept as taken (editing is not allowed for this document). ':'Background removed. ';draw();}
     catch(e){cut=null;msg='Background removal is not available in this browser, so use a photo taken against a plain light wall. ';}
     $('segst').textContent=msg+'Finding your face…';
-    try{const d=await detectFace(src);if(d){face=measure(d);fit();draw();msg+='Face placed automatically — drag or zoom to fine-tune.';}else msg+='No face found. Position it by hand using the guides.';}
+    fq=null;
+    try{const d=await detectFace(src);if(d){face=measure(d);fq=VPB.faceQuality(src,d);fit();draw();msg+='Face placed automatically — drag or zoom to fine-tune.';}else msg+='No face found. Position it by hand using the guides.';}
     catch(e){msg+='Position your face by hand using the guides.';}
     $('segst').textContent=msg;
   }
@@ -387,12 +389,12 @@ $('make').addEventListener('click',async()=>{
   famUI();
   // for no-edit documents, warn if the real background is not plain
   bgPlain=null;
-  if(doc.noEdit&&cut){
+  if(cut&&$('rmbg').value!=='1'){
     const W0=img.width,H0=img.height,c1=document.createElement('canvas');c1.width=W0;c1.height=H0;const g1=c1.getContext('2d');g1.drawImage(img,0,0);
     const A=g1.getImageData(0,0,W0,H0).data,M=cut.getContext('2d').getImageData(0,0,W0,H0).data;let n=0,s1=0,s2=0,lum=0;
     for(let y=0;y<H0;y+=6)for(let x=0;x<W0;x+=6){const i=(y*W0+x)*4;if(M[i+3]>20)continue;const v=0.3*A[i]+0.59*A[i+1]+0.11*A[i+2];n++;s1+=v;s2+=v*v;}
     if(n>50){const mean=s1/n,sd=Math.sqrt(Math.max(0,s2/n-mean*mean));
-      bgPlain=!(sd>28||mean<150);}
+      bgPlain=!(sd>28||mean<(doc.id==='us'?165:150));}
   }
   showChecks();
   lockUI();$('pimg').closest('.card').classList.toggle('hide',!!doc.noPrint);$('outs').classList.remove('hide');$('outs').scrollIntoView({behavior:'smooth'});
@@ -447,13 +449,18 @@ function showChecks(){
       const cx=st.x+st.s*(face.cx-img.width/2);ok(Math.abs(cx-W/2)/W<=0.06,'Face centred','Face is off-centre – drag it onto the middle line');
       ok(st.y+st.s*(face.crown-img.height/2)>=H*0.02,'Space above the head','Top of the head is cut off – drag the photo down a little');
       const tilt=face.ang+(+$('rot').value);ok(Math.abs(tilt)<=4,'Head straight',`Head tilted about ${Math.round(Math.abs(tilt))}° – use Straighten`);
+      if(fq){const T=VPB.FQ;
+        L.push([fq.sharp<T.blurWarn?'warn':'ok',fq.sharp<T.blurBad?'Photo is blurry – hold the phone steady, tap your face on screen to focus, and retake':fq.sharp<T.blurWarn?'Photo looks a little soft – retake in good light with the phone held steady':'Sharp and in focus']);
+        if(fq.yaw!==null)ok(Math.abs(fq.yaw)<=T.yawWarn,'Looking straight at the camera','Head turned to one side – face the camera squarely and look straight into the lens');
+        ok(fq.glare<=T.glareWarn,'No glare on the face','Shine or glare on the face – turn off the flash and use soft light from a window');
+        const need=doc.head[0]*outPx()[1];ok(fq.facePx*1.28>=need*0.8,'Enough detail for this size',`Low detail – your face is only about ${Math.round(fq.facePx*1.28)} px tall in the original, ${Math.round(need)} px needed. Move closer or use the main camera`);}
       const li=faceLight();
       if(li){ok(li.diff<=0.25,'Even light on the face','One side of the face is darker (shadow) – face a window or lamp straight on and retake');
         ok(li.mean>=75&&li.mean<=225,'Face brightness OK',li.mean<75?'Face looks too dark – add light or raise Brightness':'Face looks washed out – lower Brightness or avoid direct flash');}
     }
     const rb=$('rmbg').value==='1'&&cut;ok(rb||doc.noEdit,rb?'Background replaced with a plain colour':'Background kept as taken','Background kept as taken – make sure the wall behind you is plain and light');
   }
-  if(doc.keep&&bgPlain!==null)ok(bgPlain,'Background looks plain and light','Background is not plain and light – likely to be rejected. Retake against a plain light wall');
+  if(bgPlain!==null)ok(bgPlain,'Background looks plain and light','Background is not plain and light – likely to be rejected. Retake against a plain '+(doc.id==='us'?'white or off-white':'light')+' wall');
   ok((!minKB||kb>=minKB)&&kb<=maxKB,`File size ${Math.round(kb)} KB (${minKB?minKB+(maxKB>=1000?' KB':'')+'–':'up to '}${maxKB>=1000?maxKB/1000+' MB':maxKB+' KB'})`,`File size ${Math.round(kb)} KB – outside ${minKB}–${maxKB} KB`);
   L.push(['ok','JPEG file']);
   const ic={ok:'✓',warn:'!'},nw=L.filter(x=>x[0]==='warn').length;
@@ -477,5 +484,120 @@ $('famadd').addEventListener('click',()=>{
   document.querySelector('.booth').scrollIntoView({behavior:'smooth'});$('file').click();
 });
 $('famclr').addEventListener('click',()=>{family=[];track('family-clear');window.__regen=true;$('make').click();});
+// ---- live camera guide: shows the document's frame and oval over the camera and says what to fix
+// before the photo is taken. Uses the same on-device face model; frames are never stored or sent. ----
+(function(){
+  const go=$('camgo');
+  if(!go||!fd||!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia))return;
+  go.classList.remove('hide');
+  let ov,video,cv,cg,hintEl,capBtn,autoBtn,stream=null,facing='user',iv=0,raf=0,busy=false,state={ok:false,msg:''},auto=false,goodSince=0,count=0,said='',saidAt=0;
+  const sc=document.createElement('canvas'),sg=sc.getContext('2d',{willReadFrequently:true});
+  function build(){
+    ov=document.createElement('div');ov.className='cam hide';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Camera with live guide');
+    ov.innerHTML='<div class="camtop"><span class="camdoc" id="camdoc"></span><button class="camx" id="camx" type="button" aria-label="Close camera">×</button></div>'+
+      '<div class="camview"><video id="camv" playsinline muted></video><canvas id="camc"></canvas></div>'+
+      '<p class="camhint" id="camhint" aria-live="polite">Starting the camera…</p>'+
+      '<div class="camacts"><button class="btn sec" id="camflip" type="button">🔄 Switch camera</button><button class="btn sec" id="camauto" type="button" aria-pressed="false">⏱ Auto-capture: off</button><button class="btn pri" id="camsnap" type="button">📸 Take photo</button></div>'+
+      '<p class="camnote">Tip: the back camera gives a sharper photo – ask someone to hold the phone at eye level, 1–1.5 m away.</p>';
+    document.body.appendChild(ov);
+    video=$('camv');cv=$('camc');cg=cv.getContext('2d');hintEl=$('camhint');capBtn=$('camsnap');autoBtn=$('camauto');
+    $('camx').addEventListener('click',close);
+    $('camflip').addEventListener('click',()=>{facing=facing==='user'?'environment':'user';start();track('cam-flip');});
+    autoBtn.addEventListener('click',()=>{auto=!auto;autoBtn.setAttribute('aria-pressed',auto);autoBtn.textContent='⏱ Auto-capture: '+(auto?'on':'off');goodSince=0;count=0;});
+    capBtn.addEventListener('click',snap);
+    ov.addEventListener('keydown',e=>{if(e.key==='Escape')close();
+      if(e.key==='Tab'){const f=[...ov.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus();}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus();}}});
+  }
+  function say(t,ok){
+    state={ok,msg:t};hintEl.classList.toggle('good',!!ok);
+    if(t!==said&&Date.now()-saidAt>1200){hintEl.textContent=t;said=t;saidAt=Date.now();}
+  }
+  async function start(){
+    stopStream();say('Starting the camera…');
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:facing,width:{ideal:1920},height:{ideal:1080}}});
+      video.srcObject=stream;await video.play();
+    }catch(e){
+      hintEl.textContent=e&&e.name==='NotAllowedError'?'Camera access is blocked. Allow the camera for this site in your browser settings, or close this and upload a photo instead.':'No camera could be opened. Close this and upload a photo instead.';
+      said=hintEl.textContent;track('cam-error');return;
+    }
+    clearInterval(iv);iv=setInterval(check,250);cancelAnimationFrame(raf);paint();
+  }
+  function stopStream(){clearInterval(iv);cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;}
+  // the part of the camera picture that matches the document's shape
+  // documents kept as taken (UK/Irish online) are framed exactly; all others are taken as a natural
+  // head-and-shoulders shot (3:4) and cropped to the document afterwards, so nobody has to sit too close
+  const target=()=>doc.keep?doc.head:[0.36,0.58];
+  function frame(){const vw=video.videoWidth,vh=video.videoHeight,[w,h]=doc.keep?outPx():[3,4],r=w/h;let cw=vw,ch=vw/r;if(ch>vh){ch=vh;cw=vh*r;}return {x:(vw-cw)/2,y:(vh-ch)/2,w:cw,h:ch,vw,vh};}
+  function paint(){
+    raf=requestAnimationFrame(paint);
+    if(!video.videoWidth)return;
+    const f=frame(),W=Math.min(720,Math.round(f.w)),H=Math.round(W*f.h/f.w);
+    if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
+    cg.save();if(facing==='user'){cg.translate(W,0);cg.scale(-1,1);}
+    cg.drawImage(video,f.x,f.y,f.w,f.h,0,0,W,H);cg.restore();
+    const [a,b]=target(),top=H*(1-b)*0.45,mid=(a+b)/2;
+    cg.save();cg.lineWidth=Math.max(3,W/140);cg.strokeStyle=state.ok?'#2ecc71':'rgba(255,255,255,.95)';cg.setLineDash(state.ok?[]:[10,8]);
+    cg.beginPath();cg.ellipse(W/2,top+H*mid/2,H*mid*0.37,H*mid/2,0,0,Math.PI*2);cg.stroke();cg.restore();
+    if(count){cg.save();cg.fillStyle='rgba(0,0,0,.35)';cg.fillRect(0,0,W,H);cg.fillStyle='#fff';cg.font=`800 ${Math.round(H/4)}px Archivo,sans-serif`;cg.textAlign='center';cg.textBaseline='middle';cg.fillText(count,W/2,H/2);cg.restore();}
+  }
+  function check(){
+    if(busy||!video.videoWidth||!stream)return;busy=true;
+    fd.onResults(r=>{busy=false;judge(r.detections||[]);});
+    fd.send({image:video}).catch(()=>{busy=false;});
+  }
+  function judge(D){
+    const f=frame(),mirror=facing==='user';
+    if(!D.length)return say('Put your face inside the oval, looking at the camera.');
+    if(D.length>1)return say('Only one person may be in the photo.');
+    const b=D[0].boundingBox,L=D[0].landmarks||[],fh=b.height*f.vh,head=fh*1.28/f.h,[a,z]=target();
+    const cx=(b.xCenter*f.vw-f.x)/f.w,crown=((b.yCenter*f.vh-fh*0.92)-f.y)/f.h,chin=((b.yCenter*f.vh+fh*0.36)-f.y)/f.h;
+    if(head<a-0.04)return say(doc.keep?'Move a little closer – head and shoulders should fill the frame.':'Move a little closer.');
+    if(head>z+0.04)return say('Move back a little – keep your shoulders in the picture.');
+    if(Math.abs(cx-0.5)>0.07)return say(mirror?(cx>0.5?'Move a little to your left.':'Move a little to your right.'):'Centre the face in the oval.');
+    if(crown<0.01||chin>0.97)return say('Keep your whole head inside the frame – line up with the oval.');
+    if(L[0]&&L[1]){let ang=Math.abs(Math.atan2((L[1].y-L[0].y)*f.vh,(L[1].x-L[0].x)*f.vw)*180/Math.PI);if(ang>90)ang=180-ang;if(ang>7)return say('Keep your head level – don\'t tilt it.');}
+    if(L[0]&&L[1]&&L[2]){const ed=Math.abs(L[1].x-L[0].x);if(ed&&Math.abs((L[2].x-(L[0].x+L[1].x)/2)/ed)>VPB.FQ.yawWarn)return say('Turn to face the camera straight on.');}
+    // light on the face: overall level and left/right balance
+    const x=Math.max(0,(b.xCenter-b.width*0.4)*f.vw),y=Math.max(0,(b.yCenter-b.height*0.3)*f.vh),w=Math.min(f.vw-x,b.width*0.8*f.vw),h=Math.min(f.vh-y,b.height*0.6*f.vh);
+    sc.width=48;sc.height=36;sg.drawImage(video,x,y,w,h,0,0,48,36);const d=sg.getImageData(0,0,48,36).data;let l=0,r=0,hot=0;
+    for(let i=0;i<48*36;i++){const v=0.299*d[4*i]+0.587*d[4*i+1]+0.114*d[4*i+2];if((i%48)<24)l+=v;else r+=v;if(v>=250)hot++;}
+    l/=864;r/=864;const mean=(l+r)/2;
+    if(mean<80)return say('Too dark – face a window or turn on a light in front of you.');
+    if(mean>225||hot/1728>VPB.FQ.glareWarn)return say('Too bright or shiny – turn off the flash and avoid direct sun.');
+    if(Math.abs(l-r)/Math.max(l,r,1)>0.25)return say('Shadow on one side of your face – turn so the light is in front of you.');
+    say('Looks good – hold still and take the photo.',true);
+    if(auto){if(!goodSince){goodSince=Date.now();}else if(!count&&Date.now()-goodSince>700){countdown();}}
+  }
+  function countdown(){count=3;const t=setInterval(()=>{if(!stream){clearInterval(t);count=0;return;}
+    if(!state.ok){clearInterval(t);count=0;goodSince=0;return;}count--;if(!count){clearInterval(t);snap();}},800);}
+  // full-resolution still where the browser can take one (Android Chrome), else the current video frame
+  async function grab(){
+    try{
+      if(window.ImageCapture&&stream){const t=stream.getVideoTracks()[0],ic=new ImageCapture(t);
+        const bl=await Promise.race([ic.takePhoto(),new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),4000))]);
+        if(bl&&bl.size>20000)return bl;}
+    }catch(e){}
+    const c=document.createElement('canvas');c.width=video.videoWidth;c.height=video.videoHeight;c.getContext('2d').drawImage(video,0,0);
+    return new Promise(r=>c.toBlob(r,'image/jpeg',0.95));
+  }
+  let snapping=false;
+  async function snap(){
+    if(!video.videoWidth||snapping)return;snapping=true;
+    const good=state.ok;say('Taking the photo…');
+    const bl=await grab();snapping=false;if(!bl)return;
+    track('cam-capture-'+(good?'ready':'not-ready'));close();
+    for(let i=0;i<20&&busy;i++)await new Promise(r=>setTimeout(r,50)); // let the last live check finish first
+    loadFile(new File([bl],'camera-photo.jpg',{type:bl.type||'image/jpeg'}));
+  }
+  function open(){
+    if(!ov)build();track('cam-open-'+doc.id);
+    facing=doc.keep?'environment':'user';
+    $('camdoc').textContent=doc.name;ov.classList.remove('hide');document.body.classList.add('camopen');
+    goodSince=0;count=0;said='';start();capBtn.focus();
+  }
+  function close(){stopStream();count=0;if(ov)ov.classList.add('hide');document.body.classList.remove('camopen');go.focus();}
+  go.addEventListener('click',open);
+})();
 setDoc();
 }

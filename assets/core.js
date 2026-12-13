@@ -10,6 +10,32 @@ V.KB=1000; // 1 KB = 1000 bytes: a file under N×1000 bytes passes portals that 
 // ---- usage events (counted anonymously, never a file or its name) ----
 V.track=function(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'event-'+name,title:name,event:true});}catch(e){}};
 
+// ---- face quality, measured on the original photo (used by the photo maker and the photo checker) ----
+// det = one MediaPipe face detection (normalised box + 6 keypoints: eyes, nose, mouth, ears).
+// Returns sharpness (variance of the Laplacian on the face, scaled to a 160 px face), how far the head
+// is turned left/right (yaw: nose offset from the middle of the eyes, in eye distances), face height
+// in source pixels, and the share of blown-out (glare) pixels on the face.
+V.faceQuality=function(src,det){
+  try{
+    const W=src.width,H=src.height,b=det.boundingBox,L=det.landmarks||[];
+    const fw=b.width*W,fh=b.height*H,x0=Math.max(0,Math.round((b.xCenter-b.width*0.35)*W)),y0=Math.max(0,Math.round((b.yCenter-b.height*0.35)*H));
+    const cw=Math.min(W-x0,Math.round(fw*0.7)),ch=Math.min(H-y0,Math.round(fh*0.7));
+    if(cw<16||ch<16)return null;
+    const S=160,sc=Math.min(1,S/ch),w=Math.max(8,Math.round(cw*sc)),h=Math.max(8,Math.round(ch*sc));
+    const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
+    g.drawImage(src,x0,y0,cw,ch,0,0,w,h);const d=g.getImageData(0,0,w,h).data,Y=new Float32Array(w*h);
+    let hot=0;for(let i=0;i<w*h;i++){const v=0.299*d[4*i]+0.587*d[4*i+1]+0.114*d[4*i+2];Y[i]=v;if(v>=250)hot++;}
+    let s=0,s2=0,n=0;
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,l=4*Y[i]-Y[i-1]-Y[i+1]-Y[i-w]-Y[i+w];s+=l;s2+=l*l;n++;}
+    const m=s/n,sharp=s2/n-m*m;
+    let yaw=null;
+    if(L[0]&&L[1]&&L[2]){const ex=(L[0].x+L[1].x)/2,ed=Math.abs(L[1].x-L[0].x);if(ed>0)yaw=(L[2].x-ex)/ed;}
+    return {sharp,yaw,facePx:Math.round(fh),glare:hot/(w*h),upscaled:ch<S};
+  }catch(e){return null}
+};
+// thresholds for the checks above (tested on sharp and blurred portraits)
+V.FQ={blurBad:8,blurWarn:15,yawWarn:0.13,glareWarn:0.06};
+
 // ---- settings remembered on this device (never images) ----
 V.settings={
   get(key,def){try{const v=JSON.parse(localStorage.getItem('vpb.'+key));return v&&typeof v==='object'?Object.assign({},def,v):Object.assign({},def);}catch(e){return Object.assign({},def);}},

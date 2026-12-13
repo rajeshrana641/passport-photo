@@ -27,7 +27,7 @@ PAGES = [
  ('us-passport-photo', 'us', 'US Passport Photo 2×2 Inch – Make It Free at Home',
   'Make a US passport photo (2×2 in, head 1–1 3/8 in, white background) at home. Get a digital photo and a 4×6 print sheet for any pharmacy. Free, in your browser.',
   'US passport photo maker (2×2 inch)',
-  'Right size, white background and correct head height, plus a 4×6 print sheet you can print at any pharmacy or photo kiosk.',
+  'Right size and correct head height, with no edits to your face or background (US rules forbid them), plus a 4×6 print sheet you can print at any pharmacy or photo kiosk.',
   'US passport photo (2×2 in)'),
  ('us-visa-photo', 'us', 'US Visa Photo Online Free – DS-160 Picture 600×600 px (2×2 in)',
   'Make your US visa photo or picture online free for the DS-160: square 600×600 px JPEG under 240 KB, white background, plus a 2×2 inch print. Works on phone, never uploaded.',
@@ -337,6 +337,7 @@ APP = """<main class="band" id="content">
       <div class="boothacts">
         <button class="btn pri hide" id="make" disabled>Make my photo</button>
         <label class="btn pri hide" id="upl" for="file"><span id="upltxt">Upload or take a photo</span><input id="file" type="file" accept="image/*,.heic,.heif"></label>
+        <button class="btn sec hide" id="camgo" type="button">📸 Use the camera with a live guide</button>
       </div>
       <p class="note" id="hint">Fit the top of your head and your chin inside the shaded bands.</p>
     </section>

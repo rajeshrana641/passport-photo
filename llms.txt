@@ -8,7 +8,7 @@ Correct pixel size, head height and file size (KB) for each document, plus a 4×
 
 Full table with official sources: https://visaphotobooth.com/passport-photo-size-by-country/ (JSON: https://visaphotobooth.com/data/photo-specs.json, CSV: https://visaphotobooth.com/data/photo-specs.csv). Rules checked 2026-12-06; always confirm with the official source.
 
-- US passport & visa: print 51×51 (2×2 in); digital 600×600 to 1200×1200, square (visa) px; max 240 KB (visa); background: White or off-white – tool: https://visaphotobooth.com/us-passport-photo/ – source: https://travel.state.gov/content/travel/en/passports/how-apply/photos.html
+- US passport & visa: print 51×51 (2×2 in); digital 600×600 to 1200×1200, square (visa) px; max 240 KB (visa); background: White or off-white (no editing allowed) – tool: https://visaphotobooth.com/us-passport-photo/ – source: https://travel.state.gov/content/travel/en/passports/how-apply/photos.html
 - Indian passport: print 35×45 mm; digital exactly 630×810 px; under 250 KB; background: White – tool: https://visaphotobooth.com/india-passport-photo/ – source: https://cgimunich.gov.in/public_files/assets/pdf/Surrender_Certificate_30_3_26.pdf
 - OCI card (India): print 51×51 (2×2 in); digital 200×200 to 900×900, square px; max 200 KB; background: White or light – tool: https://visaphotobooth.com/oci-photo/ – source: https://ociservices.gov.in/
 - UK passport (printed): print 35×45 mm; background: Light grey or cream – tool: https://visaphotobooth.com/uk-passport-photo/ – source: https://www.gov.uk/photos-for-passports

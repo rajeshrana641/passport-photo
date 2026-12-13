@@ -53,7 +53,7 @@ async function run(file){
   $('pv').src=im.canvas.toDataURL('image/jpeg',0.85);$('pv').classList.remove('hide');
   $('st').textContent='Looking for the face…';
   const det=await detect(im.canvas);
-  last={file,im,det,bg:det&&det.length===1?background(im.canvas,{yMin:det[0].boundingBox.yCenter-det[0].boundingBox.height/2}):null};
+  last={file,im,det,fq:det&&det.length===1?V.faceQuality(im.canvas,det[0]):null,bg:det&&det.length===1?background(im.canvas,{yMin:det[0].boundingBox.yCenter-det[0].boundingBox.height/2}):null};
   show(true);
 }
 
@@ -87,6 +87,12 @@ function evaluate(S,P){
     const cx=b.xCenter;add(Math.abs(cx-0.5)<0.06?'ok':'warn',Math.abs(cx-0.5)<0.06?'Face centred':'Face is off-centre – centre it left to right');
     if(Lm[0]&&Lm[1]){const ang=Math.abs(Math.atan2((Lm[1].y-Lm[0].y)*H,(Lm[1].x-Lm[0].x)*W)*180/Math.PI);
       const a=ang>90?180-ang:ang;add(a<=4?'ok':'warn',a<=4?'Head straight':`Head tilted about ${Math.round(a)}° – keep it level`);}
+    const q=P.fq,T=V.FQ;
+    if(q){
+      add(q.sharp<T.blurBad?'bad':q.sharp<T.blurWarn?'warn':'ok',q.sharp<T.blurBad?'Photo is blurry – retake it with the phone held steady and the face in focus':q.sharp<T.blurWarn?'Photo looks a little soft – a sharper photo is safer':'Sharp and in focus');
+      if(q.yaw!==null)add(Math.abs(q.yaw)<=T.yawWarn?'ok':'warn',Math.abs(q.yaw)<=T.yawWarn?'Looking straight at the camera':'Head turned to one side – face the camera squarely');
+      add(q.glare<=T.glareWarn?'ok':'warn',q.glare<=T.glareWarn?'No glare on the face':'Shine or glare on the face – avoid flash and direct light');
+    }
     const bg=P.bg,light=bg.mean>=(S.white?205:170),plain=bg.sd<=24;
     add(light&&plain?'ok':'warn',light&&plain?'Background looks plain and light':
       (!light?`Background looks too dark${S.white?' – it must be white':''}`:'Background looks uneven or patterned (shadows?)'));

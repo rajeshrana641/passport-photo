@@ -9,6 +9,12 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-13 – Phase 1 of the "score 9" plan (owner asked)
+- **US photos no longer edited.** travel.state.gov: "Do not change your photo using computer software, phone apps or filters"; edited photos put applications on hold. The `us` preset is now `noEdit` (background kept as taken, brightness locked), with a plain white/off-white wall check (mean ≥165). US page text updated (us-passport-photo, us-visa-photo, ds-160-photo-upload-error).
+- **Live camera guide** on every photo page (`#camgo`, in `assets/app.js`): oval over the camera, live hints (closer/back, centre, level, look straight, too dark/bright, side shadow), optional 3-2-1 auto-capture, full-resolution still via ImageCapture where available. Frames are never stored. Events: `cam-open-<doc>`, `cam-capture-ready|not-ready`, `cam-flip`, `cam-error`.
+- **Stronger checks** (`VPB.faceQuality` in `assets/core.js`, used by the maker and the photo checker): blur (Laplacian variance; bad <8, warn <15), head turned (yaw >0.13), glare on face (>6% blown pixels), enough detail for the output size, and background plainness whenever the background is kept. Thresholds tested on sharp/blurred/turned portraits.
+- Watch: `cam-*` and `checks-warn-*` vs `checks-pass-*` events in GoatCounter.
+
 ### 2026-12-12 – Strengthen near-page-1 pages (manual, owner asked)
 - Data: see data/gsc/2026-12-12.md. 374 impressions, 1 click, avg pos 34.1; impressions/day 17 → 106 in a week. File tools rank best (compress-pdf 7.4, compress-image-to-50kb 7.8, jpg-to-pdf-under-200kb 8.1, exam-form 3); ~20 "passport photo checker" query variants (8.5–67); country photo pages 44–61. Mobile pos 47.8 vs desktop 24.6.
 - /passport-photo-checker/: new "Check a photo for your country" table (US visa, UK online, Irish online, Indian passport, 35×45 mm countries, babies) with links to each maker; FAQs "Is this a free passport photo checker?" and "Does it check the ICAO photo standard?". Numbers taken from CHECK_SPECS / OFFICIAL (verified on official sources, monthly task).
