@@ -235,7 +235,7 @@ function setDoc(){
 function fit(){
   if(!img)return;
   if(face){
-    const W=stage.width,H=stage.height,[a,b]=doc.head,m=(a+b)/2,top=H*(1-b)*0.45;
+    const W=stage.width,H=effH(stage.height),[a,b]=doc.head,m=(a+b)/2,top=H*(1-b)*0.45;
     const s=m*H/Math.max(10,face.chin-face.crown);
     st={x:W/2-s*(face.cx-img.width/2),y:top+H*0.012-s*(face.crown-img.height/2),s};
     const r=Math.max(-10,Math.min(10,-face.ang));$('rot').value=Math.round(r*2)/2;
@@ -247,6 +247,21 @@ function fit(){
   st={x:stage.width/2,y:stage.height/2,s};
   $('zoom').min=(s*0.4).toFixed(3);$('zoom').max=(s*5).toFixed(3);$('zoom').value=s;
 }
+// ---- name & date stamp (custom exam/job form photos only): white band at the bottom, face framed above it ----
+const SB=0.18;
+function stampOn(){const b=$('stamp');return !!(doc.free&&b&&b.checked);}
+function effH(H){return stampOn()?H*(1-SB):H;}
+function fmtDate(v){const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return '';const f=$('sfmt').value;return f==='dmy-'?`${m[3]}-${m[2]}-${m[1]}`:f==='dmy.'?`${m[3]}.${m[2]}.${m[1]}`:`${m[3]}/${m[2]}/${m[1]}`;}
+function stamp(c,W,H){
+  if(!stampOn())return;
+  const y0=H*(1-SB),bh=H*SB,name=($('sname').value||'').trim(),d=fmtDate($('sdate').value);
+  c.save();c.fillStyle='#ffffff';c.fillRect(0,y0,W,bh);c.fillStyle='#000000';c.textAlign='center';c.textBaseline='middle';
+  const lines=[name,d?($('sdlab').checked?'Date: ':'')+d:''].filter(Boolean);
+  lines.forEach((t,i)=>{let fs=Math.max(6,Math.floor(bh*(lines.length>1?0.36:0.46)));
+    do{c.font=`700 ${fs}px Arial,Helvetica,sans-serif`;if(c.measureText(t).width<=W*0.94)break;fs--;}while(fs>6);
+    c.fillText(t,W/2,y0+bh*(lines.length>1?(i?0.73:0.3):0.5));});
+  c.restore();
+}
 function paint(c,W,H,k){
   // k = output scale relative to stage
   const useCut=cut&&$('rmbg').value==='1';
@@ -254,9 +269,10 @@ function paint(c,W,H,k){
   c.filter=`brightness(${$('bri').value}%)`;
   c.translate(st.x*k,st.y*k);c.rotate(+$('rot').value*Math.PI/180);c.scale(st.s*k,st.s*k);
   c.drawImage(useCut?cut:img,-img.width/2,-img.height/2);c.restore();c.filter='none';
+  stamp(c,W,H);
 }
 function guides(){
-  const W=stage.width,H=stage.height,[a,b]=doc.head;
+  const W=stage.width,H=effH(stage.height),[a,b]=doc.head;
   const top=H*(1-b)*0.45, mid=(a+b)/2;
   ctx.save();
   // crown band
@@ -322,6 +338,16 @@ $('a4link').addEventListener('click',async()=>{
   track('3-download-a4-'+doc.id);save(`visaphotobooth-${doc.id}-A4-sheet-${n}-copies.pdf`,b);VPB.done('photo');
 });
 ['cw','ch'].forEach(i=>$(i).addEventListener('input',()=>{sizeStage();fit();draw();}));
+// landing pages for one exam family preset the custom size (window.EX_DEFAULT = {w,h,min,max})
+if(window.EX_DEFAULT){const E=window.EX_DEFAULT;$('cw').value=E.w;$('ch').value=E.h;$('kmin').value=E.min;$('kmax').value=E.max;}
+// stamp controls: remember on this device; today's date by default
+(function(){const S=VPB.settings.get('stamp',{on:false,name:'',fmt:'dmy/',lab:false});const t=new Date(),pad=n=>String(n).padStart(2,'0');
+  $('stamp').checked=false;$('sname').value=S.name||'';$('sfmt').value=S.fmt||'dmy/';$('sdlab').checked=!!S.lab;$('sdate').value=`${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}`;
+  const q=new URLSearchParams(location.search);if(q.get('stamp')==='1'||window.STAMP_DEFAULT)$('stamp').checked=true;
+  const ui=()=>{$('stampbox').classList.toggle('hide',!$('stamp').checked);};ui();
+  const ch=e=>{S.name=$('sname').value;S.fmt=$('sfmt').value;S.lab=$('sdlab').checked;VPB.settings.set('stamp',S);ui();
+    if(e&&e.target.id==='stamp'){fit();if($('stamp').checked)track('stamp-on');}draw();};
+  ['stamp','sname','sdate','sfmt','sdlab'].forEach(i=>$(i).addEventListener(i==='sname'?'input':'change',ch));})();
 $('zoom').addEventListener('input',()=>{st.s=+$('zoom').value;draw();});
 ['rot','bri'].forEach(i=>$(i).addEventListener('input',draw));
 
@@ -465,7 +491,7 @@ function showChecks(){
     L.push(['ok',(doc.mmW?`${doc.mmW===50.8?'2×2 in':doc.mmW+'×'+doc.mmH+' mm'} shape`:'Requested shape')]);
     ok(!!face,'Face found','Face not detected – check your head sits inside the guide bands');
     if(face){
-      const W=stage.width,H=stage.height,[a,b]=doc.head,hf=st.s*(face.chin-face.crown)/H,pc=Math.round(hf*100),A=Math.round(a*100),B=Math.round(b*100);
+      const W=stage.width,H=effH(stage.height),[a,b]=doc.head,hf=st.s*(face.chin-face.crown)/H,pc=Math.round(hf*100),A=Math.round(a*100),B=Math.round(b*100);
       ok(hf>=a-0.02&&hf<=b+0.02,`Head height about ${pc}% of the photo (rule: ${A}–${B}%)`,hf<a?`Head too small (about ${pc}%, rule ${A}–${B}%) – zoom in until your chin sits in the band`:`Head too big (about ${pc}%, rule ${A}–${B}%) – zoom out until your chin sits in the band`);
       const cx=st.x+st.s*(face.cx-img.width/2);ok(Math.abs(cx-W/2)/W<=0.06,'Face centred','Face is off-centre – drag it onto the middle line');
       ok(st.y+st.s*(face.crown-img.height/2)>=H*0.02,'Space above the head','Top of the head is cut off – drag the photo down a little');

@@ -74,6 +74,16 @@ PAGES = [
   'Australian passport photo maker',
   'Right size and head height on a plain light background, with a print sheet for any photo kiosk.',
   'Australian passport photo'),
+ ('photo-with-name-and-date', 'ex', 'Photo With Name and Date Online – Free, Exact px & KB for Forms',
+  'Add your name and the date of the photo below your picture for exam and job forms: white strip, black text, exact pixels and KB. Free, on your phone, nothing uploaded.',
+  'Photo with name and date – free online maker',
+  'Type your name and the date, set the size and KB from your notice, and get a form-ready photo with the name and date printed at the bottom.',
+  'Photo with name & date'),
+ ('bank-exam-photo-signature-size', 'ex', 'IBPS & Bank Exam Photo, Signature & Thumb Size – Free Resizer',
+  'Bank exam uploads in one place: photo 200×230 px (20–50 KB), signature 140×60 px (10–20 KB), left thumb 240×240 px, handwritten declaration 800×400 px. Free, no upload.',
+  'Bank exam photo, signature, thumb &amp; declaration size',
+  'The four uploads IBPS-style bank exams ask for – photo, signature, left thumb impression and handwritten declaration – each at the right pixels and KB.',
+  'Bank exam (IBPS) photo & signature'),
  ('passport-size-photo', 'in', 'Passport Size Photo Maker Online Free – 3.5×4.5 cm, 4×6 & A4 Sheet',
   'Make a passport size photo online free: 3.5×4.5 cm (35×45 mm), white background, right KB for forms. Print 6+ copies on a 4×6 photo or a full A4 sheet at home. No upload.',
   'Passport size photo maker – 3.5×4.5 cm, free',
@@ -406,7 +416,18 @@ APP = """<main class="band" id="content">
             <div><label for="kmin">Min size (KB)</label><input id="kmin" type="number" value="20" min="0"></div>
             <div><label for="kmax">Max size (KB)</label><input id="kmax" type="number" value="50" min="5"></div>
           </div>
-        </div>
+          <label class="chk"><input type="checkbox" id="stamp"> Print my name and the date on the photo</label>
+          <div id="stampbox" class="hide">
+            <div class="row">
+              <div><label for="sname">Name (as in the form)</label><input id="sname" type="text" maxlength="40" autocomplete="name" placeholder="e.g. RAHUL KUMAR"></div>
+              <div><label for="sdate">Date photo was taken</label><input id="sdate" type="date"></div>
+            </div>
+            <div class="row">
+              <div><label for="sfmt">Date format</label><select id="sfmt"><option value="dmy/">DD/MM/YYYY</option><option value="dmy-">DD-MM-YYYY</option><option value="dmy.">DD.MM.YYYY</option></select></div>
+              <div><label class="chk"><input type="checkbox" id="sdlab"> Write "Date:" before it</label></div>
+            </div>
+            <p class="note">Printed in black on a white strip at the bottom of the photo, inside the size above. Use the date the photo was really taken.</p>
+          </div>
         <p class="note"><a href="passport-photo-size-by-country/">Compare photo sizes for every country →</a></p>
       </div>
       <label id="empty" class="empty" for="file"><span class="stepl"><span class="num" aria-hidden="true">2</span>Upload or take a photo</span><span class="tapup">📷 Tap here to choose a photo</span><span>Front-facing, against a plain light wall. Then drag to move and pinch or use the slider to zoom.</span></label>
@@ -856,7 +877,7 @@ NAV_PHOTOS = [
                       'canada-visa-photo', 'australia-passport-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
                       'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
  ('Check & prepare', ['visa-application-kit', 'schengen-travel-insurance', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
- ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature']),
+ ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature']),
 ]
 NAV_FILES = [
  ('PDF', ['pdf-to-word', 'jpg-to-pdf', 'pdf-to-jpg', 'compress-pdf', 'merge-pdf', 'split-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
@@ -889,7 +910,7 @@ def navbar():
 # ---- Mobile tab bar + "Find a tool" sheet (switch tools in one tap; also used on desktop for search) ----
 TAB_SHEETS = [
  ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['passport-size-photo', 'passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
-                           ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature', 'age-calculator'])]),
+                           ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature', 'age-calculator'])]),
  ('pdf', '📄', 'PDF', [('PDF tools', ['compress-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'merge-pdf', 'split-pdf', 'pdf-to-word', 'sign-pdf', 'passport-seva-document-upload']),
                        ('Exact size', ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'compress-pdf-to-1mb'])]),
  ('image', '🖼️', 'Images', [('Image tools', ['compress-image', 'resize-image', 'remove-background', 'image-upscaler', 'heic-to-jpg', 'image-to-text', 'qr-code-generator']),
@@ -944,7 +965,7 @@ NEXT_FORM = ['age-calculator', 'transparent-signature', 'jpg-to-pdf-under-200kb'
 NEXT_PHOTO = {'': ['visa-document-checklist', 'visa-cover-letter', 'compress-pdf', 'scam-message-checker'],
               'us-passport-photo': NEXT_US, 'us-visa-photo': NEXT_US, 'ds-160-photo-upload-error': ['visa-document-checklist', 'compress-pdf', 'passport-photo-checker', 'scam-message-checker'],
               'schengen-visa-photo': NEXT_SCH, 'india-passport-photo': NEXT_IN, 'passport-seva-photo-upload': NEXT_IN, 'oci-photo': NEXT_IN, 'indian-visa-photo': NEXT_IN,
-              'exam-form-photo-resizer': NEXT_FORM, 'dl-pan-photo-resize': NEXT_FORM}
+              'exam-form-photo-resizer': NEXT_FORM, 'dl-pan-photo-resize': NEXT_FORM, 'photo-with-name-and-date': NEXT_FORM, 'bank-exam-photo-signature-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'compress-image']}
 NEXT_WHY = {'visa-document-checklist': 'Tick off every document you need', 'visa-cover-letter': 'Write your cover letter in 2 minutes',
             'schengen-travel-itinerary': 'Day-by-day plan the embassy asks for', 'compress-pdf': 'Get scans under the upload limit',
             'scam-message-checker': 'Got a "visa agent" or KYC message? Check it', 'ds-160-photo-upload-error': 'If the DS-160 rejects the photo',
@@ -1058,6 +1079,13 @@ def checked_date():
     return f'{d.day} {d.strftime("%b %Y")}'
 
 
+# custom-size photo pages: preset px/KB for the 'ex' document, and whether the name & date stamp starts switched on
+EX_PAGES = {
+ 'photo-with-name-and-date': ({'w': 200, 'h': 230, 'min': 20, 'max': 50}, True),
+ 'bank-exam-photo-signature-size': ({'w': 200, 'h': 230, 'min': 20, 'max': 50}, False),
+}
+
+
 def tool_page(slug, doc, title, desc, h1, lede, short):
     url = URL + (slug + '/' if slug else '')
     if slug:
@@ -1089,6 +1117,8 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
         graph.append({'@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]})
     extra = f'<script>window.DEFAULT_DOC="{doc}";</script>\n' if doc else ''
+    if slug in EX_PAGES:
+        extra += f'<script>window.EX_DEFAULT={json.dumps(EX_PAGES[slug][0])};window.STAMP_DEFAULT={"true" if EX_PAGES[slug][1] else "false"};</script>\n'
     return (head(title, desc, url, {'@context': 'https://schema.org', '@graph': graph}, extra) +
             f"""<body>
 {navbar()}

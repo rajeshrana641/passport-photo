@@ -9,6 +9,11 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-13 – Exam kit part 1: name & date stamp, bank exam page
+- Photo maker (custom "ex" document only): "Print my name and the date on the photo" – white strip (18% of height) inside the chosen px size, black bold text auto-shrunk to fit, DD/MM/YYYY | DD-MM-YYYY | DD.MM.YYYY, optional "Date:" label; face framing, guides and head-size check use the area above the strip. Name/format remembered on device; switched on by ?stamp=1 or the page. Event stamp-on.
+- New /photo-with-name-and-date/ ("photo with name and date", "name and date on photo online") and /bank-exam-photo-signature-size/ (IBPS PO/Clerk/RRB/SO, SBI-style: photo 200×230 20–50 KB, signature 140×60 10–20 KB, left thumb 240×240 20–50 KB, declaration 800×400 50–100 KB – IPPB official guidelines Nov 2025 + IBPS CRP annexure). Signature tool now accepts ?fw=&fh=&kmin=&kmax= so the bank page links straight to thumb/declaration/signature at the right size.
+- NOT built (rules conflict between sources, official PDFs not reachable): UPSC and NEET name/date requirements, SSC signature cm size. SSC now captures the photo live (no photo upload). Left in ROADMAP item 0c as "needs official check" – build per exam only when the notification itself is read.
+
 ### 2026-12-13 – Mobile speed check + monetisation-readiness task
 - Phone test (390 px, slow 4G 1.6 Mbps/150 ms, 4× CPU slowdown): LCP home 0.85 s, passport-size-photo 0.80 s, compress-pdf 0.80 s, visa kit 0.88 s; CLS ≤0.03; 118–273 KB, 5–8 requests. Speed is NOT the cause of the mobile ranking gap (pos ~48 mobile vs ~25 desktop) – it is authority/competition on mobile results, so links and near-page-1 work stay the levers.
 - New monthly scheduled task (2nd, 10:17 IST): reads data/gsc snapshots, reports real visits/day vs the 300/day-for-4-weeks trigger and recommends when to switch monetisation on. It never switches anything on itself.

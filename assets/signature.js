@@ -4,6 +4,9 @@
 const V=window.VPB,$=V.$;
 const KEY='signature';
 let S=V.settings.get(KEY,{th:5,ink:'black',fw:'',fh:'',kmin:'',kmax:''});
+// a landing page or link can preset the form size: ?fw=140&fh=60&kmin=10&kmax=20 (e.g. from the bank exam kit)
+{const q=new URLSearchParams(location.search),P=Object.assign({},window.TOOL_PRESET||{});['fw','fh','kmin','kmax'].forEach(k=>{if(/^\d+$/.test(q.get(k)||''))P[k]=+q.get(k);});
+ ['fw','fh','kmin','kmax'].forEach(k=>{if(P[k])S[k]=P[k];});}
 let src=null,name='signature',sig=null,outs=null,gen=0,timer=null;
 const INK=V.INK;
 

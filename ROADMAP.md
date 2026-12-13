@@ -58,7 +58,7 @@ item(s) each week (up to 2 small pages, or 1 new tool), then tick with date + UR
 - [ ] 0b. **Unblur image / increase image quality** – "unblur image" ~27.1K, "unblur image free" ~6.6K, "increase image quality" ~90.5K
       (India). Reuse the AI upscaler (no new model): page(s) `/unblur-image/` and `/increase-image-quality/` with honest copy
       (sharpens and upscales; cannot recover detail that was never captured; never use on official ID photos – link the rules).
-- [ ] 0c. **Indian govt exam photo kit** – one page per big exam (SSC CGL/CHSL/MTS, UPSC, RRB, IBPS, NEET, state PSC as found):
+- [ ] 0c. (part done 13 Dec 2026: name & date stamp + /photo-with-name-and-date/ + /bank-exam-photo-signature-size/; still needs per-exam pages read from each OFFICIAL notification – UPSC and NEET name/date rules conflict across coaching sites, SSC photo is captured live so only its signature applies) **Indian govt exam photo kit** – one page per big exam (SSC CGL/CHSL/MTS, UPSC, RRB, IBPS, NEET, state PSC as found):
       photo + signature presets from the exam's OFFICIAL notification (two sources; link the notification), plus a
       **name and date on photo** option (SSC and several PSCs require name and date of photograph printed below the photo – verify
       per exam). Build the name/date feature once in the exam resizer and reuse it. One exam page per weekly run at most; refresh
