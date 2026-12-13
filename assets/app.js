@@ -300,6 +300,27 @@ VPB.takeShared().then(fs=>{const f=fs.find(VPB.isImage);if(f){loadFile(f);VPB.cl
 ['rmbg','bgc'].forEach(i=>$(i).addEventListener('change',draw));
 $('dlink').addEventListener('click',()=>{if(!blobs.d)return;track('3-download-photo-'+doc.id);save(blobs.dn,blobs.d);VPB.done('photo');});
 $('plink').addEventListener('click',()=>{if(!blobs.p)return;track('3-download-sheet-'+doc.id);save(blobs.pn,blobs.p);VPB.done('photo');});
+// A4 sheet (cyber café / home printer): built on demand from the same photo(s), 300 dpi, cut lines, print at 100%
+$('a4link').addEventListener('click',async()=>{
+  if(!lastOne)return;
+  const one=lastOne,pw=one.width,ph=one.height,SW=2480,SH=3508,m=90,gap=24;
+  const cols=Math.floor((SW-2*m+gap)/(pw+gap)),rows=Math.floor((SH-2*m+gap)/(ph+gap)),n=cols*rows;
+  const P=document.createElement('canvas');P.width=SW;P.height=SH;const g=P.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,SW,SH);g.strokeStyle='#bbb';g.lineWidth=1;
+  const ox=(SW-(cols*pw+(cols-1)*gap))/2,oy=m;
+  const people=family.filter(p=>p.id===doc.id).map(p=>p.c).concat([one]),np=people.length;
+  for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const i=r*cols+q,x=ox+q*(pw+gap),y=oy+r*(ph+gap);g.drawImage(people[Math.floor(i*np/n)],x,y);g.strokeRect(x-.5,y-.5,pw+1,ph+1);}
+  g.fillStyle='#9a9a9a';g.font='600 28px Inter,Arial,sans-serif';g.textAlign='center';
+  g.fillText(`${n} photos ${doc.mmW}×${doc.mmH} mm · print at 100% / "actual size" (not "fit to page") · visaphotobooth.com`,SW/2,SH-40);
+  wm(P,SW,SH);
+  // as a PDF, so "actual size" prints exactly 35×45 mm (a JPG has no reliable print size)
+  const jb=await toBlob(P,0.92);
+  if(!window.PDFLib)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=new URL('vendor/pdf-lib.min.js',document.baseURI).href;sc.onload=ok;sc.onerror=no;document.head.append(sc);});
+  const pdf=await PDFLib.PDFDocument.create(),pg=pdf.addPage([595.28,841.89]),im=await pdf.embedJpg(new Uint8Array(await jb.arrayBuffer()));
+  pg.drawImage(im,{x:0,y:0,width:595.28,height:841.89});
+  const b=new Blob([await pdf.save()],{type:'application/pdf'});
+  track('3-download-a4-'+doc.id);save(`visaphotobooth-${doc.id}-A4-sheet-${n}-copies.pdf`,b);VPB.done('photo');
+});
 ['cw','ch'].forEach(i=>$(i).addEventListener('input',()=>{sizeStage();fit();draw();}));
 $('zoom').addEventListener('input',()=>{st.s=+$('zoom').value;draw();});
 ['rot','bri'].forEach(i=>$(i).addEventListener('input',draw));

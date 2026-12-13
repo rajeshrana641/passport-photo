@@ -74,6 +74,11 @@ PAGES = [
   'Australian passport photo maker',
   'Right size and head height on a plain light background, with a print sheet for any photo kiosk.',
   'Australian passport photo'),
+ ('passport-size-photo', 'in', 'Passport Size Photo Maker Online Free – 3.5×4.5 cm, 4×6 & A4 Sheet',
+  'Make a passport size photo online free: 3.5×4.5 cm (35×45 mm), white background, right KB for forms. Print 6+ copies on a 4×6 photo or a full A4 sheet at home. No upload.',
+  'Passport size photo maker – 3.5×4.5 cm, free',
+  'White background, the standard 3.5×4.5 cm size, and a sheet of copies to print on 4×6 photo paper or A4. Takes about a minute on your phone.',
+  'Passport size photo (3.5×4.5 cm)'),
  ('india-passport-photo', 'in', 'Indian Passport Photo Size 2026 – 630×810 px Under 250 KB, Free',
   'New Indian passport photo rules: 35×45 mm, exactly 630×810 px JPEG under 250 KB, white background, face 80–85%. Make yours free – it never leaves your phone.',
   'Indian passport photo maker (2026 rules)',
@@ -192,6 +197,41 @@ TOOLS = [
   'HEIC to JPG converter',
   'Turn iPhone HEIC photos into JPGs that every website and PC opens. Location data is removed as a bonus.',
   'HEIC to JPG', ['compress-image', 'photos-to-pdf', 'watermark-id-copy']),
+ ('jpg-to-pdf', 'pdf', {}, 'JPG to PDF Converter – Free, Any Number of Photos, No Upload',
+  'Convert JPG, PNG or phone photos to one PDF free: reorder pages, A4 or Letter, optional size limit in KB. No sign-up, no watermark, works on phone. Nothing is uploaded.',
+  'JPG to PDF converter',
+  'Add your photos or scans, put them in order and download one PDF. Free, with no watermark – and the files never leave your device.',
+  'JPG to PDF', ['jpg-to-pdf-under-200kb', 'compress-pdf', 'merge-pdf', 'pdf-to-jpg']),
+ ('pdf-to-jpg', 'pdfjpg', {}, 'PDF to JPG Converter – Free, Every Page as an Image, No Upload',
+  'Convert PDF pages to JPG or PNG images free: choose quality (dpi), pages and an optional KB limit; download one image or a ZIP. Works on phone, nothing is uploaded.',
+  'PDF to JPG converter',
+  'Turn each page of a PDF into a sharp JPG – for WhatsApp, forms that want an image, or slides. Your PDF stays on your device.',
+  'PDF to JPG', ['jpg-to-pdf', 'compress-image', 'pdf-to-word', 'split-pdf']),
+ ('resize-image', 'compress', {'kb': 0}, 'Resize Image – Change Photo Size in Pixels & KB, Free, No Upload',
+  'Resize an image to a maximum width and height in pixels, and to a file size in KB if you need one. JPG, PNG, WebP, HEIC. Batch and ZIP. Free, private, nothing uploaded.',
+  'Resize an image (pixels and KB)',
+  'Type the width or height you need – and a KB limit if the form has one. The picture keeps its shape, and nothing is uploaded.',
+  'Resize image', ['compress-image', 'exam-form-photo-resizer', 'image-upscaler', 'compress-image-to-50kb']),
+ ('png-to-jpg', 'compress', {'kb': 0, 'fmt': 'image/jpeg'}, 'PNG to JPG Converter – Free, Batch, No Upload',
+  'Convert PNG images to JPG free: smaller files that every form accepts, transparent areas turned white. Batch convert and download a ZIP. Nothing is uploaded.',
+  'PNG to JPG converter',
+  'Turn PNG screenshots and images into JPGs – smaller, and accepted by every upload form. Transparent parts become white.',
+  'PNG to JPG', ['jpg-to-png', 'webp-to-jpg', 'compress-image']),
+ ('webp-to-jpg', 'compress', {'kb': 0, 'fmt': 'image/jpeg'}, 'WebP to JPG Converter – Free, Batch, No Upload',
+  'Convert WebP images saved from websites into JPG files that open everywhere and upload to any form. Batch and ZIP download. Free, nothing is uploaded.',
+  'WebP to JPG converter',
+  'Saved an image from a website and it came out as .webp? Turn it into a normal JPG in a second.',
+  'WebP to JPG', ['webp-to-png', 'png-to-jpg', 'compress-image']),
+ ('jpg-to-png', 'compress', {'kb': 0, 'fmt': 'image/png'}, 'JPG to PNG Converter – Free, Batch, No Upload',
+  'Convert JPG photos to PNG free – lossless files for editing, design tools and forms that ask for PNG. Batch convert, ZIP download, nothing uploaded.',
+  'JPG to PNG converter',
+  'Get a PNG copy of any JPG or phone photo – for forms, editing apps or design tools that ask for PNG.',
+  'JPG to PNG', ['png-to-jpg', 'remove-background', 'webp-to-png']),
+ ('webp-to-png', 'compress', {'kb': 0, 'fmt': 'image/png'}, 'WebP to PNG Converter – Free, Keeps Transparency, No Upload',
+  'Convert WebP images to PNG free and keep transparent backgrounds. Batch convert and download a ZIP. Works on phone; nothing is uploaded.',
+  'WebP to PNG converter',
+  'Turn .webp images into PNGs that keep their transparent background and open in every app.',
+  'WebP to PNG', ['webp-to-jpg', 'jpg-to-png', 'remove-background']),
  ('photos-to-pdf', 'pdf', {}, 'Photos to PDF – Combine JPGs & Scans Into One PDF, Free',
   'Turn photos of documents into one PDF: reorder pages, rotate, A4 or US Letter, black-and-white scan look, and an optional size limit like 500 KB. No upload.',
   'Photos &amp; scans to one PDF',
@@ -416,7 +456,7 @@ APP = """<main class="band" id="content">
       <h2>Print sheet (4×6 in)</h2>
       <div class="meta" id="pmeta"></div>
       <img id="pimg" alt="Print sheet with several copies of your photo">
-      <div class="acts"><button class="btn pri" id="plink">Download print sheet</button><button class="btn gold hide" id="ulk2"></button></div>
+      <div class="acts"><button class="btn pri" id="plink">Download print sheet</button><button class="btn sec" id="a4link">A4 sheet PDF (home printer)</button><button class="btn gold hide" id="ulk2"></button></div>
       <p class="note">Print it as a normal 4×6 photo at any shop or kiosk, then cut along the lines.</p>
       <div class="fam" id="fam"><button class="btn sec" id="famadd">+ Add another person to this sheet</button><button class="btn sec hide" id="famclr">Remove the others</button><p class="note" id="famst">Family applying together? Put everyone on one print and pay for one 4×6 photo.</p></div>
     </div>
@@ -468,7 +508,7 @@ TOOL_APPS = {
       </div>
       <div class="row">
         <div><label for="kb">Max file size (KB)</label><input id="kb" type="number" min="3" max="50000" step="1" inputmode="numeric"></div>
-        <div><label for="fmt">Format</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select></div>
+        <div><label for="fmt">Format</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option><option value="image/png">PNG</option></select></div>
       </div>
       <div class="row">
         <div><label for="mw">Max width (px)</label><input id="mw" type="number" min="16" max="10000" placeholder="Any" inputmode="numeric"></div>
@@ -798,7 +838,7 @@ def short_name(slug):
     raise KeyError(slug)
 
 
-EVERYDAY = ['remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
+EVERYDAY = ['jpg-to-pdf', 'pdf-to-jpg', 'resize-image', 'remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
 
 
 def footer():
@@ -819,8 +859,8 @@ NAV_PHOTOS = [
  ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature']),
 ]
 NAV_FILES = [
- ('PDF', ['pdf-to-word', 'compress-pdf', 'merge-pdf', 'split-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
- ('Images & ID copies', ['remove-background', 'image-upscaler', 'qr-code-generator', 'compress-image', 'heic-to-jpg', 'image-to-text', 'watermark-id-copy', 'redact-document']),
+ ('PDF', ['pdf-to-word', 'jpg-to-pdf', 'pdf-to-jpg', 'compress-pdf', 'merge-pdf', 'split-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
+ ('Images & ID copies', ['resize-image', 'png-to-jpg', 'remove-background', 'image-upscaler', 'qr-code-generator', 'compress-image', 'heic-to-jpg', 'image-to-text', 'watermark-id-copy', 'redact-document']),
  ('Forms', ['age-calculator']),
  ('Visa letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
  ('Visa checks', ['visa-application-kit', 'schengen-travel-insurance']),
@@ -848,12 +888,13 @@ def navbar():
 
 # ---- Mobile tab bar + "Find a tool" sheet (switch tools in one tap; also used on desktop for search) ----
 TAB_SHEETS = [
- ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
+ ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['passport-size-photo', 'passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
                            ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature', 'age-calculator'])]),
- ('pdf', '📄', 'PDF', [('PDF tools', ['compress-pdf', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'merge-pdf', 'split-pdf', 'pdf-to-word', 'sign-pdf', 'passport-seva-document-upload']),
+ ('pdf', '📄', 'PDF', [('PDF tools', ['compress-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'merge-pdf', 'split-pdf', 'pdf-to-word', 'sign-pdf', 'passport-seva-document-upload']),
                        ('Exact size', ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'compress-pdf-to-1mb'])]),
- ('image', '🖼️', 'Images', [('Image tools', ['compress-image', 'remove-background', 'image-upscaler', 'heic-to-jpg', 'image-to-text', 'qr-code-generator']),
+ ('image', '🖼️', 'Images', [('Image tools', ['compress-image', 'resize-image', 'remove-background', 'image-upscaler', 'heic-to-jpg', 'image-to-text', 'qr-code-generator']),
                             ('Exact size', ['compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb']),
+                            ('Convert', ['png-to-jpg', 'webp-to-jpg', 'jpg-to-png', 'webp-to-png']),
                             ('ID copies', ['watermark-id-copy', 'redact-document'])]),
  ('visa', '🛂', 'Visa', [('Start here', ['visa-application-kit', 'visa-document-checklist', 'schengen-travel-insurance']),
                          ('Letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
@@ -914,7 +955,7 @@ NEXT_WHY = {'visa-document-checklist': 'Tick off every document you need', 'visa
             'merge-pdf': 'Put all your documents in one PDF', 'split-pdf': 'Keep only the pages a form needs',
             'image-to-text': 'Copy text from a photo or scan', 'age-calculator': 'Your exact age on the notice date',
             'sign-pdf': 'Sign a form without printing it', 'exam-form-photo-resizer': 'Photo at the form\'s px and KB',
-            'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share', 'remove-background': 'Cut out any photo, transparent PNG', 'pdf-to-word': 'Edit a PDF in Word', 'image-upscaler': 'Make a small photo sharper', 'qr-code-generator': 'QR for a link, UPI or Wi-Fi', 'schengen-travel-insurance': 'Check your policy meets the €30,000 rule', 'visa-application-kit': 'Every step of your application in order'}
+            'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share', 'remove-background': 'Cut out any photo, transparent PNG', 'pdf-to-word': 'Edit a PDF in Word', 'image-upscaler': 'Make a small photo sharper', 'qr-code-generator': 'QR for a link, UPI or Wi-Fi', 'schengen-travel-insurance': 'Check your policy meets the €30,000 rule', 'visa-application-kit': 'Every step of your application in order', 'jpg-to-pdf': 'Photos into one PDF', 'pdf-to-jpg': 'PDF pages as images', 'resize-image': 'Set width, height and KB'}
 
 
 def next_steps(slugs, here):
@@ -1055,7 +1096,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   <h1>{h1}</h1>
   <p>{lede}</p>
   <p class="checked">✓ Sizes checked against official government sources on {checked_date()} · <a href="passport-photo-size-by-country/">See the sources</a></p>
-  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="india-passport-photo/">Indian passport photo</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="passport-photo-checker/">Photo checker</a></p><p class="pdfline">Applying for a visa? <a href="visa-application-kit/"><b>Visa application kit – every step in order →</b></a> · <a href="schengen-travel-insurance/">Schengen insurance checker</a></p>' if not slug else ''}
+  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa</a> · <a href="schengen-visa-photo/">Schengen</a> · <a href="passport-size-photo/">Passport size (3.5×4.5 cm)</a> · <a href="visa-application-kit/"><b>Visa kit →</b></a></p>' if not slug else ''}
   {recent_row() if not slug else ''}
 </header>
 <aside class="launch" aria-label="Free to use">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</aside>
@@ -1334,6 +1375,37 @@ TOOL_APPS['inscheck'] = """<main class="band" id="content">
 </main>"""
 
 
+TOOL_APPS['pdfjpg'] = f"""<main class="band" id="content">
+  <div class="tool">
+    <section class="pane">
+      <div class="drop" id="drop">
+        <p><b>Drop a PDF here</b></p>
+        <label class="btn pri" for="files">Choose PDF<input id="files" type="file" accept="application/pdf,.pdf"></label>
+        <p class="note">The PDF is converted on this device – it is not uploaded</p>
+      </div>
+      {BADGE}
+    </section>
+    <section aria-label="Settings">
+      <div class="row">
+        <div><label for="dpi">Quality</label><select id="dpi"><option value="100">Small (100 dpi)</option><option value="150">Standard (150 dpi)</option><option value="200">High (200 dpi)</option><option value="300">Print (300 dpi)</option></select></div>
+        <div><label for="pfmt">Format</label><select id="pfmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="kbl">Max KB per image <span class="note">(optional)</span></label><input id="kbl" type="number" min="5" max="50000" placeholder="No limit" inputmode="numeric"></div>
+        <div><label for="prange">Pages <span class="note">(e.g. 1-3, 5)</span></label><input id="prange" type="text" placeholder="All pages" inputmode="text"></div>
+      </div>
+      <div id="pwbox" class="hide"><label for="ppw">PDF password</label><input id="ppw" type="password" autocomplete="off" placeholder="Only if the PDF asks for one"></div>
+      <p class="spec" id="pinfo"></p>
+    </section>
+  </div>
+  <div id="res" class="results hide">
+    <p class="note" id="st" aria-live="polite"></p>
+    <div class="acts hide" id="acts"><button class="btn pri" id="all">Download all</button><button class="btn sec" id="clr">Clear</button></div>
+    <ul class="flist" id="list"></ul>
+  </div>
+</main>"""
+
+
 TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'assets/topdf.js'],
            'watermark': ['assets/jpgpdf.js', 'assets/watermark.js'], 'share': ['assets/share.js'],
            'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/signature.js'],
@@ -1341,7 +1413,7 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
            'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
            'scam': ['assets/scamcheck.js'], 'merge': ['assets/pdftools.js'], 'split': ['assets/pdftools.js'],
-           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js']}  # vendor/tesseract loads only when a screenshot is chosen
+           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js'], 'pdfjpg': ['assets/pdfjpg.js']}  # vendor/tesseract loads only when a screenshot is chosen
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -1789,7 +1861,7 @@ def write_pwa():
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js', 'assets/inscheck.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js', 'assets/inscheck.js', 'assets/pdfjpg.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'assets/fonts/archivo-800.woff2', 'assets/fonts/inter-400.woff2', 'assets/fonts/inter-600.woff2', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]

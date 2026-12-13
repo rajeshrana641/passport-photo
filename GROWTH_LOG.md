@@ -9,6 +9,13 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-13 – High-volume pages batch (owner: "do every autonomous task, traffic first")
+- New pages: /passport-size-photo/ (photo maker, India 35×45 preset; "passport size photo" ~368K, "…size in cm" ~40K), /jpg-to-pdf/ (~4.8M), /pdf-to-jpg/ (~3.4M, new tool `pdfjpg`: pdf.js, 100–300 dpi, JPG/PNG, page range, KB limit per image, ZIP, password prompt), /resize-image/ (~1.2M, compress tool with px limits), converters /png-to-jpg/, /webp-to-jpg/, /jpg-to-png/, /webp-to-png/ (compress tool, PNG output added). Each has its own intro, how-to and FAQ.
+- Photo maker: new "A4 sheet PDF (home printer)" button – ~30 copies of 35×45 mm on A4 as a PDF so "actual size" prints exactly (event 3-download-a4-<doc>).
+- Homepage: hero link lines cut to one ("Popular: US visa · Schengen · Passport size · Visa kit") so the tool starts higher on phones.
+- Roadmap search queue items 1–5 done; items 6 (increase KB), 7 (synonym tuning), 9, 10 still open.
+- Watch: passport size photo, passport size photo maker, jpg to pdf, pdf to jpg, resize image, png to jpg, webp to jpg.
+
 ### 2026-12-13 – Easier switching between tools, mobile tab bar (owner asked; monetisation on hold until real traffic)
 - Phones (≤600 px): fixed bottom tab bar 📷 Photo · 📄 PDF · 🖼️ Images · 🛂 Visa · 🔍 Find. Each opens a bottom sheet with that section's tools (current page marked "you are here", its tab highlighted); Back button / tap outside / ✕ closes. Top dropdowns hidden on phones (the tab bar replaces them); sticky action bar and install bar moved above the tab bar.
 - All screens: "🔍 Find a tool" search (top bar button, or press "/") over every page – ranked by name match, Enter opens the top result, "Recently used" shown first.

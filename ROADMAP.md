@@ -67,12 +67,12 @@ item(s) each week (up to 2 small pages, or 1 new tool), then tick with date + UR
       `/data/` page: fields, official source per row, last-checked date, "how to cite VisaPhotoBooth", and a link from the
       size-by-country page and README. Purpose: AI assistants and developers cite clean sourced data → links and AI referrals.
 
-- [ ] 1. **Passport size photo** (`/passport-size-photo/`) – "passport size photo" ~368K, "passport size photo maker" ~165K,
+- [x] 13 Dec 2026 (/passport-size-photo/) 1. **Passport size photo** (`/passport-size-photo/`) – "passport size photo" ~368K, "passport size photo maker" ~165K,
       "passport size photo size in cm" ~40K. Indian phrasing: 3.5×4.5 cm, px for forms, 8/16/32 copies on 4×6 and A4 sheet.
-- [ ] 2. **JPG to PDF** (`/jpg-to-pdf/`) – ~4.8M. Reuse the photos-to-pdf tool; angles: "under 100/200/500 KB", A4 fit, reorder.
-- [ ] 3. **PDF to JPG** (`/pdf-to-jpg/`) – ~3.4M. New small tool with pdf.js (already in vendor/pdfjs): each page → JPG (ZIP), DPI choice, optional KB limit.
-- [ ] 4. **Resize image** (`/resize-image/`) – ~1.2M ("reduce image size" ~823K). px / cm / inch + DPI + KB target, presets for forms; reuse core encoder.
-- [ ] 5. **Image converter pages**: PNG to JPG (~301K), WebP to JPG (~301K), JPG to PNG (~110K), WebP to PNG (~110K) –
+- [x] 13 Dec 2026 (/jpg-to-pdf/) 2. **JPG to PDF** (`/jpg-to-pdf/`) – ~4.8M. Reuse the photos-to-pdf tool; angles: "under 100/200/500 KB", A4 fit, reorder.
+- [x] 13 Dec 2026 (/pdf-to-jpg/) 3. **PDF to JPG** (`/pdf-to-jpg/`) – ~3.4M. New small tool with pdf.js (already in vendor/pdfjs): each page → JPG (ZIP), DPI choice, optional KB limit.
+- [x] 13 Dec 2026 (/resize-image/) 4. **Resize image** (`/resize-image/`) – ~1.2M ("reduce image size" ~823K). px / cm / inch + DPI + KB target, presets for forms; reuse core encoder.
+- [x] 13 Dec 2026 (/png-to-jpg/ /webp-to-jpg/ /jpg-to-png/ /webp-to-png/) 5. **Image converter pages**: PNG to JPG (~301K), WebP to JPG (~301K), JPG to PNG (~110K), WebP to PNG (~110K) –
       one converter tool (`assets/convert.js`), separate pages with their own copy; transparency → white for JPG.
 - [ ] 6. **Increase image size in KB** (`/increase-image-size-in-kb/`) – "image increase kb" ~22K, "kb increase" ~18K, "photo kb increase" ~10K.
       Forms with a MINIMUM KB (e.g. 10–20 KB): reuse the encoder's minBytes padding; explain it does not change the picture.
