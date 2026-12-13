@@ -443,7 +443,8 @@ $('make').addEventListener('click',async()=>{
     if(n>50){const mean=s1/n,sd=Math.sqrt(Math.max(0,s2/n-mean*mean));
       bgPlain=!(sd>28||mean<(doc.id==='us'?165:150));}
   }
-  showChecks();
+  em=null;showChecks();
+  if(face&&!(doc.keep&&orig)){const ec=document.createElement('canvas');ec.width=stage.width*2;ec.height=stage.height*2;paint(ec.getContext('2d'),ec.width,ec.height,2);window.__emc=ec;eyesMouth(ec,false);}
   lockUI();$('pimg').closest('.card').classList.toggle('hide',!!doc.noPrint);$('outs').classList.remove('hide');$('outs').scrollIntoView({behavior:'smooth'});
 });
 // UK and Irish online applications: no cropping, no edits, no extra compression. Pass the original
@@ -478,8 +479,42 @@ function faceLight(){
     return {mean:(l+r)/2*b,diff:Math.abs(l-r)/Math.max(l,r,1)};
   }catch(e){return null}
 }
+// ---- eyes open / mouth closed: MediaPipe Face Mesh (Apache-2.0, fm/), ~10 MB, loaded only after a photo is made ----
+// Eye openness = lid gap / eye width; mouth = inner-lip gap / mouth width. Glasses are not detected (tips cover them).
+// Mouth check skipped where the rules allow a natural smile (US 2x2 family, custom form photos). Thresholds are warn-only.
+let fmesh=null,em=null,emBusy=false;
+const EM={eyeWarn:0.14,mouthWarn:0.12};
+function loadMesh(){
+  if(fmesh)return Promise.resolve(fmesh);
+  return new Promise((ok,no)=>{
+    const go=()=>{try{fmesh=new FaceMesh({locateFile:f=>'fm/'+(f==='face_mesh.binarypb'?'fm_graph.txt':f)});
+      fmesh.setOptions({maxNumFaces:1,refineLandmarks:false,minDetectionConfidence:0.5,minTrackingConfidence:0.5});ok(fmesh);}catch(e){no(e);}};
+    if(window.FaceMesh)return go();
+    const sc=document.createElement('script');sc.src='fm/face_mesh.js';sc.onload=go;sc.onerror=no;document.head.append(sc);
+  });
+}
+function meshOnce(m,c){return new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('timeout')),45000);
+  m.onResults(r=>{clearTimeout(t);ok((r.multiFaceLandmarks&&r.multiFaceLandmarks[0])||null);});m.send({image:c}).catch(e=>{clearTimeout(t);no(e);});});}
+function emMeasure(L,W,H){
+  const d=(a,b)=>Math.hypot((L[a].x-L[b].x)*W,(L[a].y-L[b].y)*H);
+  const le=d(159,145)/Math.max(1,d(33,133)),re=d(386,374)/Math.max(1,d(362,263));
+  return {eye:Math.min(le,re),eyeMax:Math.max(le,re),mouth:d(13,14)/Math.max(1,d(61,291))};
+}
+async function eyesMouth(c,ask){
+  if(emBusy||!face)return;
+  const urls=['fm/face_mesh_solution_simd_wasm_bin.wasm','fm/face_mesh_solution_packed_assets.data'];
+  if(!ask){const n=navigator.connection||{};const metered=n.saveData||n.type==='cellular'||/2g|3g/.test(n.effectiveType||'')||(!n.type&&window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+    let cached=VPB.settings.get('dl',{}).eyes;try{if(!cached&&'caches' in window)cached=!!(await caches.match(new URL(urls[0],document.baseURI).href));}catch(e){}
+    if(metered&&!cached){em={state:'ask'};showChecks(true);return;}}
+  emBusy=true;em={state:'busy'};showChecks(true);
+  try{const m=await loadMesh(),L=await meshOnce(m,c);VPB.bigDone('eyes');
+    em=L?Object.assign({state:'done'},emMeasure(L,c.width,c.height)):{state:'none'};
+    track(em.state==='done'?(em.eye<EM.eyeWarn?'eyes-closed':'eyes-ok')+(em.mouth>EM.mouthWarn?'-mouth-open':''):'eyes-noface');
+  }catch(e){em={state:'fail'};track('eyes-fail');}
+  emBusy=false;showChecks(true);
+}
 // pass/fail list under the finished photo, so people see why it should be accepted before they download
-function showChecks(){
+function showChecks(again){
   const b=blobs.d,kb=b?b.size/VPB.KB:0,L=[],ok=(c,t,w)=>L.push([c?'ok':'warn',c?t:w]);
   const minKB=doc.px?(doc.minKB||0):+$('kmin').value,maxKB=doc.px?(doc.maxKB||240):+$('kmax').value;
   if(doc.keep&&orig){
@@ -507,18 +542,25 @@ function showChecks(){
     }
     const rb=$('rmbg').value==='1'&&cut;ok(rb||doc.noEdit,rb?'Background replaced with a plain colour':'Background kept as taken','Background kept as taken – make sure the wall behind you is plain and light');
   }
+  if(face&&em&&!(doc.keep&&orig)){
+    if(em.state==='done'){ok(em.eye>=EM.eyeWarn,'Eyes open',em.eyeMax>=EM.eyeWarn?'One eye looks closed or half-closed – open both eyes fully and retake':'Eyes look closed or half-closed – open your eyes and look at the camera');
+      if(!/^(us|oci|inv|ex)$/.test(doc.id))ok(em.mouth<=EM.mouthWarn,'Mouth closed','Mouth looks open or teeth showing – close your mouth and keep a neutral expression');}
+    else if(em.state==='busy')L.push(['wait','Checking eyes and mouth…']);
+    else if(em.state==='ask')L.push(['wait','Eyes and mouth not checked yet <button type="button" class="linkbtn" id="emgo">Check now (10 MB, once)</button>']);
+  }
   if(bgPlain!==null)ok(bgPlain,'Background looks plain and light','Background is not plain and light – likely to be rejected. Retake against a plain '+(doc.id==='us'?'white or off-white':'light')+' wall');
   ok((!minKB||kb>=minKB)&&kb<=maxKB,`File size ${Math.round(kb)} KB (${minKB?minKB+(maxKB>=1000?' KB':'')+'–':'up to '}${maxKB>=1000?maxKB/1000+' MB':maxKB+' KB'})`,`File size ${Math.round(kb)} KB – outside ${minKB}–${maxKB} KB`);
   L.push(['ok','JPEG file']);
-  const ic={ok:'✓',warn:'!'},nw=L.filter(x=>x[0]==='warn').length;
-  const verdict=nw?`<li class="ck verdict warn">⚠ ${nw} thing${nw>1?'s':''} to fix before you submit</li>`:`<li class="ck verdict ok">✅ Ready – passed all ${L.length} automatic checks</li>`;
-  track(nw?'checks-warn-'+doc.id:'checks-pass-'+doc.id);
+  const ic={ok:'✓',warn:'!',wait:'…'},nw=L.filter(x=>x[0]==='warn').length;
+  const verdict=nw?`<li class="ck verdict warn">⚠ ${nw} thing${nw>1?'s':''} to fix before you submit</li>`:`<li class="ck verdict ok">✅ Ready – passed all ${L.filter(x=>x[0]==='ok').length} automatic checks</li>`;
+  if(!again)track(nw?'checks-warn-'+doc.id:'checks-pass-'+doc.id);
   const li=([c,t])=>`<li class="ck ${c}"><span class="ic" aria-hidden="true">${ic[c]}</span><span>${t}</span></li>`,pass=L.filter(x=>x[0]==='ok');
-  $('dchk').innerHTML=verdict+L.filter(x=>x[0]==='warn').map(li).join('')+
+  $('dchk').innerHTML=verdict+L.filter(x=>x[0]==='warn'||x[0]==='wait').map(li).join('')+
     (pass.length?`<li class="ck more"><details><summary>${nw?'See the '+pass.length+' checks it passed':'See all '+pass.length+' checks'}</summary><ul class="checks">${pass.map(li).join('')}</ul></details></li>`:'')+
     `<li class="ck self"><span><b>Check yourself:</b> ${doc.tips.join(' · ')}.</span></li>`+
     '<li class="ck note"><span>Officers also check things software can\'t, like how recent the photo is. <a href="passport-photo-checker/">Check another photo</a></span></li>';
 }
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='emgo'&&window.__emc){track('eyes-ask-yes');eyesMouth(window.__emc,true);}});
 function famUI(){
   const k=family.length,full=slots&&k+2>slots;
   $('famadd').disabled=!lastOne||full;$('famclr').classList.toggle('hide',!k);

@@ -57,3 +57,5 @@ The site installs as an app (works offline; on Android it appears in the Share m
 - Contact address: `CONTACT` in `build.py` (contact@visaphotobooth.com, forwarded by Cloudflare Email Routing); write `{EMAIL}` in a content page to insert it.
 - "Your next steps" after a download: `NEXT_PHOTO` / `NEXT_WHY` in `build.py`.
 - After a change, run `python3 build.py` to regenerate every page, `sitemap.xml` and `robots.txt`, then commit.
+
+- `fm/` – MediaPipe Face Mesh 0.4 (Apache-2.0, `fm/LICENSE-Apache-2.0.txt`), used only for the eyes-open / mouth-closed check after a photo is made; loaded on demand (~10 MB, asks first on mobile data).

@@ -303,3 +303,4 @@ body.camopen{overflow:hidden}
  .tsheet{left:0;right:0;bottom:0;top:auto;transform:none;width:auto;max-height:82vh;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
 }
 @media print{.tabbar,.findbtn,.tsheet,.tscrim{display:none!important}}
+.checks .wait .ic{background:#6b7280}

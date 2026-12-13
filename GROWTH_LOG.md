@@ -9,6 +9,12 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-13 – Eyes-open and mouth-closed checks (product plan item 1)
+- After "Make my photo", MediaPipe Face Mesh (vendored in fm/, Apache-2.0, ~10 MB, loaded only then) measures eye openness (lid gap ÷ eye width, both eyes; warn <0.14) and mouth (inner-lip gap ÷ mouth width; warn >0.12). Mouth check skipped for documents that allow a natural smile (us, oci, inv) and custom form photos. On phones/mobile data it shows "Check now (10 MB, once)" instead of downloading by itself. Warn-only, never blocks.
+- Tested: NASA astronaut portrait (scikit-image sample) – eyes 0.36 (open ✓), smile with teeth 0.18 → "mouth open/teeth" warning on Schengen; synthetic open mouth 0.29. Real closed-eye photos not available offline – watch events eyes-closed vs eyes-ok and accepted-* answers, and loosen/tighten EM thresholds if warnings look wrong.
+- Glasses are NOT detected (no reliable free on-device model) – still covered by the "Check yourself" tips.
+- Events: eyes-ok, eyes-closed(-mouth-open), eyes-noface, eyes-fail, eyes-ask-yes.
+
 ### 2026-12-13 – Exam kit part 1: name & date stamp, bank exam page
 - Photo maker (custom "ex" document only): "Print my name and the date on the photo" – white strip (18% of height) inside the chosen px size, black bold text auto-shrunk to fit, DD/MM/YYYY | DD-MM-YYYY | DD.MM.YYYY, optional "Date:" label; face framing, guides and head-size check use the area above the strip. Name/format remembered on device; switched on by ?stamp=1 or the page. Event stamp-on.
 - New /photo-with-name-and-date/ ("photo with name and date", "name and date on photo online") and /bank-exam-photo-signature-size/ (IBPS PO/Clerk/RRB/SO, SBI-style: photo 200×230 20–50 KB, signature 140×60 10–20 KB, left thumb 240×240 20–50 KB, declaration 800×400 50–100 KB – IPPB official guidelines Nov 2025 + IBPS CRP annexure). Signature tool now accepts ?fw=&fh=&kmin=&kmax= so the bank page links straight to thumb/declaration/signature at the right size.
