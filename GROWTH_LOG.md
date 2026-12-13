@@ -9,6 +9,10 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-13 – Mobile speed check + monetisation-readiness task
+- Phone test (390 px, slow 4G 1.6 Mbps/150 ms, 4× CPU slowdown): LCP home 0.85 s, passport-size-photo 0.80 s, compress-pdf 0.80 s, visa kit 0.88 s; CLS ≤0.03; 118–273 KB, 5–8 requests. Speed is NOT the cause of the mobile ranking gap (pos ~48 mobile vs ~25 desktop) – it is authority/competition on mobile results, so links and near-page-1 work stay the levers.
+- New monthly scheduled task (2nd, 10:17 IST): reads data/gsc snapshots, reports real visits/day vs the 300/day-for-4-weeks trigger and recommends when to switch monetisation on. It never switches anything on itself.
+
 ### 2026-12-13 – High-volume pages batch (owner: "do every autonomous task, traffic first")
 - New pages: /passport-size-photo/ (photo maker, India 35×45 preset; "passport size photo" ~368K, "…size in cm" ~40K), /jpg-to-pdf/ (~4.8M), /pdf-to-jpg/ (~3.4M, new tool `pdfjpg`: pdf.js, 100–300 dpi, JPG/PNG, page range, KB limit per image, ZIP, password prompt), /resize-image/ (~1.2M, compress tool with px limits), converters /png-to-jpg/, /webp-to-jpg/, /jpg-to-png/, /webp-to-png/ (compress tool, PNG output added). Each has its own intro, how-to and FAQ.
 - Photo maker: new "A4 sheet PDF (home printer)" button – ~30 copies of 35×45 mm on A4 as a PDF so "actual size" prints exactly (event 3-download-a4-<doc>).
