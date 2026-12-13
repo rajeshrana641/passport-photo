@@ -21,6 +21,11 @@ No fake bookings, no fake documents. Everything runs in the browser; nothing is 
 **Owner rule:** no ads, affiliate links or paid unlock until the site has real traffic. Claude's suggested trigger to raise it again
 (owner decides): about 300+ visits a day from search for 4 weeks in a row (GoatCounter, excluding the owner). Until then: traffic and ease of use only.
 Original goal was first income by mid-March 2027.
+
+**Pricing rules (owner, 13 Dec 2026) – internal, not for the public site:**
+1. Keep the basic tools free (photo maker, compress image/PDF, PDF tools): they bring the Google traffic and competitors give them away free.
+2. Charge only for extras, e.g. a watermark-free print sheet, a priority "expert check", bulk or family packs – at a minimum price.
+3. Announce any charge 2–4 weeks ahead on /about/ ("Is it free?" section) and in the privacy and terms pages, as /about/ promises; always show the price before payment.
 Plan doc: "VisaPhotoBooth – 90-day one-stop & monetisation plan" (Claude Docs). Tools stay free; money comes from ads on
 non-photo pages and labelled affiliate links where they genuinely help. Switches live at the top of build.py
 (`ADSENSE_CLIENT`, `AFF`) – empty means nothing is shown. Never put ads inside the photo-maker steps or next to download
