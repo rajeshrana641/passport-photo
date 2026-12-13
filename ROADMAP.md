@@ -17,6 +17,32 @@ No fake bookings, no fake documents. Everything runs in the browser; nothing is 
 6. Scans and uploads (PDF, KB limits, signing) → done
 7. Refused? → item 3
 
+## High-volume search queue (owner, 13 Dec 2026 – goal: more traffic)
+Monthly search volumes from public Semrush/Ahrefs snapshots (Dec 2026, approximate; mostly India/global).
+Head terms are owned by ilovepdf/smallpdf (DR 80+), so each page also targets the **long-tail angle** a new site can win
+(KB limits, form uploads, "no upload / private", cm/px sizes). One tool can serve several pages; never make thin
+near-duplicate pages – each page needs its own preset, intro, how-to and FAQ. Monday task: build the top unchecked
+item(s) each week (up to 2 small pages, or 1 new tool), then tick with date + URL.
+- [ ] 1. **Passport size photo** (`/passport-size-photo/`) – "passport size photo" ~368K, "passport size photo maker" ~165K,
+      "passport size photo size in cm" ~40K. Indian phrasing: 3.5×4.5 cm, px for forms, 8/16/32 copies on 4×6 and A4 sheet.
+- [ ] 2. **JPG to PDF** (`/jpg-to-pdf/`) – ~4.8M. Reuse the photos-to-pdf tool; angles: "under 100/200/500 KB", A4 fit, reorder.
+- [ ] 3. **PDF to JPG** (`/pdf-to-jpg/`) – ~3.4M. New small tool with pdf.js (already in vendor/pdfjs): each page → JPG (ZIP), DPI choice, optional KB limit.
+- [ ] 4. **Resize image** (`/resize-image/`) – ~1.2M ("reduce image size" ~823K). px / cm / inch + DPI + KB target, presets for forms; reuse core encoder.
+- [ ] 5. **Image converter pages**: PNG to JPG (~301K), WebP to JPG (~301K), JPG to PNG (~110K), WebP to PNG (~110K) –
+      one converter tool (`assets/convert.js`), separate pages with their own copy; transparency → white for JPG.
+- [ ] 6. **Increase image size in KB** (`/increase-image-size-in-kb/`) – "image increase kb" ~22K, "kb increase" ~18K, "photo kb increase" ~10K.
+      Forms with a MINIMUM KB (e.g. 10–20 KB): reuse the encoder's minBytes padding; explain it does not change the picture.
+- [ ] 7. **Tune existing pages for synonyms (no new pages):** compress-image for "image compressor" (~347K), "photo compressor" (~164K),
+      "jpg size reducer" (~87K); compress-pdf for "reduce pdf size" (~1M). Coordinate with the evening task (it owns titles):
+      add sections/FAQ wording here, and leave a title suggestion under "Ideas from Search Console" in GROWTH_LOG.md.
+- [ ] 8. **Translations of the top new pages** (es/pt/id/hi, via i18n.py) – Indonesia, Brazil and India are the biggest
+      markets for these tools.
+- [ ] 9. **"Passport photo near me" alternative page** (`/passport-photo-at-home-vs-store/`) – "passport photo near me" ~165K,
+      "passport photo cvs"/"walgreens" ~110–165K. Factual, sourced price comparison (store prices from the stores' own pages,
+      dated), no store logos or implied affiliation. Re-check prices monthly or remove them.
+- [ ] 10. **Word to PDF** (~2.5M) – NEEDS CHECK: only build if a browser-only converter keeps layout acceptably (test on
+      real .docx files with tables/images); otherwise skip and log why.
+
 ## Build queue (top = next)
 - [ ] 1. **Schengen proof-of-funds calculator** (`/schengen-visa-bank-balance/`): daily reference amount per country from the
       Commission's "reference amounts for crossing external borders" list / OJ C publications (e.g. Sweden 700 SEK/day from
