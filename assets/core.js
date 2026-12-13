@@ -391,3 +391,52 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   }
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-next]');if(a)window.VPB.track('next-click-'+a.dataset.next);});
 })();
+
+// ---- tab bar + tool sheets + "Find a tool": switch tools in one tap (phones), search all tools (all screens) ----
+(function(){
+  const scrim=document.querySelector('.tscrim');if(!scrim)return;
+  const here=location.pathname.replace(/^\/+/,'').replace(/index\.html$/,'');
+  const sheets=[...document.querySelectorAll('.tsheet')];
+  let open=null,opener=null;
+  // mark the current page and its section
+  sheets.forEach(sh=>sh.querySelectorAll('a').forEach(a=>{if((a.getAttribute('href')||'')===here){a.classList.add('here');a.setAttribute('aria-current','page');
+    const k=sh.id.slice(3);if(k!=='find'){const b=document.querySelector('.tabbar [data-sheet="'+k+'"]');if(b&&!document.querySelector('.tabbar .on'))b.classList.add('on');}}}));
+  function close(back){if(!open)return;open.hidden=true;scrim.hidden=true;document.documentElement.style.overflow='';open=null;
+    if(!back&&history.state&&history.state.vpbSheet)history.back();if(opener)try{opener.focus();}catch(e){}}
+  function show(k,btn){
+    const sh=document.getElementById('ts-'+k);if(!sh)return;
+    if(open===sh){close();return;}
+    if(open)close();
+    opener=btn;open=sh;sh.hidden=false;scrim.hidden=false;document.documentElement.style.overflow='hidden';
+    try{history.pushState({vpbSheet:1},'');}catch(e){}
+    if(k==='find'){fillRecent();const q=document.getElementById('tsq');q.value='';filter('');q.focus();}
+    else{const h=sh.querySelector('a.here')||sh.querySelector('a');if(h)setTimeout(()=>h.focus({preventScroll:true}),50);const c=sh.querySelector('a.here');if(c)c.scrollIntoView({block:'center'});}
+    window.VPB.track('sheet-'+k);
+  }
+  document.querySelectorAll('[data-sheet]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.sheet,b)));
+  scrim.addEventListener('click',()=>close());
+  sheets.forEach(sh=>sh.querySelector('.tsx').addEventListener('click',()=>close()));
+  window.addEventListener('popstate',()=>close(true));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&open){close();return;}
+    const t=e.target;if(e.key==='/'&&!open&&!(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))){e.preventDefault();show('find',null);}
+  });
+  sheets.forEach(sh=>sh.addEventListener('click',e=>{const a=e.target.closest('a');if(a){open=null;scrim.hidden=true;document.documentElement.style.overflow='';window.VPB.track('sheet-go-'+(a.getAttribute('href')||'home').replace(/\//g,''));}}));
+  // search
+  const list=document.getElementById('tslist'),links=[...list.querySelectorAll('a')],none=document.getElementById('tsnone'),all=document.getElementById('tsall'),rec=document.getElementById('tsrec');
+  function filter(q){
+    const words=q.toLowerCase().trim().split(/\s+/).filter(Boolean);let n=0;
+    const sc=a=>{const nm=a.textContent.toLowerCase();let v=0;words.forEach(w=>{if(new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(nm))v+=3;else if(nm.includes(w))v+=2;else if(new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(a.dataset.k))v+=1;});return v;};
+    const ranked=links.map((a,i)=>{const ok=words.every(w=>a.dataset.k.includes(w));a.hidden=!ok;if(ok)n++;return [ok&&words.length?sc(a):0,i,a];});
+    ranked.sort((x,y)=>y[0]-x[0]||x[1]-y[1]).forEach(r=>list.append(r[2]));
+    none.hidden=n>0;all.textContent=words.length?n+' tool'+(n===1?'':'s'):'All tools';rec.hidden=!!words.length;
+  }
+  document.getElementById('tsq').addEventListener('input',e=>filter(e.target.value));
+  document.getElementById('tsq').addEventListener('keydown',e=>{if(e.key==='Enter'){const a=links.find(x=>!x.hidden);if(a){window.VPB.track('find-enter');location.href=a.href;}}});
+  function fillRecent(){
+    const r=(window.VPB.settings.get('recent',{list:[]}).list||[]).filter(x=>x&&x.p!==undefined&&x.p!==here).slice(0,3);
+    rec.innerHTML='';if(!r.length)return;
+    const h=document.createElement('p');h.className='mh';h.textContent='Recently used';rec.append(h);
+    r.forEach(x=>{const a=document.createElement('a');a.href=x.p;a.textContent=x.n;rec.append(a);});
+  }
+})();

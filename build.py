@@ -841,7 +841,50 @@ def navbar():
             '<nav class="topnav" aria-label="Main menu"><a class="brand" href="">VisaPhotoBooth</a>'
             + menu('photos', '📷 Photos', NAV_PHOTOS)
             + menu('files', '📄 <span class="lg">PDF &amp; files</span><span class="sm">Files</span>', NAV_FILES)
-            + menu('safe', '🛡️ <span class="lg">Stay safe</span><span class="sm">Safety</span>', NAV_SAFE) + '</nav>')
+            + menu('safe', '🛡️ <span class="lg">Stay safe</span><span class="sm">Safety</span>', NAV_SAFE)
+            + '<button type="button" class="findbtn" data-sheet="find" aria-label="Find a tool">🔍<span class="lg"> Find a tool</span></button></nav>'
+            + tabbar())
+
+
+# ---- Mobile tab bar + "Find a tool" sheet (switch tools in one tap; also used on desktop for search) ----
+TAB_SHEETS = [
+ ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
+                           ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature', 'age-calculator'])]),
+ ('pdf', '📄', 'PDF', [('PDF tools', ['compress-pdf', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'merge-pdf', 'split-pdf', 'pdf-to-word', 'sign-pdf', 'passport-seva-document-upload']),
+                       ('Exact size', ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'compress-pdf-to-1mb'])]),
+ ('image', '🖼️', 'Images', [('Image tools', ['compress-image', 'remove-background', 'image-upscaler', 'heic-to-jpg', 'image-to-text', 'qr-code-generator']),
+                            ('Exact size', ['compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb']),
+                            ('ID copies', ['watermark-id-copy', 'redact-document'])]),
+ ('visa', '🛂', 'Visa', [('Start here', ['visa-application-kit', 'visa-document-checklist', 'schengen-travel-insurance']),
+                         ('Letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
+                         ('Stay safe', ['scam-message-checker', 'why-no-upload'])]),
+]
+FIND_INFO = ['visa-application-kit', 'visa-document-checklist', 'passport-photo-size-by-country', 'passport-photo-rejected', 'why-no-upload', 'about', 'contact']
+
+
+def tabbar():
+    def a(s):
+        return f'<a href="{link(s)}">{e(NAV_LABEL.get(s) or short_name(s))}</a>'
+    sheets = ''
+    for key, icon, label, groups in TAB_SHEETS:
+        body = ''.join(f'<p class="mh">{e(h)}</p>' + ''.join(a(x) for x in xs) for h, xs in groups)
+        sheets += (f'<div class="tsheet" id="ts-{key}" role="dialog" aria-modal="true" aria-label="{e(label)} tools" hidden>'
+                   f'<div class="tsh"><b>{icon} {e(label)}</b><button type="button" class="tsx" aria-label="Close">✕</button></div>{body}</div>')
+    items = [(p[0], p[6], p[2]) for p in PAGES] + [(t[0], t[7], t[3]) for t in TOOLS] + [(i[0], NAV_LABEL.get(i[0]) or i[1], i[2]) for i in INFO if i[0] in FIND_INFO]
+    seen, rows = set(), ''
+    for slug, name, kw in items:
+        if slug in seen:
+            continue
+        seen.add(slug)
+        rows += f'<a href="{link(slug)}" data-k="{e((name + " " + kw + " " + slug.replace("-", " ")).lower())}">{e(name)}</a>'
+    sheets += ('<div class="tsheet" id="ts-find" role="dialog" aria-modal="true" aria-label="Find a tool" hidden>'
+               '<div class="tsh"><input type="search" id="tsq" placeholder="Find a tool… e.g. compress pdf, US visa photo" aria-label="Find a tool" autocomplete="off" enterkeyhint="go">'
+               '<button type="button" class="tsx" aria-label="Close">✕</button></div>'
+               '<div id="tsrec"></div><p class="mh" id="tsall">All tools</p><div id="tslist">' + rows + '</div>'
+               '<p class="note" id="tsnone" hidden>No tool found. Try a shorter word, like "pdf", "photo" or "kb".</p></div>')
+    tabs = ''.join(f'<button type="button" data-sheet="{k}"><span aria-hidden="true">{i}</span>{e(l)}</button>' for k, i, l, _ in TAB_SHEETS)
+    return (f'<nav class="tabbar" aria-label="Tools">{tabs}<button type="button" data-sheet="find"><span aria-hidden="true">🔍</span>Find</button></nav>'
+            f'<div class="tscrim" hidden></div>{sheets}')
 
 
 def everyday_nav():

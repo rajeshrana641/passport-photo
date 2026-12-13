@@ -9,6 +9,11 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-13 – Easier switching between tools, mobile tab bar (owner asked; monetisation on hold until real traffic)
+- Phones (≤600 px): fixed bottom tab bar 📷 Photo · 📄 PDF · 🖼️ Images · 🛂 Visa · 🔍 Find. Each opens a bottom sheet with that section's tools (current page marked "you are here", its tab highlighted); Back button / tap outside / ✕ closes. Top dropdowns hidden on phones (the tab bar replaces them); sticky action bar and install bar moved above the tab bar.
+- All screens: "🔍 Find a tool" search (top bar button, or press "/") over every page – ranked by name match, Enter opens the top result, "Recently used" shown first.
+- Events: sheet-<photo|pdf|image|visa|find>, sheet-go-<slug>, find-enter. Watch: share of visits using the tab bar vs the old menus (nav-open-*), and pages per visit.
+
 ### 2026-12-13 – One-stop visa kit, insurance checker, monetisation switches (owner asked: one-stop + monetise in 3 months)
 - New /visa-application-kit/ (INFO page): step-by-step Schengen, UK Standard Visitor, US B1/B2 and Canada visitor routes, each step linking our tool + official site. Facts: Visa Code (apply 6 months–15 days before; main destination rule), GOV.UK (apply up to 3 months before, decision usually within 3 weeks, biometrics at the centre), travel.state.gov visitor page (DS-160 → photo upload → interview). Linked from homepage, Photos menu (Check & prepare), PDF menu ("Visa checks") and footer.
 - New tool `inscheck` /schengen-travel-insurance/: checks €30,000 (with user's FX rate), whole stay, all Schengen states, the four Article 15(1) covers, age-reduced cover, multiple-entry declaration; India mode checks the consulates' approved insurer list (25 insurers, age bands per plan, corporate ≤70, group-policy verification). Source india.diplo.de/in-en/service/-/1984578 (+ VFS Portugal-India PDF). Events: inscheck-ok/warn/bad, inscheck-copy. Linked from the Schengen checklist insurance item and Schengen next steps.

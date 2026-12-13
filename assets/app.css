@@ -274,3 +274,32 @@ body.camopen{overflow:hidden}
 .cam .btn:focus-visible,.camx:focus-visible{outline:3px solid #7fd8d9;outline-offset:2px}
 .camnote{margin:0;max-width:560px;text-align:center;font-size:14px;opacity:.8}
 .kit li{margin:10px 0;line-height:1.55}
+/* ---- mobile tab bar + tool sheets + find ---- */
+.findbtn{background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:999px;font:600 15px Inter,sans-serif;padding:10px 14px;min-height:44px;cursor:pointer;margin-left:4px}
+.findbtn:hover{background:rgba(255,255,255,.2)}
+.tabbar{display:none}
+.tscrim{position:fixed;inset:0;background:rgba(10,20,35,.45);z-index:60}
+.tsheet{position:fixed;z-index:61;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;padding:0 12px 16px;box-shadow:0 -10px 40px rgba(0,0,0,.25);
+ left:50%;top:10vh;transform:translateX(-50%);width:min(560px,94vw);max-height:78vh;border-radius:16px}
+.tsheet .tsh{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;gap:8px;padding:12px 2px 8px;z-index:1}
+.tsheet .tsh b{font:800 17px Archivo,sans-serif;flex:1}
+.tsheet .tsx{border:0;background:var(--soft);color:var(--ink);width:40px;height:40px;border-radius:50%;font-size:16px;cursor:pointer;flex:0 0 40px}
+.tsheet #tsq{flex:1;font:16px Inter,sans-serif;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);min-height:44px}
+.tsheet .mh{margin:12px 8px 4px;font:700 12px Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.tsheet a{display:block;padding:11px 10px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:16px;border-bottom:1px solid var(--line)}
+.tsheet a:hover,.tsheet a:focus{background:var(--soft)}
+.tsheet a.here{font-weight:700;color:var(--acc)}
+.tsheet a.here::after{content:' · you are here';font-weight:400;font-size:13px;color:var(--mut)}
+@media(max-width:600px){
+ .topnav .dd{display:none}
+ .findbtn{padding:8px 12px}
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+ .tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;border:0;background:none;color:var(--mut);font:600 11.5px Inter,sans-serif;padding:6px 0;min-height:52px;border-radius:10px;cursor:pointer}
+ .tabbar button span{font-size:20px;line-height:1.1}
+ .tabbar button.on{color:var(--acc);background:var(--soft)}
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ .sbar{bottom:calc(60px + env(safe-area-inset-bottom))}
+ .installbar{bottom:calc(72px + env(safe-area-inset-bottom))}
+ .tsheet{left:0;right:0;bottom:0;top:auto;transform:none;width:auto;max-height:82vh;border-radius:18px 18px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+}
+@media print{.tabbar,.findbtn,.tsheet,.tscrim{display:none!important}}

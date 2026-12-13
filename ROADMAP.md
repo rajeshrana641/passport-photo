@@ -17,15 +17,18 @@ No fake bookings, no fake documents. Everything runs in the browser; nothing is 
 6. Scans and uploads (PDF, KB limits, signing) → done
 7. Refused? → item 3
 
-## Monetisation track – goal: first income by mid-March 2027 (owner, 13 Dec 2026)
+## Monetisation track – ON HOLD until real traffic (owner, 13 Dec 2026)
+**Owner rule:** no ads, affiliate links or paid unlock until the site has real traffic. Claude's suggested trigger to raise it again
+(owner decides): about 300+ visits a day from search for 4 weeks in a row (GoatCounter, excluding the owner). Until then: traffic and ease of use only.
+Original goal was first income by mid-March 2027.
 Plan doc: "VisaPhotoBooth – 90-day one-stop & monetisation plan" (Claude Docs). Tools stay free; money comes from ads on
 non-photo pages and labelled affiliate links where they genuinely help. Switches live at the top of build.py
 (`ADSENSE_CLIENT`, `AFF`) – empty means nothing is shown. Never put ads inside the photo-maker steps or next to download
 buttons; never use insurance affiliate links for India-resident visitors (IRDAI web-aggregator rules; consulates accept only the approved list).
 - [x] 13 Dec 2026: monetisation switches in build.py (AdSense Auto ads on guide/info/everyday pages only, ads.txt, privacy ads section, labelled eSIM slot on the kit page); /about/ page (who runs it, sources, how it is paid for).
 - [x] 13 Dec 2026: /visa-application-kit/ hub (Schengen, UK, US, Canada steps → every tool) and /schengen-travel-insurance/ checker (Article 15 + approved Indian insurer list with age bands, 25 insurers, checked 13 Dec 2026 on india.diplo.de, cross-checked with the VFS Portugal-India list). The monthly rules task re-checks the insurer list.
-- [ ] Owner: apply to Google AdSense with visaphotobooth.com (needs 18+, own domain, original content, privacy page – all in place), then send Claude the ca-pub ID.
-- [ ] Owner: join the Airalo affiliate program (Impact) – or Travelpayouts for Airalo + hotels – and send Claude the tracking link.
+- [ ] (on hold) Owner: apply to Google AdSense with visaphotobooth.com (needs 18+, own domain, original content, privacy page – all in place), then send Claude the ca-pub ID.
+- [ ] (on hold) Owner: join the Airalo affiliate program (Impact) – or Travelpayouts for Airalo + hotels – and send Claude the tracking link.
 - [ ] Owner: Razorpay activation (saved plan) – only for a later optional paid extra, not needed for ads/affiliates.
 - [ ] Claude, after AdSense approval: check Core Web Vitals and layout shift on 5 top pages; exclude photo-maker pages in AdSense if Auto ads place anything there.
 - [ ] Monthly (1st): report impressions, clicks, visits, AdSense/affiliate earnings in GROWTH_LOG.md; drop anything that hurts tool use.
