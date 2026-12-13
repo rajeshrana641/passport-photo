@@ -273,3 +273,4 @@ body.camopen{overflow:hidden}
 .cam .btn.sec{background:rgba(255,255,255,.15);color:#fff;border:0}
 .cam .btn:focus-visible,.camx:focus-visible{outline:3px solid #7fd8d9;outline-offset:2px}
 .camnote{margin:0;max-width:560px;text-align:center;font-size:14px;opacity:.8}
+.kit li{margin:10px 0;line-height:1.55}

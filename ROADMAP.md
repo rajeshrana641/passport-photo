@@ -17,6 +17,19 @@ No fake bookings, no fake documents. Everything runs in the browser; nothing is 
 6. Scans and uploads (PDF, KB limits, signing) → done
 7. Refused? → item 3
 
+## Monetisation track – goal: first income by mid-March 2027 (owner, 13 Dec 2026)
+Plan doc: "VisaPhotoBooth – 90-day one-stop & monetisation plan" (Claude Docs). Tools stay free; money comes from ads on
+non-photo pages and labelled affiliate links where they genuinely help. Switches live at the top of build.py
+(`ADSENSE_CLIENT`, `AFF`) – empty means nothing is shown. Never put ads inside the photo-maker steps or next to download
+buttons; never use insurance affiliate links for India-resident visitors (IRDAI web-aggregator rules; consulates accept only the approved list).
+- [x] 13 Dec 2026: monetisation switches in build.py (AdSense Auto ads on guide/info/everyday pages only, ads.txt, privacy ads section, labelled eSIM slot on the kit page); /about/ page (who runs it, sources, how it is paid for).
+- [x] 13 Dec 2026: /visa-application-kit/ hub (Schengen, UK, US, Canada steps → every tool) and /schengen-travel-insurance/ checker (Article 15 + approved Indian insurer list with age bands, 25 insurers, checked 13 Dec 2026 on india.diplo.de, cross-checked with the VFS Portugal-India list). The monthly rules task re-checks the insurer list.
+- [ ] Owner: apply to Google AdSense with visaphotobooth.com (needs 18+, own domain, original content, privacy page – all in place), then send Claude the ca-pub ID.
+- [ ] Owner: join the Airalo affiliate program (Impact) – or Travelpayouts for Airalo + hotels – and send Claude the tracking link.
+- [ ] Owner: Razorpay activation (saved plan) – only for a later optional paid extra, not needed for ads/affiliates.
+- [ ] Claude, after AdSense approval: check Core Web Vitals and layout shift on 5 top pages; exclude photo-maker pages in AdSense if Auto ads place anything there.
+- [ ] Monthly (1st): report impressions, clicks, visits, AdSense/affiliate earnings in GROWTH_LOG.md; drop anything that hurts tool use.
+
 ## High-volume search queue (owner, 13 Dec 2026 – goal: more traffic)
 Monthly search volumes from public Semrush/Ahrefs snapshots (Dec 2026, approximate; mostly India/global).
 Head terms are owned by ilovepdf/smallpdf (DR 80+), so each page also targets the **long-tail angle** a new site can win

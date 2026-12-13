@@ -111,6 +111,36 @@ PAGES = [
   'DL & PAN photo resize'),
 ]
 
+# ---- Monetisation switches (owner fills these in; empty = nothing is shown) ----
+# Google AdSense publisher ID, e.g. 'ca-pub-1234567890123456'. When set: the AdSense script (Auto ads) loads on guide,
+# info and everyday-tool pages (never on photo-maker pages), ads.txt is written, and the privacy page gains an ads section.
+ADSENSE_CLIENT = ''
+# Affiliate links (full tracking URLs from the partner's dashboard). Shown only when set, always labelled.
+AFF = {
+    'esim': '',     # e.g. Airalo via Impact – shown on the visa application kit
+}
+AD_PRIVACY = ('<h2>Advertising</h2>\n<p>Some pages show ads from Google AdSense. Google and its partners may use cookies to show ads '
+              'based on your visits to this and other websites. You can turn off personalised ads in '
+              '<a href="https://adssettings.google.com/" rel="nofollow">Google Ads Settings</a>, and read '
+              '<a href="https://policies.google.com/technologies/partner-sites" rel="nofollow">how Google uses information from sites that use its services</a>. '
+              'Ads never see your photos or documents – those stay on your device.</p>')
+
+
+def adsense_tag():
+    if not ADSENSE_CLIENT:
+        return ''
+    return (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_CLIENT}" '
+            'crossorigin="anonymous"></script>\n')
+
+
+def aff_kit():
+    if not AFF.get('esim'):
+        return ''
+    return ('<aside class="herolink" aria-label="Recommended for your trip"><b>Got your visa?</b> Avoid roaming charges with a travel eSIM – '
+            f'<a href="{AFF["esim"]}" rel="sponsored nofollow noopener" target="_blank">see eSIM data plans for your destination →</a>'
+            ' <span class="note">(affiliate link – we may earn a small commission at no cost to you)</span></aside>\n')
+
+
 INFO = [  # simple text pages: slug, title, description
  ('passport-photo-size-by-country', 'Passport & Visa Photo Size by Country (2026)',
   'Every passport and visa photo size in one table: print size in mm, digital pixels, file size in KB, face size and background, each linked to the official source.'),
@@ -118,6 +148,9 @@ INFO = [  # simple text pages: slug, title, description
   'Tick-box document checklist for a Schengen tourist visa from India and a US B1/B2 visitor visa, from the official lists, with tools for the photo and scans.'),
  ('passport-photo-rejected', 'Passport or Visa Photo Rejected? Find the Reason and Fix It',
   'Paste your photo upload error and get the reason and fix: file size, dimensions, head size, lighting, background or format. DS-160, Passport Seva, UK, OCI and more.'),
+ ('visa-application-kit', 'Visa Application Kit – Every Step for Schengen, UK, US & Canada Visas',
+  'Your visitor visa application step by step: photo, insurance, cover letter, itinerary, bank statements and checklist for Schengen, UK, US and Canada – with a free tool for each step.'),
+ ('about', 'About VisaPhotoBooth', 'Who runs VisaPhotoBooth, where our photo and visa rules come from, why your files are never uploaded, and how the free site is paid for.'),
  ('add-to-your-site', 'Add a Free Passport Photo Tool to Your Website',
   'Copy-paste button or card that sends your visitors to a free passport photo maker and file tools. For visa agents, travel blogs, schools and cyber cafés.'),
  ('privacy', 'Privacy Policy', 'How the passport photo maker handles your photo and data: photos are processed on your device and never uploaded.'),
@@ -251,6 +284,11 @@ TOOLS += [
   'Sponsorship letter for visa', ['visa-cover-letter', 'schengen-travel-itinerary', 'photos-to-pdf']),
 ]
 TOOLS += [
+ ('schengen-travel-insurance', 'inscheck', {}, 'Schengen Travel Insurance Checker – €30,000 Rule & Approved Indian Insurers',
+  'Check your Schengen visa travel insurance before you apply: €30,000 medical cover, all Schengen countries, every day of your trip, and – from India – the approved insurer list and age bands. Free.',
+  'Schengen travel insurance checker',
+  'Type in your trip and policy details and see if your insurance meets the Schengen visa rules – including, for India, whether your insurer and plan are on the consulates\' approved list for your age.',
+  'Schengen insurance checker', ['visa-document-checklist', 'visa-cover-letter', 'schengen-travel-itinerary', 'schengen-visa-photo']),
  ('scam-message-checker', 'scam', {}, 'Is This Message a Scam? Free Scam Checker – SMS, WhatsApp (Hindi & English)',
   'Upload a screenshot or paste a suspicious SMS, WhatsApp message or email to see the warning signs: fake KYC, digital arrest, task jobs, UPI PIN tricks, fake links. Free.',
   'Is this message a scam?',
@@ -768,7 +806,7 @@ def footer():
     tools = ''.join(f'<a href="{link(t[0])}">{e(t[7])}</a>' for t in TOOLS)
     return (f'<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides">{links}</nav>'
             f'<p class="fh" id="vpb-foot-tools">Everyday tools</p><nav aria-label="Everyday tools">{tools}</nav>'
-            f'<p><a href="passport-photo-size-by-country/">Photo sizes by country</a><a href="add-to-your-site/">Add to your website</a><a href="why-no-upload/">Why nothing is uploaded</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="contact/">Contact / report a problem</a></p>'
+            f'<p><a href="passport-photo-size-by-country/">Photo sizes by country</a><a href="add-to-your-site/">Add to your website</a><a href="why-no-upload/">Why nothing is uploaded</a><a href="visa-application-kit/">Visa application kit</a><a href="about/">About</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="contact/">Contact / report a problem</a></p>'
             f'<p class="fmail">Questions or a rejected photo? Email {email_link()}</p>'
             '<p>Your files are processed on your own device and never uploaded.</p></footer>')
 
@@ -777,7 +815,7 @@ NAV_PHOTOS = [
  ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'ds-160-photo-upload-error', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
                       'canada-visa-photo', 'australia-passport-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
                       'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
- ('Check & prepare', ['passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
+ ('Check & prepare', ['visa-application-kit', 'schengen-travel-insurance', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
  ('Forms', ['exam-form-photo-resizer', 'dl-pan-photo-resize', 'transparent-signature']),
 ]
 NAV_FILES = [
@@ -785,12 +823,13 @@ NAV_FILES = [
  ('Images & ID copies', ['remove-background', 'image-upscaler', 'qr-code-generator', 'compress-image', 'heic-to-jpg', 'image-to-text', 'watermark-id-copy', 'redact-document']),
  ('Forms', ['age-calculator']),
  ('Visa letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
+ ('Visa checks', ['visa-application-kit', 'schengen-travel-insurance']),
 ]
 NAV_SAFE = [
  ('Scams', ['scam-message-checker', 'hi/scam-message-check']),
  ('Protect your documents', ['redact-document', 'watermark-id-copy', 'why-no-upload']),
 ]
-NAV_LABEL = {'scam-message-checker': 'Is this message a scam?', 'hi/scam-message-check': 'स्कैम मैसेज चेकर (हिन्दी)', 'why-no-upload': 'Why nothing is uploaded', '': 'Photo maker (all documents)', 'passport-photo-rejected': 'Photo rejected? Find the fix', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist'}
+NAV_LABEL = {'scam-message-checker': 'Is this message a scam?', 'hi/scam-message-check': 'स्कैम मैसेज चेकर (हिन्दी)', 'why-no-upload': 'Why nothing is uploaded', '': 'Photo maker (all documents)', 'passport-photo-rejected': 'Photo rejected? Find the fix', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist', 'visa-application-kit': 'Visa application kit (start here)', 'about': 'About us'}
 
 
 def navbar():
@@ -814,7 +853,7 @@ def everyday_nav():
 
 # "Your next steps" card, shown under the tool once a file has been downloaded (core.js V.done reveals it)
 NEXT_US = ['ds-160-photo-upload-error', 'visa-document-checklist', 'compress-pdf', 'scam-message-checker']
-NEXT_SCH = ['visa-document-checklist', 'visa-cover-letter', 'schengen-travel-itinerary', 'merge-pdf']
+NEXT_SCH = ['visa-document-checklist', 'schengen-travel-insurance', 'visa-cover-letter', 'schengen-travel-itinerary']
 NEXT_IN = ['passport-seva-document-upload', 'compress-pdf', 'watermark-id-copy', 'scam-message-checker']
 NEXT_OTHER = ['passport-photo-checker', 'photos-to-pdf', 'compress-pdf', 'sponsorship-letter-for-visa']
 NEXT_FORM = ['age-calculator', 'transparent-signature', 'jpg-to-pdf-under-200kb', 'compress-image']
@@ -832,7 +871,7 @@ NEXT_WHY = {'visa-document-checklist': 'Tick off every document you need', 'visa
             'merge-pdf': 'Put all your documents in one PDF', 'split-pdf': 'Keep only the pages a form needs',
             'image-to-text': 'Copy text from a photo or scan', 'age-calculator': 'Your exact age on the notice date',
             'sign-pdf': 'Sign a form without printing it', 'exam-form-photo-resizer': 'Photo at the form\'s px and KB',
-            'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share', 'remove-background': 'Cut out any photo, transparent PNG', 'pdf-to-word': 'Edit a PDF in Word', 'image-upscaler': 'Make a small photo sharper', 'qr-code-generator': 'QR for a link, UPI or Wi-Fi'}
+            'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share', 'remove-background': 'Cut out any photo, transparent PNG', 'pdf-to-word': 'Edit a PDF in Word', 'image-upscaler': 'Make a small photo sharper', 'qr-code-generator': 'QR for a link, UPI or Wi-Fi', 'schengen-travel-insurance': 'Check your policy meets the €30,000 rule', 'visa-application-kit': 'Every step of your application in order'}
 
 
 def next_steps(slugs, here):
@@ -973,7 +1012,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   <h1>{h1}</h1>
   <p>{lede}</p>
   <p class="checked">✓ Sizes checked against official government sources on {checked_date()} · <a href="passport-photo-size-by-country/">See the sources</a></p>
-  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="india-passport-photo/">Indian passport photo</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="passport-photo-checker/">Photo checker</a></p>' if not slug else ''}
+  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa photo (DS-160)</a> · <a href="schengen-visa-photo/">Schengen visa photo</a> · <a href="india-passport-photo/">Indian passport photo</a> · <a href="canada-visa-photo/">Canada visa photo</a> · <a href="passport-photo-checker/">Photo checker</a></p><p class="pdfline">Applying for a visa? <a href="visa-application-kit/"><b>Visa application kit – every step in order →</b></a> · <a href="schengen-travel-insurance/">Schengen insurance checker</a></p>' if not slug else ''}
   {recent_row() if not slug else ''}
 </header>
 <aside class="launch" aria-label="Free to use">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</aside>
@@ -1203,6 +1242,55 @@ TOOL_APPS['age'] = """<main class="band" id="content">
 </main>"""
 
 
+TOOL_APPS['inscheck'] = """<main class="band" id="content">
+  <div class="tool">
+    <section class="pane lform" aria-label="Your trip and policy">
+      <label class="lab" for="ic_from">Where do you apply from?</label>
+      <select id="ic_from" class="ltxt"><option value="in">India</option><option value="other">Another country</option></select>
+      <div class="row">
+        <div><label for="ic_t1">Arrive in Schengen</label><input type="date" id="ic_t1" class="ltxt"></div>
+        <div><label for="ic_t2">Leave Schengen</label><input type="date" id="ic_t2" class="ltxt"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="ic_multi"> I am applying for a multiple-entry visa</label>
+      <h2 class="sub top">Your policy</h2>
+      <div class="row">
+        <div><label for="ic_p1">Policy starts</label><input type="date" id="ic_p1" class="ltxt"></div>
+        <div><label for="ic_p2">Policy ends</label><input type="date" id="ic_p2" class="ltxt"></div>
+      </div>
+      <div class="row">
+        <div><label for="ic_amt">Medical cover (sum insured)</label><input id="ic_amt" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 50000" class="ltxt"></div>
+        <div><label for="ic_cur">Currency</label><select id="ic_cur" class="ltxt"><option>EUR</option><option>USD</option><option>INR</option><option>GBP</option><option>AED</option><option>CHF</option><option>Other</option></select></div>
+      </div>
+      <div id="ic_ratebox" class="hide"><label for="ic_rate">1 unit of that currency = how many euros today?</label><input id="ic_rate" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 0.92 for USD" class="ltxt"><p class="note">Use today's rate from your bank or a currency converter.</p></div>
+      <label class="lab" for="ic_area">Countries covered</label>
+      <select id="ic_area" class="ltxt"><option value="">Choose…</option><option value="sch">All Schengen countries</option><option value="europe">All of Europe</option><option value="world">Worldwide</option><option value="some">Only the countries I visit</option></select>
+      <p class="lab">The policy pays for</p>
+      <label class="chk"><input type="checkbox" id="ic_c_urg"> Urgent medical treatment</label>
+      <label class="chk"><input type="checkbox" id="ic_c_hosp"> Emergency hospital treatment</label>
+      <label class="chk"><input type="checkbox" id="ic_c_rep"> Return home for medical reasons (medical evacuation / repatriation)</label>
+      <label class="chk"><input type="checkbox" id="ic_c_death"> Repatriation of remains in case of death</label>
+      <label class="chk"><input type="checkbox" id="ic_agecap"> The policy lowers the medical cover because of my age</label>
+      <div id="ic_inbox">
+        <h2 class="sub top">Applying from India</h2>
+        <label class="lab" for="ic_ins">Insurance company</label>
+        <select id="ic_ins" class="ltxt"></select>
+        <label class="lab" for="ic_plan">Plan</label>
+        <select id="ic_plan" class="ltxt"></select>
+        <label class="lab" for="ic_dob">Date of birth of the traveller</label>
+        <input type="date" id="ic_dob" class="ltxt">
+        <label class="chk"><input type="checkbox" id="ic_corp"> It is a corporate (company) travel policy</label>
+        <label class="chk"><input type="checkbox" id="ic_group"> It is a group or tour-group policy</label>
+      </div>
+    </section>
+    <section aria-label="Result">
+      <div id="ic_out" aria-live="polite"></div>
+      <div class="acts"><button type="button" class="btn sec" id="ic_copy">Copy questions to ask your insurer</button></div>
+      <p class="note">Nothing you type leaves your device. Your answers are remembered on this device only.</p>
+    </section>
+  </div>
+</main>"""
+
+
 TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'assets/topdf.js'],
            'watermark': ['assets/jpgpdf.js', 'assets/watermark.js'], 'share': ['assets/share.js'],
            'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/signature.js'],
@@ -1210,7 +1298,7 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
            'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
            'scam': ['assets/scamcheck.js'], 'merge': ['assets/pdftools.js'], 'split': ['assets/pdftools.js'],
-           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js']}  # vendor/tesseract loads only when a screenshot is chosen
+           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js']}  # vendor/tesseract loads only when a screenshot is chosen
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -1262,7 +1350,7 @@ def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
         graph.append({'@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]})
     extra = f'<script>window.TOOL_PRESET={json.dumps(preset)};</script>\n'
-    extra += hreflang(slug)
+    extra += hreflang(slug) + adsense_tag()
     scripts = ''.join(f'<script defer src="{v(j)}"></script>\n' for j in ['assets/core.js'] + TOOL_JS[tool])
     return (head(title, desc, url, {'@context': 'https://schema.org', '@graph': graph}, extra) +
             f"""<body>
@@ -1322,7 +1410,7 @@ def share_page():
 
 def info_page(slug, title, desc):
     url = URL + slug + '/'
-    body = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read().replace('{EMAIL}', email_link('big'))
+    body = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read().replace('{EMAIL}', email_link('big')).replace('{AFF_KIT}', aff_kit()).replace('{ADS_PRIVACY}', AD_PRIVACY if ADSENSE_CLIENT else '')
     ld = {'@context': 'https://schema.org', '@type': 'ContactPage' if slug == 'contact' else 'WebPage', 'name': title, 'url': url}
     qa = faqs(body)
     if qa:
@@ -1337,7 +1425,7 @@ def info_page(slug, title, desc):
                   {'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': URL + 'data/photo-specs.json'},
                   {'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': URL + 'data/photo-specs.csv'}]}
         ld = {'@context': 'https://schema.org', '@graph': (ld['@graph'] if '@graph' in ld else [{k: v for k, v in ld.items() if k != '@context'}]) + [ds]}
-    return (head(title + ' – VisaPhotoBooth', desc, url, ld) +
+    return (head(title + ' – VisaPhotoBooth', desc, url, ld, adsense_tag()) +
             f"""<body>
 {navbar()}
 <header class="strip"><h1>{e(title)}</h1><p><a href="" style="color:#fff">← Back to the photo maker</a></p></header>
@@ -1594,6 +1682,8 @@ def main():
           ''.join(f'  <url><loc>{u}</loc><lastmod>{lastmods(urls)[u]}</lastmod></url>\n' for u in urls) + '</urlset>\n')
     # Search engines only read robots.txt at the domain root. On github.io that is a separate
     # repository, so this file starts working once the site moves to its own domain.
+    if ADSENSE_CLIENT:
+        write('ads.txt', f'google.com, {ADSENSE_CLIENT.replace("ca-", "")}, DIRECT, f08c47fec0942fa0\n')
     write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n')
     print(f'Built {len(urls)} pages.')
 
@@ -1656,7 +1746,7 @@ def write_pwa():
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js', 'assets/inscheck.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'assets/fonts/archivo-800.woff2', 'assets/fonts/inter-400.woff2', 'assets/fonts/inter-600.woff2', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]

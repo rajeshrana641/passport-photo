@@ -9,6 +9,12 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-13 – One-stop visa kit, insurance checker, monetisation switches (owner asked: one-stop + monetise in 3 months)
+- New /visa-application-kit/ (INFO page): step-by-step Schengen, UK Standard Visitor, US B1/B2 and Canada visitor routes, each step linking our tool + official site. Facts: Visa Code (apply 6 months–15 days before; main destination rule), GOV.UK (apply up to 3 months before, decision usually within 3 weeks, biometrics at the centre), travel.state.gov visitor page (DS-160 → photo upload → interview). Linked from homepage, Photos menu (Check & prepare), PDF menu ("Visa checks") and footer.
+- New tool `inscheck` /schengen-travel-insurance/: checks €30,000 (with user's FX rate), whole stay, all Schengen states, the four Article 15(1) covers, age-reduced cover, multiple-entry declaration; India mode checks the consulates' approved insurer list (25 insurers, age bands per plan, corporate ≤70, group-policy verification). Source india.diplo.de/in-en/service/-/1984578 (+ VFS Portugal-India PDF). Events: inscheck-ok/warn/bad, inscheck-copy. Linked from the Schengen checklist insurance item and Schengen next steps.
+- /about/ page + monetisation switches (ADSENSE_CLIENT, AFF in build.py) – all off until the owner sends IDs.
+- Watch: "schengen travel insurance", "schengen visa insurance 30000 euro", "approved insurance companies for schengen visa from india", "visa application checklist", "how to apply for schengen visa from india".
+
 ### 2026-12-13 – Phase 1 of the "score 9" plan (owner asked)
 - **US photos no longer edited.** travel.state.gov: "Do not change your photo using computer software, phone apps or filters"; edited photos put applications on hold. The `us` preset is now `noEdit` (background kept as taken, brightness locked), with a plain white/off-white wall check (mean ≥165). US page text updated (us-passport-photo, us-visa-photo, ds-160-photo-upload-error).
 - **Live camera guide** on every photo page (`#camgo`, in `assets/app.js`): oval over the camera, live hints (closer/back, centre, level, look straight, too dark/bright, side shadow), optional 3-2-1 auto-capture, full-resolution still via ImageCapture where available. Frames are never stored. Events: `cam-open-<doc>`, `cam-capture-ready|not-ready`, `cam-flip`, `cam-error`.
