@@ -23,6 +23,34 @@ Head terms are owned by ilovepdf/smallpdf (DR 80+), so each page also targets th
 (KB limits, form uploads, "no upload / private", cm/px sizes). One tool can serve several pages; never make thin
 near-duplicate pages – each page needs its own preset, intro, how-to and FAQ. Monday task: build the top unchecked
 item(s) each week (up to 2 small pages, or 1 new tool), then tick with date + URL.
+- [ ] 0a. **Unlock PDF** (`/unlock-pdf/`) – owner asked 13 Dec 2026; build FIRST. "forgot pdf password" ~14.8K, "forgot pdf password online"
+      ~12.1K (India). Angle: bank statements, e-Aadhaar, salary slips, ITR PDFs – "unlocked on your phone, never uploaded".
+      ONLY removes a password the user types in (the document-open password they already know); never cracks, guesses or
+      brute-forces passwords, and says so on the page. Owner-permission-only PDFs (no open password): allowed to remove
+      print/copy restrictions only if the user confirms they own the file – otherwise skip that mode. Engine: pdf-lib cannot
+      decrypt; use qpdf compiled to WebAssembly (check the npm package's licence is Apache-2.0/MIT and vendor it into vendor/qpdf/,
+      loaded only on this page via VPB.bigDownload). Fallback if no reliable engine: render pages with pdf.js (password
+      supported) into a new PDF and clearly label it "pages re-created as images – text not selectable". Test on PDFs
+      encrypted with RC4-128, AES-128 and AES-256 (make them locally with qpdf/pikepdf), with a wrong password (clear error) and a
+      large 50-page statement on a phone-sized viewport. Same page or sibling page: **Protect PDF with a password** (`/protect-pdf/`,
+      "add password to pdf") using the same engine, AES-256.
+- [ ] 0b. **Unblur image / increase image quality** – "unblur image" ~27.1K, "unblur image free" ~6.6K, "increase image quality" ~90.5K
+      (India). Reuse the AI upscaler (no new model): page(s) `/unblur-image/` and `/increase-image-quality/` with honest copy
+      (sharpens and upscales; cannot recover detail that was never captured; never use on official ID photos – link the rules).
+- [ ] 0c. **Indian govt exam photo kit** – one page per big exam (SSC CGL/CHSL/MTS, UPSC, RRB, IBPS, NEET, state PSC as found):
+      photo + signature presets from the exam's OFFICIAL notification (two sources; link the notification), plus a
+      **name and date on photo** option (SSC and several PSCs require name and date of photograph printed below the photo – verify
+      per exam). Build the name/date feature once in the exam resizer and reuse it. One exam page per weekly run at most; refresh
+      each page when a new notification is published (see Seasonal calendar).
+- [ ] 0d. **Signature generator** (`/signature-generator/`) – "signature generator" ~74K. Draw (finger/mouse) or type in a few
+      handwriting-style open-licence fonts; transparent PNG, exact px/KB for forms; reuse transparent-signature code.
+- [ ] 0e. **Travel date tools** – `/schengen-90-180-calculator/` (also Build queue item 6; test against the EU short-stay calculator's
+      examples) and a "days from today" date calculator with pages for the common searches ("14 days from today" ~90.5K,
+      "7 days from today" ~33.1K) plus passport-validity helpers ("6 months validity" check). Reuse age-calculator code.
+- [ ] 0f. **Open photo-size dataset** – publish data/photo-specs.json + .csv as a documented open dataset (CC BY 4.0) with a
+      `/data/` page: fields, official source per row, last-checked date, "how to cite VisaPhotoBooth", and a link from the
+      size-by-country page and README. Purpose: AI assistants and developers cite clean sourced data → links and AI referrals.
+
 - [ ] 1. **Passport size photo** (`/passport-size-photo/`) – "passport size photo" ~368K, "passport size photo maker" ~165K,
       "passport size photo size in cm" ~40K. Indian phrasing: 3.5×4.5 cm, px for forms, 8/16/32 copies on 4×6 and A4 sheet.
 - [ ] 2. **JPG to PDF** (`/jpg-to-pdf/`) – ~4.8M. Reuse the photos-to-pdf tool; angles: "under 100/200/500 KB", A4 fit, reorder.
@@ -42,6 +70,17 @@ item(s) each week (up to 2 small pages, or 1 new tool), then tick with date + UR
       dated), no store logos or implied affiliation. Re-check prices monthly or remove them.
 - [ ] 10. **Word to PDF** (~2.5M) – NEEDS CHECK: only build if a browser-only converter keeps layout acceptably (test on
       real .docx files with tables/images); otherwise skip and log why.
+
+## Seasonal calendar (refresh and promote 6–8 weeks before each peak)
+The Monday task checks this every week. When a peak is 6–8 weeks away: re-verify that page's facts, update the "checked" date,
+strengthen its FAQ for the season, add 2 internal links to it from the homepage/related pages, and note it in GROWTH_LOG.md
+so the daily promotion task can favour its pin.
+- Jan–Mar: US passport renewals (searches for "passport" rise from ~1.8M in Oct to ~2.7M in Feb) → us-passport-photo, US renewal pages
+- Mar–Jun: Schengen summer travel → schengen-visa-photo, cover letter, itinerary, document checklist, 90/180 calculator
+- Apr–Jul: Indian student visas (UK, Canada, US F-1) → uk/canada/us visa photo pages
+- Aug–Sep: green card lottery (DV) entry window opens ~October → DV photo page
+- Year-round, per notification: Indian govt exam forms (SSC, UPSC, RRB, IBPS, NEET) → exam kit pages
+- Oct–Dec: Diwali/Christmas/New Year travel → passport and visa pages
 
 ## Build queue (top = next)
 - [ ] 1. **Schengen proof-of-funds calculator** (`/schengen-visa-bank-balance/`): daily reference amount per country from the
