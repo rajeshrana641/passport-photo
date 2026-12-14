@@ -37,12 +37,12 @@ VisaPhotoBooth makes passport, visa and ID photos at home in about a minute. Pic
 - [x] 2026-12-14 Product Hunt – product created and launch SCHEDULED for Tue 15 Dec 2026 00:01 PST (13:31 IST), first comment posted – https://www.producthunt.com/products/visaphotobooth?launch=visaphotobooth (the Nitro run did it but never wrote to the Chrome log; confirmed in chat 14 Dec)
 - [ ] Hacker News – Show HN post (title/text above), posted Tue–Thu around 08:00–10:00 US Eastern; check the account is older than a few days first, otherwise wait
 - [ ] Uneed – free line launches only ~24 Aug 2027 (paid $19.99/$39.99 to go sooner) – low value now; do it last, free line only (checked 14 Dec 2026)
-- [ ] Microlaunch – free submission
-- [ ] Fazier – free launch
+- [ ] Microlaunch – NOT FREE any more: account created 14 Dec 2026 (Google sign-in, rajeshrana641@gmail.com), but launching needs a paid premium credit – skip unless a free option returns
+- [ ] Fazier – NEEDS RAJESH: its Google sign-in opens a popup window the automation can't reach (14 Dec 2026); Rajesh signs up with Google once, then the listing can be submitted (free launches visible)
 - [ ] Indie Hackers – product page
 - [ ] There's An AI For That – submit only the background remover and image upscaler pages if free
 - [ ] Toolify / Futurepedia / other AI-tool directories – only if a free listing exists
-- [ ] Peerlist Launchpad – free launch
+- [ ] Peerlist Launchpad – NEEDS RAJESH: profile created 14 Dec 2026 (peerlist.io/rajeshrana641, Google sign-in, bio 'Building VisaPhotoBooth – free passport & visa photo maker that runs in your browser'). Peerlist blocks saving a project until 'Basic Details' / 40% profile are filled in (personal details – Rajesh fills them in Edit Profile). Then: Add Project → Autofill https://visaphotobooth.com/ → name VisaPhotoBooth, tagline 'Free passport photo maker – photo never leaves your phone', category Productivity, built with JavaScript, Long description from Copy → Save → Launchpad → Launch. Launches only open on Mondays (00:00–23:59 UTC)
 - [ ] BetaList – only if free submission is still offered
 
 ## Log
@@ -54,3 +54,4 @@ VisaPhotoBooth makes passport, visa and ID photos at home in about a minute. Pic
 - 2026-12-13 (daily cloud run, 22:47 IST): no new entry in the Chrome log's LISTING RESULTS (Nitro listing run missing – laptop off/asleep or Chrome closed); nothing marked. Pins already queued through 29 Dec; December Metricool count 18 of 20 (us 13 Dec + pitch pin published, 16 scheduled), so no new pin. Next listing unchanged: Product Hunt (schedule launch for a Tuesday 00:01 PT), fallback Uneed – section 1 of the Chrome log already says this, so it was left as is (no Google Docs editing connector in this run to rewrite it).
 - 2026-12-14 (early cloud run, requested by Rajesh ~19:57 IST): no new entry in the Chrome log's LISTING RESULTS yet – tonight's Nitro run (21:47 IST) has not happened, so this is not a failure; nothing marked. Pins already queued through 29 Dec (in 14 Dec pending at 20:07); December Metricool count 18 of 20 (2 published + 16 scheduled), so no new pin. Next listing unchanged: Product Hunt (schedule launch for a Tuesday 00:01 PT), fallback Uneed – section 1 of the Chrome log already says this, left as is (Drive connector here can't edit Doc text).
 - 2026-12-14 (chat): Product Hunt launch confirmed scheduled for 15 Dec 00:01 PST. Uneed free queue is ~8 months – moved to the end. Microlaunch/Fazier/Peerlist need new Google sign-in accounts – waiting for Rajesh's OK in chat.
+- 2026-12-14 (chat, approved by Rajesh): Microlaunch account created – launching now needs paid credits (skipped). Fazier – Google sign-in popup unreachable, needs Rajesh. Peerlist profile created – project save blocked until Rajesh completes Basic Details (40%); launch on a Monday (UTC).
