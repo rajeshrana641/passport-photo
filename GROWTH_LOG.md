@@ -9,6 +9,9 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-14 – Region view
+- Visitors outside India no longer see exam pages, Indian form tools or Hindi pages in menus, mobile tabs, Find a tool, footer or the photo maker list; home pack line says 'visa or passport' abroad. Footer switch: International / India (remembered). Tested New York, London, Kolkata.
+
 ### 2026-12-14 – Monetisation direction (owner approved)
 - 60/40 split: exam pages for traffic, global passport/visa photos for money (see ROADMAP).
 - Paid global photo flow built and switched OFF: PAY block in assets/app.js, /paid/ return page (noindex), India docs and India visitors always free. Tested: off = no watermark; live from London = watermark + $4.99 button on UK photos; India docs and Indian time zone stay free; /paid/ success unlocks the photo tab; failed status shows 'Payment not completed'.

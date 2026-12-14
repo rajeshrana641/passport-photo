@@ -322,3 +322,9 @@ body.camopen{overflow:hidden}
 .pkchk{list-style:none;margin:0;padding:0;font-size:14px}.pkchk .ok{color:light-dark(#1d7a45,#6fd39a)}.pkchk .bad{color:light-dark(#a35f00,#f0b54a);font-weight:600}
 .pkrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.pkrow .chk{margin-top:0}
 .pkadded{margin:0 0 6px;font-weight:600;color:light-dark(#1d7a45,#6fd39a)}
+
+/* India-only items (exams, Indian forms, Hindi) are hidden for visitors outside India; footer switch changes it */
+html[data-region="intl"] [data-in]{display:none!important}
+.fregion button{background:none;border:0;padding:0 .15em;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+.fregion button[aria-pressed="true"]{font-weight:700;text-decoration:none}
+html:not([data-region="intl"]) [data-intl]{display:none!important}

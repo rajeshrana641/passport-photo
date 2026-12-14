@@ -936,7 +936,9 @@ PACK_OF = {'sbi-clerk-photo-signature-size': ('sbi', 'SBI Clerk &amp; PO'), 'ban
 
 def pack_line(slug):
     if not slug:
-        return ('<p class="packline">📦 <b>Applying for an exam, job or visa?</b> '
+        return ('<p class="packline" data-in>📦 <b>Applying for an exam, job or visa?</b> '
+                '<a href="application-pack/">Make every file it needs in one place →</a></p>'
+                '<p class="packline" data-intl>📦 <b>Applying for a visa or passport?</b> '
                 '<a href="application-pack/">Make every file it needs in one place →</a></p>')
     if slug in PACK_OF:
         pid, name = PACK_OF[slug]
@@ -948,15 +950,44 @@ def pack_line(slug):
 EVERYDAY = ['application-pack', 'jpg-to-pdf', 'pdf-to-jpg', 'resize-image', 'remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
 
 
+
+# ---- India-only items (exam & Indian government forms, Hindi pages): hidden for visitors outside India ----
+# Region = saved choice ('vpb-region'), else the device time zone. Links stay in the HTML (Google still crawls them);
+# CSS hides [data-in] when <html data-region="intl">. Exam pages themselves still open normally from search.
+REGION_JS = ("try{var r=localStorage.getItem('vpb-region');if(r!=='in'&&r!=='intl')"
+             "r=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'in':'intl';"
+             "document.documentElement.setAttribute('data-region',r);}catch(e){}")
+
+
+def india_only(slug):
+    return slug in IN_ONLY or slug.startswith('hi/')
+
+
+def din(slug):
+    return ' data-in' if india_only(slug) else ''
+
+
+def din_all(slugs):
+    return ' data-in' if slugs and all(india_only(x) for x in slugs) else ''
+
+
 def footer():
-    links = ''.join(f'<a href="{link(p[0])}">{e(p[6])}</a>' for p in PAGES)
-    tools = ''.join(f'<a href="{link(t[0])}">{e(t[7])}</a>' for t in TOOLS)
+    links = ''.join(f'<a href="{link(p[0])}"{din(p[0])}>{e(p[6])}</a>' for p in PAGES)
+    tools = ''.join(f'<a href="{link(t[0])}"{din(t[0])}>{e(t[7])}</a>' for t in TOOLS)
     return (f'<footer class="foot"><p class="fh">Photo guides</p><nav aria-label="Photo guides">{links}</nav>'
             f'<p class="fh" id="vpb-foot-tools">Everyday tools</p><nav aria-label="Everyday tools">{tools}</nav>'
             f'<p><a href="passport-photo-size-by-country/">Photo sizes by country</a><a href="add-to-your-site/">Add to your website</a><a href="why-no-upload/">Why nothing is uploaded</a><a href="visa-application-kit/">Visa application kit</a><a href="about/">About</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="contact/">Contact / report a problem</a></p>'
             f'<p class="fmail">Questions or a rejected photo? Email {email_link()}</p>'
-            '<p>Your files are processed on your own device and never uploaded.</p></footer>')
+            '<p>Your files are processed on your own device and never uploaded.</p>'
+            '<p class="fregion">Showing tools for: <button type="button" data-rg="intl">International</button> · <button type="button" data-rg="in">India (exam &amp; Indian forms, Hindi)</button></p>'
+            '<script>(function(){var h=document.documentElement;function m(){document.querySelectorAll(".fregion [data-rg]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-rg")===h.getAttribute("data-region"));});}'
+            'document.querySelectorAll(".fregion [data-rg]").forEach(function(b){b.addEventListener("click",function(){var r=b.getAttribute("data-rg");try{localStorage.setItem("vpb-region",r);}catch(e){}h.setAttribute("data-region",r);m();});});m();})();</script>'
+            '</footer>')
 
+
+
+IN_ONLY = ({p[0] for p in PAGES if p[1] == 'ex'} | {t[0] for t in TOOLS if t[0].endswith('signature-size')}
+           | {'exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize'})
 
 NAV_PHOTOS = [
  ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'ds-160-photo-upload-error', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
@@ -982,8 +1013,8 @@ NAV_LABEL = {'scam-message-checker': 'Is this message a scam?', 'hi/scam-message
 
 def navbar():
     def menu(key, label, groups):
-        cols = ''.join('<div><p class="mh">' + e(h) + '</p>' + ''.join(
-            f'<a href="{link(s)}">{e(NAV_LABEL.get(s) or short_name(s))}</a>' for s in slugs) + '</div>' for h, slugs in groups)
+        cols = ''.join(f'<div{din_all(slugs)}><p class="mh">' + e(h) + '</p>' + ''.join(
+            f'<a href="{link(s)}"{din(s)}>{e(NAV_LABEL.get(s) or short_name(s))}</a>' for s in slugs) + '</div>' for h, slugs in groups)
         return f'<details class="dd" data-nav="{key}"><summary>{label}</summary><div class="mm">{cols}</div></details>'
     return ('<a class="skip" href="#content">Skip to main content</a>'
             '<nav class="topnav" aria-label="Main menu"><a class="brand" href="">VisaPhotoBooth</a>'
@@ -1014,10 +1045,10 @@ FIND_INFO = ['visa-application-kit', 'visa-document-checklist', 'passport-photo-
 
 def tabbar():
     def a(s):
-        return f'<a href="{link(s)}">{e(NAV_LABEL.get(s) or short_name(s))}</a>'
+        return f'<a href="{link(s)}"{din(s)}>{e(NAV_LABEL.get(s) or short_name(s))}</a>'
     sheets = ''
     for key, icon, label, groups in TAB_SHEETS:
-        body = ''.join(f'<p class="mh">{e(h)}</p>' + ''.join(a(x) for x in xs) for h, xs in groups)
+        body = ''.join(f'<p class="mh"{din_all(xs)}>{e(h)}</p>' + ''.join(a(x) for x in xs) for h, xs in groups)
         sheets += (f'<div class="tsheet" id="ts-{key}" role="dialog" aria-modal="true" aria-label="{e(label)} tools" hidden>'
                    f'<div class="tsh"><b>{icon} {e(label)}</b><button type="button" class="tsx" aria-label="Close">✕</button></div>{body}</div>')
     items = [(p[0], p[6], p[2]) for p in PAGES] + [(t[0], t[7], t[3]) for t in TOOLS] + [(i[0], NAV_LABEL.get(i[0]) or i[1], i[2]) for i in INFO if i[0] in FIND_INFO]
@@ -1026,7 +1057,7 @@ def tabbar():
         if slug in seen:
             continue
         seen.add(slug)
-        rows += f'<a href="{link(slug)}" data-k="{e((name + " " + kw + " " + slug.replace("-", " ")).lower())}">{e(name)}</a>'
+        rows += f'<a href="{link(slug)}"{din(slug)} data-k="{e((name + " " + kw + " " + slug.replace("-", " ")).lower())}">{e(name)}</a>'
     sheets += ('<div class="tsheet" id="ts-find" role="dialog" aria-modal="true" aria-label="Find a tool" hidden>'
                '<div class="tsh"><input type="search" id="tsq" placeholder="Find a tool… e.g. compress pdf, US visa photo" aria-label="Find a tool" autocomplete="off" enterkeyhint="go">'
                '<button type="button" class="tsx" aria-label="Close">✕</button></div>'
@@ -1125,6 +1156,7 @@ def head(title, desc, url, ld, extra='', robots=''):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>{REGION_JS}</script>
 <link rel="stylesheet" href="{v('assets/app.css')}">
 {COUNTER}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>

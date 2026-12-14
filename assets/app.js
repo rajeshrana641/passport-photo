@@ -202,10 +202,11 @@ async function save(name,blob){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
 }
 function alertBox(t){$('segst').textContent=t}
-$('doc').innerHTML=DOCS.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
+{const intl=document.documentElement.getAttribute('data-region')==='intl'&&!window.EX_DEFAULT&&window.DEFAULT_DOC!=='ex';
+ $('doc').innerHTML=DOCS.filter(d=>!(intl&&d.id==='ex')).map(d=>`<option value="${d.id}">${d.name}</option>`).join('');}
 // document first: the page's own document, else the visitor's last choice, else a guess from their region (home page only)
 {
-  const has=id=>id&&DOCS.some(d=>d.id===id);
+  const has=id=>id&&!!$('doc').querySelector(`option[value="${id}"]`);
   const q=new URLSearchParams(location.search).get('doc')||window.DEFAULT_DOC;
   let pick=has(q)?q:null,why='';
   if(!pick){

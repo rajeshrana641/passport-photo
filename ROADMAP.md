@@ -31,6 +31,11 @@ remove background, QR…) compete with giants a new domain can't beat. So:
    daily pins/listings continue.
 4. **Phase 4 – monetise** per the on-hold rule below (≈300+ search visits/day for 4 weeks).
 
+**Region view (owner request 14 Dec 2026):** visitors outside India (device time zone, or the footer switch) don't see India-only items –
+exam pages, Indian government form tools (DL/PAN, name & date, bank exams), Hindi pages, the exam option in the photo maker. Automatic for
+PAGES with doc 'ex', TOOLS ending 'signature-size' and 'hi/' pages; anything else India-only must be added to IN_ONLY in build.py.
+Links stay in the HTML (data-in + CSS), so Google still crawls them; pages opened from search work normally for everyone.
+
 **Effort split (owner approved 14 Dec 2026): 60% India exam/form pages = traffic engine, 40% global passport/visa photo pages = money engine.**
 Why: India education ad RPM is roughly ₹165–415 per 1,000 pageviews (upGrowth estimate, 2026), while one global digital photo
 sells for $5.90–16.95 at competitors (PhotoGov, Passport Photo Online) – one $4.99 sale ≈ 1,700 Indian ad pageviews.
