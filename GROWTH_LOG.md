@@ -9,6 +9,12 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-14 – Search Console tune-up (in chat, owner asked "do now")
+- Snapshot saved to data/gsc/2026-12-14.md (data to 11 Dec: 1 click, 415 impressions, avg pos 33.6, 49 indexed / 5 crawled-not-indexed).
+- Titles/descriptions rewritten for near-page-1 and high-impression pages: /jpg-to-pdf-under-200kb/ (pos 4–10 for "jpg/image/photo to pdf less than 200kb"), /passport-photo-checker/ (68 impressions, ~20 checker variants incl. US, UK, Irish, baby), /ireland-passport-photo-online/ (8 Irish queries), /leave-letter-for-visa/ ("leave approval letter for visa pdf" pos 10).
+- Checker page: per-country checker links (?doc=us/ukd/ied/ca/in/sch) and FAQs for US passport photo check, baby photos, "validator/analyzer". Ireland page: requirements + baby FAQs.
+- Watch next snapshot: CTR on those four pages; whether checker moves from ~24 toward page 1.
+
 ### 2026-12-13 – Eyes-open and mouth-closed checks (product plan item 1)
 - After "Make my photo", MediaPipe Face Mesh (vendored in fm/, Apache-2.0, ~10 MB, loaded only then) measures eye openness (lid gap ÷ eye width, both eyes; warn <0.14) and mouth (inner-lip gap ÷ mouth width; warn >0.12). Mouth check skipped for documents that allow a natural smile (us, oci, inv) and custom form photos. On phones/mobile data it shows "Check now (10 MB, once)" instead of downloading by itself. Warn-only, never blocks.
 - Tested: NASA astronaut portrait (scikit-image sample) – eyes 0.36 (open ✓), smile with teeth 0.18 → "mouth open/teeth" warning on Schengen; synthetic open mouth 0.29. Real closed-eye photos not available offline – watch events eyes-closed vs eyes-ok and accepted-* answers, and loosen/tighten EM thresholds if warnings look wrong.
