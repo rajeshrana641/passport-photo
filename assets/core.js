@@ -75,6 +75,40 @@ V.save=async function(name,blob){
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(u),60000);
 };
+// ---- application pack: files made for one application, kept on this device (IndexedDB), never uploaded ----
+// Pack mode: a tool opened from /application-pack/ with ?pack=<id>&item=<id>&lab=<label> adds its result
+// to the pack instead of downloading it, then returns to the pack page.
+{
+  const q=new URLSearchParams(location.search),pk=q.get('pack'),it=q.get('item');
+  V.pack=(pk&&it&&/^[a-z0-9-]{1,40}$/.test(pk)&&/^[a-z0-9-]{1,40}$/.test(it))?{pack:pk,item:it,label:(q.get('lab')||'this file').slice(0,80)}:null;
+}
+function idb(){return new Promise((ok,no)=>{try{const r=indexedDB.open('vpb-pack',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);}catch(e){no(e);}});}
+async function tx(mode,fn){const db=await idb();return new Promise((ok,no)=>{const t=db.transaction('files',mode),st=t.objectStore('files');let out;const r=fn(st);if(r)r.onsuccess=()=>{out=r.result;};t.oncomplete=()=>{db.close();ok(out);};t.onerror=()=>{db.close();no(t.error);};});}
+V.packStore={
+  put:(pack,item,rec)=>tx('readwrite',st=>st.put(Object.assign({pack,item,time:Date.now()},rec),pack+':'+item)),
+  get:(pack,item)=>tx('readonly',st=>st.get(pack+':'+item)),
+  all:async pack=>{const db=await idb();return new Promise((ok,no)=>{const t=db.transaction('files','readonly'),r=t.objectStore('files').openCursor(),out=[];
+    r.onsuccess=()=>{const c=r.result;if(!c){db.close();ok(out);return;}if(!pack||c.value.pack===pack)out.push(c.value);c.continue();};r.onerror=()=>{db.close();no(r.error);};});},
+  del:(pack,item)=>tx('readwrite',st=>st.delete(pack+':'+item))
+};
+// called by a tool's download button in pack mode; returns true when the file went into the pack
+V.packPut=async function(blob,name){
+  if(!V.pack)return false;
+  try{await V.packStore.put(V.pack.pack,V.pack.item,{blob,name,type:blob.type,size:blob.size});}
+  catch(e){alert('Could not save into your pack on this browser (private mode?). The file will download instead.');return false;}
+  V.track('pack-add-'+V.pack.pack+'-'+V.pack.item);
+  location.href='application-pack/?p='+encodeURIComponent(V.pack.pack)+'#added-'+encodeURIComponent(V.pack.item);
+  return true;
+};
+// banner at the top of a tool opened from a pack
+if(V.pack){
+  const show=()=>{
+    const m=document.querySelector('main')||document.body,b=document.createElement('div');b.className='packbar';b.setAttribute('role','status');
+    b.innerHTML='<span>📦 Making <b></b> for your application pack. When it looks right, tap <b>Add to my pack</b>.</span> <a href="application-pack/?p='+encodeURIComponent(V.pack.pack)+'">← Back to my pack</a>';
+    b.querySelector('b').textContent=V.pack.label;m.prepend(b);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show();
+}
 // ---- native share sheet (WhatsApp, Mail, Drive…) where the browser supports sharing files ----
 V.canShare=function(files){try{return !!(navigator.canShare&&navigator.canShare({files}));}catch(e){return false;}};
 V.share=async function(files,tool){

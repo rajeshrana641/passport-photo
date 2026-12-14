@@ -441,6 +441,11 @@ TOOLS += [
   'Image to text (OCR)',
   'Get the words out of a photo of a document, a screenshot or a scanned PDF, ready to copy and edit. English and Hindi. Nothing is uploaded.',
   'Image to text', ['photos-to-pdf', 'redact-document', 'scam-message-checker']),
+ ('application-pack', 'pack', {}, 'Application Pack – Every Photo & Signature File for Your Form, Checked',
+  'Pick your exam, job or visa and make every file it asks for – photo, signature, thumb, declaration – at the exact px and KB, checked, in one ZIP. Free, nothing uploaded.',
+  'Your application pack – every file, checked',
+  'Choose what you are applying for. We list every file it needs, make each one at the right size, check it, and keep them together on your phone.',
+  'Application pack', ['exam-form-photo-resizer', 'visa-application-kit', 'jpg-to-pdf-under-200kb']),
  ('age-calculator', 'age', {}, 'Age Calculator – Exact Age on Any Date for Exam & Job Forms',
   'Find your exact age in years, months and days on any date – the "age as on" date in exam and job notices – and check it against the age limit. Free.',
   'Age calculator – age on any date',
@@ -919,7 +924,28 @@ def short_name(slug):
     raise KeyError(slug)
 
 
-EVERYDAY = ['jpg-to-pdf', 'pdf-to-jpg', 'resize-image', 'remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
+# Photo/exam page → application pack (assets/pack.js PACKS ids). The pack makes every file that application needs.
+PACK_OF = {'sbi-clerk-photo-signature-size': ('sbi', 'SBI Clerk &amp; PO'), 'bank-exam-photo-signature-size': ('ibps', 'IBPS'),
+           'ibps-rrb-photo-signature-size': ('ibps-rrb', 'IBPS RRB'), 'rbi-assistant-photo-signature-size': ('rbi', 'RBI'),
+           'neet-photo-size': ('neet', 'NEET'), 'jee-main-photo-size': ('jee', 'JEE Main'), 'cuet-photo-size': ('cuet', 'CUET'),
+           'gate-photo-signature-size': ('gate', 'GATE'), 'upsc-photo-signature-size': ('upsc', 'UPSC'), 'ctet-photo-signature-size': ('ctet', 'CTET'),
+           'india-passport-photo': ('in-passport', 'Indian passport'), 'passport-seva-photo-upload': ('in-passport', 'Indian passport'),
+           'us-visa-photo': ('us-visa', 'US visa'), 'schengen-visa-photo': ('schengen', 'Schengen visa'), 'canada-visa-photo': ('canada-visa', 'Canada visa'),
+           'uk-passport-photo': ('uk-passport', 'UK passport'), 'oci-photo': ('oci', 'OCI')}
+
+
+def pack_line(slug):
+    if not slug:
+        return ('<p class="packline">📦 <b>Applying for an exam, job or visa?</b> '
+                '<a href="application-pack/">Make every file it needs in one place →</a></p>')
+    if slug in PACK_OF:
+        pid, name = PACK_OF[slug]
+        return (f'<p class="packline">📦 Need more than the photo? <a href="application-pack/?p={pid}" data-next="pack-{pid}">'
+                f'Make your whole {name} pack – every file, checked →</a></p>')
+    return ''
+
+
+EVERYDAY = ['application-pack', 'jpg-to-pdf', 'pdf-to-jpg', 'resize-image', 'remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
 
 
 def footer():
@@ -936,7 +962,7 @@ NAV_PHOTOS = [
  ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'ds-160-photo-upload-error', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
                       'canada-visa-photo', 'australia-passport-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
                       'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
- ('Check & prepare', ['visa-application-kit', 'schengen-travel-insurance', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
+ ('Check & prepare', ['application-pack', 'visa-application-kit', 'schengen-travel-insurance', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
  ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature']),
  ('Exams', ['sbi-clerk-photo-signature-size', 'ibps-rrb-photo-signature-size', 'rbi-assistant-photo-signature-size', 'neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size']),
 ]
@@ -970,7 +996,7 @@ def navbar():
 
 # ---- Mobile tab bar + "Find a tool" sheet (switch tools in one tap; also used on desktop for search) ----
 TAB_SHEETS = [
- ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['passport-size-photo', 'passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
+ ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['application-pack', 'passport-size-photo', 'passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
                            ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature', 'age-calculator']),
                            ('Exams', ['sbi-clerk-photo-signature-size', 'ibps-rrb-photo-signature-size', 'rbi-assistant-photo-signature-size', 'neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size'])]),
  ('pdf', '📄', 'PDF', [('PDF tools', ['compress-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'pdf-to-word', 'sign-pdf', 'passport-seva-document-upload']),
@@ -1199,6 +1225,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   <p>{lede}</p>
   <p class="checked">✓ Sizes checked against official government sources on {checked_date()} · <a href="passport-photo-size-by-country/">See the sources</a></p>
   {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa</a> · <a href="schengen-visa-photo/">Schengen</a> · <a href="passport-size-photo/">Passport size (3.5×4.5 cm)</a> · <a href="visa-application-kit/"><b>Visa kit →</b></a></p>' if not slug else ''}
+  {pack_line(slug)}
   {recent_row() if not slug else ''}
 </header>
 <aside class="launch" aria-label="Free to use">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</aside>
@@ -1425,6 +1452,28 @@ TOOL_APPS['ocr'] = f"""<main class="band" id="content">
   </div>
 </main>"""
 
+TOOL_APPS['pack'] = """<main class="band" id="content">
+  <div class="tool pk">
+    <section class="pane hide" id="pk-pick" aria-labelledby="pkql">
+      <label class="lab" id="pkql" for="pkq">What are you applying for?</label>
+      <input id="pkq" class="ltxt" type="search" placeholder="Type an exam, job or visa – e.g. SBI, NEET, US visa" autocomplete="off">
+      <div id="pklist" class="pklist"></div>
+      <p id="pknone" class="note" hidden>Not listed yet? Use the <a href="exam-form-photo-resizer/">form photo resizer</a> and the <a href="transparent-signature/">signature tool</a> with the sizes from your notice.</p>
+    </section>
+    <section id="pk-view" class="hide" aria-labelledby="pkname">
+      <p class="pkhead"><span class="note">Your pack for</span> <button type="button" class="linkbtn" id="pkchange">Change</button></p>
+      <h2 id="pkname" class="sub"></h2>
+      <p id="pkprog" class="pkprog" aria-live="polite"></p>
+      <p id="pkwarn" class="note warn"></p>
+      <ol id="pkitems" class="pkitems"></ol>
+      <div class="acts"><button class="btn pri" id="pkzip" disabled>Download all files (ZIP)</button></div>
+      <p class="note">🔒 Your files are kept only on this phone or computer, in this browser – never uploaded. <button type="button" class="linkbtn" id="pkdel">Delete them</button></p>
+      <p id="pkinfo" class="note"></p>
+    </section>
+  </div>
+</main>"""
+
+
 TOOL_APPS['age'] = """<main class="band" id="content">
   <div class="tool">
     <section class="pane">
@@ -1533,7 +1582,7 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
            'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
            'scam': ['assets/scamcheck.js'], 'merge': ['assets/pdftools.js'], 'split': ['assets/pdftools.js'],
-           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js'], 'pdfjpg': ['assets/pdfjpg.js'], 'unlock': ['assets/unlockpdf.js']}  # vendor/tesseract loads only when a screenshot is chosen
+           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js'], 'pdfjpg': ['assets/pdfjpg.js'], 'unlock': ['assets/unlockpdf.js'], 'pack': ['assets/pack.js']}  # vendor/tesseract loads only when a screenshot is chosen
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}

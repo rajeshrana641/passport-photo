@@ -304,3 +304,21 @@ body.camopen{overflow:hidden}
 }
 @media print{.tabbar,.findbtn,.tsheet,.tscrim{display:none!important}}
 .checks .wait .ic{background:#6b7280}
+/* application pack */
+.packline{margin:8px 0 0;font-size:15px}.strip .packline a{color:#fff;font-weight:600;text-decoration:underline}
+.packbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;background:light-dark(#e7f5f5,#12302f);border:1px solid var(--acc);border-radius:10px;padding:10px 14px;margin:12px max(5vw,16px);font-size:15px}
+.packbar a{color:var(--link);font-weight:600}
+.pk{grid-template-columns:minmax(0,1fr);max-width:760px}
+.pklist{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.pkg{width:100%;margin:12px 0 0;font-weight:600;color:var(--mut);font-size:14px}
+.pkopt{font:inherit;font-weight:600;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink);cursor:pointer;min-height:44px}
+.pkopt:hover,.pkopt:focus-visible{border-color:var(--acc)}
+.pkhead{margin:0;display:flex;gap:10px;align-items:baseline}
+.pkprog{font-weight:600;margin:4px 0 8px}.pkwarn:empty,#pkwarn:empty{display:none}
+.pkitems{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.pkit{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg)}
+.pkit.done{border-left-color:#2e9e5b}.pkit.warn{border-left-color:#d08a00}.pkit.flash{box-shadow:0 0 0 3px var(--acc)}
+.pkit h3{margin:0 0 4px;font-size:17px}.pkspec{margin:0 0 10px;color:var(--mut);font-size:14px}
+.pkfile{display:flex;gap:14px;align-items:flex-start;margin:6px 0 8px}.pkfile img{max-width:110px;max-height:110px;border:1px solid var(--line);border-radius:6px;background:#fff}
+.pkchk{list-style:none;margin:0;padding:0;font-size:14px}.pkchk .ok{color:light-dark(#1d7a45,#6fd39a)}.pkchk .bad{color:light-dark(#a35f00,#f0b54a);font-weight:600}
+.pkrow{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}.pkrow .chk{margin-top:0}
+.pkadded{margin:0 0 6px;font-weight:600;color:light-dark(#1d7a45,#6fd39a)}

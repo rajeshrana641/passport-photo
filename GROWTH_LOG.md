@@ -9,6 +9,14 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-14 – Application pack (owner: "not another exam site – value, a moat, experience")
+- Product direction changed (owner approved in chat): exam/visa pages are doors; the product is the **application pack**. Weekly exam-page building stops after batch 2. Next moats, in order: (1) this pack flow, (2) "Was it accepted?" outcome data after downloads, (3) saved files reused across forms + embeddable checker for cyber cafés/coaching centres/travel agents.
+- New /application-pack/ (tool `pack`, assets/pack.js): pick what you're applying for (18 packs: SBI, IBPS, IBPS RRB, RBI, NEET, JEE Main, CUET, GATE, UPSC, SSC, RRB NTPC, CTET, Indian passport, US visa, Schengen, Canada visa, UK passport online, OCI) → list of every file + steps → "Make it" opens the photo maker / signature tool already set, in pack mode (?pack=&item=&lab=), button becomes "✓ Add to my pack" and returns → each file checked (px, KB, JPG) → download one or all as ZIP with the names some portals want (Photograph.jpg / Signature.jpg for JEE). Files kept in IndexedDB (vpb-pack) on the device; never uploaded; "Delete them" button. Non-file steps (live photo, PDFs, age, letters, insurance) have a Done tick.
+- core.js: VPB.pack / VPB.packStore / VPB.packPut + pack banner; hooks in app.js (#dlink) and signature.js (#djpg) only in pack mode – normal use unchanged.
+- Entry points: homepage line "Applying for an exam, job or visa? Make every file it needs in one place", "Make your whole … pack" line on 17 exam/visa photo pages (PACK_OF in build.py), Photos menu "Check & prepare", tab bar Photo sheet, offline cache.
+- Tested (Playwright, 390 px): SBI pack → photo made → back ✓ 200×230 31 KB → signature ✓ 140×60 15 KB → tick → ZIP contains photo.jpg + signature.jpg; state survives reload. axe WCAG 2.1 AA: 0 violations light/dark on pack page, home, pack-mode photo page.
+- Events: pack-choose-<id>, pack-make-<id>-<item>, pack-add-<id>-<item>, pack-zip-<id>, pack-complete-<id>, pack-download-one. Watch: choose → first add → complete rate.
+
 ### 2026-12-14 – Exam batch 2: SBI, IBPS RRB, RBI (in chat, owner: "drive traffic")
 - New pages /sbi-clerk-photo-signature-size/, /ibps-rrb-photo-signature-size/, /rbi-assistant-photo-signature-size/: photo maker preset 200×230 px 20–50 KB, plus links for signature 140×60 10–20 KB, left thumb 240×240 20–50 KB, declaration 800×400 50–100 KB. Sizes from RBI's own scanning guidelines PDF (rbidocs NONCSG1107202025_A1) and matching SBI/IBPS summaries (Testbook, Adda247, Oliveboard, PracticeMock). Declaration wording deliberately not reproduced – pages tell users to copy it from their notice.
 - Added to the exam hub table, Exams nav lists, the bank exam page and every exam page's "Other exams" row. Checked with Playwright at 390/1280 px: one h1, preset set, JSON-LD valid, no errors.

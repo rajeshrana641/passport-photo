@@ -98,6 +98,7 @@ Full table with official sources: https://visaphotobooth.com/passport-photo-size
 - [Split PDF / extract pages](https://visaphotobooth.com/split-pdf/): Pick the pages you need from a PDF, delete pages, or save every page as its own PDF. Free, no sign-up, and your file never leaves your device.
 - [Unlock PDF (remove password)](https://visaphotobooth.com/unlock-pdf/): Remove the password from a PDF you can open: bank statements, e-Aadhaar, e-PAN, salary slips. Type the password once, get a PDF that opens without it. Free, nothing is uploaded.
 - [Image to text](https://visaphotobooth.com/image-to-text/): Copy the text from a photo, screenshot or scanned PDF – English or Hindi. Edit it, copy it or save it as a .txt file. Free, and the file never leaves your device.
+- [Application pack](https://visaphotobooth.com/application-pack/): Pick your exam, job or visa and make every file it asks for – photo, signature, thumb, declaration – at the exact px and KB, checked, in one ZIP. Free, nothing uploaded.
 - [Age calculator](https://visaphotobooth.com/age-calculator/): Find your exact age in years, months and days on any date – the "age as on" date in exam and job notices – and check it against the age limit. Free.
 
 ## About

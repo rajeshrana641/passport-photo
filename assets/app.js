@@ -314,7 +314,8 @@ async function loadFile(f){
 VPB.takeShared().then(fs=>{const f=fs.find(VPB.isImage);if(f){loadFile(f);VPB.clearShared();}});
 ['doc'].forEach(i=>$(i).addEventListener('change',setDoc));
 ['rmbg','bgc'].forEach(i=>$(i).addEventListener('change',draw));
-$('dlink').addEventListener('click',()=>{if(!blobs.d)return;track('3-download-photo-'+doc.id);save(blobs.dn,blobs.d);VPB.done('photo');});
+$('dlink').addEventListener('click',async()=>{if(!blobs.d)return;track('3-download-photo-'+doc.id);if(VPB.pack&&await VPB.packPut(blobs.d,blobs.dn))return;save(blobs.dn,blobs.d);VPB.done('photo');});
+if(VPB.pack){$('dlink').textContent='✓ Add to my pack';}
 $('plink').addEventListener('click',()=>{if(!blobs.p)return;track('3-download-sheet-'+doc.id);save(blobs.pn,blobs.p);VPB.done('photo');});
 // A4 sheet (cyber café / home printer): built on demand from the same photo(s), 300 dpi, cut lines, print at 100%
 $('a4link').addEventListener('click',async()=>{

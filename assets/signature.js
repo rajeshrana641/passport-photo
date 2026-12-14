@@ -59,7 +59,8 @@ async function add(fs){
   $('drop').classList.add('small');update();
 }
 $('dpng').onclick=()=>{if(!outs)return;V.track('signature-download-png');V.save(outs.png.name,outs.png.blob);V.done('signature');};
-$('djpg').onclick=()=>{if(!outs)return;V.track('signature-download-jpg');V.save(outs.jpg.name,outs.jpg.blob);V.done('signature');};
+$('djpg').onclick=async()=>{if(!outs)return;V.track('signature-download-jpg');if(V.pack&&await V.packPut(outs.jpg.blob,outs.jpg.name))return;V.save(outs.jpg.name,outs.jpg.blob);V.done('signature');};
+if(V.pack){$('djpg').textContent='✓ Add to my pack';$('djpg').classList.replace('sec','pri');}
 $('shr').onclick=()=>{if(outs)V.share([new File([outs.png.blob],outs.png.name,{type:'image/png'})],'signature');};
 
 V.onFiles({input:$('files'),drop:$('drop'),handler:add});

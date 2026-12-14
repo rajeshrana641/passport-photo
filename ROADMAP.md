@@ -8,7 +8,16 @@ Rules for every item: facts and numbers only from official government / EU sourc
 never Wikipedia); third-party sites are hints only. Never imitate official sites or sell "official" services.
 No fake bookings, no fake documents. Everything runs in the browser; nothing is uploaded.
 
-## SCALING FOCUS (owner approved 14 Dec 2026) – read this first
+## PRODUCT DIRECTION (owner, 14 Dec 2026, later the same day) – read this first, it overrides the exam-page queue below
+The owner does not want "another exam site". Exam/visa pages are entry doors only; the product is the **application pack** (/application-pack/).
+Stop building new exam pages each week (batch 2 was the last) unless an exam is added to the pack at the same time. Build, in order:
+- [x] 14 Dec 2026: Application pack – pick what you apply for → make every file in pack mode → checked → ZIP; stored on device only.
+- [ ] "Was it accepted?" – after a pack is completed or a photo downloaded, ask Yes / No / Not yet (anonymous GoatCounter events per pack/doc); show real acceptance numbers on pages only once there are enough answers. Never invent numbers.
+- [ ] Saved files reused across packs: a photo/signature already in one pack offered for the next form ("Use my saved signature – resized to 140×60") so returning visitors finish in seconds.
+- [ ] Embeddable pack/checker for cyber cafés, coaching centres and travel agents (extend /add-to-your-site/).
+- [ ] Pack quality: per-item tips from real rejection reasons; Hindi UI for the pack page.
+
+## SCALING FOCUS (owner approved 14 Dec 2026) – superseded in part by PRODUCT DIRECTION above
 Search Console (14 Dec) shows the site's near-page-1 wins are all Indian form uploads (jpg to pdf 200kb, 50kb passport size photo,
 government form photo resizer, clear signature, photo validator); India has the best average position. Broad tools (compress PDF,
 remove background, QR…) compete with giants a new domain can't beat. So:
