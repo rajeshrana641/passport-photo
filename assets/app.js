@@ -23,12 +23,25 @@ const $=id=>document.getElementById(id);
 const stage=$('stage'),ctx=stage.getContext('2d');
 // ---- usage events (counted, never the photo itself) ----
 function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'event-'+name,title:name,event:true});}catch(e){}}
-// ---- launch settings ----
-const MODE='test';          // 'test' = unlock is free while testing; 'live' = unlock goes to PAY_LINK
-const PAY_LINK='';          // payment link, added on launch day
+// ---- payment settings (owner, 14 Dec 2026: OFF until ~300+ search visits/day for 4 weeks) ----
+// India documents and visitors in India are always free. When PAY.mode='live', only GLOBAL passport/visa photos
+// (US, UK, Schengen, Canada, Australia, China, Ireland) made by visitors outside India get a watermark until paid.
+// Checkout opens in a new tab; the provider sends the buyer to /paid/, which marks this document paid on this device
+// and this tab unlocks by itself (the photo is never lost and never uploaded).
+const PAY={
+  mode:'off',        // 'off' = everything free (today) · 'live' = global photos need the unlock
+  link:'',           // Dodo Payments static link: https://checkout.dodopayments.com/buy/<product_id> (redirect_url to /paid/ is added here)
+  price:'$4.99',     // shown on the button; must match the checkout product
+  days:30            // an unlock covers retakes and family photos for this document type for 30 days on this device
+};
+const FREE_DOCS=['in','oci','inv','ex'];
 const INDIA=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-const PRICE=INDIA?'₹49':'$1.99';
-let unlocked=(MODE==='test'); // free launch: no watermark, no extra click. Watermark returns when MODE='live'.
+const paidStore={
+  get(){try{return JSON.parse(localStorage.getItem('vpb-paid')||'{}');}catch(e){return {};}},
+  has(id){const t=this.get()[id]||this.get()['*'];return !!t&&Date.now()-t<PAY.days*864e5;}
+};
+const needsPay=d=>PAY.mode==='live'&&!!PAY.link&&!INDIA&&!d.free&&!FREE_DOCS.includes(d.id)&&!paidStore.has(d.id);
+let unlocked=false; // kept for the per-session unlock after paying
 let doc=DOCS[0],img=null,cut=null,face=null,st={x:0,y:0,s:1},blobs={};
 let family=[],lastOne=null,slots=0,orig=null,bgPlain=null; // family sheet: earlier people's photos for this document, kept on this device only
 let fd=null,fq=null;
@@ -372,7 +385,7 @@ async function encode(c,minKB,maxKB){
   return (await VPB.encode(c,{type:'image/jpeg',maxBytes:maxKB*VPB.KB,minBytes:minKB*VPB.KB,quality:0.95,fixedSize:true,pad:true})).blob;
 }
 function wm(c,W,H){
-  if(doc.free||unlocked)return;
+  if(!needsPay(doc)||unlocked)return;
   const g=c.getContext('2d');g.save();
   g.translate(W/2,H/2);g.rotate(-Math.PI/6);
   const fs=Math.max(14,Math.round(Math.min(W,H)/9));
@@ -383,17 +396,25 @@ function wm(c,W,H){
   g.restore();
 }
 function lockUI(){
-  const locked=!doc.free&&!unlocked;
-  ['ulk1','ulk2'].forEach(i=>{$(i).classList.toggle('hide',!locked);$(i).textContent=MODE==='test'?'Remove watermark — free during launch':`Remove watermark — ${PRICE}`;});
-  $('lockmsg').textContent=locked?'Free preview: your photo has a light watermark. Remove it once to get the clean digital photo and print sheet for this document.':'';
+  const locked=needsPay(doc)&&!unlocked;
+  ['ulk1','ulk2'].forEach(i=>{$(i).classList.toggle('hide',!locked);$(i).textContent=`Get the clean photo — ${PAY.price}`;});
+  $('lockmsg').textContent=locked?`Free preview with a light watermark. One payment of ${PAY.price} unlocks the clean digital photo and print sheet for this document – retakes and family photos included for ${PAY.days} days on this device. Your photo stays on your device.`:'';
   $('lockmsg').classList.toggle('hide',!locked);
-  $('dlink').textContent=locked?'Download preview':'Download photo';
+  $('dlink').textContent=locked?'Download preview':(VPB.pack?'✓ Add to my pack':'Download photo');
   $('plink').textContent=locked?'Download preview sheet':'Download print sheet';
 }
+function refreshPaid(){ // called when /paid/ (in the checkout tab) marks this device as paid
+  if(!unlocked&&paidStore.has(doc.id)){unlocked=true;track('5-paid-'+doc.id);lockUI();window.__regen=true;if(blobs.d)$('make').click();}
+}
+window.addEventListener('storage',e=>{if(e.key==='vpb-paid')refreshPaid();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPaid();});
 function unlock(){
   track('4-unlock-'+doc.id);
-  if(MODE==='test'||!PAY_LINK){unlocked=true;lockUI();window.__regen=true;$('make').click();return;}
-  window.open(PAY_LINK,'_blank','noopener');
+  if(!needsPay(doc)){unlocked=true;lockUI();window.__regen=true;$('make').click();return;}
+  try{localStorage.setItem('vpb-pay-doc',doc.id);}catch(e){}
+  const u=new URL(PAY.link);u.searchParams.set('quantity','1');if(!u.searchParams.has('redirect_url'))u.searchParams.set('redirect_url',new URL('paid/',document.baseURI).href);
+  window.open(u.href,'_blank','noopener');
+  $('lockmsg').textContent='Checkout opened in a new tab. After paying, come back here – your clean photo appears by itself.';
 }
 ['ulk1','ulk2'].forEach(i=>$(i).addEventListener('click',unlock));
 $('make').addEventListener('click',async()=>{

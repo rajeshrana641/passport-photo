@@ -31,6 +31,24 @@ remove background, QR…) compete with giants a new domain can't beat. So:
    daily pins/listings continue.
 4. **Phase 4 – monetise** per the on-hold rule below (≈300+ search visits/day for 4 weeks).
 
+**Effort split (owner approved 14 Dec 2026): 60% India exam/form pages = traffic engine, 40% global passport/visa photo pages = money engine.**
+Why: India education ad RPM is roughly ₹165–415 per 1,000 pageviews (upGrowth estimate, 2026), while one global digital photo
+sells for $5.90–16.95 at competitors (PhotoGov, Passport Photo Online) – one $4.99 sale ≈ 1,700 Indian ad pageviews.
+Weekly tasks: alternate – exam pages one week, global photo pages (US/UK/Canada/Schengen/Australia specs, "photo rejected" fixes,
+country size pages, checker variants) the next.
+
+**Paid global photo – built 14 Dec 2026, SWITCHED OFF** (`PAY` block at the top of assets/app.js):
+- Free always: India docs (in, oci, inv, ex) and every visitor whose time zone is India. Paid when live: other passport/visa photos for visitors abroad,
+  $4.99, one unlock per document type covers retakes + family for 30 days on that device. Checkout opens in a new tab; provider returns to /paid/
+  (noindex), which marks the device paid and the photo tab unlocks itself – the photo is never lost or uploaded.
+- Provider: **Dodo Payments** (India-based merchant of record, handles global VAT/sales tax, 4% + $0.40 per sale; works for an individual).
+  Not Razorpay for this (overseas cards need a registered business) or Lemon Squeezy (India bank payouts need Stripe pre-approval, else PayPal, $50 minimum).
+- Owner steps to switch on: (1) create a Dodo Payments account + KYC; (2) create a $4.99 one-time digital product "Clean passport/visa photo";
+  (3) send Claude the product link (checkout.dodopayments.com/buy/pdt_…). Claude then: sets PAY.link + mode 'live', announces the price on /about/ and
+  terms 2–4 weeks ahead (pricing rule 3), adds a refund line consistent with the owner's no-refund decision for $1–2 prices (review at $4.99),
+  and optionally adds payment verification (PAY_VERIFY in build.py → a small Cloudflare Worker calling Dodo's API) – until then the unlock trusts
+  Dodo's `status=succeeded` return, acceptable at $4.99.
+
 Exam queue (build top first; verify each against the official notice):
 - [x] 14 Dec 2026: /neet-photo-size/, /jee-main-photo-size/, /cuet-photo-size/, /upsc-photo-signature-size/, /ctet-photo-signature-size/, /gate-photo-signature-size/, /ssc-signature-size/, /rrb-ntpc-signature-size/ + exam table on /exam-form-photo-resizer/
 - [x] 14 Dec 2026: /sbi-clerk-photo-signature-size/ (Clerk + PO – same sizes as IBPS), /ibps-rrb-photo-signature-size/, /rbi-assistant-photo-signature-size/ (Assistant + Grade B)

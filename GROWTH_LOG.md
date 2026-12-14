@@ -9,6 +9,10 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-14 – Monetisation direction (owner approved)
+- 60/40 split: exam pages for traffic, global passport/visa photos for money (see ROADMAP).
+- Paid global photo flow built and switched OFF: PAY block in assets/app.js, /paid/ return page (noindex), India docs and India visitors always free. Tested: off = no watermark; live from London = watermark + $4.99 button on UK photos; India docs and Indian time zone stay free; /paid/ success unlocks the photo tab; failed status shows 'Payment not completed'.
+
 ### 2026-12-14 – Application pack (owner: "not another exam site – value, a moat, experience")
 - Product direction changed (owner approved in chat): exam/visa pages are doors; the product is the **application pack**. Weekly exam-page building stops after batch 2. Next moats, in order: (1) this pack flow, (2) "Was it accepted?" outcome data after downloads, (3) saved files reused across forms + embeddable checker for cyber cafés/coaching centres/travel agents.
 - New /application-pack/ (tool `pack`, assets/pack.js): pick what you're applying for (18 packs: SBI, IBPS, IBPS RRB, RBI, NEET, JEE Main, CUET, GATE, UPSC, SSC, RRB NTPC, CTET, Indian passport, US visa, Schengen, Canada visa, UK passport online, OCI) → list of every file + steps → "Make it" opens the photo maker / signature tool already set, in pack mode (?pack=&item=&lab=), button becomes "✓ Add to my pack" and returns → each file checked (px, KB, JPG) → download one or all as ZIP with the names some portals want (Photograph.jpg / Signature.jpg for JEE). Files kept in IndexedDB (vpb-pack) on the device; never uploaded; "Delete them" button. Non-file steps (live photo, PDFs, age, letters, insurance) have a Done tick.

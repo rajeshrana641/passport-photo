@@ -1692,6 +1692,47 @@ def share_page():
 """)
 
 
+PAY_VERIFY = ''  # optional: URL of a small check service (tools_dev/pay-verify-worker.js) that confirms ?payment_id=… with the provider
+
+
+def paid_page():
+    url = URL + 'paid/'
+    return (head('Payment received – VisaPhotoBooth', 'Your photo unlock.', url,
+                 {'@context': 'https://schema.org', '@type': 'WebPage', 'name': 'Payment received', 'url': url},
+                 robots='\n<meta name="robots" content="noindex">') +
+            f"""<body>
+{navbar()}
+<header class="strip"><p class="home"><a href="">VisaPhotoBooth</a></p><h1 id="h">Checking your payment…</h1><p id="msg">One moment.</p></header>
+<main class="band" id="content">
+  <p><a class="btn pri hide" id="back" href="">Back to my photo</a></p>
+  <p class="note">Questions about a payment? Write to us from the <a href="contact/">contact page</a> with the email you paid with.</p>
+</main>
+{footer()}
+<script>
+(async function(){{
+  const q=new URLSearchParams(location.search),id=q.get('payment_id')||q.get('order_id')||'',st=(q.get('status')||'').toLowerCase();
+  const VERIFY={json.dumps(PAY_VERIFY)};
+  const h=document.getElementById('h'),m=document.getElementById('msg'),b=document.getElementById('back');
+  let ok=/succeed|paid|complete|active/.test(st)||(!st&&!!id);
+  if(ok&&VERIFY){{try{{const r=await fetch(VERIFY+'?payment_id='+encodeURIComponent(id));ok=r.ok&&(await r.json()).paid===true;}}catch(e){{ok=false;}}}}
+  let docId='*';try{{docId=localStorage.getItem('vpb-pay-doc')||'*';}}catch(e){{}}
+  if(ok){{
+    try{{const p=JSON.parse(localStorage.getItem('vpb-paid')||'{{}}');p[docId]=Date.now();localStorage.setItem('vpb-paid',JSON.stringify(p));}}catch(e){{}}
+    try{{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({{path:'event-5-paid-page',title:'paid',event:true}});}}catch(e){{}}
+    h.textContent='Thank you – payment received';
+    m.textContent='Go back to the tab with your photo: the watermark is gone and the clean photo and print sheet are ready. If you closed it, open the photo maker again on this device – your document stays unlocked for 30 days.';
+  }}else{{
+    h.textContent='Payment not completed';
+    m.textContent='We could not confirm a payment. Nothing was charged if checkout was cancelled. If money left your account, contact us with the email you used and we will sort it out.';
+  }}
+  b.classList.remove('hide');
+}})();
+</script>
+</body>
+</html>
+""")
+
+
 def info_page(slug, title, desc):
     url = URL + slug + '/'
     body = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read().replace('{EMAIL}', email_link('big')).replace('{AFF_KIT}', aff_kit()).replace('{ADS_PRIVACY}', AD_PRIVACY if ADSENSE_CLIENT else '')
@@ -1959,6 +2000,7 @@ def main():
         write(slug + '/index.html', info_page(slug, title, desc))
         urls.append(URL + slug + '/')
     write('share/index.html', share_page())
+    write('paid/index.html', paid_page())
     write_llms()
     write_pwa()
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
