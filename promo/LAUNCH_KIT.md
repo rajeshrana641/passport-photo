@@ -34,9 +34,9 @@ VisaPhotoBooth makes passport, visa and ID photos at home in about a minute. Pic
 - [x] 2026-12-12 Bing Webmaster Tools – verified with /BingSiteAuth.xml (keep that file), sitemap submitted (no Google Search Console access granted)
 - [x] 2026-12-12 AlternativeTo – submitted (account Rajesh-Rana, free review queue, can take weeks); once approved, "suggest as alternative" to the apps listed above
 - [ ] SaaSHub – NEEDS RAJESH: its submit page asks AI agents not to submit; Rajesh submits himself (verify with the visaphotobooth.com contact email)
-- [ ] Product Hunt – create product and schedule a launch for a Tuesday 00:01 PT, with the first comment above
+- [x] 2026-12-14 Product Hunt – product created and launch SCHEDULED for Tue 15 Dec 2026 00:01 PST (13:31 IST), first comment posted – https://www.producthunt.com/products/visaphotobooth?launch=visaphotobooth (the Nitro run did it but never wrote to the Chrome log; confirmed in chat 14 Dec)
 - [ ] Hacker News – Show HN post (title/text above), posted Tue–Thu around 08:00–10:00 US Eastern; check the account is older than a few days first, otherwise wait
-- [ ] Uneed – free submission (free queue)
+- [ ] Uneed – free line launches only ~24 Aug 2027 (paid $19.99/$39.99 to go sooner) – low value now; do it last, free line only (checked 14 Dec 2026)
 - [ ] Microlaunch – free submission
 - [ ] Fazier – free launch
 - [ ] Indie Hackers – product page
@@ -53,3 +53,4 @@ VisaPhotoBooth makes passport, visa and ID photos at home in about a minute. Pic
 - 2026-12-12 (daily run, 22:47 IST): pins already queued through 29 Dec; December Metricool count 18 of 20 (1 published + 17 scheduled), so no new pin. Listing skipped: Claude in Chrome not connected in this cloud run (next up: Product Hunt).
 - 2026-12-13 (daily cloud run, 22:47 IST): no new entry in the Chrome log's LISTING RESULTS (Nitro listing run missing – laptop off/asleep or Chrome closed); nothing marked. Pins already queued through 29 Dec; December Metricool count 18 of 20 (us 13 Dec + pitch pin published, 16 scheduled), so no new pin. Next listing unchanged: Product Hunt (schedule launch for a Tuesday 00:01 PT), fallback Uneed – section 1 of the Chrome log already says this, so it was left as is (no Google Docs editing connector in this run to rewrite it).
 - 2026-12-14 (early cloud run, requested by Rajesh ~19:57 IST): no new entry in the Chrome log's LISTING RESULTS yet – tonight's Nitro run (21:47 IST) has not happened, so this is not a failure; nothing marked. Pins already queued through 29 Dec (in 14 Dec pending at 20:07); December Metricool count 18 of 20 (2 published + 16 scheduled), so no new pin. Next listing unchanged: Product Hunt (schedule launch for a Tuesday 00:01 PT), fallback Uneed – section 1 of the Chrome log already says this, left as is (Drive connector here can't edit Doc text).
+- 2026-12-14 (chat): Product Hunt launch confirmed scheduled for 15 Dec 00:01 PST. Uneed free queue is ~8 months – moved to the end. Microlaunch/Fazier/Peerlist need new Google sign-in accounts – waiting for Rajesh's OK in chat.
