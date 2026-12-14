@@ -5,9 +5,18 @@ Two weekly tasks share this log:
 - **Monday evening – Search Console tune-up:** reads Google Search Console in the owner's Chrome, saves a snapshot to `data/gsc/YYYY-MM-DD.md`, tunes existing pages, and adds new-page ideas below.
 
 ## Ideas from Search Console
-_(none yet – all queries so far have an existing page)_
+- [ ] **Passport photo print template page** (added 14 Dec): "uk passport photo template" 61, "australian passport photo template" 70.5, "canadian passport photo template" 71 – several countries, same gap. A page about the printable 4×6 / A4 template sheet (the maker already makes both) could target "passport photo template" + country variants.
+- [ ] **More Indonesian file-tool pages** (added 14 Dec): Indonesia is the 2nd-best country (24 impressions, pos 15.8, 1 click; 23 real GoatCounter visits, 19 in Indonesian). Only kompres-foto, kompres-pdf and jpg-ke-pdf exist in /id/ – candidates: gabung PDF (merge), PDF ke JPG, ubah ukuran foto (resize), hapus background.
 
 ## Log
+
+### 2026-12-14 (evening) – Weekly Search Console tune-up
+- Data (read from chat in Rajesh's Chrome ~20:00 IST; Nitro task couldn't run): data to 12 Dec, 2 clicks, 450 impressions, avg pos 35.2 (12 Dec: 1 / 374 / 34.1). Second click came from Indonesia on /id/kompres-pdf/ ("kompres 1000 kb", pos 4). GoatCounter 7–14 Dec (owner excluded): 78 visits, Google 28; India 28, Indonesia 23, US 18; photo funnel 0 events, ~15 compress-PDF runs. Snapshot: data/gsc/2026-12-14.md.
+- Only ~2 days newer than this morning's read, so pages changed 11–14 Dec (checker, JPG to PDF 200 KB, Irish, leave letter, compress PDF, US visa, Schengen) were left alone. "free passport photo checker" fell 8.5 → 23.3 on 3 impressions – too little data to react; watch.
+- /id/kompres-pdf/: title "Kompres PDF ke 1000 KB, 500 KB, 200 KB – Gratis, Tanpa Upload", description leads with "dari MB ke KB", h1 "Kompres PDF dari MB ke KB yang tepat"; new section "Kompres PDF jadi 1000 KB (1 MB)" (1 MB chip = ≤1,000,000 bytes, passes 1000- and 1024-byte portals; 2 MB / 1950 / 1900 KB) + FAQs "dari MB ke KB", "1000 KB = 1 MB?". Queries: kompres 1000 kb 4, kompres pdf menjadi 1000 kb gratis 7, ubah ukuran 1000 kb pdf 7, kompres pdf jadi 1000kb 10, kompres pdf dari mb ke kb 12.
+- /id/kompres-foto/: description names KTP/ijazah/pas foto and "aman"; section "Kompres foto KTP dengan aman" (processed in the browser, watermark link). Query: kompres foto ktp yang aman 11.
+- /passport-seva-photo-upload/: title "Passport Seva Photo Upload Not Working? Make a 630×810 px Photo", description says "not working or rejected"; new section "Photo upload not working?" (file checks via checker ?doc=in, don't upload a WhatsApp/gallery copy, try a computer browser, 12-attempt limit). Query: passport seva photo upload not working 14. No new official facts added (630×810, 250 KB, JPEG, 12 attempts were already on the page).
+- Watch next week: /id/kompres-pdf/ position and CTR for the 1000 KB queries; passport seva "not working"; "free passport photo checker" (fell); whether "us visa photo" moves off 20.
 
 ### 2026-12-14 – Earnings features (all paid parts switched off)
 - Plans built: This photo $4.99 · Family $9.99 · 1 year $14.99 · Visa File $9.99; NRI rule (Indian passport/OCI paid abroad); 'Accepted or your money back' guarantee + terms text (published only when live); plan chooser in the photo maker; family sheet needs Family/1-year when live.
