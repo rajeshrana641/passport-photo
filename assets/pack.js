@@ -111,7 +111,7 @@ let urls=[];
 async function choose(id,user){
   const p=byId(id);if(!p)return;
   ST.cur=id;saveST();if(user)V.track('pack-choose-'+id);
-  try{history.replaceState(null,'','?p='+id+location.hash);}catch(e){}
+  try{history.replaceState(null,'',location.pathname+'?p='+id+location.hash);}catch(e){}
   $('pk-pick').classList.add('hide');$('pk-view').classList.remove('hide');
   await render(p);
 }
@@ -165,12 +165,165 @@ async function render(p){
   };
   $('pkdel').onclick=async()=>{if(!confirm('Delete the files saved for '+p.name+' from this device?'))return;for(const r of recs)await V.packStore.del(p.id,r.item);delete ST.ticks[p.id];saveST();render(p);};
   if(files&&ready===files&&(!tasks||ticked===tasks))V.track('pack-complete-'+p.id);
+  await renderVF(p,have);
   // just came back from a tool
   const m=/^#added-([a-z0-9-]+)$/.exec(location.hash);
   if(m){const li=$('it-'+m[1]);if(li){li.classList.add('flash');li.scrollIntoView({block:'center'});const s=document.createElement('p');s.className='pkadded';s.setAttribute('role','status');s.textContent='✓ Added to your pack';li.querySelector('h3').after(s);}
-    try{history.replaceState(null,'','?p='+p.id);}catch(e){}}
+    try{history.replaceState(null,'',location.pathname+'?p='+p.id);}catch(e){}}
 }
 function fileName(p,it){return it.file||(it.id==='photo'?'photo':it.id)+'.jpg';}
+
+
+// ---- Visa File: one print-ready PDF in the order the checklist lists documents ----
+// Sections follow the verified checklists on /visa-document-checklist/ (German missions in India for Schengen,
+// travel.state.gov for the US, both checked 6 Dec 2026). Files are added from this device and kept in IndexedDB.
+const VF={
+ 'schengen':{title:'Schengen visa file',mm:[35,45],sections:[
+  ['form','Visa application form','VIDEX form – all pages printed with the barcodes, signed.'],
+  ['decl','Signed declarations','Declaration of true and complete information; declaration of travel with valid medical insurance.'],
+  ['passport','Passport copies','Photo page and address page; copies of earlier visas if you have them.'],
+  ['photo','Photograph','35 × 45 mm, taken within the last 6 months.'],
+  ['cover','Covering letter and itinerary','Purpose, dates and day-by-day travel plan.',['visa-cover-letter/','Write the cover letter'],['schengen-travel-itinerary/','Make the itinerary']],
+  ['flight','Flight reservation','Return or onward reservation for your dates.'],
+  ['stay','Proof of accommodation','Hotel bookings, or host letter with the host\'s address proof and ID – for each country you stay in.'],
+  ['insurance','Travel medical insurance','At least €30,000, all Schengen countries, whole trip.',['schengen-travel-insurance/','Check your policy']],
+  ['job','Proof of job or business','Employees: last 3 months\' salary slips, employment contract, leave letter. Self-employed: company registration with GST number.',['leave-letter-for-visa/','Draft the leave letter']],
+  ['bank','Bank statements','Last 3 months, stamped by the bank (passbook copies are not accepted).'],
+  ['itr','Income tax','ITR acknowledgements for the last 2 assessment years, or Form 16.'],
+  ['civil','Civil status documents','Only if they apply: marriage certificate, divorce or custody decree, children\'s birth certificates.',null,null,true]]},
+ 'us-visa':{title:'US visitor visa (B1/B2) interview file',mm:[50.8,50.8],sections:[
+  ['passport','Passport copy','Photo page (bring the passport itself to the interview, valid 6 months beyond your stay).'],
+  ['ds160','DS-160 confirmation page','Printed with the barcode.'],
+  ['photo','Photograph','2 × 2 inch – bring a printed copy in case the upload failed.'],
+  ['appt','Appointment confirmation','Confirmation and instructions page from your booking.'],
+  ['fee','Visa fee receipt','If your embassy or consulate asks you to pay before the interview.'],
+  ['support','Supporting documents','Purpose of your trip, plans to return home, how you will pay – e.g. job letter, salary slips, bank statements, ITRs, invitation.',null,null,true]]}
+};
+let pdfLib=null;
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+async function PDFLibGet(){if(!pdfLib){await loadScript('vendor/pdf-lib.min.js');pdfLib=window.PDFLib;}return pdfLib;}
+const vfKey=p=>'vf-'+p.id;
+const isPdf=f=>/pdf/i.test(f.type||'')||/\.pdf$/i.test(f.name||'');
+async function renderVF(p,have){
+  let box=$('vfbox');const def=VF[p.id];
+  if(!def){if(box)box.remove();return;}
+  if(!box){box=document.createElement('section');box.id='vfbox';box.className='vfbox';$('pkitems').after(box);}
+  let recs=[];try{recs=await V.packStore.all(vfKey(p));}catch(e){}
+  const by={};recs.forEach(r=>{const sid=r.item.split('~')[0];(by[sid]=by[sid]||[]).push(r);});
+  Object.values(by).forEach(a=>a.sort((x,y)=>x.time-y.time));
+  const info=(ST.vf=ST.vf||{})[p.id]||{};
+  const P=V.pay,locked=P.ready('visafile')&&P.needs('visa:'+p.id);
+  box.innerHTML=`<h2>Visa File – one print-ready PDF</h2>
+   <p class="note">Add your scans to each section. You get one PDF with a cover page, contents with page numbers, a divider before every section and your photo at the exact print size – in the order of the checklist. Files stay on this device.</p>
+   <div class="vfmeta"><label class="lab">Applicant name<input type="text" id="vfname" maxlength="60" autocomplete="name" value=""></label>
+   <label class="lab">Travel dates (optional)<input type="text" id="vfdates" maxlength="60" placeholder="e.g. 12–26 May 2027" value=""></label></div>
+   <ol class="vflist" id="vflist"></ol>
+   <div class="acts top"><button class="btn pri" id="vfgo">Make my Visa File (PDF)</button></div>
+   <p class="note" id="vfst" aria-live="polite"></p><div id="vfplans"></div>`;
+  $('vfname').value=info.name||'';$('vfdates').value=info.dates||'';
+  const keep=()=>{ST.vf[p.id]={name:$('vfname').value.trim(),dates:$('vfdates').value.trim()};saveST();};
+  $('vfname').addEventListener('change',keep);$('vfdates').addEventListener('change',keep);
+  const L=$('vflist');
+  def.sections.forEach(([sid,label,hint,l1,l2,opt],n)=>{
+    const li=document.createElement('li');li.className='vfit';
+    const files=sid==='photo'?(have.photo?[{name:'Photo from this pack',auto:1}]:[]):(by[sid]||[]);
+    li.innerHTML=`<b>${n+1}. ${label}</b>${opt?' <span class="note">(only if it applies)</span>':''}<span class="note">${hint}</span>`;
+    const row=document.createElement('div');row.className='pkrow';
+    if(sid==='photo'){
+      const t=document.createElement('span');t.className='note';t.textContent=have.photo?'✓ Uses the photo you made in this pack, printed at '+def.mm[0]+' × '+def.mm[1]+' mm.':'Make the photo in the pack above first.';row.append(t);
+    }else{
+      const lab=document.createElement('label');lab.className='btn sec';lab.textContent='Add files';
+      const inp=document.createElement('input');inp.type='file';inp.multiple=true;inp.accept='application/pdf,.pdf,image/*';inp.hidden=true;lab.append(inp);
+      inp.addEventListener('change',async()=>{for(const f of inp.files){try{await V.packStore.put(vfKey(p),sid+'~'+Date.now()+Math.random().toString(36).slice(2,6),{blob:f,name:f.name,type:f.type,size:f.size});}catch(e){$('vfst').textContent='This browser is not letting the site keep files (private browsing?).';}}V.track('vf-add-'+p.id+'-'+sid);renderVF(p,have);});
+      row.append(lab);
+      [l1,l2].filter(Boolean).forEach(([h,t])=>{const a=document.createElement('a');a.href=h;a.textContent=t+' →';row.append(a);});
+    }
+    li.append(row);
+    if(sid!=='photo'&&files.length){const ul=document.createElement('ul');ul.className='vffiles';
+      files.forEach(r=>{const x=document.createElement('li');x.textContent=(isPdf(r)?'📄 ':'🖼️ ')+r.name+' · '+V.fmt(r.size||r.blob.size)+' ';
+        const rm=document.createElement('button');rm.type='button';rm.className='linkbtn';rm.textContent='Remove';rm.addEventListener('click',async()=>{await V.packStore.del(vfKey(p),r.item);renderVF(p,have);});
+        x.append(rm);ul.append(x);});li.append(ul);}
+    li.classList.toggle('done',files.length>0);L.append(li);
+  });
+  $('vfgo').addEventListener('click',()=>{keep();buildVF(p,def,by,have,locked);});
+  if(locked){$('vfgo').textContent='Make a preview of my Visa File (PDF)';}
+}
+async function buildVF(p,def,by,have,locked){
+  const st=$('vfst');st.textContent='Building your Visa File…';$('vfgo').disabled=true;
+  try{
+    const {PDFDocument,StandardFonts,rgb,degrees}=await PDFLibGet();
+    const doc=await PDFDocument.create(),f=await doc.embedFont(StandardFonts.Helvetica),fb=await doc.embedFont(StandardFonts.HelveticaBold);
+    const A4=[595.28,841.89],M=48,safe=t=>String(t||'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/[^\x20-\x7E\xA0-\xFF€]/g,'');
+    const wrap=(t,font,size,w)=>{const out=[];let line='';safe(t).split(/\s+/).forEach(word=>{const tr=line?line+' '+word:word;if(font.widthOfTextAtSize(tr,size)>w&&line){out.push(line);line=word;}else line=tr;});if(line)out.push(line);return out;};
+    const text=(pg,t,x,y,size,font,col)=>pg.drawText(safe(t),{x,y,size,font:font||f,color:col||rgb(.12,.16,.22)});
+    const info=(ST.vf||{})[p.id]||{},name=info.name||'Applicant';
+    const problems=[],toc=[];
+    // cover + contents placeholder
+    const cover=doc.addPage(A4);
+    cover.drawRectangle({x:0,y:A4[1]-210,width:A4[0],height:210,color:rgb(.12,.23,.37)});
+    text(cover,def.title,M,A4[1]-110,26,fb,rgb(1,1,1));text(cover,name,M,A4[1]-150,18,f,rgb(1,1,1));
+    if(info.dates)text(cover,'Travel: '+info.dates,M,A4[1]-178,13,f,rgb(.85,.9,.95));
+    let y=A4[1]-260;
+    ['Documents are in the order of the checklist, each section starting with a divider page.','Check your own embassy or VFS checklist for extra documents before you submit.','Made on '+new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+' with visaphotobooth.com – the files never left this device.'].forEach(t=>{wrap(t,f,11,A4[0]-2*M).forEach(l=>{text(cover,l,M,y,11);y-=16;});y-=6;});
+    const contents=doc.addPage(A4);
+    // sections
+    for(let n=0;n<def.sections.length;n++){
+      const [sid,label,hint,, ,opt]=def.sections[n];const files=by[sid]||[];
+      const missing=sid==='photo'?!have.photo:!files.length;
+      const div=doc.addPage(A4);toc.push([n+1,label,doc.getPageCount(),missing&&!opt]);
+      text(div,'Section '+(n+1),M,A4[1]-120,12,fb,rgb(.06,.54,.53));
+      wrap(label,fb,24,A4[0]-2*M).forEach((l,i)=>text(div,l,M,A4[1]-152-i*30,24,fb));
+      let dy=A4[1]-200;wrap(hint,f,12,A4[0]-2*M).forEach(l=>{text(div,l,M,dy,12);dy-=17;});
+      if(missing){dy-=14;div.drawRectangle({x:M,y:dy-46,width:A4[0]-2*M,height:56,borderColor:rgb(.8,.5,.1),borderWidth:1.5,color:rgb(1,.97,.9)});
+        text(div,opt?'Only if it applies – insert here if needed.':'NOT ADDED YET – insert this document here before you submit.',M+12,dy-16,12,fb,rgb(.55,.32,.02));}
+      if(sid==='photo'&&have.photo){
+        const pg=doc.addPage(A4),mm=x=>x*72/25.4,[w,h]=def.mm.map(mm);
+        let im;const bytes=new Uint8Array(await have.photo.blob.arrayBuffer());
+        try{im=await doc.embedJpg(bytes);}catch(e){im=await doc.embedPng(bytes);}
+        text(pg,'Print this page at 100% (actual size, not "fit to page"). Cut along the grey lines.',M,A4[1]-70,11);
+        for(let i=0;i<2;i++){const x=M+i*(w+mm(15)),yy=A4[1]-110-h;pg.drawImage(im,{x,y:yy,width:w,height:h});pg.drawRectangle({x,y:yy,width:w,height:h,borderColor:rgb(.6,.6,.6),borderWidth:.5});}
+        text(pg,def.mm[0]+' x '+def.mm[1]+' mm',M,A4[1]-130-h,10,f,rgb(.4,.4,.4));
+        continue;
+      }
+      for(const r of files){
+        try{
+          if(isPdf(r)){const src=await PDFDocument.load(await r.blob.arrayBuffer());const pages=await doc.copyPages(src,src.getPageIndices());pages.forEach(x=>doc.addPage(x));}
+          else{
+            let bytes,jpg=/jpe?g/i.test(r.type||'')||/\.jpe?g$/i.test(r.name||''),png=/png/i.test(r.type||'');
+            if(!jpg&&!png){const im=await V.loadImage(r.blob,2400);bytes=new Uint8Array(await (await new Promise(ok=>im.canvas.toBlob(ok,'image/jpeg',.88))).arrayBuffer());jpg=true;}
+            else bytes=new Uint8Array(await r.blob.arrayBuffer());
+            const im=jpg?await doc.embedJpg(bytes):await doc.embedPng(bytes);
+            const pg=doc.addPage(A4),sc=Math.min((A4[0]-2*M)/im.width,(A4[1]-2*M)/im.height,1.5);
+            pg.drawImage(im,{x:(A4[0]-im.width*sc)/2,y:(A4[1]-im.height*sc)/2,width:im.width*sc,height:im.height*sc});
+          }
+        }catch(e){console.error(e);problems.push(r.name+(/encrypt|password/i.test(String(e&&e.message))?' is password-protected – remove the password with Unlock PDF, then add it again':' could not be read'));}
+      }
+    }
+    // contents page
+    text(contents,'Contents',M,A4[1]-90,22,fb);let cy=A4[1]-130;
+    toc.forEach(([n,label,pg,miss])=>{text(contents,n+'.  '+label+(miss?'  (not added yet)':''),M,cy,12,miss?fb:f,miss?rgb(.55,.32,.02):undefined);const s='page '+pg;text(contents,s,A4[0]-M-f.widthOfTextAtSize(s,12),cy,12);cy-=22;});
+    // footer page numbers + preview watermark
+    const N=doc.getPageCount();
+    doc.getPages().forEach((pg,i)=>{
+      if(i>0){const s=safe(name)+' · '+def.title+' · page '+(i+1)+' of '+N;text(pg,s,M,24,9,f,rgb(.45,.45,.45));}
+      if(locked){for(let k=0;k<3;k++)pg.drawText('PREVIEW - visaphotobooth.com',{x:60,y:180+k*250,size:34,font:fb,color:rgb(.75,.75,.75),opacity:.45,rotate:degrees(30)});}
+    });
+    const out=await doc.save(),blob=new Blob([out],{type:'application/pdf'});
+    const fname=(safe(name).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'applicant')+'-'+p.id+'-visa-file'+(locked?'-preview':'')+'.pdf';
+    await V.save(fname,blob);V.track('vf-made-'+p.id+(locked?'-preview':''));
+    const miss=toc.filter(t=>t[3]).length;
+    st.textContent=`Done: ${fname} – ${N} pages, ${V.fmt(blob.size)}.`+(miss?` ${miss} section${miss>1?'s are':' is'} still empty and marked in the file.`:'')+(problems.length?' Skipped: '+problems.join('; ')+'.':'')+(blob.size>10e6?' The file is large – use Compress PDF if a portal has a size limit.':'');
+    if(locked)vfPlans(p);
+  }catch(e){console.error(e);st.textContent='Something went wrong while building the file. Please try again.';}
+  finally{$('vfgo').disabled=false;}
+}
+function vfPlans(p){
+  const P=V.pay,el=$('vfplans');
+  el.innerHTML=`<button type="button" class="btn pri" id="vfbuy">Remove the watermark — ${P.price('visafile')}</button>`+
+    `<p class="note">One payment for this ${VF[p.id].title.toLowerCase()} – rebuild it as often as you like for ${P.days('visafile')} days on this device. Secure checkout by Dodo Payments opens in a new tab; come back here and tap Make my Visa File again.</p>`;
+  $('vfbuy').addEventListener('click',()=>P.checkout('visafile','visa:'+p.id));
+}
+V.pay.onPaid(()=>{const p=byId(ST.cur);if(p&&VF[p.id])render(p);});
 
 renderPicker();
 const want=new URLSearchParams(location.search).get('p')||ST.cur;

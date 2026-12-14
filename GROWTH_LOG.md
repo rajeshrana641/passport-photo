@@ -9,6 +9,12 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-14 – Earnings features (all paid parts switched off)
+- Plans built: This photo $4.99 · Family $9.99 · 1 year $14.99 · Visa File $9.99; NRI rule (Indian passport/OCI paid abroad); 'Accepted or your money back' guarantee + terms text (published only when live); plan chooser in the photo maker; family sheet needs Family/1-year when live.
+- New free feature now: **Visa File PDF** on the application pack (Schengen, US) – cover, contents, dividers, photo at print size, missing-document markers.
+- Fixed: application pack page lost its address on refresh (history.replaceState resolved against <base>), so refreshing went to the home page.
+- Tested London/Kolkata × off/live for photo pages, NEET stays free, Visa File preview watermark on/off, password-protected PDF skipped with a hint.
+
 ### 2026-12-14 – Region view
 - Visitors outside India no longer see exam pages, Indian form tools or Hindi pages in menus, mobile tabs, Find a tool, footer or the photo maker list; home pack line says 'visa or passport' abroad. Footer switch: International / India (remembered). Tested New York, London, Kolkata.
 

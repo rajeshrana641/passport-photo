@@ -328,3 +328,19 @@ html[data-region="intl"] [data-in]{display:none!important}
 .fregion button{background:none;border:0;padding:0 .15em;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .fregion button[aria-pressed="true"]{font-weight:700;text-decoration:none}
 html:not([data-region="intl"]) [data-intl]{display:none!important}
+
+/* plan chooser (paid photos; only shown when payments are live) */
+.plans{display:grid;gap:.5rem;margin:.6rem 0}
+.plans .plan{display:block;text-align:left;width:100%;padding:.7rem .9rem;border:2px solid #d5dde6;border-radius:12px;background:#fff;cursor:pointer;font:inherit}
+.plans .plan b{display:block}.plans .plan span{font-size:.9em;color:#4a5a6a}
+.plans .plan.best{border-color:#0f8a87;box-shadow:0 0 0 3px rgba(15,138,135,.12)}
+.plans .plan:hover{border-color:#0f8a87}
+
+/* Visa File (application pack) */
+.vfbox{margin-top:2rem;padding:1.2rem;border:2px solid #d5dde6;border-radius:14px;background:#f8fafc}
+.vfmeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.6rem;margin:.6rem 0}
+.vfmeta input{display:block;width:100%;margin-top:.25rem}
+.vflist{padding-left:0;list-style:none;display:grid;gap:.6rem}
+.vfit{background:#fff;border:1px solid #e1e7ee;border-radius:10px;padding:.7rem .9rem}
+.vfit>b,.vfit>.note{display:block}.vfit.done{border-color:#0f8a87}
+.vffiles{margin:.4rem 0 0;padding-left:1rem;font-size:.92em}

@@ -9,6 +9,35 @@ V.KB=1000; // 1 KB = 1000 bytes: a file under N×1000 bytes passes portals that 
 
 // ---- usage events (counted anonymously, never a file or its name) ----
 V.track=function(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'event-'+name,title:name,event:true});}catch(e){}};
+// ---- Payments (settings come from build.py as window.VPB_PAY; OFF until the owner switches them on) ----
+// Visitors in India (device time zone) never pay. Exam / job form photos are always free.
+// Plans: single = one document type (30 days) · family = one document type, family sheet (30 days) ·
+// year = every photo document (365 days) · visafile = the print-ready Visa File PDF for one visa (90 days).
+// Paid records live only on this device: localStorage 'vpb-paid' = {key:{t,plan}}; '*' = year plan.
+V.pay=(function(){
+  const C=window.VPB_PAY||{mode:'off'};
+  let INDIA=false;try{INDIA=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'');}catch(e){}
+  const get=()=>{try{return JSON.parse(localStorage.getItem('vpb-paid')||'{}');}catch(e){return {};}};
+  const days=pl=>((C.days||{})[pl])||30;
+  const valid=r=>!!r&&typeof r==='object'&&Date.now()-r.t<days(r.plan)*864e5;
+  function has(key,plans){
+    const s=get(),keys=/^visa:/.test(key)?[key]:[key,'*'];
+    return keys.some(k=>valid(s[k])&&(!plans||plans.includes(s[k].plan)));
+  }
+  const live=()=>C.mode==='live';
+  const needs=key=>live()&&!INDIA&&!has(key);
+  const price=pl=>((C.price||{})[pl])||'';
+  const ready=pl=>live()&&!!((C.link||{})[pl]);
+  function checkout(plan,key){
+    const link=(C.link||{})[plan];if(!link)return false;
+    try{localStorage.setItem('vpb-pay-pending',JSON.stringify({plan,key,t:Date.now()}));}catch(e){}
+    const u=new URL(link);u.searchParams.set('quantity','1');
+    if(!u.searchParams.has('redirect_url'))u.searchParams.set('redirect_url',new URL('paid/',document.baseURI).href);
+    V.track('pay-checkout-'+plan);window.open(u.href,'_blank','noopener');return true;
+  }
+  function onPaid(fn){window.addEventListener('storage',e=>{if(e.key==='vpb-paid')fn();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)fn();});}
+  return {C,INDIA,live,has,needs,price,ready,checkout,onPaid,days,guarantee:!!C.guarantee};
+})();
 
 // ---- face quality, measured on the original photo (used by the photo maker and the photo checker) ----
 // det = one MediaPipe face detection (normalised box + 6 keypoints: eyes, nose, mouth, ears).

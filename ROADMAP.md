@@ -42,17 +42,25 @@ sells for $5.90–16.95 at competitors (PhotoGov, Passport Photo Online) – one
 Weekly tasks: alternate – exam pages one week, global photo pages (US/UK/Canada/Schengen/Australia specs, "photo rejected" fixes,
 country size pages, checker variants) the next.
 
-**Paid global photo – built 14 Dec 2026, SWITCHED OFF** (`PAY` block at the top of assets/app.js):
-- Free always: India docs (in, oci, inv, ex) and every visitor whose time zone is India. Paid when live: other passport/visa photos for visitors abroad,
-  $4.99, one unlock per document type covers retakes + family for 30 days on that device. Checkout opens in a new tab; provider returns to /paid/
-  (noindex), which marks the device paid and the photo tab unlocks itself – the photo is never lost or uploaded.
-- Provider: **Dodo Payments** (India-based merchant of record, handles global VAT/sales tax, 4% + $0.40 per sale; works for an individual).
-  Not Razorpay for this (overseas cards need a registered business) or Lemon Squeezy (India bank payouts need Stripe pre-approval, else PayPal, $50 minimum).
-- Owner steps to switch on: (1) create a Dodo Payments account + KYC; (2) create a $4.99 one-time digital product "Clean passport/visa photo";
-  (3) send Claude the product link (checkout.dodopayments.com/buy/pdt_…). Claude then: sets PAY.link + mode 'live', announces the price on /about/ and
-  terms 2–4 weeks ahead (pricing rule 3), adds a refund line consistent with the owner's no-refund decision for $1–2 prices (review at $4.99),
-  and optionally adds payment verification (PAY_VERIFY in build.py → a small Cloudflare Worker calling Dodo's API) – until then the unlock trusts
-  Dodo's `status=succeeded` return, acceptable at $4.99.
+**Paid features – built 14 Dec 2026, ALL SWITCHED OFF** (one switch: `PAY` in build.py; shared logic `VPB.pay` in core.js):
+- Always free: visitors in India (device time zone) and every exam / job form photo. Indian passport / OCI / e-Visa photos made
+  from abroad (NRIs) are paid like other passport photos.
+- Plans (one Dodo Payments product each): **This photo $4.99** (one document type, retakes 30 days) · **Family $9.99** (one document
+  type + family print sheet, 30 days) · **Every document, 1 year $14.99** · **Visa File $9.99** (print-ready Visa File PDF for one visa, 90 days).
+  Family sheet needs Family or 1-year when live. Purchases are remembered on the device (localStorage 'vpb-paid').
+- **Accepted or your money back** guarantee on paid photos (size/framing/background rejections, email within 30 days); full text
+  `PAID_TERMS` is added to /terms/ automatically only when payments are live.
+- **Visa File** (free while payments are off): on /application-pack/ for Schengen and US visa packs – add scans per checklist
+  section → one PDF with cover, contents with page numbers, divider per section, photo at exact print size with cut lines,
+  "not added yet" markers, skips password-protected PDFs with an Unlock PDF hint. Sections follow /visa-document-checklist/ (re-check when
+  that page changes). Next: Canada visitor visa once its checklist is verified.
+- Checkout opens in a new tab; Dodo returns to /paid/ (noindex) with payment_id & status=succeeded, which records the plan; the
+  original tab unlocks by itself. Unlock trusts that return until PAY_VERIFY (small Cloudflare Worker) is added.
+- Provider: **Dodo Payments** (India-based merchant of record, handles VAT/sales tax, 4% + $0.40 per sale). Not Razorpay (overseas cards
+  need a registered business) or Lemon Squeezy (India bank payouts need Stripe pre-approval).
+- Owner steps to switch on: (1) Dodo account + KYC; (2) create 4 one-time digital products ($4.99, $9.99, $14.99, $9.99) named as above;
+  (3) send Claude the 4 links. Claude then fills `PAY['link']`, sets mode 'live', announces prices on /about/ 2–4 weeks ahead
+  (pricing rule 3) and checks /terms/ shows the guarantee section. Agent plan (₹499–999/month for travel agents & cyber cafés) comes after launch.
 
 Exam queue (build top first; verify each against the official notice):
 - [x] 14 Dec 2026: /neet-photo-size/, /jee-main-photo-size/, /cuet-photo-size/, /upsc-photo-signature-size/, /ctet-photo-signature-size/, /gate-photo-signature-size/, /ssc-signature-size/, /rrb-ntpc-signature-size/ + exam table on /exam-form-photo-resizer/

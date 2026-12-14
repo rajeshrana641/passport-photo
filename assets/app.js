@@ -23,25 +23,13 @@ const $=id=>document.getElementById(id);
 const stage=$('stage'),ctx=stage.getContext('2d');
 // ---- usage events (counted, never the photo itself) ----
 function track(name){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'event-'+name,title:name,event:true});}catch(e){}}
-// ---- payment settings (owner, 14 Dec 2026: OFF until ~300+ search visits/day for 4 weeks) ----
-// India documents and visitors in India are always free. When PAY.mode='live', only GLOBAL passport/visa photos
-// (US, UK, Schengen, Canada, Australia, China, Ireland) made by visitors outside India get a watermark until paid.
-// Checkout opens in a new tab; the provider sends the buyer to /paid/, which marks this document paid on this device
-// and this tab unlocks by itself (the photo is never lost and never uploaded).
-const PAY={
-  mode:'off',        // 'off' = everything free (today) · 'live' = global photos need the unlock
-  link:'',           // Dodo Payments static link: https://checkout.dodopayments.com/buy/<product_id> (redirect_url to /paid/ is added here)
-  price:'$4.99',     // shown on the button; must match the checkout product
-  days:30            // an unlock covers retakes and family photos for this document type for 30 days on this device
-};
-const FREE_DOCS=['in','oci','inv','ex'];
-const INDIA=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'');
-const paidStore={
-  get(){try{return JSON.parse(localStorage.getItem('vpb-paid')||'{}');}catch(e){return {};}},
-  has(id){const t=this.get()[id]||this.get()['*'];return !!t&&Date.now()-t<PAY.days*864e5;}
-};
-const needsPay=d=>PAY.mode==='live'&&!!PAY.link&&!INDIA&&!d.free&&!FREE_DOCS.includes(d.id)&&!paidStore.has(d.id);
-let unlocked=false; // kept for the per-session unlock after paying
+// ---- payments: settings and rules live in build.py (PAY) and core.js (VPB.pay); everything is free while PAY is off ----
+// Exam / job form photos (doc.free) and visitors in India are always free. Indian passport / OCI / e-Visa photos made
+// from abroad (NRIs) are paid like other passport photos when payments are live.
+const P=VPB.pay;
+const needsPay=d=>!d.free&&P.ready('single')&&P.needs(d.id);
+const familyOK=()=>!P.live()||P.INDIA||doc.free||P.has(doc.id,['family','year']);
+let unlocked=false;
 let doc=DOCS[0],img=null,cut=null,face=null,st={x:0,y:0,s:1},blobs={};
 let family=[],lastOne=null,slots=0,orig=null,bgPlain=null; // family sheet: earlier people's photos for this document, kept on this device only
 let fd=null,fq=null;
@@ -235,6 +223,7 @@ function sizeStage(){
 function setDoc(){
   doc=DOCS.find(d=>d.id===$('doc').value);
   if(family.length&&family[0].id!==doc.id){family=[];famUI();}
+  unlocked=false;
   $('custom').classList.toggle('hide',!!doc.px);
   const [w,h]=outPx();
   $('spec').textContent=doc.keep?`Digital only · your original photo, uncropped · at least ${w}×${h} px · ${doc.minKB?doc.minKB+' KB–':'up to '}${doc.maxKB/1000} MB · JPEG · background: ${doc.bg}`:doc.px?`${doc.noPrint?'Digital only':doc.mmW+'×'+doc.mmH+' mm'} · ${w}×${h} px · head ${Math.round(doc.head[0]*100)}–${Math.round(doc.head[1]*100)}% of height${doc.maxKB&&doc.maxKB<1000?` · ${doc.minKB?doc.minKB+'–':'up to '}${doc.maxKB} KB`:''} · background: ${doc.bg}`:'Enter the size and KB limit from your form notice.';
@@ -398,24 +387,41 @@ function wm(c,W,H){
 }
 function lockUI(){
   const locked=needsPay(doc)&&!unlocked;
-  ['ulk1','ulk2'].forEach(i=>{$(i).classList.toggle('hide',!locked);$(i).textContent=`Get the clean photo — ${PAY.price}`;});
-  $('lockmsg').textContent=locked?`Free preview with a light watermark. One payment of ${PAY.price} unlocks the clean digital photo and print sheet for this document – retakes and family photos included for ${PAY.days} days on this device. Your photo stays on your device.`:'';
+  ['ulk1','ulk2'].forEach(i=>{$(i).classList.toggle('hide',!locked);$(i).textContent=`Get the clean photo — from ${P.price('single')}`;});
+  $('lockmsg').textContent=locked?'Free preview with a light watermark. Pay once for the clean digital photo and print sheet – your photo stays on your device.'+(P.guarantee?' Accepted or your money back.':''):'';
   $('lockmsg').classList.toggle('hide',!locked);
+  if(!locked)planBox(false);
   $('dlink').textContent=locked?'Download preview':(VPB.pack?'✓ Add to my pack':'Download photo');
   $('plink').textContent=locked?'Download preview sheet':'Download print sheet';
+  famUI&&famUI();
 }
-function refreshPaid(){ // called when /paid/ (in the checkout tab) marks this device as paid
-  if(!unlocked&&paidStore.has(doc.id)){unlocked=true;track('5-paid-'+doc.id);lockUI();window.__regen=true;if(blobs.d)$('make').click();}
+// plan chooser (shown under the lock message when a visitor taps "Get the clean photo", or tries to add a family member)
+function planBox(show,why){
+  let el=$('plans');
+  if(!show){if(el)el.remove();return;}
+  if(!el){el=document.createElement('div');el.id='plans';el.className='plans';$('lockmsg').after(el);}
+  const docName=doc.name.replace(/\s*\(.*$/,'');
+  const opts=[['single',`This photo`,`${docName}: clean photo + print sheet, retakes for ${P.days('single')} days`],
+              ['family',`Family`,`${docName} for everyone: family print sheet, ${P.days('family')} days`],
+              ['year',`Every document, 1 year`,`All passport & visa photos for ${P.days('year')} days – renewals, visas, family`]].filter(o=>P.ready(o[0]));
+  el.innerHTML=(why?`<p class="note">${why}</p>`:'')+opts.map(([k,t,d])=>`<button type="button" class="plan${k===(why?'family':'single')?' best':''}" data-plan="${k}"><b>${t} — ${P.price(k)}</b><span>${d}</span></button>`).join('')
+    +(P.guarantee?'<p class="note">✓ Accepted or your money back – if an official rejects the photo for size, framing or background. <a href="terms/#guarantee">Details</a></p>':'')
+    +'<p class="note">Secure checkout by Dodo Payments opens in a new tab. Come back here after paying – the clean photo appears by itself.</p>';
+  el.querySelectorAll('[data-plan]').forEach(btn=>btn.addEventListener('click',()=>{
+    const pl=btn.dataset.plan;track('4-plan-'+pl+'-'+doc.id);
+    if(P.checkout(pl,pl==='year'?'*':doc.id))$('lockmsg').textContent='Checkout opened in a new tab. After paying, come back here – your clean photo appears by itself.';
+  }));
+  el.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
-window.addEventListener('storage',e=>{if(e.key==='vpb-paid')refreshPaid();});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPaid();});
+function refreshPaid(){ // the checkout tab's /paid/ page marked this device as paid
+  if(!unlocked&&P.has(doc.id)){unlocked=true;track('5-paid-'+doc.id);window.__regen=true;if(blobs.d)$('make').click();}
+  lockUI();
+}
+P.onPaid(refreshPaid);
 function unlock(){
   track('4-unlock-'+doc.id);
   if(!needsPay(doc)){unlocked=true;lockUI();window.__regen=true;$('make').click();return;}
-  try{localStorage.setItem('vpb-pay-doc',doc.id);}catch(e){}
-  const u=new URL(PAY.link);u.searchParams.set('quantity','1');if(!u.searchParams.has('redirect_url'))u.searchParams.set('redirect_url',new URL('paid/',document.baseURI).href);
-  window.open(u.href,'_blank','noopener');
-  $('lockmsg').textContent='Checkout opened in a new tab. After paying, come back here – your clean photo appears by itself.';
+  planBox(true);
 }
 ['ulk1','ulk2'].forEach(i=>$(i).addEventListener('click',unlock));
 $('make').addEventListener('click',async()=>{
@@ -591,7 +597,8 @@ function famUI(){
     :'Family applying together? Put everyone on one print and pay for one 4×6 photo.';
 }
 $('famadd').addEventListener('click',()=>{
-  if(!lastOne)return;family.push({c:lastOne,id:doc.id});lastOne=null;track('family-add-'+(family.length+1));famUI();
+  if(!lastOne)return;
+  if(!familyOK()){track('family-needs-plan-'+doc.id);planBox(true,'Putting several people on one sheet is part of the Family and 1-year plans.');return;}family.push({c:lastOne,id:doc.id});lastOne=null;track('family-add-'+(family.length+1));famUI();
   $('famst').textContent=`Saved. Now upload the next person's photo and tap Make my photo. Their copies are added to this sheet (${family.length+1} people).`;
   document.querySelector('.booth').scrollIntoView({behavior:'smooth'});$('file').click();
 });

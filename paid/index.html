@@ -22,8 +22,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var r=localStorage.getItem('vpb-region');if(r!=='in'&&r!=='intl')r=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'in':'intl';document.documentElement.setAttribute('data-region',r);}catch(e){}</script>
-<link rel="stylesheet" href="assets/app.css?v=cab19ac4">
+<script>try{var r=localStorage.getItem('vpb-region');if(r!=='in'&&r!=='intl')r=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'in':'intl';document.documentElement.setAttribute('data-region',r);}catch(e){}window.VPB_PAY={"mode": "off", "price": {"single": "$4.99", "family": "$9.99", "year": "$14.99", "visafile": "$9.99"}, "link": {"single": "", "family": "", "year": "", "visafile": ""}, "days": {"single": 30, "family": 30, "year": 365, "visafile": 90}, "guarantee": true};</script>
+<link rel="stylesheet" href="assets/app.css?v=b25a235f">
 <script>
 // ---- visitor counter (GoatCounter: no cookies, no personal data, photos are never sent) ----
 window.GC_CODE='passportphotorr'; // your GoatCounter site code
@@ -50,12 +50,12 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
   const h=document.getElementById('h'),m=document.getElementById('msg'),b=document.getElementById('back');
   let ok=/succeed|paid|complete|active/.test(st)||(!st&&!!id);
   if(ok&&VERIFY){try{const r=await fetch(VERIFY+'?payment_id='+encodeURIComponent(id));ok=r.ok&&(await r.json()).paid===true;}catch(e){ok=false;}}
-  let docId='*';try{docId=localStorage.getItem('vpb-pay-doc')||'*';}catch(e){}
+  let pend={plan:'single',key:'*'};try{pend=JSON.parse(localStorage.getItem('vpb-pay-pending')||'null')||pend;}catch(e){}
   if(ok){
-    try{const p=JSON.parse(localStorage.getItem('vpb-paid')||'{}');p[docId]=Date.now();localStorage.setItem('vpb-paid',JSON.stringify(p));}catch(e){}
+    try{const p=JSON.parse(localStorage.getItem('vpb-paid')||'{}');p[pend.key||'*']={t:Date.now(),plan:pend.plan||'single'};localStorage.setItem('vpb-paid',JSON.stringify(p));localStorage.removeItem('vpb-pay-pending');}catch(e){}
     try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'event-5-paid-page',title:'paid',event:true});}catch(e){}
     h.textContent='Thank you – payment received';
-    m.textContent='Go back to the tab with your photo: the watermark is gone and the clean photo and print sheet are ready. If you closed it, open the photo maker again on this device – your document stays unlocked for 30 days.';
+    m.textContent=/^visa:/.test(pend.key||'')?'Go back to the tab with your application pack: tap Make my Visa File again and the watermark is gone. If you closed it, open the application pack again on this device.':'Go back to the tab with your photo: the watermark is gone and the clean photo and print sheet are ready. If you closed it, open the photo maker again on this device – your purchase stays on this device.';
   }else{
     h.textContent='Payment not completed';
     m.textContent='We could not confirm a payment. Nothing was charged if checkout was cancelled. If money left your account, contact us with the email you used and we will sort it out.';

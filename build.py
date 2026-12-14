@@ -1156,7 +1156,7 @@ def head(title, desc, url, ld, extra='', robots=''):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<script>{REGION_JS}</script>
+<script>{REGION_JS}window.VPB_PAY={json.dumps(PAY)};</script>
 <link rel="stylesheet" href="{v('assets/app.css')}">
 {COUNTER}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -1724,6 +1724,25 @@ def share_page():
 """)
 
 
+# ---- Paid features: ONE switch for the whole site (owner decision; OFF until ~300+ search visits/day for 4 weeks) ----
+# Links: Dodo Payments static product links (https://checkout.dodopayments.com/buy/pdt_…), one product per plan.
+PAY = {
+    'mode': 'off',  # 'off' = everything free · 'live' = plans below for visitors outside India
+    'price': {'single': '$4.99', 'family': '$9.99', 'year': '$14.99', 'visafile': '$9.99'},
+    'link': {'single': '', 'family': '', 'year': '', 'visafile': ''},
+    'days': {'single': 30, 'family': 30, 'year': 365, 'visafile': 90},
+    'guarantee': True,  # "Accepted or your money back" on paid photos (terms text below is published only when live)
+}
+PAY_LIVE = PAY['mode'] == 'live' and any(PAY['link'].values())
+PAID_TERMS = '''<h2 id="guarantee">Paid photos and the acceptance guarantee</h2>
+<p>Visitors in India and all exam and job form photos stay free. For other passport and visa photos made outside India, the clean photo and print sheet need a one-time payment
+(one document {single} · family sheet {family} · every document for a year {year}); the print-ready Visa File costs {visafile}. Prices are shown before you pay. Payments are processed by
+Dodo Payments, our merchant of record, which may add local sales tax or VAT.</p>
+<p><b>Accepted or your money back.</b> If a passport office, embassy, consulate or visa portal rejects a paid photo from us because of its size, framing or background, email us the
+rejection message within 30 days of buying it and we will refund the payment in full. The guarantee doesn't cover rejections for reasons a tool cannot control, such as an old or
+edited photo you uploaded, a photo used for a different document than the one you chose, or glasses, shadows or expression the checker warned you about.</p>
+<p>Because the files are delivered instantly to your device, other payments are not refundable, except where the law of your country says otherwise.</p>'''.format(**PAY['price'])
+
 PAY_VERIFY = ''  # optional: URL of a small check service (tools_dev/pay-verify-worker.js) that confirms ?payment_id=… with the provider
 
 
@@ -1747,12 +1766,12 @@ def paid_page():
   const h=document.getElementById('h'),m=document.getElementById('msg'),b=document.getElementById('back');
   let ok=/succeed|paid|complete|active/.test(st)||(!st&&!!id);
   if(ok&&VERIFY){{try{{const r=await fetch(VERIFY+'?payment_id='+encodeURIComponent(id));ok=r.ok&&(await r.json()).paid===true;}}catch(e){{ok=false;}}}}
-  let docId='*';try{{docId=localStorage.getItem('vpb-pay-doc')||'*';}}catch(e){{}}
+  let pend={{plan:'single',key:'*'}};try{{pend=JSON.parse(localStorage.getItem('vpb-pay-pending')||'null')||pend;}}catch(e){{}}
   if(ok){{
-    try{{const p=JSON.parse(localStorage.getItem('vpb-paid')||'{{}}');p[docId]=Date.now();localStorage.setItem('vpb-paid',JSON.stringify(p));}}catch(e){{}}
+    try{{const p=JSON.parse(localStorage.getItem('vpb-paid')||'{{}}');p[pend.key||'*']={{t:Date.now(),plan:pend.plan||'single'}};localStorage.setItem('vpb-paid',JSON.stringify(p));localStorage.removeItem('vpb-pay-pending');}}catch(e){{}}
     try{{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({{path:'event-5-paid-page',title:'paid',event:true}});}}catch(e){{}}
     h.textContent='Thank you – payment received';
-    m.textContent='Go back to the tab with your photo: the watermark is gone and the clean photo and print sheet are ready. If you closed it, open the photo maker again on this device – your document stays unlocked for 30 days.';
+    m.textContent=/^visa:/.test(pend.key||'')?'Go back to the tab with your application pack: tap Make my Visa File again and the watermark is gone. If you closed it, open the application pack again on this device.':'Go back to the tab with your photo: the watermark is gone and the clean photo and print sheet are ready. If you closed it, open the photo maker again on this device – your purchase stays on this device.';
   }}else{{
     h.textContent='Payment not completed';
     m.textContent='We could not confirm a payment. Nothing was charged if checkout was cancelled. If money left your account, contact us with the email you used and we will sort it out.';
@@ -1767,7 +1786,10 @@ def paid_page():
 
 def info_page(slug, title, desc):
     url = URL + slug + '/'
-    body = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read().replace('{EMAIL}', email_link('big')).replace('{AFF_KIT}', aff_kit()).replace('{ADS_PRIVACY}', AD_PRIVACY if ADSENSE_CLIENT else '')
+    body = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read()
+    if slug == 'terms' and PAY_LIVE:
+        body += PAID_TERMS
+    body = body.replace('{EMAIL}', email_link('big')).replace('{AFF_KIT}', aff_kit()).replace('{ADS_PRIVACY}', AD_PRIVACY if ADSENSE_CLIENT else '')
     ld = {'@context': 'https://schema.org', '@type': 'ContactPage' if slug == 'contact' else 'WebPage', 'name': title, 'url': url}
     qa = faqs(body)
     if qa:
