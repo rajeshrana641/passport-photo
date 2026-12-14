@@ -107,7 +107,7 @@ async function open(f){
     doc=await lib.getDocument({data:bytes.slice(),isEvalSupported:false,enableXfa:false}).promise;
   }catch(e){
     doc=null;
-    $('st').textContent=e&&e.name==='PasswordException'?'This PDF is password-protected. Remove the password first (for example by printing it to a new PDF), then try again.':'This file could not be opened as a PDF.';
+    $('st').textContent=e&&e.name==='PasswordException'?'This PDF is password-protected. Remove the password first with Unlock PDF (in the PDF menu), then try again.':'This file could not be opened as a PDF.';
     return;
   }
   pages=[];

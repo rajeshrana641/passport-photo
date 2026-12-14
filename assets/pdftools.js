@@ -14,7 +14,7 @@ async function openPdf(file){
   try{return await L.PDFDocument.load(new Uint8Array(await file.arrayBuffer()),{updateMetadata:false});}
   catch(e){const enc=/encrypt/i.test(String(e&&e.message||e));const err=new Error(enc?'locked':'bad');throw err;}
 }
-const why=e=>e.message==='locked'?'is password-protected – remove the password first (for example, open it and print it to a new PDF)':'could not be opened as a PDF';
+const why=e=>e.message==='locked'?'is password-protected – remove the password first with Unlock PDF (in the PDF menu), then add the unlocked copy':'could not be opened as a PDF';
 
 // ---------------- merge ----------------
 if(MODE==='merge'){

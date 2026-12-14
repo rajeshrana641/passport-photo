@@ -376,6 +376,11 @@ TOOLS += [
   'Split a PDF – extract or remove pages',
   'Keep only the pages a form asks for, drop blank or extra pages, or split a PDF into single pages. Nothing is uploaded.',
   'Split PDF / extract pages', ['merge-pdf', 'compress-pdf', 'sign-pdf']),
+ ('unlock-pdf', 'unlock', {}, 'Unlock PDF – Remove Password From PDF Free, No Upload',
+  'Remove the password from a PDF you can open: bank statements, e-Aadhaar, e-PAN, salary slips. Type the password once, get a PDF that opens without it. Free, nothing is uploaded.',
+  'Unlock PDF – remove the password',
+  'Portals often reject password-protected PDFs. Type the password you already use to open the file and download a copy without it. Pages and text stay exactly the same, and nothing is uploaded.',
+  'Unlock PDF (remove password)', ['compress-pdf', 'merge-pdf', 'passport-seva-document-upload', 'pdf-to-jpg']),
  ('image-to-text', 'ocr', {}, 'Image to Text – Copy Text From Photo or PDF Free (English & Hindi)',
   'Copy the text from a photo, screenshot or scanned PDF – English or Hindi. Edit it, copy it or save it as a .txt file. Free, and the file never leaves your device.',
   'Image to text (OCR)',
@@ -859,7 +864,7 @@ def short_name(slug):
     raise KeyError(slug)
 
 
-EVERYDAY = ['jpg-to-pdf', 'pdf-to-jpg', 'resize-image', 'remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
+EVERYDAY = ['jpg-to-pdf', 'pdf-to-jpg', 'resize-image', 'remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
 
 
 def footer():
@@ -880,7 +885,7 @@ NAV_PHOTOS = [
  ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature']),
 ]
 NAV_FILES = [
- ('PDF', ['pdf-to-word', 'jpg-to-pdf', 'pdf-to-jpg', 'compress-pdf', 'merge-pdf', 'split-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
+ ('PDF', ['pdf-to-word', 'jpg-to-pdf', 'pdf-to-jpg', 'compress-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
  ('Images & ID copies', ['resize-image', 'png-to-jpg', 'remove-background', 'image-upscaler', 'qr-code-generator', 'compress-image', 'heic-to-jpg', 'image-to-text', 'watermark-id-copy', 'redact-document']),
  ('Forms', ['age-calculator']),
  ('Visa letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
@@ -911,7 +916,7 @@ def navbar():
 TAB_SHEETS = [
  ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['passport-size-photo', 'passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
                            ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature', 'age-calculator'])]),
- ('pdf', '📄', 'PDF', [('PDF tools', ['compress-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'merge-pdf', 'split-pdf', 'pdf-to-word', 'sign-pdf', 'passport-seva-document-upload']),
+ ('pdf', '📄', 'PDF', [('PDF tools', ['compress-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'pdf-to-word', 'sign-pdf', 'passport-seva-document-upload']),
                        ('Exact size', ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'compress-pdf-to-1mb'])]),
  ('image', '🖼️', 'Images', [('Image tools', ['compress-image', 'resize-image', 'remove-background', 'image-upscaler', 'heic-to-jpg', 'image-to-text', 'qr-code-generator']),
                             ('Exact size', ['compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb']),
@@ -973,7 +978,7 @@ NEXT_WHY = {'visa-document-checklist': 'Tick off every document you need', 'visa
             'passport-photo-checker': 'Check a photo you already have', 'photos-to-pdf': 'Turn document photos into one PDF',
             'sponsorship-letter-for-visa': 'If someone else pays for your trip', 'transparent-signature': 'Signature at the right size and KB',
             'jpg-to-pdf-under-200kb': 'Certificates as a PDF under 200 KB', 'compress-image': 'Any image to an exact KB',
-            'merge-pdf': 'Put all your documents in one PDF', 'split-pdf': 'Keep only the pages a form needs',
+            'merge-pdf': 'Put all your documents in one PDF', 'split-pdf': 'Keep only the pages a form needs', 'unlock-pdf': 'Remove the password portals reject',
             'image-to-text': 'Copy text from a photo or scan', 'age-calculator': 'Your exact age on the notice date',
             'sign-pdf': 'Sign a form without printing it', 'exam-form-photo-resizer': 'Photo at the form\'s px and KB',
             'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share', 'remove-background': 'Cut out any photo, transparent PNG', 'pdf-to-word': 'Edit a PDF in Word', 'image-upscaler': 'Make a small photo sharper', 'qr-code-generator': 'QR for a link, UPI or Wi-Fi', 'schengen-travel-insurance': 'Check your policy meets the €30,000 rule', 'visa-application-kit': 'Every step of your application in order', 'jpg-to-pdf': 'Photos into one PDF', 'pdf-to-jpg': 'PDF pages as images', 'resize-image': 'Set width, height and KB'}
@@ -1317,6 +1322,24 @@ TOOL_APPS['split'] = f"""<main class="band" id="content">
   </div>
 </main>"""
 
+TOOL_APPS['unlock'] = f"""<main class="band" id="content">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='a locked PDF', btn='Choose PDF').replace('accept="image/*,.heic,.heif" multiple', 'accept="application/pdf,.pdf"').replace('JPG, PNG, WebP or HEIC · one or many', 'One PDF file · you need its password')}
+      {BADGE}
+    </section>
+    <section aria-label="Password">
+      <div id="res" class="hide">
+        <p class="meta" id="info"></p>
+        <div id="pwrow" class="hide"><label class="lab" for="pw">PDF password</label><input type="password" id="pw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="The password you use to open this PDF">
+          <label class="note"><input type="checkbox" id="show"> Show password</label></div>
+        <div class="acts top"><button class="btn pri hide" id="go">Unlock &amp; download</button></div>
+      </div>
+      <p class="note" id="st" aria-live="polite">Choose a PDF that asks for a password when you open it.</p>
+    </section>
+  </div>
+</main>"""
+
 TOOL_APPS['ocr'] = f"""<main class="band" id="content">
   <div class="tool">
     <section class="pane">
@@ -1443,7 +1466,7 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
            'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
            'scam': ['assets/scamcheck.js'], 'merge': ['assets/pdftools.js'], 'split': ['assets/pdftools.js'],
-           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js'], 'pdfjpg': ['assets/pdfjpg.js']}  # vendor/tesseract loads only when a screenshot is chosen
+           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js'], 'pdfjpg': ['assets/pdfjpg.js'], 'unlock': ['assets/unlockpdf.js']}  # vendor/tesseract loads only when a screenshot is chosen
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -1891,7 +1914,7 @@ def write_pwa():
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js', 'assets/inscheck.js', 'assets/pdfjpg.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js', 'assets/inscheck.js', 'assets/pdfjpg.js', 'assets/unlockpdf.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'assets/fonts/archivo-800.woff2', 'assets/fonts/inter-400.woff2', 'assets/fonts/inter-600.woff2', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js', 'fm/face_mesh.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]

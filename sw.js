@@ -4,7 +4,7 @@
    - Versioned scripts/styles (?v=hash): saved copy first, they never change.
    - Big libraries (face detection, background removal, HEIC): saved the first time a page uses them.
    - Shared files are kept in this browser's cache only until the tool opens them. */
-const VERSION='eb90cf9792';
+const VERSION='9a965910f1';
 const CORE=[
  "/",
  "/compress-image/",
@@ -25,6 +25,7 @@ const CORE=[
  "/remove-background/",
  "/merge-pdf/",
  "/split-pdf/",
+ "/unlock-pdf/",
  "/image-to-text/",
  "/age-calculator/",
  "/share/",
@@ -39,20 +40,21 @@ const CORE=[
  "/assets/share.js?v=1a0c44fb",
  "/assets/redact.js?v=71f0f410",
  "/assets/signature.js?v=6f7423fe",
- "/assets/signpdf.js?v=736e66f5",
- "/assets/compresspdf.js?v=251aaf06",
+ "/assets/signpdf.js?v=6c332001",
+ "/assets/compresspdf.js?v=fc6eb53e",
  "/assets/checker.js?v=0bfd369e",
  "/assets/letters.js?v=29153ec7",
  "/assets/scamcheck.js?v=ecec56d3",
- "/assets/pdftools.js?v=10906305",
+ "/assets/pdftools.js?v=b12c3fa6",
  "/assets/ocr.js?v=73367a78",
  "/assets/age.js?v=5f8228d8",
  "/assets/bgremove.js?v=732eda41",
  "/assets/upscale.js?v=5fac0d1c",
- "/assets/pdfword.js?v=7ff242df",
+ "/assets/pdfword.js?v=52673e80",
  "/assets/qr.js?v=3784f954",
  "/assets/inscheck.js?v=6bd88f10",
  "/assets/pdfjpg.js?v=e123c32e",
+ "/assets/unlockpdf.js?v=4eefba0b",
  "/assets/icon.svg",
  "/assets/icon-192.png",
  "/assets/fonts/archivo-800.woff2",

@@ -9,6 +9,11 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-14 – New tool: Unlock PDF (owner request)
+- Added /unlock-pdf/ (remove a PDF's open password the user types; qpdf WebAssembly in vendor/qpdf/, nothing uploaded). Never guesses passwords; declines PDFs that already open without one (owner restrictions left alone). Tips for e-Aadhaar (UIDAI) and e-PAN (Protean) passwords.
+- In PDF menus, Find a tool, sitemap, offline cache; Merge/Compress/Sign PDF and PDF to Word/JPG now point locked files to it.
+- Target searches: "unlock pdf", "remove password from pdf", "aadhaar pdf password remove", "bank statement pdf password remove".
+
 ### 2026-12-14 – Search Console tune-up (in chat, owner asked "do now")
 - Snapshot saved to data/gsc/2026-12-14.md (data to 11 Dec: 1 click, 415 impressions, avg pos 33.6, 49 indexed / 5 crawled-not-indexed).
 - Titles/descriptions rewritten for near-page-1 and high-impression pages: /jpg-to-pdf-under-200kb/ (pos 4–10 for "jpg/image/photo to pdf less than 200kb"), /passport-photo-checker/ (68 impressions, ~20 checker variants incl. US, UK, Irish, baby), /ireland-passport-photo-online/ (8 Irish queries), /leave-letter-for-visa/ ("leave approval letter for visa pdf" pos 10).

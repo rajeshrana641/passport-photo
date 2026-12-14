@@ -1,0 +1,26 @@
+<h2>Why remove the password from a PDF?</h2>
+<p>Bank statements, e-Aadhaar, e-PAN, salary slips and insurance policies usually come as password-protected PDFs. Many visa, passport, job and loan portals can't read a locked file and reject it, often with a vague "invalid file" error. Merging, compressing or signing tools can't open them either. A copy without the password fixes all of this.</p>
+<h2>How it works</h2>
+<ol>
+<li>Choose the locked PDF.</li>
+<li>Type the password you use to open it, then tap <b>Unlock &amp; download</b>.</li>
+<li>You get <code>yourfile-unlocked.pdf</code>, which opens without a password. Pages, text and quality are exactly the same as before. It isn't re-scanned or printed.</li>
+</ol>
+<p>The PDF is unlocked by your own browser using <a href="https://github.com/qpdf/qpdf" rel="noopener" target="_blank">qpdf</a>, a free, open-source PDF tool, and never leaves your device.</p>
+<h2>Common PDF passwords</h2>
+<ul>
+<li><b>e-Aadhaar:</b> the first 4 letters of your name in CAPITALS plus your year of birth, for example <code>SURE1990</code> (<a href="https://uidai.gov.in/283-faqs/aadhaar-online-services/e-aadhaar/1891-what-is-the-password-of-e-aadhaar.html" rel="noopener" target="_blank">UIDAI</a>).</li>
+<li><b>e-PAN:</b> your date of birth as DDMMYYYY, for example <code>15081990</code>. For a company, it's the date of incorporation (<a href="https://proteantech.in/articles/how-to-get-e-pan-online-guide-em1932025/" rel="noopener" target="_blank">Protean</a>).</li>
+<li><b>Bank statements, salary slips and policies:</b> the format is different for each bank or company. The email the PDF came with usually explains it. Often it's part of your name, date of birth, customer ID or mobile number.</li>
+</ul>
+<h2>Questions</h2>
+<h3>Can it unlock a PDF if I don't know the password?</h3>
+<p>No. This tool doesn't guess or crack passwords. It only removes a password you already have. If you've forgotten it, download the file again from the bank or website, or ask the sender.</p>
+<h3>My PDF opens without a password but I can't print or edit it. Can this help?</h3>
+<p>No. Those restrictions were set by whoever made the file, and this tool leaves them alone. Ask the sender for an unrestricted copy.</p>
+<h3>Is my PDF or password uploaded anywhere?</h3>
+<p>No. The file and the password stay in your browser and are gone when you close the page. <a href="why-no-upload/">How to check this yourself</a>.</p>
+<h3>Will the digital signature on my e-PAN or e-Aadhaar still be valid?</h3>
+<p>Removing the password rewrites the file, so a PDF reader may say the digital signature is no longer valid. Upload forms accept this copy almost everywhere, but keep the original file in case anyone asks for the signed version.</p>
+<h3>What should I do after unlocking?</h3>
+<p>If the file is still too big for the form, use <a href="compress-pdf/">Compress PDF</a>. To combine it with other documents, use <a href="merge-pdf/">Merge PDF</a>.</p>

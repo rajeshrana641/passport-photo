@@ -117,7 +117,7 @@ async function convert(f){
     if(!pdfjs){pdfjs=await import(PDFJS+'pdf.min.js');pdfjs.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';}
     let doc;
     try{doc=await pdfjs.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,enableXfa:false}).promise;}
-    catch(e){if(e&&e.name==='PasswordException'){st('This PDF is locked with a password. Open it, save or print it as a new PDF without the password, then try again.');V.track('pdfword-locked');return;}throw e;}
+    catch(e){if(e&&e.name==='PasswordException'){st('This PDF is locked with a password. Remove the password first with Unlock PDF (in the PDF menu), then try again.');V.track('pdfword-locked');return;}throw e;}
     const n=Math.min(doc.numPages,MAX_PAGES),pages=[];let size=null,ocrPages=0,sizes={};
     for(let i=1;i<=n;i++){
       st(`Reading page ${i} of ${n}…`);

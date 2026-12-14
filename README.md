@@ -31,6 +31,7 @@ Your photo never leaves your device: background removal and face detection run e
 - [Photos & scans to one PDF](https://visaphotobooth.com/photos-to-pdf/) – also [JPG to PDF under 200 KB](https://visaphotobooth.com/jpg-to-pdf-under-200kb/)
 - [Watermark an ID copy](https://visaphotobooth.com/watermark-id-copy/)
 - [Merge PDF](https://visaphotobooth.com/merge-pdf/) and [split PDF / extract pages](https://visaphotobooth.com/split-pdf/) (`assets/pdftools.js`)
+- [Unlock PDF – remove a password the user knows](https://visaphotobooth.com/unlock-pdf/) (`assets/unlockpdf.js`; qpdf WebAssembly in `vendor/qpdf/` (Apache-2.0 / ISC), loads only when a locked PDF is chosen; never guesses passwords and leaves PDFs that open without a password alone)
 - [Image to text (OCR, English & Hindi)](https://visaphotobooth.com/image-to-text/) (`assets/ocr.js`)
 - [Age calculator – age on any date](https://visaphotobooth.com/age-calculator/) (`assets/age.js`)
 - [Sign a PDF](https://visaphotobooth.com/sign-pdf/)

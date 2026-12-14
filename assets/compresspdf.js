@@ -44,7 +44,7 @@ async function open(f){
     doc=await lib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,enableXfa:false}).promise;
   }catch(e){
     status(e&&e.name==='PasswordException'
-      ?'This PDF is password-protected. Remove the password first (for example by printing it to a new PDF), then try again.'
+      ?'This PDF is password-protected. Remove the password first with Unlock PDF (in the PDF menu), then try again.'
       :'This file could not be opened as a PDF.');
     return;
   }
