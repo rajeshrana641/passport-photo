@@ -84,6 +84,21 @@ PAGES = [
   'Bank exam photo, signature, thumb &amp; declaration size',
   'The four uploads IBPS-style bank exams ask for – photo, signature, left thumb impression and handwritten declaration – each at the right pixels and KB.',
   'Bank exam (IBPS) photo & signature'),
+ ('sbi-clerk-photo-signature-size', 'ex', 'SBI Clerk & PO Photo, Signature Size 2026 – Free Resizer (KB)',
+  'SBI Clerk and PO uploads: photo 200×230 px 20–50 KB, signature 140×60 px 10–20 KB, left thumb 240×240 px, declaration 800×400 px. Free, on your phone, no upload.',
+  'SBI Clerk &amp; PO photo, signature, thumb &amp; declaration size',
+  'All four SBI uploads at the right pixels and KB – photo, signature, left thumb impression and handwritten declaration.',
+  'SBI Clerk & PO photo & signature'),
+ ('ibps-rrb-photo-signature-size', 'ex', 'IBPS RRB Photo & Signature Size 2026 – 20–50 KB Photo Resizer',
+  'IBPS RRB PO and Clerk uploads: photo 200×230 px 20–50 KB, signature 140×60 px 10–20 KB, thumb 240×240 px, declaration 800×400 px. Make all four free.',
+  'IBPS RRB photo, signature, thumb &amp; declaration size',
+  'Officer Scale I and Office Assistant uploads at the IBPS RRB sizes, as JPGs inside the KB limits.',
+  'IBPS RRB photo & signature'),
+ ('rbi-assistant-photo-signature-size', 'ex', 'RBI Assistant & Grade B Photo, Signature Size – Free Resizer',
+  'RBI Assistant and Grade B uploads: photo 200×230 px 20–50 KB, signature 140×60 px 10–20 KB, thumb 20–50 KB, declaration 800×400 px. Free, nothing uploaded.',
+  'RBI Assistant &amp; Grade B photo and signature size',
+  'Photo, signature, left thumb and handwritten declaration at the sizes in RBI\'s scanning guidelines.',
+  'RBI Assistant & Grade B photo & signature'),
  ('neet-photo-size', 'ex', 'NEET Photo Size 2026 – Passport, Postcard, Signature & Thumb (KB)',
   'NEET UG photo and signature size: passport and postcard photo 10–200 KB, signature 4–30 KB, thumb 10–200 KB, white background. Make each file free, nothing uploaded.',
   'NEET photo &amp; signature size – make them free',
@@ -923,7 +938,7 @@ NAV_PHOTOS = [
                       'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
  ('Check & prepare', ['visa-application-kit', 'schengen-travel-insurance', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
  ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature']),
- ('Exams', ['neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size']),
+ ('Exams', ['sbi-clerk-photo-signature-size', 'ibps-rrb-photo-signature-size', 'rbi-assistant-photo-signature-size', 'neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size']),
 ]
 NAV_FILES = [
  ('PDF', ['pdf-to-word', 'jpg-to-pdf', 'pdf-to-jpg', 'compress-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'photos-to-pdf', 'sign-pdf', 'passport-seva-document-upload']),
@@ -957,7 +972,7 @@ def navbar():
 TAB_SHEETS = [
  ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['passport-size-photo', 'passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
                            ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature', 'age-calculator']),
-                           ('Exams', ['neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size'])]),
+                           ('Exams', ['sbi-clerk-photo-signature-size', 'ibps-rrb-photo-signature-size', 'rbi-assistant-photo-signature-size', 'neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size'])]),
  ('pdf', '📄', 'PDF', [('PDF tools', ['compress-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'pdf-to-word', 'sign-pdf', 'passport-seva-document-upload']),
                        ('Exact size', ['compress-pdf-to-100kb', 'compress-pdf-to-200kb', 'compress-pdf-to-1mb'])]),
  ('image', '🖼️', 'Images', [('Image tools', ['compress-image', 'resize-image', 'remove-background', 'image-upscaler', 'heic-to-jpg', 'image-to-text', 'qr-code-generator']),
@@ -1013,7 +1028,7 @@ NEXT_PHOTO = {'': ['visa-document-checklist', 'visa-cover-letter', 'compress-pdf
               'us-passport-photo': NEXT_US, 'us-visa-photo': NEXT_US, 'ds-160-photo-upload-error': ['visa-document-checklist', 'compress-pdf', 'passport-photo-checker', 'scam-message-checker'],
               'schengen-visa-photo': NEXT_SCH, 'india-passport-photo': NEXT_IN, 'passport-seva-photo-upload': NEXT_IN, 'oci-photo': NEXT_IN, 'indian-visa-photo': NEXT_IN,
               'exam-form-photo-resizer': NEXT_FORM, 'dl-pan-photo-resize': NEXT_FORM, 'photo-with-name-and-date': NEXT_FORM, 'bank-exam-photo-signature-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'compress-image'],
-              'neet-photo-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf'], 'jee-main-photo-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf'], 'cuet-photo-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf'], 'upsc-photo-signature-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf'], 'ctet-photo-signature-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf'], 'gate-photo-signature-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf']}
+              'sbi-clerk-photo-signature-size': ['bank-exam-photo-signature-size', 'transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb'], 'ibps-rrb-photo-signature-size': ['bank-exam-photo-signature-size', 'transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb'], 'rbi-assistant-photo-signature-size': ['bank-exam-photo-signature-size', 'transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb'], 'neet-photo-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf'], 'jee-main-photo-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf'], 'cuet-photo-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf'], 'upsc-photo-signature-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf'], 'ctet-photo-signature-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf'], 'gate-photo-signature-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'unlock-pdf']}
 NEXT_WHY = {'visa-document-checklist': 'Tick off every document you need', 'visa-cover-letter': 'Write your cover letter in 2 minutes',
             'schengen-travel-itinerary': 'Day-by-day plan the embassy asks for', 'compress-pdf': 'Get scans under the upload limit',
             'scam-message-checker': 'Got a "visa agent" or KYC message? Check it', 'ds-160-photo-upload-error': 'If the DS-160 rejects the photo',
@@ -1131,6 +1146,9 @@ def checked_date():
 EX_PAGES = {
  'photo-with-name-and-date': ({'w': 200, 'h': 230, 'min': 20, 'max': 50}, True),
  'bank-exam-photo-signature-size': ({'w': 200, 'h': 230, 'min': 20, 'max': 50}, False),
+ 'sbi-clerk-photo-signature-size': ({'w': 200, 'h': 230, 'min': 20, 'max': 50}, False),
+ 'ibps-rrb-photo-signature-size': ({'w': 200, 'h': 230, 'min': 20, 'max': 50}, False),
+ 'rbi-assistant-photo-signature-size': ({'w': 200, 'h': 230, 'min': 20, 'max': 50}, False),
  'neet-photo-size': ({'w': 350, 'h': 450, 'min': 10, 'max': 200}, False),
  'jee-main-photo-size': ({'w': 350, 'h': 450, 'min': 10, 'max': 200}, False),
  'cuet-photo-size': ({'w': 350, 'h': 450, 'min': 10, 'max': 200}, False),

@@ -79,9 +79,42 @@ EXAMS = {
   faqs=[('What is the RRB NTPC signature size?', 'A JPG between 30 KB and 49 KB, at least 140 × 60 pixels, in black ink on white paper.'),
         ('Do I upload a photo for RRB NTPC?', 'No. Recent notices capture a live photograph through the portal instead.')],
   src='Sources: RRB NTPC CEN notices, as summarised by Oliveboard, Physics Wallah and Adda247.'),
+ 'sbi-clerk-photo-signature-size': dict(
+  name='SBI Clerk &amp; PO', intro='SBI Clerk (Junior Associate) and SBI PO ask for four uploads – photograph, signature, left thumb impression and a handwritten declaration – all as JPG files. The portal also takes a live photo with your webcam or phone, so upload a recent photo that looks like you now.',
+  rows=[('Photograph (recent, colour, light/white background)', '200 × 230 px – set here', '20–50 KB', 'The photo maker above (already set)'),
+        ('Signature (black ink, white paper, not in capitals)', '140 × 60 px', '10–20 KB', sig(140, 60, 10, 20)),
+        ('Left thumb impression (black or blue ink, white paper)', '240 × 240 px', '20–50 KB', sig(240, 240, 20, 50, 'Thumb impression →')),
+        ('Handwritten declaration (English, black ink, not in capitals)', '800 × 400 px', '50–100 KB', sig(800, 400, 50, 100, 'Declaration →'))],
+  notes='<p>Copy the declaration wording exactly as printed in your SBI notification, write it in your normal running handwriting (not capitals), photograph it from straight above and use the Declaration link – it cleans the paper to white and saves 800 × 400 px inside 50–100 KB. If you cannot use your left thumb, the notice allows the right thumb.</p>',
+  faqs=[('What is the SBI Clerk photo size?', 'A JPG of 200 × 230 pixels (preferred) between 20 KB and 50 KB, on a light background.'),
+        ('What is the SBI Clerk signature size?', 'A JPG of 140 × 60 pixels (preferred) between 10 KB and 20 KB, in black ink. Signatures in capital letters are not accepted.'),
+        ('Are SBI PO sizes the same as SBI Clerk?', 'Yes. Recent SBI PO and Clerk notices use the same four sizes – check your own notice in case they change.')],
+  src='Sources: SBI Junior Associate and Probationary Officer recruitment notices (2026), as summarised by Testbook, Adda247 and Oliveboard; the same sizes appear in the RBI and IBPS notices.'),
+ 'ibps-rrb-photo-signature-size': dict(
+  name='IBPS RRB', intro='IBPS RRB (Officer Scale I and Office Assistant) uses the standard IBPS upload sizes: photograph, signature, left thumb impression and handwritten declaration, all as JPG. A live photo is also captured during the application.',
+  rows=[('Photograph (recent, colour, light/white background)', '200 × 230 px – set here', '20–50 KB', 'The photo maker above (already set)'),
+        ('Signature (black ink, white paper, not in capitals)', '140 × 60 px', '10–20 KB', sig(140, 60, 10, 20)),
+        ('Left thumb impression (black or blue ink, white paper)', '240 × 240 px', '20–50 KB', sig(240, 240, 20, 50, 'Thumb impression →')),
+        ('Handwritten declaration (English, black ink, not in capitals)', '800 × 400 px', '50–100 KB', sig(800, 400, 50, 100, 'Declaration →'))],
+  notes='<p>Write the declaration in English, in your own running handwriting, using the exact text given in the IBPS RRB notification. Religious headgear is allowed in the photo; caps and dark glasses are not.</p>',
+  faqs=[('What is the IBPS RRB photo size?', 'A JPG of 200 × 230 pixels (preferred) between 20 KB and 50 KB.'),
+        ('What is the IBPS RRB signature size?', 'A JPG of 140 × 60 pixels (preferred) between 10 KB and 20 KB, signed in black ink on white paper.'),
+        ('What is the IBPS RRB handwritten declaration size?', 'A JPG of 800 × 400 pixels (preferred) between 50 KB and 100 KB.')],
+  src='Sources: IBPS CRP-RRB notification, as summarised by PracticeMock, Adda247 and Career Power.'),
+ 'rbi-assistant-photo-signature-size': dict(
+  name='RBI Assistant &amp; Grade B', intro='RBI Assistant and RBI Grade B applications use the same four uploads as bank exams – photograph, signature, left thumb impression and handwritten declaration – plus a live photo taken during the application.',
+  rows=[('Photograph (recent, colour, light/white background)', '200 × 230 px – set here', '20–50 KB', 'The photo maker above (already set)'),
+        ('Signature (black ink, white paper, not in capitals)', '140 × 60 px', '10–20 KB', sig(140, 60, 10, 20)),
+        ('Left thumb impression (black or blue ink, white paper)', '240 × 240 px', '20–50 KB', sig(240, 240, 20, 50, 'Thumb impression →')),
+        ('Handwritten declaration (English, black ink, not in capitals)', '800 × 400 px', '50–100 KB', sig(800, 400, 50, 100, 'Declaration →'))],
+  notes='<p>RBI\'s own scanning guidelines give the photo (200 × 230 px, 20–50 KB), signature (140 × 60 px, 10–20 KB) and thumb (20–50 KB) sizes; the 800 × 400 px declaration size comes from the same notices as summarised by exam sites. If the signature on your answer sheet does not match the uploaded one, RBI may disqualify the application – sign the way you will sign at the exam.</p>',
+  faqs=[('What is the RBI Assistant photo size?', 'A JPG of 200 × 230 pixels (preferred) between 20 KB and 50 KB.'),
+        ('What is the RBI Grade B signature size?', 'A JPG of 140 × 60 pixels (preferred) between 10 KB and 20 KB, in black ink on white paper.'),
+        ('What is the RBI left thumb impression size?', 'A JPG between 20 KB and 50 KB; 240 × 240 pixels is the usual preferred size.')],
+  src='Sources: Reserve Bank of India, <a href="https://rbidocs.rbi.org.in/rdocs/content/pdfs/NONCSG1107202025_A1.pdf" rel="nofollow noopener" target="_blank">guidelines for scanning and upload</a>, and summaries by Physics Wallah and PracticeMock.'),
 }
 
-HUB = ['bank-exam-photo-signature-size', 'ssc-signature-size', 'upsc-photo-signature-size', 'rrb-ntpc-signature-size',
+HUB = ['bank-exam-photo-signature-size', 'sbi-clerk-photo-signature-size', 'ibps-rrb-photo-signature-size', 'rbi-assistant-photo-signature-size', 'ssc-signature-size', 'upsc-photo-signature-size', 'rrb-ntpc-signature-size',
        'neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'ctet-photo-signature-size', 'gate-photo-signature-size']
 
 
@@ -106,6 +139,9 @@ def hub_table():
         name = EXAMS[slug]['name'] if slug in EXAMS else 'IBPS, SBI &amp; bank exams'
         return f'<tr><td><a href="{slug}/">{name}</a></td><td>{photo}</td><td>{sg}</td></tr>'
     rows = ''.join([r('bank-exam-photo-signature-size', '200 × 230 px, 20–50 KB', '140 × 60 px, 10–20 KB'),
+                    r('sbi-clerk-photo-signature-size', '200 × 230 px, 20–50 KB', '140 × 60 px, 10–20 KB'),
+                    r('ibps-rrb-photo-signature-size', '200 × 230 px, 20–50 KB', '140 × 60 px, 10–20 KB'),
+                    r('rbi-assistant-photo-signature-size', '200 × 230 px, 20–50 KB', '140 × 60 px, 10–20 KB'),
                     r('ssc-signature-size', 'Live photo on the portal', '10–20 KB'),
                     r('upsc-photo-signature-size', '20–200 KB', '3 signatures, 20–100 KB'),
                     r('rrb-ntpc-signature-size', 'Live photo on the portal', '30–49 KB'),

@@ -9,6 +9,12 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-14 – Exam batch 2: SBI, IBPS RRB, RBI (in chat, owner: "drive traffic")
+- New pages /sbi-clerk-photo-signature-size/, /ibps-rrb-photo-signature-size/, /rbi-assistant-photo-signature-size/: photo maker preset 200×230 px 20–50 KB, plus links for signature 140×60 10–20 KB, left thumb 240×240 20–50 KB, declaration 800×400 50–100 KB. Sizes from RBI's own scanning guidelines PDF (rbidocs NONCSG1107202025_A1) and matching SBI/IBPS summaries (Testbook, Adda247, Oliveboard, PracticeMock). Declaration wording deliberately not reproduced – pages tell users to copy it from their notice.
+- Added to the exam hub table, Exams nav lists, the bank exam page and every exam page's "Other exams" row. Checked with Playwright at 390/1280 px: one h1, preset set, JSON-LD valid, no errors.
+- Why: these are separate, high-volume searches ("sbi clerk photo size", "ibps rrb photo size", "rbi assistant photo size") in the India form-upload niche where the site already ranks best; bank exam applications cluster in Jan–Aug.
+- Chrome was not reachable, so no directory listing or indexing request today – the Search Console tune-up/Nitro tasks tonight should request indexing for these 3 URLs.
+
 ### 2026-12-14 – Scaling plan started (owner approved phases 1–4)
 - Focus switched to the Indian exam/form-upload niche (see ROADMAP "SCALING FOCUS"). Built 8 exam pages: NEET, JEE Main, CUET, UPSC, CTET, GATE/JAM (photo + signature presets), SSC and RRB NTPC (signature only – live photo on the portal). Exam size table added to /exam-form-photo-resizer/; cross-links from the bank exam and signature pages.
 - Where sources disagree (NEET/JEE signature, CTET), presets sit inside the overlap of the published ranges. GATE from IIT Kanpur's official page.

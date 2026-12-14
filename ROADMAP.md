@@ -24,7 +24,7 @@ remove background, QR…) compete with giants a new domain can't beat. So:
 
 Exam queue (build top first; verify each against the official notice):
 - [x] 14 Dec 2026: /neet-photo-size/, /jee-main-photo-size/, /cuet-photo-size/, /upsc-photo-signature-size/, /ctet-photo-signature-size/, /gate-photo-signature-size/, /ssc-signature-size/, /rrb-ntpc-signature-size/ + exam table on /exam-form-photo-resizer/
-- [ ] SBI PO/Clerk (check if same as IBPS), IBPS RRB, RBI Grade B/Assistant
+- [x] 14 Dec 2026: /sbi-clerk-photo-signature-size/ (Clerk + PO – same sizes as IBPS), /ibps-rrb-photo-signature-size/, /rbi-assistant-photo-signature-size/ (Assistant + Grade B)
 - [ ] RRB Group D, RRB ALP/Technician, RPF
 - [ ] India Post GDS, Agniveer (Army/Navy/Air Force), NDA/CDS (UPSC)
 - [ ] State PSCs: BPSC, UPPSC, MPSC, RPSC, TNPSC, KPSC, WBPSC
