@@ -8,6 +8,30 @@ Rules for every item: facts and numbers only from official government / EU sourc
 never Wikipedia); third-party sites are hints only. Never imitate official sites or sell "official" services.
 No fake bookings, no fake documents. Everything runs in the browser; nothing is uploaded.
 
+## SCALING FOCUS (owner approved 14 Dec 2026) – read this first
+Search Console (14 Dec) shows the site's near-page-1 wins are all Indian form uploads (jpg to pdf 200kb, 50kb passport size photo,
+government form photo resizer, clear signature, photo validator); India has the best average position. Broad tools (compress PDF,
+remove background, QR…) compete with giants a new domain can't beat. So:
+1. **Phase 1 – own the exam/form-upload niche.** One page per exam with photo + signature presets, rules from the official notice/bulletin
+   (two sources where they disagree: preset inside the overlap of the published ranges), dated. Generator: `tools_dev/exam_pages.py`
+   (content) + entries in build.py (PAGES 'ex' + EX_PAGES for photo exams; TOOLS 'signature' for live-photo exams like SSC/RRB). Update the
+   hub table in the generator and the "Other exams" lists. The Monday-morning task builds the next 3–4 exams from the queue below each week.
+2. **Phase 2 – no new broad tools** unless Search Console shows demand. Improve pages already near page 1; tight internal links between exam pages,
+   signature, JPG→PDF 200 KB, age calculator, unlock PDF.
+3. **Phase 3 – distribution outside Google:** exam-season WhatsApp/Telegram shares, cyber cafés and coaching centres (/add-to-your-site/),
+   daily pins/listings continue.
+4. **Phase 4 – monetise** per the on-hold rule below (≈300+ search visits/day for 4 weeks).
+
+Exam queue (build top first; verify each against the official notice):
+- [x] 14 Dec 2026: /neet-photo-size/, /jee-main-photo-size/, /cuet-photo-size/, /upsc-photo-signature-size/, /ctet-photo-signature-size/, /gate-photo-signature-size/, /ssc-signature-size/, /rrb-ntpc-signature-size/ + exam table on /exam-form-photo-resizer/
+- [ ] SBI PO/Clerk (check if same as IBPS), IBPS RRB, RBI Grade B/Assistant
+- [ ] RRB Group D, RRB ALP/Technician, RPF
+- [ ] India Post GDS, Agniveer (Army/Navy/Air Force), NDA/CDS (UPSC)
+- [ ] State PSCs: BPSC, UPPSC, MPSC, RPSC, TNPSC, KPSC, WBPSC
+- [ ] KVS/NVS teachers, state TETs (UPTET, REET, HTET), UGC NET, CSIR NET
+- [ ] CAT, CLAT, NEET PG, state CETs (MHT CET, KCET), scholarships (NSP)
+- [ ] Hindi versions of the top 3 exam pages once they get impressions
+
 ## Applicant journey and what covers it
 1. Do I need a visa / travel authorisation? → items 4, 5
 2. Photo → done (photo maker, checker, size table)

@@ -9,6 +9,11 @@ _(none yet – all queries so far have an existing page)_
 
 ## Log
 
+### 2026-12-14 – Scaling plan started (owner approved phases 1–4)
+- Focus switched to the Indian exam/form-upload niche (see ROADMAP "SCALING FOCUS"). Built 8 exam pages: NEET, JEE Main, CUET, UPSC, CTET, GATE/JAM (photo + signature presets), SSC and RRB NTPC (signature only – live photo on the portal). Exam size table added to /exam-form-photo-resizer/; cross-links from the bank exam and signature pages.
+- Where sources disagree (NEET/JEE signature, CTET), presets sit inside the overlap of the published ranges. GATE from IIT Kanpur's official page.
+- Next: Search Console → request indexing for the 8 pages; Monday-morning task takes the next exams from the ROADMAP queue.
+
 ### 2026-12-14 – New tool: Unlock PDF (owner request)
 - Added /unlock-pdf/ (remove a PDF's open password the user types; qpdf WebAssembly in vendor/qpdf/, nothing uploaded). Never guesses passwords; declines PDFs that already open without one (owner restrictions left alone). Tips for e-Aadhaar (UIDAI) and e-PAN (Protean) passwords.
 - In PDF menus, Find a tool, sitemap, offline cache; Merge/Compress/Sign PDF and PDF to Word/JPG now point locked files to it.
