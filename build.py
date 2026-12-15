@@ -446,6 +446,16 @@ TOOLS += [
   'Your application pack – every file, checked',
   'Choose what you are applying for. We list every file it needs, make each one at the right size, check it, and keep them together on your phone.',
   'Application pack', ['exam-form-photo-resizer', 'visa-application-kit', 'jpg-to-pdf-under-200kb']),
+ ('passport-photo-print-sheet', 'sheet', {}, 'Passport Photo Print Sheet – Mix Sizes & People on One 4×6, Free',
+  'Put the whole family\'s passport and visa photos on one 4×6, 5×7, A4 or Letter print – even different sizes (2×2 in, 35×45 mm, 50×70 mm). Exact size at 300 dpi with cut lines. No upload.',
+  'Passport photo print sheet – mix sizes on one print',
+  'Already have your photos? Put everyone on one sheet – US 2×2 for one person, 35×45 mm for another – and pay for a single print.',
+  'Mixed photo print sheet', ['passport-size-photo', 'passport-photo-size-by-country', 'passport-expiry-reminder']),
+ ('passport-expiry-reminder', 'expiry', {}, 'Passport Expiry Reminder & Validity Checker – Free, No Sign-up',
+  'Track passport, visa and OCI expiry dates for the whole family, get calendar reminders 9 or 6 months ahead, and check if a passport is valid for your trip (Schengen 3-month and 10-year rules). Nothing uploaded.',
+  'Passport expiry reminder &amp; validity checker',
+  'Add the family\'s passports and visas once. See how long each one has left, check it against your trip dates, and put renewal reminders in your phone\'s calendar.',
+  'Passport expiry reminder', ['passport-photo-size-by-country', 'visa-document-checklist', 'visa-application-kit']),
  ('age-calculator', 'age', {}, 'Age Calculator – Exact Age on Any Date for Exam & Job Forms',
   'Find your exact age in years, months and days on any date – the "age as on" date in exam and job notices – and check it against the age limit. Free.',
   'Age calculator – age on any date',
@@ -947,7 +957,7 @@ def pack_line(slug):
     return ''
 
 
-EVERYDAY = ['application-pack', 'jpg-to-pdf', 'pdf-to-jpg', 'resize-image', 'remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'image-to-text', 'age-calculator', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
+EVERYDAY = ['application-pack', 'jpg-to-pdf', 'pdf-to-jpg', 'resize-image', 'remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'image-to-text', 'age-calculator', 'passport-expiry-reminder', 'passport-photo-print-sheet', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
 
 
 
@@ -993,7 +1003,7 @@ NAV_PHOTOS = [
  ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'ds-160-photo-upload-error', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
                       'canada-visa-photo', 'australia-passport-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
                       'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
- ('Check & prepare', ['application-pack', 'visa-application-kit', 'schengen-travel-insurance', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
+ ('Check & prepare', ['application-pack', 'visa-application-kit', 'passport-expiry-reminder', 'passport-photo-print-sheet', 'schengen-travel-insurance', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
  ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature']),
  ('Exams', ['sbi-clerk-photo-signature-size', 'ibps-rrb-photo-signature-size', 'rbi-assistant-photo-signature-size', 'neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size']),
 ]
@@ -1002,7 +1012,7 @@ NAV_FILES = [
  ('Images & ID copies', ['resize-image', 'png-to-jpg', 'remove-background', 'image-upscaler', 'qr-code-generator', 'compress-image', 'heic-to-jpg', 'image-to-text', 'watermark-id-copy', 'redact-document']),
  ('Forms', ['age-calculator']),
  ('Visa letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
- ('Visa checks', ['visa-application-kit', 'schengen-travel-insurance']),
+ ('Visa checks', ['visa-application-kit', 'passport-expiry-reminder', 'schengen-travel-insurance']),
 ]
 NAV_SAFE = [
  ('Scams', ['scam-message-checker', 'hi/scam-message-check']),
@@ -1027,7 +1037,7 @@ def navbar():
 
 # ---- Mobile tab bar + "Find a tool" sheet (switch tools in one tap; also used on desktop for search) ----
 TAB_SHEETS = [
- ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['application-pack', 'passport-size-photo', 'passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
+ ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['application-pack', 'passport-size-photo', 'passport-photo-print-sheet', 'passport-expiry-reminder', 'passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
                            ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature', 'age-calculator']),
                            ('Exams', ['sbi-clerk-photo-signature-size', 'ibps-rrb-photo-signature-size', 'rbi-assistant-photo-signature-size', 'neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size'])]),
  ('pdf', '📄', 'PDF', [('PDF tools', ['compress-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'pdf-to-word', 'sign-pdf', 'passport-seva-document-upload']),
@@ -1036,7 +1046,7 @@ TAB_SHEETS = [
                             ('Exact size', ['compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb']),
                             ('Convert', ['png-to-jpg', 'webp-to-jpg', 'jpg-to-png', 'webp-to-png']),
                             ('ID copies', ['watermark-id-copy', 'redact-document'])]),
- ('visa', '🛂', 'Visa', [('Start here', ['visa-application-kit', 'visa-document-checklist', 'schengen-travel-insurance']),
+ ('visa', '🛂', 'Visa', [('Start here', ['visa-application-kit', 'visa-document-checklist', 'passport-expiry-reminder', 'schengen-travel-insurance']),
                          ('Letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
                          ('Stay safe', ['scam-message-checker', 'why-no-upload'])]),
 ]
@@ -1076,7 +1086,7 @@ def everyday_nav():
 
 
 # "Your next steps" card, shown under the tool once a file has been downloaded (core.js V.done reveals it)
-NEXT_US = ['ds-160-photo-upload-error', 'visa-document-checklist', 'compress-pdf', 'scam-message-checker']
+NEXT_US = ['ds-160-photo-upload-error', 'visa-document-checklist', 'passport-expiry-reminder', 'compress-pdf']
 NEXT_SCH = ['visa-document-checklist', 'schengen-travel-insurance', 'visa-cover-letter', 'schengen-travel-itinerary']
 NEXT_IN = ['passport-seva-document-upload', 'compress-pdf', 'watermark-id-copy', 'scam-message-checker']
 NEXT_OTHER = ['passport-photo-checker', 'photos-to-pdf', 'compress-pdf', 'sponsorship-letter-for-visa']
@@ -1094,7 +1104,7 @@ NEXT_WHY = {'visa-document-checklist': 'Tick off every document you need', 'visa
             'sponsorship-letter-for-visa': 'If someone else pays for your trip', 'transparent-signature': 'Signature at the right size and KB',
             'jpg-to-pdf-under-200kb': 'Certificates as a PDF under 200 KB', 'compress-image': 'Any image to an exact KB',
             'merge-pdf': 'Put all your documents in one PDF', 'split-pdf': 'Keep only the pages a form needs', 'unlock-pdf': 'Remove the password portals reject',
-            'image-to-text': 'Copy text from a photo or scan', 'age-calculator': 'Your exact age on the notice date',
+            'image-to-text': 'Copy text from a photo or scan', 'age-calculator': 'Your exact age on the notice date', 'passport-expiry-reminder': 'Get a reminder before it expires', 'passport-photo-print-sheet': 'Everyone\'s photos on one print',
             'sign-pdf': 'Sign a form without printing it', 'exam-form-photo-resizer': 'Photo at the form\'s px and KB',
             'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share', 'remove-background': 'Cut out any photo, transparent PNG', 'pdf-to-word': 'Edit a PDF in Word', 'image-upscaler': 'Make a small photo sharper', 'qr-code-generator': 'QR for a link, UPI or Wi-Fi', 'schengen-travel-insurance': 'Check your policy meets the €30,000 rule', 'visa-application-kit': 'Every step of your application in order', 'jpg-to-pdf': 'Photos into one PDF', 'pdf-to-jpg': 'PDF pages as images', 'resize-image': 'Set width, height and KB'}
 
@@ -1527,6 +1537,77 @@ TOOL_APPS['age'] = """<main class="band" id="content">
 </main>"""
 
 
+TOOL_APPS['expiry'] = """<main class="band" id="content">
+  <div class="tool">
+    <section class="pane lform" aria-label="Add a document">
+      <h2 class="sub">Add a passport, visa or ID</h2>
+      <label class="lab" for="xwho">Whose document?</label>
+      <input id="xwho" class="ltxt" maxlength="40" placeholder="e.g. Me, Riya, Dad" autocomplete="off">
+      <div class="row">
+        <div><label for="xtype">Document</label><select id="xtype"><option value="passport">Passport</option><option value="visa">Visa</option><option value="oci">OCI card</option><option value="rp">Residence permit / BRP</option><option value="dl">Driving licence</option><option value="id">National ID card</option><option value="other">Other document</option></select></div>
+        <div id="xcrow"><label for="xc">Passport from</label><select id="xc"><option value="us">USA</option><option value="uk">UK</option><option value="ca">Canada</option><option value="au">Australia</option><option value="in">India</option><option value="ie">Ireland</option><option value="other">Other country</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="xiss">Date of issue <span class="opt">(optional)</span></label><input type="date" id="xiss" class="ltxt"></div>
+        <div><label for="xexp">Date of expiry</label><input type="date" id="xexp" class="ltxt"></div>
+      </div>
+      <div class="acts"><button type="button" class="btn pri" id="xadd">Add document</button><button type="button" class="btn sec hide" id="xcancel">Cancel</button></div>
+      <p class="note" id="xmsg" aria-live="polite">Only names and dates are kept, on this device. Never type your passport number here – it is not needed.</p>
+      <h2 class="sub top">Remind me</h2>
+      <div class="chips" id="xal" role="group" aria-label="Reminder times">
+        <label class="chk"><input type="checkbox" value="12"> 12 months before</label>
+        <label class="chk"><input type="checkbox" value="9"> 9 months</label>
+        <label class="chk"><input type="checkbox" value="6"> 6 months</label>
+        <label class="chk"><input type="checkbox" value="3"> 3 months</label>
+        <label class="chk"><input type="checkbox" value="1"> 1 month</label>
+      </div>
+    </section>
+    <section aria-label="Your documents">
+      <h2 class="sub">Your documents</h2>
+      <p class="note" id="xempty">Nothing added yet. Add each family member's passport and visas once – the dates stay on this device.</p>
+      <ul class="xlist" id="xlist"></ul>
+      <div id="xtools" class="hide">
+        <div class="acts"><button type="button" class="btn pri" id="xicsall">📅 Add all reminders to my calendar</button></div>
+        <p class="note">Backup: <button type="button" class="linkbtn" id="xexport">save my list</button> · <label class="linkbtn" for="ximport">load a saved list<input type="file" id="ximport" accept=".json,application/json" hidden></label> (to move it to a new phone)</p>
+        <h2 class="sub top">Is my passport valid for this trip?</h2>
+        <label class="lab" for="xrule">Entry rule of the country you visit</label>
+        <select id="xrule" class="ltxt"></select>
+        <div class="row">
+          <div><label for="xa">Arrive</label><input type="date" id="xa" class="ltxt"></div>
+          <div><label for="xb">Leave</label><input type="date" id="xb" class="ltxt"></div>
+        </div>
+        <div id="xtrip" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+</main>"""
+
+
+TOOL_APPS['sheet'] = f"""<main class="band" id="content">
+  <div class="tool">
+    <section class="pane">
+      {DROP.format(what='your photos', btn='Choose photos').replace('one or many', 'already-made passport or visa photos, one per person')}
+      {BADGE}
+      <ul class="slist" id="slist"></ul>
+      <p class="note" id="st" aria-live="polite"></p>
+    </section>
+    <section aria-label="Sheet settings">
+      <div class="row">
+        <div><label for="spaper">Print on</label><select id="spaper"><option value="4x6">4×6 in photo print</option><option value="5x7">5×7 in photo print</option><option value="a4">A4 paper</option><option value="letter">US Letter paper</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="sfill" checked> Fill the empty space with extra copies</label>
+      <p class="spec">Copies left on "auto" share the free space. Type a number to fix how many of one photo you want.</p>
+      <div id="sres" class="hide">
+        <div class="acts"><button class="btn pri" id="sdl">Download print sheet</button><button class="btn sec" id="sclr">Clear</button></div>
+        <p class="meta" id="smeta" aria-live="polite"></p>
+        <div id="sprev" class="sprev"></div>
+        <p class="note">Print at 100% / "actual size" – not "fit to page" – so each photo comes out at its exact size. Cut along the thin grey lines.</p>
+      </div>
+    </section>
+  </div>
+</main>"""
+
+
 TOOL_APPS['inscheck'] = """<main class="band" id="content">
   <div class="tool">
     <section class="pane lform" aria-label="Your trip and policy">
@@ -1614,7 +1695,7 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
            'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
            'scam': ['assets/scamcheck.js'], 'merge': ['assets/pdftools.js'], 'split': ['assets/pdftools.js'],
-           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js'], 'pdfjpg': ['assets/pdfjpg.js'], 'unlock': ['assets/unlockpdf.js'], 'pack': ['assets/pack.js']}  # vendor/tesseract loads only when a screenshot is chosen
+           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js'], 'pdfjpg': ['assets/pdfjpg.js'], 'unlock': ['assets/unlockpdf.js'], 'pack': ['assets/pack.js'], 'expiry': ['assets/expiry.js'], 'sheet': ['assets/printsheet.js']}  # vendor/tesseract loads only when a screenshot is chosen
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -2126,7 +2207,7 @@ def write_pwa():
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js', 'assets/inscheck.js', 'assets/pdfjpg.js', 'assets/unlockpdf.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js', 'assets/inscheck.js', 'assets/pdfjpg.js', 'assets/unlockpdf.js', 'assets/expiry.js', 'assets/printsheet.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'assets/fonts/archivo-800.woff2', 'assets/fonts/inter-400.woff2', 'assets/fonts/inter-600.woff2', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js', 'fm/face_mesh.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]

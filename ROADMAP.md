@@ -17,6 +17,26 @@ Stop building new exam pages each week (batch 2 was the last) unless an exam is 
 - [ ] Embeddable pack/checker for cyber cafés, coaching centres and travel agents (extend /add-to-your-site/).
 - [ ] Pack quality: per-item tips from real rejection reasons; Hindi UI for the pack page.
 
+## IDEAS PIPELINE – unique features with a money path (Claude, 15 Dec 2026)
+Test on 15 Dec 2026: all 98 pages load with 0 JS errors and 0 broken internal links (headless Chrome, phone viewport); photo maker,
+compress, background remover, checker, resizer and upscaler run on a real portrait. Built the same day (both free, no PAY gating yet):
+- [x] 15 Dec 2026: **/passport-expiry-reminder/** – family document wallet (names + dates only, on device), days left, 9/6-month warnings,
+      Schengen 3-month + 10-year check (Reg. (EU) 2016/399 Art. 6(1)(a), europa.eu Your Europe) or a rule the user picks, .ics calendar
+      reminders (12/9/6/3/1 months), backup JSON. Money path: every reminder links back to the matching renewal photo page → the paid
+      global photo when PAY is live. GoatCounter events: expiry-add-*, expiry-ics-*, expiry-renew-photo-*, expiry-trip-*.
+- [x] 15 Dec 2026: **/passport-photo-print-sheet/** – different people AND different sizes on one 4×6 / 5×7 / A4 / Letter print at 300 dpi
+      with cut lines (competitors print one person, one size per sheet). Money path: part of the Family / 1-year plans once PAY is live
+      (keep free until then); later a labelled "order this print" affiliate for US users (NEEDS CHECK: Walgreens/CVS photo partner
+      programmes – verify terms on their official developer/affiliate pages first). Events: sheet-add-*, sheet-paper-*, sheet-download-*.
+Next ideas, in order (each must be checked against official sources and the owner rules above before building):
+- [ ] **US passport renewal by mail kit** (`/us-passport-renewal/`): DS-82 eligibility questions → checklist, current fee and mailing
+      address from travel.state.gov only (re-checked monthly), photo + print sheet + expiry reminder in one flow. Peak Jan–Mar = money engine.
+- [ ] **Trip readiness score** on /application-pack/: passport validity (expiry tool) + insurance checker + checklist + photo in one % score.
+- [ ] **Email/WhatsApp reminder opt-in** as an alternative to .ics – needs a free mailing tool account (owner step) and a privacy-page update;
+      builds an owned audience to announce paid plans (pricing rule 3).
+- [ ] **Agent / cyber-café plan** (already listed): white-label print sheet + pack for counters, ₹499–999/month.
+- [ ] **Photo-spec API** for developers (from data/photo-specs.json, roadmap 0f): free tier + paid key once traffic proves demand.
+
 ## SCALING FOCUS (owner approved 14 Dec 2026) – superseded in part by PRODUCT DIRECTION above
 Search Console (14 Dec) shows the site's near-page-1 wins are all Indian form uploads (jpg to pdf 200kb, 50kb passport size photo,
 government form photo resizer, clear signature, photo validator); India has the best average position. Broad tools (compress PDF,
