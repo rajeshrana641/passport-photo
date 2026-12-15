@@ -29,8 +29,11 @@ compress, background remover, checker, resizer and upscaler run on a real portra
       (keep free until then); later a labelled "order this print" affiliate for US users (NEEDS CHECK: Walgreens/CVS photo partner
       programmes – verify terms on their official developer/affiliate pages first). Events: sheet-add-*, sheet-paper-*, sheet-download-*.
 Next ideas, in order (each must be checked against official sources and the owner rules above before building):
-- [ ] **US passport renewal by mail kit** (`/us-passport-renewal/`): DS-82 eligibility questions → checklist, current fee and mailing
-      address from travel.state.gov only (re-checked monthly), photo + print sheet + expiry reminder in one flow. Peak Jan–Mar = money engine.
+- [x] 15 Dec 2026: **/us-passport-renewal/** – route checker (online / DS-82 by mail / DS-11 in person), fee total, state-based mailing
+      address (Irving TX for CA FL IL MN NY TX; Philadelphia otherwise; expedite box 90955), printable checklist. Facts from travel.state.gov
+      renew (1 Oct 2026), renew-online (30 Sep 2026), fees (19 Mar 2026), processing times (5 Oct 2026). New photo preset 'usr' (online
+      renewal: 1200×1200, saved ≥60 KB; official 54 KB–10 MB). MONTHLY RULES TASK: re-check these 4 pages and CHECKED/FEE/ADDR in assets/renew.js.
+      Events: renew-route-*, renew-photo-us/usr, renew-print-*.
 - [ ] **Trip readiness score** on /application-pack/: passport validity (expiry tool) + insurance checker + checklist + photo in one % score.
 - [ ] **Email/WhatsApp reminder opt-in** as an alternative to .ics – needs a free mailing tool account (owner step) and a privacy-page update;
       builds an owned audience to announce paid plans (pricing rule 3).

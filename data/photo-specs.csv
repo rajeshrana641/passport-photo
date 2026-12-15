@@ -1,5 +1,6 @@
 id,document,print_mm,digital_upload_px,file_size,background,edited_background_allowed,official_source,tool_url
 "us","US passport & visa","51×51 (2×2 in)","600×600 to 1200×1200, square (visa)","max 240 KB (visa)","White or off-white (no editing allowed)","false","https://travel.state.gov/content/travel/en/passports/how-apply/photos.html","https://visaphotobooth.com/us-passport-photo/"
+"usr","US passport (online renewal)","","no fixed size; you can crop it in the application","JPG, PNG, HEIC or HEIF, 54 KB–10 MB","White or off-white (no editing allowed)","false","https://travel.state.gov/content/travel/en/passports/how-apply/online-renewal-photo.html","https://visaphotobooth.com/us-passport-renewal/"
 "in","Indian passport","35×45","exactly 630×810","under 250 KB","White","true","https://cgimunich.gov.in/public_files/assets/pdf/Surrender_Certificate_30_3_26.pdf","https://visaphotobooth.com/passport-size-photo/"
 "oci","OCI card (India)","51×51 (2×2 in)","200×200 to 900×900, square","max 200 KB","White or light","true","https://ociservices.gov.in/","https://visaphotobooth.com/oci-photo/"
 "uk","UK passport (printed)","35×45","","","Light grey or cream","true","https://www.gov.uk/photos-for-passports","https://visaphotobooth.com/uk-passport-photo/"

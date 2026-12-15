@@ -20,6 +20,17 @@
    "tool_url": "https://visaphotobooth.com/us-passport-photo/"
   },
   {
+   "id": "usr",
+   "document": "US passport (online renewal)",
+   "print_mm": null,
+   "digital_upload_px": "no fixed size; you can crop it in the application",
+   "file_size": "JPG, PNG, HEIC or HEIF, 54 KB–10 MB",
+   "background": "White or off-white (no editing allowed)",
+   "edited_background_allowed": false,
+   "official_source": "https://travel.state.gov/content/travel/en/passports/how-apply/online-renewal-photo.html",
+   "tool_url": "https://visaphotobooth.com/us-passport-renewal/"
+  },
+  {
    "id": "in",
    "document": "Indian passport",
    "print_mm": "35×45",

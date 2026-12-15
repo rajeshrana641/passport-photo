@@ -446,6 +446,11 @@ TOOLS += [
   'Your application pack – every file, checked',
   'Choose what you are applying for. We list every file it needs, make each one at the right size, check it, and keep them together on your phone.',
   'Application pack', ['exam-form-photo-resizer', 'visa-application-kit', 'jpg-to-pdf-under-200kb']),
+ ('us-passport-renewal', 'renew', {}, 'US Passport Renewal 2026 – Online or By Mail? Free Checker, Fees & Checklist',
+  'Find out in 1 minute if you can renew your US passport online or by mail (DS-82), what it costs ($130 book, +$60 expedite), where to mail it and what to send. Plus a free renewal photo.',
+  'US passport renewal – online or by mail?',
+  'Enter your passport dates and get your route, the exact fee, the right mailing address and a printable checklist. Then make your renewal photo free.',
+  'US passport renewal kit', ['us-passport-photo', 'passport-photo-print-sheet', 'passport-expiry-reminder']),
  ('passport-photo-print-sheet', 'sheet', {}, 'Passport Photo Print Sheet – Mix Sizes & People on One 4×6, Free',
   'Put the whole family\'s passport and visa photos on one 4×6, 5×7, A4 or Letter print – even different sizes (2×2 in, 35×45 mm, 50×70 mm). Exact size at 300 dpi with cut lines. No upload.',
   'Passport photo print sheet – mix sizes on one print',
@@ -577,6 +582,7 @@ DROP = """<div class="drop" id="drop">
 # rules for the photo checker (official limits; head = chin-to-crown share of photo height, only where official)
 CHECK_SPECS = {
  'us': {'name': 'US visa – DS-160 digital photo', 'square': True, 'min': [600, 600], 'max': [1200, 1200], 'kb': [0, 240], 'jpeg': True, 'head': [0.50, 0.69], 'page': 'us-visa-photo/'},
+ 'usr': {'name': 'US passport – online renewal upload', 'kb': [54, 10000], 'head': [0.50, 0.69], 'page': 'us-passport-renewal/'},
  'in': {'name': 'Indian passport – Passport Seva upload', 'exact': [630, 810], 'kb': [0, 250], 'jpeg': True, 'head': [0.80, 0.85], 'white': True, 'page': 'passport-seva-photo-upload/'},
  'oci': {'name': 'OCI card – online upload', 'square': True, 'min': [200, 200], 'max': [900, 900], 'kb': [0, 200], 'jpeg': True, 'page': 'oci-photo/'},
  'inv': {'name': 'Indian e-Visa – online upload', 'square': True, 'kb': [10, 1000], 'jpeg': True, 'page': 'indian-visa-photo/'},
@@ -957,7 +963,7 @@ def pack_line(slug):
     return ''
 
 
-EVERYDAY = ['application-pack', 'jpg-to-pdf', 'pdf-to-jpg', 'resize-image', 'remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'image-to-text', 'age-calculator', 'passport-expiry-reminder', 'passport-photo-print-sheet', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
+EVERYDAY = ['application-pack', 'jpg-to-pdf', 'pdf-to-jpg', 'resize-image', 'remove-background', 'image-upscaler', 'pdf-to-word', 'qr-code-generator', 'compress-image', 'compress-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'image-to-text', 'age-calculator', 'us-passport-renewal', 'passport-expiry-reminder', 'passport-photo-print-sheet', 'photos-to-pdf', 'watermark-id-copy', 'redact-document', 'sign-pdf', 'transparent-signature', 'heic-to-jpg', 'scam-message-checker']
 
 
 
@@ -1003,7 +1009,7 @@ NAV_PHOTOS = [
  ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'ds-160-photo-upload-error', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
                       'canada-visa-photo', 'australia-passport-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
                       'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
- ('Check & prepare', ['application-pack', 'visa-application-kit', 'passport-expiry-reminder', 'passport-photo-print-sheet', 'schengen-travel-insurance', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
+ ('Check & prepare', ['application-pack', 'visa-application-kit', 'us-passport-renewal', 'passport-expiry-reminder', 'passport-photo-print-sheet', 'schengen-travel-insurance', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
  ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature']),
  ('Exams', ['sbi-clerk-photo-signature-size', 'ibps-rrb-photo-signature-size', 'rbi-assistant-photo-signature-size', 'neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size']),
 ]
@@ -1037,7 +1043,7 @@ def navbar():
 
 # ---- Mobile tab bar + "Find a tool" sheet (switch tools in one tap; also used on desktop for search) ----
 TAB_SHEETS = [
- ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['application-pack', 'passport-size-photo', 'passport-photo-print-sheet', 'passport-expiry-reminder', 'passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
+ ('photo', '📷', 'Photo', [('Passport & visa photos', NAV_PHOTOS[0][1]), ('Check & fix', ['application-pack', 'us-passport-renewal', 'passport-size-photo', 'passport-photo-print-sheet', 'passport-expiry-reminder', 'passport-photo-checker', 'passport-photo-rejected', 'passport-photo-size-by-country']),
                            ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature', 'age-calculator']),
                            ('Exams', ['sbi-clerk-photo-signature-size', 'ibps-rrb-photo-signature-size', 'rbi-assistant-photo-signature-size', 'neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size'])]),
  ('pdf', '📄', 'PDF', [('PDF tools', ['compress-pdf', 'jpg-to-pdf', 'pdf-to-jpg', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'merge-pdf', 'split-pdf', 'unlock-pdf', 'pdf-to-word', 'sign-pdf', 'passport-seva-document-upload']),
@@ -1046,7 +1052,7 @@ TAB_SHEETS = [
                             ('Exact size', ['compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb']),
                             ('Convert', ['png-to-jpg', 'webp-to-jpg', 'jpg-to-png', 'webp-to-png']),
                             ('ID copies', ['watermark-id-copy', 'redact-document'])]),
- ('visa', '🛂', 'Visa', [('Start here', ['visa-application-kit', 'visa-document-checklist', 'passport-expiry-reminder', 'schengen-travel-insurance']),
+ ('visa', '🛂', 'Visa', [('Start here', ['visa-application-kit', 'us-passport-renewal', 'visa-document-checklist', 'passport-expiry-reminder', 'schengen-travel-insurance']),
                          ('Letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
                          ('Stay safe', ['scam-message-checker', 'why-no-upload'])]),
 ]
@@ -1086,7 +1092,7 @@ def everyday_nav():
 
 
 # "Your next steps" card, shown under the tool once a file has been downloaded (core.js V.done reveals it)
-NEXT_US = ['ds-160-photo-upload-error', 'visa-document-checklist', 'passport-expiry-reminder', 'compress-pdf']
+NEXT_US = ['us-passport-renewal', 'ds-160-photo-upload-error', 'passport-photo-print-sheet', 'passport-expiry-reminder']
 NEXT_SCH = ['visa-document-checklist', 'schengen-travel-insurance', 'visa-cover-letter', 'schengen-travel-itinerary']
 NEXT_IN = ['passport-seva-document-upload', 'compress-pdf', 'watermark-id-copy', 'scam-message-checker']
 NEXT_OTHER = ['passport-photo-checker', 'photos-to-pdf', 'compress-pdf', 'sponsorship-letter-for-visa']
@@ -1104,7 +1110,7 @@ NEXT_WHY = {'visa-document-checklist': 'Tick off every document you need', 'visa
             'sponsorship-letter-for-visa': 'If someone else pays for your trip', 'transparent-signature': 'Signature at the right size and KB',
             'jpg-to-pdf-under-200kb': 'Certificates as a PDF under 200 KB', 'compress-image': 'Any image to an exact KB',
             'merge-pdf': 'Put all your documents in one PDF', 'split-pdf': 'Keep only the pages a form needs', 'unlock-pdf': 'Remove the password portals reject',
-            'image-to-text': 'Copy text from a photo or scan', 'age-calculator': 'Your exact age on the notice date', 'passport-expiry-reminder': 'Get a reminder before it expires', 'passport-photo-print-sheet': 'Everyone\'s photos on one print',
+            'image-to-text': 'Copy text from a photo or scan', 'age-calculator': 'Your exact age on the notice date', 'passport-expiry-reminder': 'Get a reminder before it expires', 'us-passport-renewal': 'Renewing? Fee, address & checklist', 'passport-photo-print-sheet': 'Everyone\'s photos on one print',
             'sign-pdf': 'Sign a form without printing it', 'exam-form-photo-resizer': 'Photo at the form\'s px and KB',
             'compress-pdf-to-200kb': 'Most portals\' PDF limit', 'redact-document': 'Hide ID numbers before you share', 'remove-background': 'Cut out any photo, transparent PNG', 'pdf-to-word': 'Edit a PDF in Word', 'image-upscaler': 'Make a small photo sharper', 'qr-code-generator': 'QR for a link, UPI or Wi-Fi', 'schengen-travel-insurance': 'Check your policy meets the €30,000 rule', 'visa-application-kit': 'Every step of your application in order', 'jpg-to-pdf': 'Photos into one PDF', 'pdf-to-jpg': 'PDF pages as images', 'resize-image': 'Set width, height and KB'}
 
@@ -1608,6 +1614,42 @@ TOOL_APPS['sheet'] = f"""<main class="band" id="content">
 </main>"""
 
 
+TOOL_APPS['renew'] = """<main class="band" id="content">
+  <div class="tool">
+    <section class="pane lform" aria-label="Your passport">
+      <h2 class="sub">Your current passport</h2>
+      <div class="row">
+        <div><label for="rdob">Your date of birth</label><input type="date" id="rdob" class="ltxt" autocomplete="bday"></div>
+        <div><label for="riss">Date of issue</label><input type="date" id="riss" class="ltxt"></div>
+      </div>
+      <div class="row">
+        <div><label for="rexp">Date of expiration</label><input type="date" id="rexp" class="ltxt"></div>
+        <div><label for="rstate">Where you live</label><select id="rstate"></select></div>
+      </div>
+      <div class="row">
+        <div><label for="rhave">Can you send in your most recent passport?</label><select id="rhave"><option value="yes">Yes, I have it</option><option value="no">No – lost, stolen or I don't have it</option></select></div>
+        <div><label for="rdmg">Is it damaged (beyond normal wear)?</label><select id="rdmg"><option value="no">No</option><option value="yes">Yes, or reported lost/stolen</option></select></div>
+      </div>
+      <label for="rname">Your name now</label>
+      <select id="rname" class="ltxt"><option value="same">Same as on the passport</option><option value="doc">Changed – I have a marriage certificate, divorce decree or court order</option><option value="nodoc">Changed – no document</option></select>
+      <div class="row">
+        <div><label for="rhas">You have now</label><select id="rhas"><option value="book">Passport book</option><option value="card">Passport card</option><option value="both">Book and card</option></select></div>
+        <div><label for="rwant">You want</label><select id="rwant"><option value="book">Passport book</option><option value="card">Passport card</option><option value="both">Book and card</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="rtrip">Next international trip</label><select id="rtrip"><option value="later">More than 6 weeks away, or none</option><option value="soon">Within 6 weeks</option></select></div>
+        <div><label for="rspeed">Service</label><select id="rspeed"><option value="routine">Routine (4–6 weeks)</option><option value="expedite">Expedited (+$60, 2–3 weeks)</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="rdelc"> Add 1–3 day delivery after it is issued (+$26.87)</label>
+      <p class="note">Nothing you enter leaves this device. No passport number is needed.</p>
+    </section>
+    <section aria-label="How to renew">
+      <div id="rout" aria-live="polite"></div>
+    </section>
+  </div>
+</main>"""
+
+
 TOOL_APPS['inscheck'] = """<main class="band" id="content">
   <div class="tool">
     <section class="pane lform" aria-label="Your trip and policy">
@@ -1695,7 +1737,7 @@ TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'asse
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
            'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
            'scam': ['assets/scamcheck.js'], 'merge': ['assets/pdftools.js'], 'split': ['assets/pdftools.js'],
-           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js'], 'pdfjpg': ['assets/pdfjpg.js'], 'unlock': ['assets/unlockpdf.js'], 'pack': ['assets/pack.js'], 'expiry': ['assets/expiry.js'], 'sheet': ['assets/printsheet.js']}  # vendor/tesseract loads only when a screenshot is chosen
+           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js'], 'pdfjpg': ['assets/pdfjpg.js'], 'unlock': ['assets/unlockpdf.js'], 'pack': ['assets/pack.js'], 'expiry': ['assets/expiry.js'], 'sheet': ['assets/printsheet.js'], 'renew': ['assets/renew.js']}  # vendor/tesseract loads only when a screenshot is chosen
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}
@@ -1957,6 +1999,7 @@ def write(path, text):
 REF = 'passport-photo-size-by-country'
 SOURCES = {
  'us': ('travel.state.gov', 'https://travel.state.gov/content/travel/en/passports/how-apply/photos.html'),
+ 'usr': ('travel.state.gov (online renewal photo)', 'https://travel.state.gov/content/travel/en/passports/how-apply/online-renewal-photo.html'),
  'in': ('Indian mission checklist (Passport Seva)', 'https://cgimunich.gov.in/public_files/assets/pdf/Surrender_Certificate_30_3_26.pdf'),
  'oci': ('OCI services portal', 'https://ociservices.gov.in/'),
  'uk': ('GOV.UK', 'https://www.gov.uk/photos-for-passports'),
@@ -1974,6 +2017,7 @@ EXTRA_KB = {'us': 'max 240 KB (visa upload)'}
 # official digital-upload rules (from each document page's checked rules table); print-only documents get none
 OFFICIAL = {
  'us': ('600×600 to 1200×1200, square (visa)', 'max 240 KB (visa)'),
+ 'usr': ('no fixed size; you can crop it in the application', 'JPG, PNG, HEIC or HEIF, 54 KB–10 MB'),
  'in': ('exactly 630×810', 'under 250 KB'),
  'oci': ('200×200 to 900×900, square', 'max 200 KB'),
  'uk': (None, None), 'sch': (None, None), 'ca': (None, None), 'au': (None, None), 'cn': (None, None),
@@ -1983,7 +2027,7 @@ OFFICIAL = {
  'ukd': ('at least 600×750 px, original photo (no cropping)', '50 KB–10 MB'),
  'ied': ('at least 715×951 px, original photo (no cropping)', 'max 9 MB'),
 }
-NAMES = {'us': 'US passport & visa', 'in': 'Indian passport', 'oci': 'OCI card (India)', 'uk': 'UK passport (printed)',
+NAMES = {'us': 'US passport & visa', 'usr': 'US passport (online renewal)', 'in': 'Indian passport', 'oci': 'OCI card (India)', 'uk': 'UK passport (printed)',
          'ukd': 'UK passport (online)', 'sch': 'Schengen visa (all countries)', 'ca': 'Canadian passport',
          'cav': 'Canada visa, PR & citizenship', 'au': 'Australian passport', 'cn': 'China visa (printed)',
          'cnd': 'China visa (online form)', 'inv': 'Indian e-Visa', 'ied': 'Irish passport (online)'}
@@ -2005,6 +2049,7 @@ def ref_rows():
         if p[1] and p[0] and p[1] not in pages:
             pages[p[1]] = p[0]
     pages.setdefault('ukd', 'uk-passport-photo')
+    pages.setdefault('usr', 'us-passport-renewal')
     pages.setdefault('cnd', 'china-visa-photo')
     pages.setdefault('uk', 'uk-passport-photo')
     pages.setdefault('cn', 'china-visa-photo')
@@ -2207,7 +2252,7 @@ def write_pwa():
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
     assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
-                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js', 'assets/inscheck.js', 'assets/pdfjpg.js', 'assets/unlockpdf.js', 'assets/expiry.js', 'assets/printsheet.js']] + [
+                             'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js', 'assets/inscheck.js', 'assets/pdfjpg.js', 'assets/unlockpdf.js', 'assets/expiry.js', 'assets/printsheet.js', 'assets/renew.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'assets/fonts/archivo-800.woff2', 'assets/fonts/inter-400.woff2', 'assets/fonts/inter-600.woff2', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js', 'fm/face_mesh.js']
     core = [BASE + p for p in pages] + [BASE + a for a in assets]
     ver = hashlib.sha1(json.dumps(core).encode()).hexdigest()[:10]

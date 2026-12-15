@@ -34,6 +34,7 @@ Your photo never leaves your device: background removal and face detection run e
 - [Unlock PDF – remove a password the user knows](https://visaphotobooth.com/unlock-pdf/) (`assets/unlockpdf.js`; qpdf WebAssembly in `vendor/qpdf/` (Apache-2.0 / ISC), loads only when a locked PDF is chosen; never guesses passwords and leaves PDFs that open without a password alone)
 - [Image to text (OCR, English & Hindi)](https://visaphotobooth.com/image-to-text/) (`assets/ocr.js`)
 - [Age calculator – age on any date](https://visaphotobooth.com/age-calculator/) (`assets/age.js`)
+- [US passport renewal kit – online or by mail](https://visaphotobooth.com/us-passport-renewal/) (`assets/renew.js`; fees, addresses and rules from travel.state.gov – re-check monthly)
 - [Passport expiry reminder & validity checker](https://visaphotobooth.com/passport-expiry-reminder/) (`assets/expiry.js`; names + dates in localStorage `vpb.wallet`, .ics reminders, Schengen 3-month/10-year rule)
 - [Mixed passport photo print sheet](https://visaphotobooth.com/passport-photo-print-sheet/) (`assets/printsheet.js`; several people and sizes on one 4×6/5×7/A4/Letter at 300 dpi, shelf packing)
 - [Sign a PDF](https://visaphotobooth.com/sign-pdf/)
