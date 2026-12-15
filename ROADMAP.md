@@ -17,6 +17,18 @@ Stop building new exam pages each week (batch 2 was the last) unless an exam is 
 - [ ] Embeddable pack/checker for cyber cafés, coaching centres and travel agents (extend /add-to-your-site/).
 - [ ] Pack quality: per-item tips from real rejection reasons; Hindi UI for the pack page.
 
+## REVIEW FOLLOW-UP (owner approved 15 Dec 2026) – weekly task: build these before the IDEAS PIPELINE items, one per run
+From an outside AI review (Gemini-style score 7.8/10). Rejected: 250+ programmatic country pages (Google "scaled content abuse" / doorway risk,
+and the owner only wants pages with a money path); ads now (monetise rule below stands). "No automated checks" was wrong – app.js/checker.js
+already check tilt/yaw, glare, shadow, blur, eyes open, expression – but visitors can't see them, hence item 1.
+- [ ] 1. Visible "✓ Checks passed" list under the photo result (face centred, head size, tilt, glare, shadows, eyes open, background, size/KB),
+      each line pass/warn from the existing checks; same list in /passport-photo-checker/. No new claims beyond what the code actually checks.
+- [ ] 2. Rejection-fix pages for the global (money) photos, DS-160 page as the template: UK online passport photo rejected (GOV.UK photo
+      check messages) and Canada IRCC photo/upload errors. Error wording only from official pages or clearly marked "as reported by applicants";
+      rules from gov.uk / canada.ca, two sources where possible, dated. Link from /passport-photo-rejected/.
+- [ ] 3. 3–4 new country presets + pages chosen by demand (Search Console queries + search volume), candidates UAE, Japan, Saudi visa,
+      plus the already-approved DV lottery photo. Each must be a real tool preset with rules verified on the official government/embassy site.
+
 ## Trust plan (Phase 3, monthly task on the 15th – 1–2 build items per run; never fake reviews, ratings, user counts or press)
 - [x] a. 15 Dec 2026: "Was your photo accepted?" prompt after a photo / print-sheet / A4 download on photo pages (assets/app.js askAccepted): Yes / No / Not yet, once per device per document (VPB.settings 'accepted'), anonymous events accepted-yes|no|notyet-<doc>; "No" links /passport-photo-rejected/. Wire REVIEW_URL in app.js once item d has a profile URL.
 - [x] b. 15 Dec 2026: /about/ (existed; footer + Find a tool link it) – added "We are independent / not affiliated with any government" and the rules-checked date. Owner shown as "an independent developer in India" (no approval recorded to show Rajesh's name).
