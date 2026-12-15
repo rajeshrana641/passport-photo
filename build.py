@@ -1254,6 +1254,21 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
         'browserRequirements': 'Requires JavaScript', 'isAccessibleForFree': True,
         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
     }]
+    if not slug:
+        # Trust plan item e (15 Dec 2026): who runs the site. Facts only – no ratings/AggregateRating
+        # until real review data exists; no founder name until Rajesh approves showing it.
+        org = URL + '#organization'
+        graph[0]['publisher'] = {'@id': org}
+        graph += [
+            {'@type': 'Organization', '@id': org, 'name': 'VisaPhotoBooth', 'url': URL,
+             'logo': {'@type': 'ImageObject', 'url': URL + 'assets/icon-512.png', 'width': 512, 'height': 512},
+             'email': '@'.join(CONTACT),
+             'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support',
+                              'email': '@'.join(CONTACT), 'url': URL + 'contact/'},
+             'description': 'Independent website with free passport, visa and exam photo tools that run in the browser. Not affiliated with any government.'},
+            {'@type': 'WebSite', '@id': URL + '#website', 'name': 'VisaPhotoBooth', 'url': URL,
+             'inLanguage': 'en', 'publisher': {'@id': org}},
+        ]
     if slug:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Passport & visa photo maker', 'item': URL},

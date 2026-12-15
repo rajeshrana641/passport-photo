@@ -34,8 +34,8 @@ already check tilt/yaw, glare, shadow, blur, eyes open, expression – but visit
 - [x] b. 15 Dec 2026: /about/ (existed; footer + Find a tool link it) – added "We are independent / not affiliated with any government" and the rules-checked date. Owner shown as "an independent developer in India" (no approval recorded to show Rajesh's name).
 - [x] c. 15 Dec 2026: "How we check photo rules" section on /about/#rules – table generated in build.py (rules_table() from SOURCES/NAMES/RULES_CHECKED): every document, official source link, last-checked date.
 - [ ] d. Public review profile: Trustpilot item added to promo/LAUNCH_KIT.md Queue 15 Dec 2026 – waiting for the promotion task / Rajesh. Once the URL is recorded there, set REVIEW_URL in assets/app.js.
-- [ ] e. Organization + WebSite JSON-LD on the homepage (name, url, logo, contact email; no AggregateRating without real reviews).
-- [ ] f. Monthly listing review: which LAUNCH_KIT listings went live; up to 3 new free, relevant directories (no paid, no Reddit/Quora).
+- [x] e. 15 Dec 2026 (run 2): Organization + WebSite JSON-LD on the homepage (@graph in build.py page(), slug=='' only): name, url, logo assets/icon-512.png, contact email + ContactPoint → /contact/, 'not affiliated with any government'; WebApplication.publisher → #organization. No AggregateRating, no founder name.
+- [ ] f. Monthly listing review (repeat every run): 15 Dec 2026 – live: Bing, Product Hunt (scheduled 15 Dec); pending: AlternativeTo; added Launching Next, Startup Stash, Tiny Startups to the LAUNCH_KIT Queue. Next review 15 Jan 2027.
 - [ ] Later: show real accepted-yes/no counts per document on its page only once there are enough answers (e.g. 30+); never round up or invent.
 
 ## IDEAS PIPELINE – unique features with a money path (Claude, 15 Dec 2026)

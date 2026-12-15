@@ -10,6 +10,13 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-15 (evening) – Trust plan, run 2 (manual run of the monthly Phase 3 task)
+- Built: **Organization + WebSite JSON-LD** on the homepage (name, url, 512 px logo, contact@ email + ContactPoint → /contact/, "not affiliated with any government"; WebApplication.publisher points to it). No ratings or AggregateRating (no real reviews yet), no founder name (no approval recorded).
+- Listing review (item f): live – Bing Webmaster, Product Hunt (scheduled launch 15 Dec, result not recorded yet); pending – AlternativeTo; waiting on Rajesh – SaaSHub, Fazier, Peerlist, Trustpilot. Added 3 free directories to the LAUNCH_KIT Queue: Launching Next, Startup Stash, Tiny Startups (re-check they are still free before submitting).
+- Tested: homepage at 390/1280 px, light/dark – one h1, JSON-LD parses (WebApplication, Organization, WebSite, FAQPage), no page errors, no horizontal scroll, axe WCAG 2.1 AA 0 violations.
+- **Trust & score (evidence: data/gsc/2026-12-14.md – no newer snapshot; same data as run 1):** 2 clicks, 450 impressions, avg position 35.2; 78 real visits 7–14 Dec; no checks-pass/warn, cam-* or accepted-* events yet. Estimates unchanged: price 9 · privacy 9 · coverage 7 · acceptance safeguards 7 · ease of use 7 · trust & visibility 3 (structured data helps search engines understand the site but is not a trust signal users see) · extra tools 9 · **overall 7.3**. Moving trust needs a live review profile (Trustpilot – Rajesh) and real accepted-yes answers.
+- Next run (15 Jan): item f again; wire REVIEW_URL if a Trustpilot URL is recorded; report the first accepted-* counts.
+
 ### 2026-12-15 – Trust plan, run 1 (monthly Phase 3 task)
 - Built: **"Was this photo accepted?"** on every photo page after a photo / 4×6 sheet / A4 PDF download – Yes / No / Not yet, once per device per document, inline in the card (not a popup), only anonymous events `accepted-yes|no|notyet-<doc>`; "No" and "Not yet" link /passport-photo-rejected/. `REVIEW_URL` in assets/app.js is empty until a real review profile exists.
 - Built: **/about/#rules "How we check photo rules"** – table generated from SOURCES/NAMES/RULES_CHECKED (14 formats, official link, last checked 6 Dec 2026) + "We are independent – not affiliated with any government". Owner still shown as "an independent developer in India" (no approval to show Rajesh's name).
