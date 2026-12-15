@@ -1913,6 +1913,8 @@ def info_page(slug, title, desc):
     if slug == 'terms' and PAY_LIVE:
         body += PAID_TERMS
     body = body.replace('{EMAIL}', email_link('big')).replace('{AFF_KIT}', aff_kit()).replace('{ADS_PRIVACY}', AD_PRIVACY if ADSENSE_CLIENT else '')
+    if '{RULES_TABLE}' in body:
+        body = body.replace('{RULES_TABLE}', rules_table()).replace('{RULES_CHECKED}', checked_date())
     ld = {'@context': 'https://schema.org', '@type': 'ContactPage' if slug == 'contact' else 'WebPage', 'name': title, 'url': url}
     qa = faqs(body)
     if qa:
@@ -2031,6 +2033,20 @@ NAMES = {'us': 'US passport & visa', 'usr': 'US passport (online renewal)', 'in'
          'ukd': 'UK passport (online)', 'sch': 'Schengen visa (all countries)', 'ca': 'Canadian passport',
          'cav': 'Canada visa, PR & citizenship', 'au': 'Australian passport', 'cn': 'China visa (printed)',
          'cnd': 'China visa (online form)', 'inv': 'Indian e-Visa', 'ied': 'Irish passport (online)'}
+
+
+def checked_date():
+    d = datetime.date.fromisoformat(RULES_CHECKED)
+    return f'{d.day} {d.strftime("%B %Y")}'
+
+
+def rules_table():
+    """'How we check photo rules' table on /about/: every document, its official source and last-checked date (from SOURCES/NAMES/RULES_CHECKED)."""
+    rows = ''.join(f'<tr><td>{html.escape(NAMES[k])}</td><td><a href="{html.escape(u)}" rel="noopener" target="_blank">{html.escape(n)}</a></td>'
+                   f'<td><time datetime="{RULES_CHECKED}">{datetime.date.fromisoformat(RULES_CHECKED).strftime("%d %b %Y").lstrip("0")}</time></td></tr>\n' for k, (n, u) in SOURCES.items())
+    return ('<div class="tablewrap" tabindex="0" role="region" aria-label="Official sources table"><table><caption>Official source for each photo format</caption>'
+            '<thead><tr><th scope="col">Document</th><th scope="col">Official source</th><th scope="col">Last checked</th></tr></thead>'
+            f'<tbody>\n{rows}</tbody></table></div>')
 
 
 def read_docs():

@@ -45,6 +45,7 @@ VisaPhotoBooth makes passport, visa and ID photos at home in about a minute. Pic
 - [ ] Toolify / Futurepedia / other AI-tool directories – only if a free listing exists
 - [ ] Peerlist Launchpad – NEEDS RAJESH: profile created 14 Dec 2026 (peerlist.io/rajeshrana641, Google sign-in, bio 'Building VisaPhotoBooth – free passport & visa photo maker that runs in your browser'). Peerlist blocks saving a project until 'Basic Details' / 40% profile are filled in (personal details – Rajesh fills them in Edit Profile). Then: Add Project → Autofill https://visaphotobooth.com/ → name VisaPhotoBooth, tagline 'Free passport photo maker – photo never leaves your phone', category Productivity, built with JavaScript, Long description from Copy → Save → Launchpad → Launch. Launches only open on Mondays (00:00–23:59 UTC)
 - [ ] BetaList – only if free submission is still offered
+- [ ] Trustpilot – free business profile for visaphotobooth.com, verify with contact@visaphotobooth.com; needs Rajesh if a phone number or payment is asked. Record the public profile URL here when live (the photo pages' "Was it accepted? → Yes" then links to it). Never post or invite reviews in anyone else's name.
 
 ## Log
 - 2026-12-12: Bing verified + sitemap; AlternativeTo submitted; SaaSHub left for Rajesh (site asks AI agents not to submit). Pinterest not yet connected in Metricool.

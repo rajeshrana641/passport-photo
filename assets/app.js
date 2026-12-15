@@ -318,9 +318,30 @@ async function loadFile(f){
 VPB.takeShared().then(fs=>{const f=fs.find(VPB.isImage);if(f){loadFile(f);VPB.clearShared();}});
 ['doc'].forEach(i=>$(i).addEventListener('change',setDoc));
 ['rmbg','bgc'].forEach(i=>$(i).addEventListener('change',draw));
-$('dlink').addEventListener('click',async()=>{if(!blobs.d)return;track('3-download-photo-'+doc.id);if(VPB.pack&&await VPB.packPut(blobs.d,blobs.dn))return;save(blobs.dn,blobs.d);VPB.done('photo');});
+// ---- "Was your photo accepted?" – asked once per device per document, after a download. Only the answer is counted
+// (anonymous GoatCounter event accepted-yes|no|notyet-<doc>); nothing else is stored or sent. ----
+const REVIEW_URL='';  // public review profile, once it exists (promo/LAUNCH_KIT.md) – then "Yes" offers a link to leave a review
+function askAccepted(btn){
+  if(VPB.pack||$('accq'))return;
+  const id=doc.id,seen=VPB.settings.get('accepted',{});if(seen[id])return;
+  seen[id]=1;VPB.settings.set('accepted',seen);
+  if(!$('accq-css')){const st=document.createElement('style');st.id='accq-css';st.textContent='.accq{margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--soft);font-size:15px}.accq p{margin:0 0 10px;line-height:1.45}.accq .acts{align-items:center}.accq .btn{min-height:44px;padding:8px 16px}.accq .x{margin-left:auto;border:0;background:none;color:var(--mut);font-size:24px;min-width:44px;min-height:44px;cursor:pointer}';document.head.append(st);}
+  const b=document.createElement('section');b.id='accq';b.className='accq';b.setAttribute('aria-labelledby','accq-h');
+  b.innerHTML='<p id="accq-h"><b>Was this photo accepted?</b> When you know, one tap helps us keep the sizes right. Only your answer is counted – no photo, no personal data.</p>'+
+    '<div class="acts"><button type="button" class="btn sec" data-a="yes">Yes</button><button type="button" class="btn sec" data-a="no">No</button><button type="button" class="btn sec" data-a="notyet">Not yet</button><button type="button" class="x" aria-label="Close this question">×</button></div>';
+  (btn&&btn.closest('.card')||$('outs')).append(b);
+  b.querySelector('.x').onclick=()=>b.remove();
+  b.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{
+    const a=x.dataset.a;track('accepted-'+a+'-'+id);
+    const msg=a==='yes'?'<b>Great – thanks for telling us!</b>'+(REVIEW_URL?' If the site helped, <a href="'+REVIEW_URL+'" target="_blank" rel="noopener">a short review</a> helps others find it.':' Good luck with the rest of your application.')
+      :a==='no'?'<b>Sorry it was rejected.</b> <a href="passport-photo-rejected/">Find the reason and the fix</a> – most rejections are a size, background or lighting problem you can correct here for free.'
+      :'<b>Thanks.</b> Good luck with your application. If it is rejected, <a href="passport-photo-rejected/">this page shows the usual reasons and fixes</a>.';
+    b.innerHTML='<p role="status" tabindex="-1">'+msg+'</p>';b.firstChild.focus();
+  });
+}
+$('dlink').addEventListener('click',async()=>{if(!blobs.d)return;track('3-download-photo-'+doc.id);if(VPB.pack&&await VPB.packPut(blobs.d,blobs.dn))return;save(blobs.dn,blobs.d);VPB.done('photo');askAccepted($('dlink'));});
 if(VPB.pack){$('dlink').textContent='✓ Add to my pack';}
-$('plink').addEventListener('click',()=>{if(!blobs.p)return;track('3-download-sheet-'+doc.id);save(blobs.pn,blobs.p);VPB.done('photo');});
+$('plink').addEventListener('click',e=>{if(!blobs.p)return;track('3-download-sheet-'+doc.id);save(blobs.pn,blobs.p);VPB.done('photo');askAccepted(e.currentTarget);});
 // A4 sheet (cyber café / home printer): built on demand from the same photo(s), 300 dpi, cut lines, print at 100%
 $('a4link').addEventListener('click',async()=>{
   if(!lastOne)return;
@@ -340,7 +361,7 @@ $('a4link').addEventListener('click',async()=>{
   const pdf=await PDFLib.PDFDocument.create(),pg=pdf.addPage([595.28,841.89]),im=await pdf.embedJpg(new Uint8Array(await jb.arrayBuffer()));
   pg.drawImage(im,{x:0,y:0,width:595.28,height:841.89});
   const b=new Blob([await pdf.save()],{type:'application/pdf'});
-  track('3-download-a4-'+doc.id);save(`visaphotobooth-${doc.id}-A4-sheet-${n}-copies.pdf`,b);VPB.done('photo');
+  track('3-download-a4-'+doc.id);save(`visaphotobooth-${doc.id}-A4-sheet-${n}-copies.pdf`,b);VPB.done('photo');askAccepted($('a4link'));
 });
 ['cw','ch'].forEach(i=>$(i).addEventListener('input',()=>{sizeStage();fit();draw();}));
 // landing pages for one exam family preset the custom size (window.EX_DEFAULT = {w,h,min,max})

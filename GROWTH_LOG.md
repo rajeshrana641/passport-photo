@@ -10,6 +10,14 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-15 – Trust plan, run 1 (monthly Phase 3 task)
+- Built: **"Was this photo accepted?"** on every photo page after a photo / 4×6 sheet / A4 PDF download – Yes / No / Not yet, once per device per document, inline in the card (not a popup), only anonymous events `accepted-yes|no|notyet-<doc>`; "No" and "Not yet" link /passport-photo-rejected/. `REVIEW_URL` in assets/app.js is empty until a real review profile exists.
+- Built: **/about/#rules "How we check photo rules"** – table generated from SOURCES/NAMES/RULES_CHECKED (14 formats, official link, last checked 6 Dec 2026) + "We are independent – not affiliated with any government". Owner still shown as "an independent developer in India" (no approval to show Rajesh's name).
+- Queued: Trustpilot free business profile in promo/LAUNCH_KIT.md. Fixed 2 old contrast failures found by axe on photo pages (dark-mode check note, active tab-bar label).
+- Tested: Playwright 390/1280 px, light/dark – one h1, JSON-LD valid, no page errors, axe WCAG 2.1 AA 0 violations on /about/ and /us-passport-photo/ (with the prompt open); "No" sends `event-accepted-no-us`, prompt not shown again for the same document.
+- **Trust & score (evidence: data/gsc/2026-12-14.md, data to 12 Dec; GoatCounter 7–14 Dec):** 2 clicks, 450 impressions, avg position 35.2; 78 real visits; photo funnel 0 events, no checks-pass/warn, cam-* or accepted-* yet. Estimates (first baseline): price 9 · privacy 9 · coverage 7 (15 presets in DOCS + exam/job sizes) · acceptance safeguards 7 (checks, checker, rejected page; no outcome data yet) · ease of use 7 (unmeasured – no one finished a photo last week) · trust & visibility 3 (no reviews, pos ~35, 2 clicks) · extra tools 9 · **overall 7.3**. Biggest gap is still visibility, not features.
+- Next run: item e (Organization + WebSite JSON-LD), item f (listing review); wire REVIEW_URL if a Trustpilot URL is recorded.
+
 ### 2026-12-14 (evening) – Weekly Search Console tune-up
 - Data (read from chat in Rajesh's Chrome ~20:00 IST; Nitro task couldn't run): data to 12 Dec, 2 clicks, 450 impressions, avg pos 35.2 (12 Dec: 1 / 374 / 34.1). Second click came from Indonesia on /id/kompres-pdf/ ("kompres 1000 kb", pos 4). GoatCounter 7–14 Dec (owner excluded): 78 visits, Google 28; India 28, Indonesia 23, US 18; photo funnel 0 events, ~15 compress-PDF runs. Snapshot: data/gsc/2026-12-14.md.
 - Only ~2 days newer than this morning's read, so pages changed 11–14 Dec (checker, JPG to PDF 200 KB, Irish, leave letter, compress PDF, US visa, Schengen) were left alone. "free passport photo checker" fell 8.5 → 23.3 on 3 impressions – too little data to react; watch.

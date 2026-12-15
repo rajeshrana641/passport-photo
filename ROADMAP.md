@@ -12,10 +12,19 @@ No fake bookings, no fake documents. Everything runs in the browser; nothing is 
 The owner does not want "another exam site". Exam/visa pages are entry doors only; the product is the **application pack** (/application-pack/).
 Stop building new exam pages each week (batch 2 was the last) unless an exam is added to the pack at the same time. Build, in order:
 - [x] 14 Dec 2026: Application pack – pick what you apply for → make every file in pack mode → checked → ZIP; stored on device only.
-- [ ] "Was it accepted?" – after a pack is completed or a photo downloaded, ask Yes / No / Not yet (anonymous GoatCounter events per pack/doc); show real acceptance numbers on pages only once there are enough answers. Never invent numbers.
+- [x] 15 Dec 2026 (photo downloads; pack completion still to do): "Was it accepted?" – after a pack is completed or a photo downloaded, ask Yes / No / Not yet (anonymous GoatCounter events per pack/doc); show real acceptance numbers on pages only once there are enough answers. Never invent numbers.
 - [ ] Saved files reused across packs: a photo/signature already in one pack offered for the next form ("Use my saved signature – resized to 140×60") so returning visitors finish in seconds.
 - [ ] Embeddable pack/checker for cyber cafés, coaching centres and travel agents (extend /add-to-your-site/).
 - [ ] Pack quality: per-item tips from real rejection reasons; Hindi UI for the pack page.
+
+## Trust plan (Phase 3, monthly task on the 15th – 1–2 build items per run; never fake reviews, ratings, user counts or press)
+- [x] a. 15 Dec 2026: "Was your photo accepted?" prompt after a photo / print-sheet / A4 download on photo pages (assets/app.js askAccepted): Yes / No / Not yet, once per device per document (VPB.settings 'accepted'), anonymous events accepted-yes|no|notyet-<doc>; "No" links /passport-photo-rejected/. Wire REVIEW_URL in app.js once item d has a profile URL.
+- [x] b. 15 Dec 2026: /about/ (existed; footer + Find a tool link it) – added "We are independent / not affiliated with any government" and the rules-checked date. Owner shown as "an independent developer in India" (no approval recorded to show Rajesh's name).
+- [x] c. 15 Dec 2026: "How we check photo rules" section on /about/#rules – table generated in build.py (rules_table() from SOURCES/NAMES/RULES_CHECKED): every document, official source link, last-checked date.
+- [ ] d. Public review profile: Trustpilot item added to promo/LAUNCH_KIT.md Queue 15 Dec 2026 – waiting for the promotion task / Rajesh. Once the URL is recorded there, set REVIEW_URL in assets/app.js.
+- [ ] e. Organization + WebSite JSON-LD on the homepage (name, url, logo, contact email; no AggregateRating without real reviews).
+- [ ] f. Monthly listing review: which LAUNCH_KIT listings went live; up to 3 new free, relevant directories (no paid, no Reddit/Quora).
+- [ ] Later: show real accepted-yes/no counts per document on its page only once there are enough answers (e.g. 30+); never round up or invent.
 
 ## IDEAS PIPELINE – unique features with a money path (Claude, 15 Dec 2026)
 Test on 15 Dec 2026: all 98 pages load with 0 JS errors and 0 broken internal links (headless Chrome, phone viewport); photo maker,
