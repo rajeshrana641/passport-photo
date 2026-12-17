@@ -1,0 +1,2183 @@
+{
+"updated": "2026-11-24",
+"source": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html",
+"unit": "months; 0.25 = under half a month; null = not reported",
+"columns": {
+"b1b2_avg": "B1/B2 visitor visa: average wait (fee payment to interview), last month",
+"b1b2_next": "B1/B2 visitor visa: next available interview",
+"fmj": "F, M, J student and exchange visas: next available interview",
+"hlopq": "H, L, O, P, Q petition-based work visas: next available interview",
+"cd": "C, D, C1/D crew and transit visas: next available interview"
+},
+"posts": [
+{
+"post": "Abidjan",
+"country": "Côte d'Ivoire",
+"b1b2_avg": 10.0,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 2.0,
+"cd": 0.25
+},
+{
+"post": "Abu Dhabi",
+"country": "United Arab Emirates",
+"b1b2_avg": null,
+"b1b2_next": 10.0,
+"fmj": 0.25,
+"hlopq": null,
+"cd": 0.25
+},
+{
+"post": "Abuja",
+"country": "Nigeria",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Accra",
+"country": "Ghana",
+"b1b2_avg": 4.0,
+"b1b2_next": 9.5,
+"fmj": 10.0,
+"hlopq": 6.0,
+"cd": 0.25
+},
+{
+"post": "Adana",
+"country": "Turkey",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Addis Ababa",
+"country": "Ethiopia",
+"b1b2_avg": null,
+"b1b2_next": 3.0,
+"fmj": 3.0,
+"hlopq": 2.5,
+"cd": 2.5
+},
+{
+"post": "Algiers",
+"country": "Algeria",
+"b1b2_avg": 12.0,
+"b1b2_next": 0.25,
+"fmj": 3.0,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Almaty",
+"country": "Kazakhstan",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Amman",
+"country": "Jordan",
+"b1b2_avg": null,
+"b1b2_next": 1.5,
+"fmj": 1.5,
+"hlopq": 1.5,
+"cd": 1.5
+},
+{
+"post": "Amsterdam",
+"country": "Netherlands",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 1.0
+},
+{
+"post": "Ankara",
+"country": "Turkey",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": null
+},
+{
+"post": "Antananarivo",
+"country": "Madagascar",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Apia",
+"country": "Samoa",
+"b1b2_avg": null,
+"b1b2_next": 3.5,
+"fmj": 2.5,
+"hlopq": 0.25,
+"cd": 1.5
+},
+{
+"post": "Ashgabat",
+"country": "Turkmenistan",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Asmara",
+"country": "Eritrea",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Astana",
+"country": "Kazakhstan",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 1.0,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Asuncion",
+"country": "Paraguay",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Athens",
+"country": "Greece",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 1.0
+},
+{
+"post": "Auckland",
+"country": "New Zealand",
+"b1b2_avg": 1.5,
+"b1b2_next": 2.0,
+"fmj": 0.25,
+"hlopq": 1.0,
+"cd": 1.5
+},
+{
+"post": "Baghdad",
+"country": "Iraq",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Baku",
+"country": "Azerbaijan",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Bamako",
+"country": "Mali",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Bandar Seri Begawan",
+"country": "Brunei",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Bangkok",
+"country": "Thailand",
+"b1b2_avg": null,
+"b1b2_next": 1.5,
+"fmj": 1.0,
+"hlopq": 1.0,
+"cd": 1.5
+},
+{
+"post": "Bangui",
+"country": "Central African Republic",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Banjul",
+"country": "Gambia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Barcelona",
+"country": "Spain",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Beijing",
+"country": "China",
+"b1b2_avg": 1.5,
+"b1b2_next": 5.5,
+"fmj": 5.5,
+"hlopq": 5.5,
+"cd": 3.5
+},
+{
+"post": "Beirut",
+"country": "Lebanon",
+"b1b2_avg": null,
+"b1b2_next": 3.5,
+"fmj": 1.5,
+"hlopq": 2.0,
+"cd": null
+},
+{
+"post": "Belfast",
+"country": "United Kingdom",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Belgrade",
+"country": "Serbia",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Belmopan",
+"country": "Belize",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Berlin",
+"country": "Germany",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Bern",
+"country": "Switzerland",
+"b1b2_avg": null,
+"b1b2_next": 5.0,
+"fmj": 3.5,
+"hlopq": 3.5,
+"cd": 3.5
+},
+{
+"post": "Bishkek",
+"country": "Kyrgyzstan",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Bogota",
+"country": "Colombia",
+"b1b2_avg": 7.5,
+"b1b2_next": 6.5,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Brasilia",
+"country": "Brazil",
+"b1b2_avg": null,
+"b1b2_next": 2.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Bratislava",
+"country": "Slovakia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Brazzaville",
+"country": "Republic of the Congo",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Bridgetown",
+"country": "Barbados",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Brussels",
+"country": "Belgium",
+"b1b2_avg": null,
+"b1b2_next": 1.5,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 1.5
+},
+{
+"post": "Bucharest",
+"country": "Romania",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Budapest",
+"country": "Hungary",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Buenos Aires",
+"country": "Argentina",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Bujumbura",
+"country": "Burundi",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Cairo",
+"country": "Egypt",
+"b1b2_avg": null,
+"b1b2_next": 1.5,
+"fmj": 1.0,
+"hlopq": 1.5,
+"cd": 1.5
+},
+{
+"post": "Calgary",
+"country": "Canada",
+"b1b2_avg": 10.0,
+"b1b2_next": 10.0,
+"fmj": 9.0,
+"hlopq": 2.5,
+"cd": 1.0
+},
+{
+"post": "Canberra",
+"country": "Australia",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Cape Town",
+"country": "South Africa",
+"b1b2_avg": null,
+"b1b2_next": 3.5,
+"fmj": 0.25,
+"hlopq": 4.0,
+"cd": 0.25
+},
+{
+"post": "Caracas",
+"country": "Venezuela",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Casablanca",
+"country": "Morocco",
+"b1b2_avg": 3.0,
+"b1b2_next": 3.0,
+"fmj": 1.0,
+"hlopq": 3.0,
+"cd": 3.0
+},
+{
+"post": "Chengdu",
+"country": "China",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Chennai (Madras)",
+"country": "India",
+"b1b2_avg": 6.0,
+"b1b2_next": 6.0,
+"fmj": 1.0,
+"hlopq": 3.0,
+"cd": 0.25
+},
+{
+"post": "Chiang Mai",
+"country": "Thailand",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Chisinau",
+"country": "Moldova",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Ciudad Juarez",
+"country": "Mexico",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Colombo",
+"country": "Sri Lanka",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Conakry",
+"country": "Guinea",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Copenhagen",
+"country": "Denmark",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Cotonou",
+"country": "Benin",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Curacao",
+"country": "Curaçao",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Dakar",
+"country": "Senegal",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Damascus",
+"country": "Syria",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Dar Es Salaam",
+"country": "Tanzania",
+"b1b2_avg": null,
+"b1b2_next": 5.5,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 5.5
+},
+{
+"post": "Dhahran",
+"country": "Saudi Arabia",
+"b1b2_avg": null,
+"b1b2_next": 2.5,
+"fmj": 2.5,
+"hlopq": 2.5,
+"cd": null
+},
+{
+"post": "Dhaka",
+"country": "Bangladesh",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 3.5,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Dili",
+"country": "Timor-Leste",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Djibouti",
+"country": "Djibouti",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Doha",
+"country": "Qatar",
+"b1b2_avg": null,
+"b1b2_next": 2.5,
+"fmj": 1.5,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Dubai",
+"country": "United Arab Emirates",
+"b1b2_avg": null,
+"b1b2_next": 10.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Dublin",
+"country": "Ireland",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Durban",
+"country": "South Africa",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Dushanbe",
+"country": "Tajikistan",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Edinburgh",
+"country": "United Kingdom",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Erbil",
+"country": "Iraq",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Florence",
+"country": "Italy",
+"b1b2_avg": null,
+"b1b2_next": 2.5,
+"fmj": 1.0,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Frankfurt",
+"country": "Germany",
+"b1b2_avg": null,
+"b1b2_next": 2.5,
+"fmj": 1.5,
+"hlopq": 2.0,
+"cd": 1.5
+},
+{
+"post": "Freetown",
+"country": "Sierra Leone",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Fukuoka",
+"country": "Japan",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Gaborone",
+"country": "Botswana",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Georgetown",
+"country": "Guyana",
+"b1b2_avg": null,
+"b1b2_next": 5.5,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 1.0
+},
+{
+"post": "Guadalajara",
+"country": "Mexico",
+"b1b2_avg": 7.5,
+"b1b2_next": 6.5,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Guangzhou",
+"country": "China",
+"b1b2_avg": 2.5,
+"b1b2_next": 3.0,
+"fmj": 1.5,
+"hlopq": 3.0,
+"cd": 2.0
+},
+{
+"post": "Guatemala City",
+"country": "Guatemala",
+"b1b2_avg": 1.0,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": null
+},
+{
+"post": "Guayaquil",
+"country": "Ecuador",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Halifax",
+"country": "Canada",
+"b1b2_avg": 1.5,
+"b1b2_next": 10.0,
+"fmj": 15.0,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Hamilton",
+"country": "Bermuda",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Hanoi",
+"country": "Vietnam",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Harare",
+"country": "Zimbabwe",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Havana",
+"country": "Cuba",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Helsinki",
+"country": "Finland",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Hermosillo",
+"country": "Mexico",
+"b1b2_avg": null,
+"b1b2_next": 2.0,
+"fmj": 0.25,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Ho Chi Minh City",
+"country": "Vietnam",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Hong Kong",
+"country": "Hong Kong",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 1.5,
+"cd": 0.25
+},
+{
+"post": "Hyderabad",
+"country": "India",
+"b1b2_avg": 9.0,
+"b1b2_next": 10.5,
+"fmj": 1.0,
+"hlopq": 6.5,
+"cd": 0.25
+},
+{
+"post": "Islamabad",
+"country": "Pakistan",
+"b1b2_avg": 8.0,
+"b1b2_next": 12.5,
+"fmj": 3.0,
+"hlopq": 2.5,
+"cd": 2.5
+},
+{
+"post": "Istanbul",
+"country": "Turkey",
+"b1b2_avg": 3.5,
+"b1b2_next": 6.0,
+"fmj": 2.0,
+"hlopq": 3.0,
+"cd": 1.0
+},
+{
+"post": "Jakarta",
+"country": "Indonesia",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 4.5
+},
+{
+"post": "Jeddah",
+"country": "Saudi Arabia",
+"b1b2_avg": null,
+"b1b2_next": 2.5,
+"fmj": 2.5,
+"hlopq": 2.5,
+"cd": 2.5
+},
+{
+"post": "Jerusalem",
+"country": "Jerusalem",
+"b1b2_avg": 2.5,
+"b1b2_next": 6.0,
+"fmj": 2.0,
+"hlopq": 0.25,
+"cd": 6.0
+},
+{
+"post": "Johannesburg",
+"country": "South Africa",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Juba",
+"country": "South Sudan",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Kabul",
+"country": "Afghanistan",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Kampala",
+"country": "Uganda",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Kaohsiung",
+"country": "Taiwan",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Karachi",
+"country": "Pakistan",
+"b1b2_avg": 7.0,
+"b1b2_next": 5.5,
+"fmj": 4.0,
+"hlopq": 1.0,
+"cd": 0.25
+},
+{
+"post": "Kathmandu",
+"country": "Nepal",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 1.0,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Khartoum",
+"country": "Sudan",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Kigali",
+"country": "Rwanda",
+"b1b2_avg": null,
+"b1b2_next": 3.0,
+"fmj": 3.0,
+"hlopq": 3.0,
+"cd": 3.0
+},
+{
+"post": "Kingston",
+"country": "Jamaica",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 1.0
+},
+{
+"post": "Kinshasa",
+"country": "DR Congo",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Kolkata",
+"country": "India",
+"b1b2_avg": 9.0,
+"b1b2_next": 9.0,
+"fmj": 3.0,
+"hlopq": 2.0,
+"cd": null
+},
+{
+"post": "Kolonia",
+"country": "Micronesia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Koror",
+"country": "Palau",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Krakow",
+"country": "Poland",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Kuala Lumpur",
+"country": "Malaysia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Kuwait",
+"country": "Kuwait",
+"b1b2_avg": null,
+"b1b2_next": 3.0,
+"fmj": 0.25,
+"hlopq": null,
+"cd": 3.0
+},
+{
+"post": "Kyiv",
+"country": "Ukraine",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "La Paz",
+"country": "Bolivia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Lagos",
+"country": "Nigeria",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Lahore",
+"country": "Pakistan",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Libreville",
+"country": "Gabon",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Lilongwe",
+"country": "Malawi",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Lima",
+"country": "Peru",
+"b1b2_avg": 8.5,
+"b1b2_next": 9.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Lisbon",
+"country": "Portugal",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 20.0,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Ljubljana",
+"country": "Slovenia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Lome",
+"country": "Togo",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 1.0,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "London",
+"country": "United Kingdom",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Luanda",
+"country": "Angola",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Lusaka",
+"country": "Zambia",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Luxembourg",
+"country": "Luxembourg",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Madrid",
+"country": "Spain",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 1.0,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Majuro",
+"country": "Marshall Islands",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Malabo",
+"country": "Equatorial Guinea",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 2.0,
+"cd": null
+},
+{
+"post": "Managua",
+"country": "Nicaragua",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Manama",
+"country": "Bahrain",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Manila",
+"country": "Philippines",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Maputo",
+"country": "Mozambique",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Marseille",
+"country": "France",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Maseru",
+"country": "Lesotho",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Matamoros",
+"country": "Mexico",
+"b1b2_avg": 3.5,
+"b1b2_next": 5.5,
+"fmj": 0.25,
+"hlopq": 1.0,
+"cd": null
+},
+{
+"post": "Mbabane",
+"country": "Eswatini",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Melbourne",
+"country": "Australia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 3.0,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Merida",
+"country": "Mexico",
+"b1b2_avg": null,
+"b1b2_next": 3.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Mexicali Tpf",
+"country": "Mexico",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Mexico City",
+"country": "Mexico",
+"b1b2_avg": null,
+"b1b2_next": 4.5,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Milan",
+"country": "Italy",
+"b1b2_avg": 3.5,
+"b1b2_next": 4.0,
+"fmj": 2.5,
+"hlopq": 1.5,
+"cd": 0.25
+},
+{
+"post": "Minsk",
+"country": "Belarus",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Monrovia",
+"country": "Liberia",
+"b1b2_avg": 5.0,
+"b1b2_next": 18.0,
+"fmj": 6.0,
+"hlopq": 3.0,
+"cd": 3.0
+},
+{
+"post": "Monterrey",
+"country": "Mexico",
+"b1b2_avg": null,
+"b1b2_next": 3.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": null
+},
+{
+"post": "Montevideo",
+"country": "Uruguay",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Montreal",
+"country": "Canada",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Mumbai (Bombay)",
+"country": "India",
+"b1b2_avg": 9.5,
+"b1b2_next": 9.5,
+"fmj": 3.5,
+"hlopq": 2.5,
+"cd": 1.5
+},
+{
+"post": "Munich",
+"country": "Germany",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Muscat",
+"country": "Oman",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "N`Djamena",
+"country": "Chad",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Naha",
+"country": "Japan",
+"b1b2_avg": null,
+"b1b2_next": 1.5,
+"fmj": 0.25,
+"hlopq": 1.5,
+"cd": 1.5
+},
+{
+"post": "Nairobi",
+"country": "Kenya",
+"b1b2_avg": null,
+"b1b2_next": 1.5,
+"fmj": 1.0,
+"hlopq": 0.25,
+"cd": 1.0
+},
+{
+"post": "Naples",
+"country": "Italy",
+"b1b2_avg": 1.5,
+"b1b2_next": 3.0,
+"fmj": 0.25,
+"hlopq": 1.0,
+"cd": 0.25
+},
+{
+"post": "Nassau",
+"country": "Bahamas",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 1.0,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "New Delhi",
+"country": "India",
+"b1b2_avg": 7.5,
+"b1b2_next": 9.0,
+"fmj": 0.25,
+"hlopq": 2.0,
+"cd": 2.0
+},
+{
+"post": "Niamey",
+"country": "Niger",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Nicosia",
+"country": "Cyprus",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Nogales",
+"country": "Mexico",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Nouakchott",
+"country": "Mauritania",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Nuevo Laredo",
+"country": "Mexico",
+"b1b2_avg": null,
+"b1b2_next": 2.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Osaka/Kobe",
+"country": "Japan",
+"b1b2_avg": null,
+"b1b2_next": 2.0,
+"fmj": 1.0,
+"hlopq": 1.0,
+"cd": 2.0
+},
+{
+"post": "Oslo",
+"country": "Norway",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Ottawa",
+"country": "Canada",
+"b1b2_avg": 9.5,
+"b1b2_next": 10.0,
+"fmj": 15.0,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Ouagadougou",
+"country": "Burkina Faso",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Panama City",
+"country": "Panama",
+"b1b2_avg": null,
+"b1b2_next": 2.0,
+"fmj": 2.0,
+"hlopq": 2.0,
+"cd": 2.0
+},
+{
+"post": "Paramaribo",
+"country": "Suriname",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Paris",
+"country": "France",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": null
+},
+{
+"post": "Perth",
+"country": "Australia",
+"b1b2_avg": null,
+"b1b2_next": 2.5,
+"fmj": 1.0,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Phnom Penh",
+"country": "Cambodia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Podgorica",
+"country": "Montenegro",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Ponta Delgada",
+"country": "Portugal",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Port Au Prince",
+"country": "Haiti",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Port Louis",
+"country": "Mauritius",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Port Moresby",
+"country": "Papua New Guinea",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Port Of Spain",
+"country": "Trinidad and Tobago",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Porto Alegre",
+"country": "Brazil",
+"b1b2_avg": null,
+"b1b2_next": 1.5,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Prague",
+"country": "Czech Republic",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Praia",
+"country": "Cabo Verde",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Pretoria",
+"country": "South Africa",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Pristina",
+"country": "Kosovo",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Quebec",
+"country": "Canada",
+"b1b2_avg": null,
+"b1b2_next": 10.0,
+"fmj": 15.0,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Quito",
+"country": "Ecuador",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Rangoon",
+"country": "Myanmar",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Recife",
+"country": "Brazil",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Reykjavik",
+"country": "Iceland",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Riga",
+"country": "Latvia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Rio De Janeiro",
+"country": "Brazil",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Riyadh",
+"country": "Saudi Arabia",
+"b1b2_avg": null,
+"b1b2_next": 2.5,
+"fmj": 2.5,
+"hlopq": 2.5,
+"cd": 2.5
+},
+{
+"post": "Rome",
+"country": "Italy",
+"b1b2_avg": null,
+"b1b2_next": 2.5,
+"fmj": 1.0,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "San Jose",
+"country": "Costa Rica",
+"b1b2_avg": 7.5,
+"b1b2_next": 7.5,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "San Salvador",
+"country": "El Salvador",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Sanaa",
+"country": "Yemen",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Santiago",
+"country": "Chile",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Santo Domingo",
+"country": "Dominican Republic",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Sao Paulo",
+"country": "Brazil",
+"b1b2_avg": null,
+"b1b2_next": 2.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Sapporo",
+"country": "Japan",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": 0.25,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Sarajevo",
+"country": "Bosnia and Herzegovina",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Seoul",
+"country": "South Korea",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 1.5,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Shanghai",
+"country": "China",
+"b1b2_avg": null,
+"b1b2_next": 3.5,
+"fmj": 1.5,
+"hlopq": 3.5,
+"cd": 3.5
+},
+{
+"post": "Shenyang",
+"country": "China",
+"b1b2_avg": null,
+"b1b2_next": 4.5,
+"fmj": 5.0,
+"hlopq": 3.5,
+"cd": null
+},
+{
+"post": "Singapore",
+"country": "Singapore",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Skopje",
+"country": "North Macedonia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Sofia",
+"country": "Bulgaria",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "St Georges",
+"country": "Grenada",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "St Petersburg",
+"country": "Russia",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Stockholm",
+"country": "Sweden",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Surabaya",
+"country": "Indonesia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 1.0
+},
+{
+"post": "Suva",
+"country": "Fiji",
+"b1b2_avg": null,
+"b1b2_next": 2.5,
+"fmj": 0.25,
+"hlopq": 1.0,
+"cd": 0.25
+},
+{
+"post": "Sydney",
+"country": "Australia",
+"b1b2_avg": 4.0,
+"b1b2_next": 7.0,
+"fmj": 1.0,
+"hlopq": 1.0,
+"cd": 2.5
+},
+{
+"post": "Taipei",
+"country": "Taiwan",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Tallinn",
+"country": "Estonia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Tashkent",
+"country": "Uzbekistan",
+"b1b2_avg": 2.0,
+"b1b2_next": 2.5,
+"fmj": 1.5,
+"hlopq": 1.0,
+"cd": 1.5
+},
+{
+"post": "Tbilisi",
+"country": "Georgia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Tegucigalpa",
+"country": "Honduras",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Tel Aviv",
+"country": "Israel",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Tijuana",
+"country": "Mexico",
+"b1b2_avg": null,
+"b1b2_next": 1.0,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Tirana",
+"country": "Albania",
+"b1b2_avg": null,
+"b1b2_next": 2.0,
+"fmj": 1.0,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Tokyo",
+"country": "Japan",
+"b1b2_avg": null,
+"b1b2_next": 2.5,
+"fmj": 1.5,
+"hlopq": 1.5,
+"cd": 2.0
+},
+{
+"post": "Toronto",
+"country": "Canada",
+"b1b2_avg": 23.5,
+"b1b2_next": 24.0,
+"fmj": 2.0,
+"hlopq": 2.0,
+"cd": 1.5
+},
+{
+"post": "Tripoli",
+"country": "Libya",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Tunis",
+"country": "Tunisia",
+"b1b2_avg": null,
+"b1b2_next": 2.0,
+"fmj": 2.0,
+"hlopq": 1.0,
+"cd": 1.0
+},
+{
+"post": "Ulaanbaatar",
+"country": "Mongolia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 2.5,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Valletta",
+"country": "Malta",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Vancouver",
+"country": "Canada",
+"b1b2_avg": 15.0,
+"b1b2_next": 15.0,
+"fmj": 16.5,
+"hlopq": 5.5,
+"cd": 1.5
+},
+{
+"post": "Vienna",
+"country": "Austria",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Vientiane",
+"country": "Laos",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Vilnius",
+"country": "Lithuania",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Vladivostok",
+"country": "Russia",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Warsaw",
+"country": "Poland",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Windhoek",
+"country": "Namibia",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Wuhan",
+"country": "China",
+"b1b2_avg": null,
+"b1b2_next": 4.5,
+"fmj": 5.0,
+"hlopq": 4.5,
+"cd": null
+},
+{
+"post": "Yaounde",
+"country": "Cameroon",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Yekaterinburg",
+"country": "Russia",
+"b1b2_avg": null,
+"b1b2_next": null,
+"fmj": null,
+"hlopq": null,
+"cd": null
+},
+{
+"post": "Yerevan",
+"country": "Armenia",
+"b1b2_avg": null,
+"b1b2_next": 2.5,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+},
+{
+"post": "Zagreb",
+"country": "Croatia",
+"b1b2_avg": null,
+"b1b2_next": 0.25,
+"fmj": 0.25,
+"hlopq": 0.25,
+"cd": 0.25
+}
+]
+}

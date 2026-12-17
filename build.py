@@ -226,9 +226,82 @@ INFO = [  # simple text pages: slug, title, description
  ('privacy', 'Privacy Policy', 'How the passport photo maker handles your photo and data: photos are processed on your device and never uploaded.'),
  ('terms', 'Terms of Use', 'Terms of use for the free passport and visa photo maker.'),
  ('contact', 'Contact Us', 'Contact VisaPhotoBooth: email us about a photo that was rejected, a size that has changed, a bug, or an idea for a new free tool.'),
+ ('us-visa-wait-times', None, None),  # title/description filled from data/us-visa-wait-times.json (see WAIT below)
  ('why-no-upload', 'Why Your Files Never Leave Your Device',
   'How VisaPhotoBooth processes photos and documents inside your browser, why uploading ID documents to online converters is risky, and how to check it yourself.'),
 ]
+
+# ---------- US visa wait times (data/us-visa-wait-times*.json, made by tools_dev/wait_times.py) ----------
+def _load_wait():
+    try:
+        d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'us-visa-wait-times.json'), encoding='utf-8'))
+        h = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'us-visa-wait-times-history.json'), encoding='utf-8'))
+        return d, h
+    except Exception:
+        return None, {}
+WAIT, WAIT_HIST = _load_wait()
+if WAIT:
+    _wd = datetime.date.fromisoformat(WAIT['updated'])
+    WAIT_MONTH = _wd.strftime('%B %Y')
+    INFO = [(sl, f'US Visa Wait Times – India & Every US Embassy ({_wd.strftime("%b %Y")})',
+             'US visa interview wait times in New Delhi, Mumbai, Chennai, Hyderabad, Kolkata and every US embassy: visitor B1/B2, student F1 and work visas.')
+            if sl == 'us-visa-wait-times' else (sl, t, d) for sl, t, d in INFO]
+else:
+    INFO = [x for x in INFO if x[0] != 'us-visa-wait-times']
+WAIT_COLS = [('b1b2_next', 'Visitor (B1/B2) next appointment'), ('b1b2_avg', 'Visitor (B1/B2) average wait'),
+             ('fmj', 'Student (F, M, J)'), ('hlopq', 'Work (H, L, O, P, Q)'), ('cd', 'Crew & transit (C, D)')]
+
+
+def wait_fmt(v):
+    if v is None:
+        return '<span class="meta">not reported</span>'
+    if v < 0.5:
+        return 'under 2 weeks'
+    return f'{v:g} month' + ('' if v == 1 else 's')
+
+
+def wait_prev():
+    """The snapshot before the newest one, if any, as {post: [values in tools_dev COLS order]}."""
+    keys = sorted(WAIT_HIST)
+    return WAIT_HIST[keys[-2]] if len(keys) > 1 else None
+
+
+def wait_change(post):
+    prev = wait_prev()
+    if not prev or post not in prev:
+        return ''
+    old, new = prev[post][1], next(r['b1b2_next'] for r in WAIT['posts'] if r['post'] == post)
+    if old is None or new is None or old == new:
+        return 'no change' if old == new and old is not None else ''
+    return ('▼ ' if new < old else '▲ ') + f'{abs(new - old):g} mo'
+
+
+def wait_html(body):
+    india = sorted([r for r in WAIT['posts'] if r['country'] == 'India'], key=lambda r: (r['b1b2_next'] is None, r['b1b2_next'] or 0))
+    short = lambda p: p.split(' (')[0]
+    prev = wait_prev()
+    head = ''.join(f'<th>{e(n)}</th>' for _, n in WAIT_COLS) + ('<th>Visitor change since last month</th>' if prev else '')
+    rows = ''.join(f'<tr><td><b>{e(short(r["post"]))}</b></td>' + ''.join(f'<td style="white-space:nowrap">{wait_fmt(r[k])}</td>' for k, _ in WAIT_COLS) +
+                   (f'<td>{wait_change(r["post"])}</td>' if prev else '') + '</tr>' for r in india)
+    t_in = f'<div class="tablewrap" tabindex="0" role="region" aria-label="US visa wait times in India"><table class="ref"><thead><tr><th>City</th>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+    vis = [r for r in india if r['b1b2_next'] is not None]
+    if vis:
+        best, worst = vis[0], vis[-1]
+        lead = (f'For a visitor (B1/B2) visa, <b>{e(short(best["post"]))}</b> had the shortest wait for the next interview ({wait_fmt(best["b1b2_next"])}) '
+                f'and <b>{e(short(worst["post"]))}</b> the longest ({wait_fmt(worst["b1b2_next"])}). Student visa (F-1) interviews were much sooner at every Indian post.')
+        if not all(r['fmj'] is not None and r['fmj'] < min(x['b1b2_next'] for x in vis) for r in india):
+            lead = lead.rsplit(' Student', 1)[0]
+    else:
+        lead = 'The State Department did not report visitor visa wait times for India this month.'
+    allrows = ''.join(
+        f'<tr data-q="{e((r["post"] + " " + r["country"]).lower())}"><td>{e(r["post"])}</td><td>{e(r["country"])}</td>' +
+        ''.join(f'<td style="white-space:nowrap">{wait_fmt(r[k])}</td>' for k, _ in WAIT_COLS) + '</tr>' for r in sorted(WAIT['posts'], key=lambda r: r['post']))
+    t_all = (f'<div class="tablewrap" tabindex="0" role="region" aria-label="US visa wait times at every embassy"><table class="ref" id="wtall"><thead><tr><th>City</th><th>Country</th>' +
+             ''.join(f'<th>{e(n)}</th>' for _, n in WAIT_COLS) + f'</tr></thead><tbody>{allrows}</tbody></table></div>')
+    upd = datetime.date.fromisoformat(WAIT['updated'])
+    return (body.replace('{WAIT_UPDATED}', f'{upd.day} {upd.strftime("%B %Y")}').replace('{WAIT_INDIA_LEAD}', lead)
+                .replace('{WAIT_INDIA}', t_in).replace('{WAIT_ALL}', t_all))
+
 
 # Everyday tools: slug, tool, preset, <title>, meta description, h1, lede, link text, related slugs
 TOOLS = [
@@ -1021,7 +1094,7 @@ NAV_PHOTOS = [
  ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'ds-160-photo-upload-error', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
                       'canada-visa-photo', 'australia-passport-photo', 'new-zealand-passport-photo', 'dv-lottery-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
                       'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
- ('Check & prepare', ['application-pack', 'visa-application-kit', 'us-passport-renewal', 'passport-expiry-reminder', 'passport-photo-print-sheet', 'schengen-travel-insurance', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
+ ('Check & prepare', ['application-pack', 'visa-application-kit', 'us-passport-renewal', 'passport-expiry-reminder', 'passport-photo-print-sheet', 'schengen-travel-insurance', 'us-visa-wait-times', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
  ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature']),
  ('Exams', ['sbi-clerk-photo-signature-size', 'ibps-rrb-photo-signature-size', 'rbi-assistant-photo-signature-size', 'neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size']),
 ]
@@ -1036,7 +1109,7 @@ NAV_SAFE = [
  ('Scams', ['scam-message-checker', 'hi/scam-message-check']),
  ('Protect your documents', ['redact-document', 'watermark-id-copy', 'why-no-upload']),
 ]
-NAV_LABEL = {'scam-message-checker': 'Is this message a scam?', 'hi/scam-message-check': 'स्कैम मैसेज चेकर (हिन्दी)', 'why-no-upload': 'Why nothing is uploaded', '': 'Photo maker (all documents)', 'passport-photo-rejected': 'Photo rejected? Find the fix', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist', 'visa-application-kit': 'Visa application kit (start here)', 'about': 'About us'}
+NAV_LABEL = {'us-visa-wait-times': 'US visa wait times', 'scam-message-checker': 'Is this message a scam?', 'hi/scam-message-check': 'स्कैम मैसेज चेकर (हिन्दी)', 'why-no-upload': 'Why nothing is uploaded', '': 'Photo maker (all documents)', 'passport-photo-rejected': 'Photo rejected? Find the fix', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist', 'visa-application-kit': 'Visa application kit (start here)', 'about': 'About us'}
 
 
 def navbar():
@@ -1068,7 +1141,7 @@ TAB_SHEETS = [
                          ('Letters', ['visa-cover-letter', 'schengen-travel-itinerary', 'leave-letter-for-visa', 'sponsorship-letter-for-visa']),
                          ('Stay safe', ['scam-message-checker', 'why-no-upload'])]),
 ]
-FIND_INFO = ['visa-application-kit', 'visa-document-checklist', 'passport-photo-size-by-country', 'passport-photo-rejected', 'why-no-upload', 'about', 'contact']
+FIND_INFO = ['visa-application-kit', 'us-visa-wait-times', 'visa-document-checklist', 'passport-photo-size-by-country', 'passport-photo-rejected', 'why-no-upload', 'about', 'contact']
 
 
 def tabbar():
@@ -1940,6 +2013,8 @@ def info_page(slug, title, desc):
     if slug == 'terms' and PAY_LIVE:
         body += PAID_TERMS
     body = body.replace('{EMAIL}', email_link('big')).replace('{AFF_KIT}', aff_kit()).replace('{ADS_PRIVACY}', AD_PRIVACY if ADSENSE_CLIENT else '')
+    if '{WAIT_ALL}' in body and WAIT:
+        body = wait_html(body)
     if '{RULES_TABLE}' in body:
         body = body.replace('{RULES_TABLE}', rules_table()).replace('{RULES_CHECKED}', checked_date())
     ld = {'@context': 'https://schema.org', '@type': 'ContactPage' if slug == 'contact' else 'WebPage', 'name': title, 'url': url}
@@ -1949,6 +2024,13 @@ def info_page(slug, title, desc):
             {'@type': 'WebPage', 'name': title, 'url': url},
             {'@type': 'FAQPage', 'mainEntity': [
                 {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]}]}
+    if slug == 'us-visa-wait-times' and WAIT:
+        ds = {'@type': 'Dataset', 'name': 'US visa interview wait times by embassy and consulate', 'description': desc, 'url': url,
+              'creator': {'@type': 'Organization', 'name': 'VisaPhotoBooth', 'url': URL}, 'dateModified': WAIT['updated'],
+              'isBasedOn': WAIT['source'], 'distribution': [
+                  {'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': URL + 'data/us-visa-wait-times.json'},
+                  {'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': URL + 'data/us-visa-wait-times-history.json'}]}
+        ld = {'@context': 'https://schema.org', '@graph': (ld['@graph'] if '@graph' in ld else [{k: v for k, v in ld.items() if k != '@context'}]) + [ds]}
     if slug == REF:
         ds = {'@type': 'Dataset', 'name': 'Passport and visa photo specifications by country', 'description': desc, 'url': url,
               'license': 'https://creativecommons.org/licenses/by/4.0/', 'creator': {'@type': 'Organization', 'name': 'VisaPhotoBooth', 'url': URL},

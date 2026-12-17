@@ -10,6 +10,11 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-17 – New page: US visa wait times (traffic engine)
+- **/us-visa-wait-times/** – the State Department's monthly interview wait times for all 241 US embassies and consulates, India first (New Delhi, Mumbai, Chennai, Hyderabad, Kolkata), with search by city or country, a "change since last month" column once a second month exists, Dataset JSON-LD and free JSON downloads (data/us-visa-wait-times.json + history). Owner picked this (17 Dec) as a daily-search traffic page that feeds the US visa photo / DS-160 tools; the spec-data API idea waits for traffic.
+- Data: table of 24 Nov 2026, copied in Chrome (travel.state.gov shows a bot check, so plain scripts can't fetch it). **Refresh:** the fortnightly laptop Search Console read copies the table into section 4 "US VISA WAIT TIMES" of the Google Doc "VisaPhotoBooth Chrome log"; the cloud tune-up task (same evening) writes it to data/us-visa-wait-times-raw.txt when its updated date is newer, runs `python3 tools_dev/wait_times.py` and `python3 build.py`, and commits.
+- Linked from the nav (Check & prepare), Find a tool, us-visa-photo, visa-application-kit and visa-document-checklist. Targets: "us visa wait time india", "us visa appointment wait time delhi/mumbai/chennai/hyderabad/kolkata", "us visa wait time <country>".
+
 ### 2026-12-17 – Schedule change, indexing, shop-use counter
 - Owner moved all VisaPhotoBooth tasks from daily/weekly to **fortnightly** (Search Console read + tune-up 1st & 15th, SEO pages 2nd & 16th, promotion + listing 3rd & 17th, coverage 8th & 22nd). Monthly tasks unchanged.
 - Search Console: 26 of the 33 sitemap URLs missing from the Pages report were already indexed (report lag). Indexing requested for the 7 that were not: /application-pack/, /heic-to-jpg/, /compress-image-to-20kb/, /photos-to-pdf/, /pdf-to-word/, /sbi-clerk-photo-signature-size/, /passport-photo-print-sheet/.

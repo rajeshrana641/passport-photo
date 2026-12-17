@@ -1,0 +1,49 @@
+<p>How long you wait for a US visa interview, at every US embassy and consulate, from the State Department's own figures. <b>Last State Department update: {WAIT_UPDATED}.</b> We copy the new table each month and keep the history, so you can see whether waits are getting shorter.</p>
+
+<h2 id="india">US visa wait times in India</h2>
+<p>{WAIT_INDIA_LEAD}</p>
+{WAIT_INDIA}
+<p class="note">"Next available" = how far away the next open interview date was when the State Department last checked. "Average wait" = how long B1/B2 applicants actually waited last month, from paying the fee to the interview; the State Department only shows it where the next appointment is more than three months away.</p>
+
+<h2>Get your documents ready while you wait</h2>
+<ul>
+<li><a href="us-visa-photo/">US visa photo for the DS-160</a> – exactly 600×600 px and under 240 KB, made on your device.</li>
+<li><a href="ds-160-photo-upload-error/">DS-160 photo upload error?</a> – find the reason and the fix.</li>
+<li><a href="visa-document-checklist/#us">US visitor visa (B1/B2) document checklist</a> – tick off each document.</li>
+<li><a href="compress-pdf/">Compress a PDF</a> and <a href="photos-to-pdf/">put scans into one PDF</a> – for bank statements and supporting documents.</li>
+</ul>
+
+<h2 id="all">Wait times at every US embassy and consulate</h2>
+<p>Type a city or country to find it. Times are in months; "under 2 weeks" is the State Department's "less than half a month".</p>
+<p><label for="wtq"><b>Find a city or country</b></label><br><input id="wtq" type="search" placeholder="e.g. Dubai, Nigeria, Toronto" autocomplete="off" style="width:100%;max-width:420px;padding:10px;font-size:16px;border:1px solid #bbb;border-radius:8px"></p>
+<p class="meta" id="wtcount" aria-live="polite"></p>
+{WAIT_ALL}
+<p class="note">Developers: the whole table is free to download as <a href="data/us-visa-wait-times.json">JSON</a>, with every monthly snapshot in <a href="data/us-visa-wait-times-history.json">the history file</a>. Please link back to this page.</p>
+
+<h2>What the columns mean</h2>
+<ul>
+<li><b>Visitor (B1/B2)</b> – business and tourist visas.</li>
+<li><b>Student (F, M, J)</b> – students and exchange visitors.</li>
+<li><b>Work (H, L, O, P, Q)</b> – work visas based on an approved petition, such as H-1B and L-1.</li>
+<li><b>Crew and transit (C, D)</b> – airline and ship crew, and travellers passing through the US.</li>
+</ul>
+<p>Months are counted in 30-day steps and half months in 15-day steps, weekends and holidays included. Wait times for applicants who qualify to skip the in-person interview are not in this table; each embassy's website says whether that waiver is available.</p>
+
+<h2>Questions</h2>
+<h3>How often are US visa wait times updated?</h3>
+<p>The State Department updates its wait-time table about once a month. This page copies each new table, shows when it was last updated, and keeps the earlier months so you can compare.</p>
+<h3>Does the wait time mean I will get an appointment by then?</h3>
+<p>No. The State Department says these figures are a guide only and do not guarantee an appointment within that time. Embassies release new appointment slots regularly, so dates can open up sooner.</p>
+<h3>Why does a city show "not reported"?</h3>
+<p>The State Department's table shows "NA" when it has no figure for that embassy or consulate and visa type. Check that embassy's own website for its current appointment services.</p>
+
+<p class="note">Source: <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html" rel="nofollow">US Department of State – Global Visa Wait Times</a>. VisaPhotoBooth is independent and not affiliated with the US government. Book and check appointments only on the official appointment website for your country.</p>
+
+<script>
+(function(){
+  var q=document.getElementById('wtq'),rows=[].slice.call(document.querySelectorAll('#wtall tbody tr')),c=document.getElementById('wtcount'),t;
+  function f(){var s=q.value.trim().toLowerCase(),n=0;rows.forEach(function(r){var on=!s||r.getAttribute('data-q').indexOf(s)>=0;r.hidden=!on;if(on)n++;});c.textContent=s?(n+' of '+rows.length+' embassies and consulates'):(rows.length+' embassies and consulates');}
+  q.addEventListener('input',function(){f();clearTimeout(t);t=setTimeout(function(){if(window.VPB&&q.value.trim().length>2)VPB.track('waittimes-search');},1500);});
+  f();
+})();
+</script>
