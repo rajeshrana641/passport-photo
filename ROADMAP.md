@@ -27,7 +27,35 @@ already check tilt/yaw, glare, shadow, blur, eyes open, expression – but visit
       check messages) and Canada IRCC photo/upload errors. Error wording only from official pages or clearly marked "as reported by applicants";
       rules from gov.uk / canada.ca, two sources where possible, dated. Link from /passport-photo-rejected/.
 - [ ] 3. 3–4 new country presets + pages chosen by demand (Search Console queries + search volume), candidates UAE, Japan, Saudi visa,
-      plus the already-approved DV lottery photo. Each must be a real tool preset with rules verified on the official government/embassy site.
+      plus the already-approved DV lottery photo (DV + New Zealand built 17 Dec 2026 by the Coverage queue task; UAE, Japan, Saudi need checks – see Coverage queue). Each must be a real tool preset with rules verified on the official government/embassy site.
+
+## Coverage queue (Phase 2, owner approved 13 Dec 2026 – weekly Thursday task: next 3 items; every rule from the official government/embassy site + a second source; skip "needs check" items until a later run)
+Do NOT build: US driver's licence photos, generic "national ID card"/"ID card maker" pages, India driving licence (covered by /dl-pan-photo-resize/). Documents whose photos must come from a certified photographer or be taken at the office are logged "not self-made" and skipped.
+- [x] 17 Dec 2026: DV lottery / green card lottery photo – https://visaphotobooth.com/dv-lottery-photo/ (preset 'dv': 600×600, ≤240 KB, head 50–69%, noEdit; travel.state.gov photos page DV section + DV-2026 instructions PDF)
+- [ ] UK driving licence photo – NEEDS CHECK (17 Dec): GOV.UK renewal page only says "use your passport photo or upload a new one" / "recent printed passport type photo"; no DVLA size, head-size or file rules found on gov.uk (INF1D only via unofficial copies). Retry with the official INF1D/D1 guidance or the online service's upload page.
+- [x] 17 Dec 2026: New Zealand passport (online) – https://visaphotobooth.com/new-zealand-passport-photo/ (preset 'nz': 3:4, 1200×1600, 250 KB–5 MB, noEdit; passports.govt.nz photo page + online photo checker technical help). Printed size and head size are not stated officially – page says so.
+- [ ] UAE visa / Emirates ID – NEEDS CHECK (17 Dec): no ICP (icp.gov.ae) page with sizes found; third-party sources disagree (35×45 mm vs 43×55 mm, 300×369 px).
+- [ ] Saudi Arabia visa – NEEDS CHECK (17 Dec): no official (MOFA / visa.mofa.gov.sa / ksavisa.sa) photo spec found; only photo-app sites.
+- [ ] Japan visa – NEEDS CHECK (17 Dec): Embassy of Japan pages disagree – Mumbai 45×45 mm white background vs Nigeria PDF 45×35 mm, head 34±2 mm, light background; 2022 change notice points to mofa.go.jp/j_info/visit/visa/ (confirm there). No eVISA digital rules found yet.
+- [ ] South Korea visa / K-ETA
+- [ ] Singapore visa / ICA
+- [ ] Malaysia visa
+- [ ] Philippines passport
+- [ ] Pakistan passport
+- [ ] Bangladesh passport/visa
+- [ ] Nigeria passport
+- [ ] Mexico passport/visa
+- [ ] Brazil visa/passport
+- [ ] Thailand e-visa
+- [ ] Vietnam e-visa
+- [ ] Indonesia e-visa
+- [ ] Russia visa
+- [ ] Netherlands/Belgium/Spain/Italy passport (only where self-made photos are accepted)
+- [ ] US green card / USCIS forms (2×2)
+- [ ] Canada PR card
+- [ ] Nepal passport
+- [ ] Sri Lanka passport
+- [ ] Kenya eTA
 
 ## Trust plan (Phase 3, monthly task on the 15th – 1–2 build items per run; never fake reviews, ratings, user counts or press)
 - [x] a. 15 Dec 2026: "Was your photo accepted?" prompt after a photo / print-sheet / A4 download on photo pages (assets/app.js askAccepted): Yes / No / Not yet, once per device per document (VPB.settings 'accepted'), anonymous events accepted-yes|no|notyet-<doc>; "No" links /passport-photo-rejected/. Wire REVIEW_URL in app.js once item d has a profile URL.

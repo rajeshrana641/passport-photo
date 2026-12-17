@@ -119,6 +119,20 @@
    "link": "https://visaphotobooth.com/",
    "description": "PDF to Word, merge, split and compress PDF, remove background, compress images to an exact KB, upscale, QR codes and more. All free at VisaPhotoBooth, with no sign-up, and your files stay on your device.",
    "image": "https://visaphotobooth.com/pins/tool-toolbox.png"
+  },
+  {
+   "id": "dv",
+   "image": "https://visaphotobooth.com/pins/dv.png",
+   "title": "DV lottery (green card) photo size – free photo maker",
+   "description": "DV lottery (green card lottery) photo size: digital only, exactly 600×600 px, square, JPEG max 240 KB, head 50–69% of the height, white or off-white background, no glasses, not edited. Make yours free at VisaPhotoBooth – your photo never leaves your phone. Check the official rules before you enter.",
+   "link": "https://visaphotobooth.com/dv-lottery-photo/"
+  },
+  {
+   "id": "nz",
+   "image": "https://visaphotobooth.com/pins/nz.png",
+   "title": "New Zealand passport photo (online) – free photo maker",
+   "description": "New Zealand passport photo for the online application: 3:4 colour JPEG, 900×1200 to 4500×6000 px, 250 KB–5 MB, plain light-coloured background, no edits or filters, taken by someone else. Make yours free at VisaPhotoBooth – your photo never leaves your phone. Check the official rules before you apply.",
+   "link": "https://visaphotobooth.com/new-zealand-passport-photo/"
   }
  ]
 }

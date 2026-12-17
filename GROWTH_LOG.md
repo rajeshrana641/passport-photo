@@ -10,6 +10,14 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-17 – Coverage queue run 1 (weekly Thursday task, Phase 2: more documents)
+- Built: **/dv-lottery-photo/** – preset `dv` (600×600 px JPEG, ≤240 KB, head 50–69%, white/off-white, no glasses, noEdit, digital only), checker `?doc=dv`, written for an international reader (each family member needs a photo, no reuse of last year's photo, free entry only on dvprogram.state.gov, ineligibility warning). Sources: travel.state.gov photo requirements (DV section) + DV-2026 plain-language instructions PDF. Built now so it can rank before the next autumn entry window.
+- Built: **/new-zealand-passport-photo/** – preset `nz` (3:4, 1200×1600 px, 260 KB–4.9 MB inside the official 250 KB–5 MB, colour JPEG, noEdit, digital only), checker `?doc=nz`. Sources: passports.govt.nz/passport-photos + online photo checker technical help. Official pages give no head size or printed size; the page says so and the tool frames the head at 50–65% with shoulders in shot.
+- Both added to DOCS, PAGES, CHECK_SPECS, SOURCES, OFFICIAL, NAMES, Photos menu, size table/JSON/CSV, sitemap; pins/dv.png + pins/nz.png and promo/pins.json entries for the daily pin rotation (make_pins.py run only for these two – a full run currently stops on an old layout assert for 'us').
+- Needs check (not built): UK driving licence (no DVLA photo spec on gov.uk), UAE visa/Emirates ID (no ICP page; third-party sizes disagree), Saudi visa (no official spec found), Japan visa (embassy pages disagree: 45×45 vs 45×35 mm). Queue + reasons in ROADMAP "Coverage queue".
+- Tested: Playwright 390/1280 px – one h1, right preset selected, generated portrait → DV 600×600 15 KB, NZ 1200×1600 2580 KB (padded above the 250 KB minimum); checker preselects dv/nz; no page errors; axe WCAG 2.1 AA 0 violations light/dark.
+- Now 16 passport/visa photo formats (plus the custom exam/job size). Request indexing for both URLs in Search Console.
+
 ### 2026-12-15 (evening) – Trust plan, run 2 (manual run of the monthly Phase 3 task)
 - Built: **Organization + WebSite JSON-LD** on the homepage (name, url, 512 px logo, contact@ email + ContactPoint → /contact/, "not affiliated with any government"; WebApplication.publisher points to it). No ratings or AggregateRating (no real reviews yet), no founder name (no approval recorded).
 - Listing review (item f): live – Bing Webmaster, Product Hunt (scheduled launch 15 Dec, result not recorded yet); pending – AlternativeTo; waiting on Rajesh – SaaSHub, Fazier, Peerlist, Trustpilot. Added 3 free directories to the LAUNCH_KIT Queue: Launching Next, Startup Stash, Tiny Startups (re-check they are still free before submitting).

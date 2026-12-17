@@ -74,6 +74,16 @@ PAGES = [
   'Australian passport photo maker',
   'Right size and head height on a plain light background, with a print sheet for any photo kiosk.',
   'Australian passport photo'),
+ ('dv-lottery-photo', 'dv', 'DV Lottery Photo 600×600 px, Max 240 KB – Free Green Card Photo',
+  'Make a DV lottery (green card lottery) photo free: square 600×600 px JPEG under 240 KB, head 50–69%, white background, no glasses, not edited. Never uploaded.',
+  'DV lottery photo maker (green card lottery)',
+  'A square 600×600 pixel JPEG under 240 KB for the Diversity Visa entry form – for you, your spouse and each child. Made on your phone, nothing uploaded.',
+  'DV lottery / green card photo'),
+ ('new-zealand-passport-photo', 'nz', 'New Zealand Passport Photo Online – Free 3:4 JPEG, 250 KB–5 MB',
+  'Make a New Zealand passport photo for the online application: 3:4 colour JPEG, at least 900×1200 px, 250 KB–5 MB, plain light background, not edited. Free.',
+  'New Zealand passport photo maker (online)',
+  'A 3:4 colour JPEG between 250 KB and 5 MB, framed with space around your head, for the online passport application. Your photo stays on your device.',
+  'New Zealand passport photo'),
  ('photo-with-name-and-date', 'ex', 'Photo With Name and Date Online – Free, Exact px & KB for Forms',
   'Add your name and the date of the photo below your picture for exam and job forms: white strip, black text, exact pixels and KB. Free, on your phone, nothing uploaded.',
   'Photo with name and date – free online maker',
@@ -593,6 +603,8 @@ CHECK_SPECS = {
  'sch': {'name': 'Schengen visa – printed 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.70, 0.80], 'page': 'schengen-visa-photo/'},
  'au': {'name': 'Australian passport – printed 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.71, 0.80], 'page': 'australia-passport-photo/'},
  'cav': {'name': 'Canada visa / PR – 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.69, 0.80], 'page': 'canada-visa-photo/'},
+ 'dv': {'name': 'US DV lottery (green card lottery) entry photo', 'square': True, 'exact': [600, 600], 'kb': [0, 240], 'jpeg': True, 'head': [0.50, 0.69], 'page': 'dv-lottery-photo/'},
+ 'nz': {'name': 'New Zealand passport – online application', 'min': [900, 1200], 'max': [4500, 6000], 'ratio': [3, 4], 'shapeName': '3:4 portrait', 'kb': [250, 5000], 'jpeg': True, 'page': 'new-zealand-passport-photo/'},
  'ca': {'name': 'Canadian passport – printed 50×70 mm', 'ratio': [5, 7], 'shapeName': '50×70 mm', 'min': [591, 827], 'head': [0.44, 0.51], 'page': 'canada-passport-photo/'},
 }
 
@@ -1007,7 +1019,7 @@ IN_ONLY = ({p[0] for p in PAGES if p[1] == 'ex'} | {t[0] for t in TOOLS if t[0].
 
 NAV_PHOTOS = [
  ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'ds-160-photo-upload-error', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
-                      'canada-visa-photo', 'australia-passport-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
+                      'canada-visa-photo', 'australia-passport-photo', 'new-zealand-passport-photo', 'dv-lottery-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
                       'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
  ('Check & prepare', ['application-pack', 'visa-application-kit', 'us-passport-renewal', 'passport-expiry-reminder', 'passport-photo-print-sheet', 'schengen-travel-insurance', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
  ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature']),
@@ -2029,6 +2041,8 @@ SOURCES = {
  'cnd': ('visaforchina.cn', 'https://www.visaforchina.cn/'),
  'inv': ('indianvisaonline.gov.in', 'https://indianvisaonline.gov.in/evisa/tvoa.html'),
  'ied': ('Ireland DFA', 'https://dfa.ie/passports/photo-guidelines/'),
+ 'dv': ('travel.state.gov (Diversity Visa)', 'https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html'),
+ 'nz': ('passports.govt.nz', 'https://www.passports.govt.nz/passport-photos'),
 }
 EXTRA_KB = {'us': 'max 240 KB (visa upload)'}
 # official digital-upload rules (from each document page's checked rules table); print-only documents get none
@@ -2043,11 +2057,14 @@ OFFICIAL = {
  'inv': ('square, no fixed size', '10 KB–1 MB'),
  'ukd': ('at least 600×750 px, original photo (no cropping)', '50 KB–10 MB'),
  'ied': ('at least 715×951 px, original photo (no cropping)', 'max 9 MB'),
+ 'dv': ('exactly 600×600, square', 'max 240 KB'),
+ 'nz': ('900×1200 to 4500×6000, 3:4', '250 KB–5 MB'),
 }
 NAMES = {'us': 'US passport & visa', 'usr': 'US passport (online renewal)', 'in': 'Indian passport', 'oci': 'OCI card (India)', 'uk': 'UK passport (printed)',
          'ukd': 'UK passport (online)', 'sch': 'Schengen visa (all countries)', 'ca': 'Canadian passport',
          'cav': 'Canada visa, PR & citizenship', 'au': 'Australian passport', 'cn': 'China visa (printed)',
-         'cnd': 'China visa (online form)', 'inv': 'Indian e-Visa', 'ied': 'Irish passport (online)'}
+         'cnd': 'China visa (online form)', 'inv': 'Indian e-Visa', 'ied': 'Irish passport (online)',
+         'dv': 'US DV lottery (green card lottery)', 'nz': 'New Zealand passport (online)'}
 
 
 def checked_date():

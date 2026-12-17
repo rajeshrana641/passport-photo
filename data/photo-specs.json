@@ -161,6 +161,28 @@
    "edited_background_allowed": false,
    "official_source": "https://dfa.ie/passports/photo-guidelines/",
    "tool_url": "https://visaphotobooth.com/ireland-passport-photo-online/"
+  },
+  {
+   "id": "dv",
+   "document": "US DV lottery (green card lottery)",
+   "print_mm": null,
+   "digital_upload_px": "exactly 600×600, square",
+   "file_size": "max 240 KB",
+   "background": "White or off-white (no editing allowed)",
+   "edited_background_allowed": false,
+   "official_source": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html",
+   "tool_url": "https://visaphotobooth.com/dv-lottery-photo/"
+  },
+  {
+   "id": "nz",
+   "document": "New Zealand passport (online)",
+   "print_mm": null,
+   "digital_upload_px": "900×1200 to 4500×6000, 3:4",
+   "file_size": "250 KB–5 MB",
+   "background": "Plain light-coloured wall (no editing allowed)",
+   "edited_background_allowed": false,
+   "official_source": "https://www.passports.govt.nz/passport-photos",
+   "tool_url": "https://visaphotobooth.com/new-zealand-passport-photo/"
   }
  ]
 }

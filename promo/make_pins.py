@@ -19,6 +19,7 @@ TITLES = {
     'cn': 'China visa photo size', 'cnd': 'China visa photo (online form)',
     'inv': 'Indian e-Visa photo size', 'ukd': 'UK online passport photo',
     'ied': 'Irish passport photo (online)',
+    'dv': 'DV lottery (green card) photo size', 'nz': 'New Zealand passport photo (online)',
 }
 
 def wrap(d, text, f, maxw):
