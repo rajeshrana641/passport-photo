@@ -411,7 +411,20 @@ function remember(){
   const r=V.settings.get('recent',{list:[]}),list=(r.list||[]).filter(x=>x.p!==path);
   list.unshift({p:path,n:name});V.settings.set('recent',{list:list.slice(0,4)});
 }
+// ---- shop-like use (owner asked 17 Dec 2026): counts files made per day ON THIS DEVICE only, to learn how many
+// visitors make photos/forms for customers (cyber cafés, studios) before any business plan is built.
+// Sends at most one anonymous event per threshold per day; nothing about the files is stored or sent.
+function shopCount(){
+  const d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  const s=V.settings.get('shop',{day:'',n:0,sent:[],busy:[]});
+  if(s.day!==day){s.day=day;s.n=0;s.sent=[];}
+  s.n++;
+  [10,25].forEach(t=>{if(s.n>=t&&!s.sent.includes(t)){s.sent.push(t);V.track('shop-'+t+'-files-a-day');}});
+  if(s.n===10&&!s.busy.includes(day)){s.busy=s.busy.concat(day).slice(-30);if(s.busy.length===3)V.track('shop-3-busy-days');}
+  V.settings.set('shop',s);
+}
 V.done=function(tool){
+  try{shopCount();}catch(e){}
   const s=V.settings.get('app',{uses:0}),now=Date.now();
   if(s.last&&now-s.last>6*864e5)V.track('return-after-week');
   s.uses=(s.uses||0)+1;

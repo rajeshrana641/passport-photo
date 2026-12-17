@@ -10,6 +10,11 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-17 – Schedule change, indexing, shop-use counter
+- Owner moved all VisaPhotoBooth tasks from daily/weekly to **fortnightly** (Search Console read + tune-up 1st & 15th, SEO pages 2nd & 16th, promotion + listing 3rd & 17th, coverage 8th & 22nd). Monthly tasks unchanged.
+- Search Console: 26 of the 33 sitemap URLs missing from the Pages report were already indexed (report lag). Indexing requested for the 7 that were not: /application-pack/, /heic-to-jpg/, /compress-image-to-20kb/, /photos-to-pdf/, /pdf-to-word/, /sbi-clerk-photo-signature-size/, /passport-photo-print-sheet/.
+- **Shop-use counter** (core.js `V.done`): counts files made per day on the device only and sends anonymous GoatCounter events `shop-10-files-a-day`, `shop-25-files-a-day` (once per day each) and `shop-3-busy-days` (third day with 10+ files). Purpose: measure how many visitors make photos/forms for customers before any paid business plan is built (plan parked until the traffic trigger). Traffic and monetisation checks should report these counts.
+
 ### 2026-12-17 – Coverage queue run 1 (weekly Thursday task, Phase 2: more documents)
 - Built: **/dv-lottery-photo/** – preset `dv` (600×600 px JPEG, ≤240 KB, head 50–69%, white/off-white, no glasses, noEdit, digital only), checker `?doc=dv`, written for an international reader (each family member needs a photo, no reuse of last year's photo, free entry only on dvprogram.state.gov, ineligibility warning). Sources: travel.state.gov photo requirements (DV section) + DV-2026 plain-language instructions PDF. Built now so it can rank before the next autumn entry window.
 - Built: **/new-zealand-passport-photo/** – preset `nz` (3:4, 1200×1600 px, 260 KB–4.9 MB inside the official 250 KB–5 MB, colour JPEG, noEdit, digital only), checker `?doc=nz`. Sources: passports.govt.nz/passport-photos + online photo checker technical help. Official pages give no head size or printed size; the page says so and the tool frames the head at 50–65% with shoulders in shot.
