@@ -4,7 +4,7 @@
    - Versioned scripts/styles (?v=hash): saved copy first, they never change.
    - Big libraries (face detection, background removal, HEIC): saved the first time a page uses them.
    - Shared files are kept in this browser's cache only until the tool opens them. */
-const VERSION='20fc198689';
+const VERSION='79a3090f60';
 const CORE=[
  "/",
  "/compress-image/",
@@ -34,7 +34,7 @@ const CORE=[
  "/age-calculator/",
  "/share/",
  "/why-no-upload/",
- "/assets/app.css?v=e1b7a14e",
+ "/assets/app.css?v=62e488aa",
  "/assets/core.js?v=019305f6",
  "/assets/app.js?v=f04c628c",
  "/assets/compress.js?v=76b0370f",
