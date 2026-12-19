@@ -1223,7 +1223,7 @@ def claim_nudge(here):
         return ''
     lead = ('Hid the numbers on a bank statement for a complaint?' if CLAIM_PAGES[here]
             else 'Sending these papers with a complaint?')
-    return (f'<p class="xlink" data-in>⚖️ <b>{lead}</b> Rejected health or life insurance claim, PF stuck, failed UPI/ATM '
+    return (f'<p class="xlink" data-in>⚖️ <b>{lead}</b> Rejected insurance claim, PF stuck, final salary (F&amp;F) unpaid, loan papers not returned, failed UPI/ATM '
             f'refund or a CIBIL error – <a href="https://rajeshrana641.github.io/claimshield/{CLAIM_PAGES[here]}#check" '
             f'target="_blank" rel="noopener" data-next="cs-{here}">check if the rules are on your side and get the letter →</a> '
             f'<span class="note">(ClaimShield, free, nothing uploaded)</span></p>')
