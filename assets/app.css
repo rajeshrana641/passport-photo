@@ -403,3 +403,11 @@ html:not([data-region="intl"]) [data-intl]{display:none!important}
 :root:not([data-theme=light]) .xst.bad{color:#ff9b8f}
 }
 }
+.langbar{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--soft);border-bottom:1px solid var(--line);padding:8px max(5vw,16px);font-size:15px;text-align:center}
+.langbar a{color:var(--link);font-weight:600}
+.langbar button{background:none;border:0;color:var(--mut);font-size:22px;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.hubl{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.guide .hubl a,.hubl a{display:block;height:100%;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.hubl a:hover{border-color:var(--acc)}
+.hubl b{display:block;font-size:17px;margin-bottom:4px}.hubl span{font-size:14px;color:var(--mut)}
+.hubp{font-size:17px;margin-top:20px}

@@ -10,6 +10,11 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-19 (later) – Language home pages + language bar (Indonesian pages were hard to find)
+- The /id/ pages were linked only from the small language switcher on 4 English tool pages; Indonesian visitors landed on the English homepage. Added **/id/, /es/, /pt/, /hi/** home pages (lang_hub() in build.py, text in HUB in i18n.py; CollectionPage JSON-LD; in the sitemap) and linked each translated page's "Alat gratis / Herramientas gratis…" label to its home page.
+- **Language bar** (core.js, text in LANG_BAR): on English pages, a visitor whose browser language is id/es/pt (hi only for India time zone) sees one line linking to their language home; × hides it on that device. GoatCounter event langbar-<lang> on click. Never shown to English browsers.
+- Tested: Playwright Pixel 7 with id-ID/Jakarta, es-ES, pt-BR, hi-IN/Kolkata (bar shown, stays hidden after ×), en-US and hi-IN/London (no bar), Indonesian page (no bar); 4 hubs load, no errors, no horizontal scroll.
+
 ### 2026-12-19 – Traffic: 4 Indonesian pages, passport photo template page, FAQ data on translated pages, older-Apple fixes
 - **Indonesian (Indonesia = best CTR, only click so far from /id/):** /id/ubah-ukuran-foto/ (resize, 2x3/3x4/4x6 cm in px at 300 dpi), /id/gabung-pdf/ (merge), /id/pdf-ke-jpg/, /id/hapus-background/ (targets "ganti background foto merah/biru"). Tool labels translated (ID_EXTRA in i18n.py); JS status messages stay English as before. Existing /id/ pages link to the new ones.
 - **Red background** option added to the background remover (all languages; #d71920) – Indonesian pas foto commonly use red or blue.

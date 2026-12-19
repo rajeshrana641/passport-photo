@@ -516,3 +516,23 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
     r.forEach(x=>{const a=document.createElement('a');a.href=x.p;a.textContent=x.n;rec.append(a);});
   }
 })();
+
+// Language bar: on English pages, offer visitors whose browser language has its own pages (id, es, pt, hi) a link
+// to that language's home page. Dismissable; remembered on this device.
+(function(){
+  try{
+    var B=window.VPB_LANGBAR||{},d=document.documentElement;
+    if((d.lang||'en')!=='en'||localStorage.getItem('vpb-langbar')==='off')return;
+    var langs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'']).map(function(l){return String(l).slice(0,2).toLowerCase()});
+    var L=null;for(var i=0;i<langs.length&&i<2;i++){if(langs[i]==='en')return;if(B[langs[i]]){L=langs[i];break;}}
+    if(!L||(L==='hi'&&d.getAttribute('data-region')!=='in'))return;
+    var show=function(){
+      var bar=document.createElement('div');bar.className='langbar';bar.setAttribute('lang',L);bar.setAttribute('role','region');bar.setAttribute('aria-label','Language');
+      bar.innerHTML='<span>'+B[L]+'</span><button type="button" aria-label="Close">×</button>';
+      bar.querySelector('button').onclick=function(){bar.remove();try{localStorage.setItem('vpb-langbar','off')}catch(e){}};
+      bar.querySelector('a').addEventListener('click',function(){try{window.goatcounter&&goatcounter.count({path:'langbar-'+L,event:true})}catch(e){}});
+      document.body.insertBefore(bar,document.body.firstChild);
+    };
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show();
+  }catch(e){}
+})();

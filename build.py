@@ -8,7 +8,7 @@ It rewrites each <slug>/index.html, the home page, sitemap.xml and robots.txt.
 Moving to your own domain later? Change SITE and BASE below and run it again.
 """
 import hashlib, html, json, os, re, datetime
-from i18n import LANGS, UI
+from i18n import LANGS, UI, HUB, LANG_BAR
 
 SITE = 'https://visaphotobooth.com'          # domain only, no trailing slash
 BASE = '/'                                 # path the site lives under ('/' on your own domain)
@@ -1279,7 +1279,7 @@ def head(title, desc, url, ld, extra='', robots=''):
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/archivo-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-<script>{REGION_JS}window.VPB_PAY={json.dumps(PAY)};</script>
+<script>{REGION_JS}window.VPB_PAY={json.dumps(PAY)};window.VPB_LANGBAR={json.dumps(LANG_BAR, ensure_ascii=False)};</script>
 <link rel="stylesheet" href="{v('assets/app.css')}">
 {COUNTER}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -2081,7 +2081,7 @@ def translated_page(lang, en_slug):
     page = everyday_page(slug, tool, preset, title, desc, h1, lede, short, [])
     page = page.replace('<html lang="en">', f'<html lang="{lang}">', 1)
     page = page.replace('<h2>Related tools</h2>\n<ul class="rel"></ul>\n', '')
-    page = page.replace('</a> · Everyday tools</p>', f'</a> · {LANGS[lang]["home"]}</p>', 1)
+    page = page.replace('</a> · Everyday tools</p>', f'</a> · <a href="{lang}/">{LANGS[lang]["home"]}</a></p>', 1)
     HERO = {'hi': '📷 पासपोर्ट या वीज़ा के लिए आवेदन कर रहे हैं? <a href="">अपनी फ़ोटो मुफ़्त बनाएं – सही साइज़ और KB →</a>',
             'es': '📷 ¿Solicitas pasaporte o visado? <a href="">Haz tu foto gratis, con el tamaño y los KB correctos →</a>',
             'pt': '📷 Vai pedir passaporte ou visto? <a href="">Faça sua foto grátis, no tamanho e KB certos →</a>',
@@ -2093,6 +2093,31 @@ def translated_page(lang, en_slug):
     for en, tr in UI[lang].items():
         body = body.replace(en, tr)
     return page[:a] + body + page[b:]
+
+
+def lang_hub(lang):
+    """Home page of one language: every translated tool, plus the photo maker."""
+    title, desc, h1, intro, photo = HUB[lang]
+    url = URL + lang + '/'
+    items = ''.join(f'<li><a href="{t[0]}/"><b>{e(t[4])}</b><span>{e(t[5])}</span></a></li>' for t in LANGS[lang]['pages'].values())
+    body = (f'<p>{e(intro)}</p>\n<ul class="hubl">{items}</ul>\n'
+            f'<p class="hubp">📷 <a href="">{e(photo)}</a></p>\n')
+    ld = {'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'url': url, 'inLanguage': lang,
+          'hasPart': [{'@type': 'WebApplication', 'name': t[4], 'url': URL + t[0] + '/'} for t in LANGS[lang]['pages'].values()]}
+    page = (head(title + ' – VisaPhotoBooth', desc, url, ld, adsense_tag()) +
+            f"""<body>
+{navbar()}
+<header class="strip"><h1>{e(h1)}</h1><p>{e(LANGS[lang]['name'])} · <a href="" style="color:#fff">English</a></p></header>
+<main id="content">
+<article class="guide" role="region" aria-label="{e(LANGS[lang]['home'])}">
+{body}</article>
+</main>
+{footer()}
+<script src="{v('assets/core.js')}"></script>
+</body>
+</html>
+""")
+    return page.replace('<html lang="en">', f'<html lang="{lang}">', 1)
 
 
 LASTMOD_FILE = os.path.join(ROOT, 'data', 'lastmod.json')
@@ -2328,6 +2353,8 @@ def main():
         for en_slug, t in v['pages'].items():
             write(t[0] + '/index.html', translated_page(lang, en_slug))
             urls.append(URL + t[0] + '/')
+        write(lang + '/index.html', lang_hub(lang))
+        urls.append(URL + lang + '/')
     for slug, title, desc in INFO:
         write(slug + '/index.html', info_page(slug, title, desc))
         urls.append(URL + slug + '/')
