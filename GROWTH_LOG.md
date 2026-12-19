@@ -10,6 +10,10 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-19 (late) – Owner: no payment notice yet; nudge when traffic is enough
+- Owner: payments would hurt traffic, so build traffic on both sites first; Claude nudges him once traffic is enough. The price notice was removed from /about/, /privacy/ and /terms/ (restored to the text before 19 Dec); the AtkaPaisa ads notice was removed too. The 18 Jan reminder was deleted.
+- Thresholds (ROADMAP): VisaPhotoBooth ≥300 real visits/day for 2 weeks and ≥100 photo downloads/week; AtkaPaisa ≥200 visits/day for 2 weeks. The monthly check on the 2nd measures them and sends the nudge when one is met.
+
 ### 2026-12-19 (night) – Owner: traffic first for a month, payments from 25 Jan 2027
 - Owner (19 Dec): target traffic over the next month, then nudge him to set up payments. Payment start moved from 5 Jan to **25 Jan 2027** on /about/, /privacy/, /terms/ (notice still 5 weeks ahead). One-off reminder task "Payment setup nudge" fires 18 Jan 2027 with the traffic numbers and the Dodo Payments steps.
 - **8 new Spanish/Portuguese tool pages** (Brazil 24 + Argentina 22 impressions in the 14 Dec snapshot – more than UK/Canada – but only 3 pages each): /es/redimensionar-imagen/, /es/unir-pdf/, /es/pdf-a-jpg/, /es/quitar-fondo/, /pt/redimensionar-imagem/ (foto 3x4), /pt/juntar-pdf/, /pt/pdf-para-jpg/, /pt/remover-fundo/. Labels translated (ES_EXTRA, PT_EXTRA in i18n.py); existing es/pt pages and the /es/ and /pt/ hubs link to them; hreflang on the English pages.
