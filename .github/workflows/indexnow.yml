@@ -1,12 +1,18 @@
-# Tells Bing (and DuckDuckGo, Yahoo, Yandex, ChatGPT search, which use its index) about
-# every page in sitemap.xml whenever the site is updated. No account needed: ownership is
-# proven by the key file 81d3f1841d67b6b44d2d98c6f55e9a41.txt at the site root.
+# Tells Bing (and Yahoo, DuckDuckGo, Copilot, ChatGPT search, which use its index) about
+# pages that CHANGED in this push. Sending only changed pages follows the IndexNow rules;
+# re-sending every page on every push can make Bing trust the pings less.
+# Ownership is proven by the key file 81d3f1841d67b6b44d2d98c6f55e9a41.txt at the site root.
 name: Notify search engines (IndexNow)
 on:
   push:
     branches: [main]
     paths: ['**.html', 'sitemap.xml']
   workflow_dispatch:
+    inputs:
+      all:
+        description: 'Send every page in sitemap.xml'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -14,16 +20,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Wait for GitHub Pages to publish
         run: sleep 120
-      - name: Submit sitemap URLs
+      - name: Submit changed URLs
+        env:
+          BEFORE: ${{ github.event.before }}
+          ALL: ${{ github.event.inputs.all }}
         run: |
           HOST=$(cat CNAME)
           KEY=81d3f1841d67b6b44d2d98c6f55e9a41
-          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' | jq -R . | jq -s .)
+          grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' > all.txt
+          if [ "$ALL" = "true" ] || [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            cp all.txt urls.txt
+          else
+            git diff --name-only "$BEFORE" "$GITHUB_SHA" -- '*.html' \
+              | grep -E '(^|/)index\.html$' \
+              | sed -E 's#index\.html$##' \
+              | sed "s#^#https://$HOST/#" > changed.txt || true
+            # keep only pages that are in the sitemap
+            grep -Fxf all.txt changed.txt > urls.txt || true
+          fi
+          n=$(wc -l < urls.txt); echo "Pages to send: $n"; cat urls.txt
+          [ "$n" -gt 0 ] || { echo "No public pages changed"; exit 0; }
+          URLS=$(jq -R . urls.txt | jq -s .)
           jq -n --arg host "$HOST" --arg key "$KEY" --argjson urls "$URLS" \
             '{host:$host,key:$key,keyLocation:("https://"+$host+"/"+$key+".txt"),urlList:$urls}' > body.json
-          cat body.json
           code=$(curl -s -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
             -H 'Content-Type: application/json; charset=utf-8' --data @body.json)
           echo "IndexNow answered HTTP $code"; cat resp.txt
