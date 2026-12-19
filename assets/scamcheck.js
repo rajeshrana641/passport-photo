@@ -204,9 +204,22 @@ function render(r){
       return `<li class="${l.w===3?'bad':l.w?'warn':'ok'}"><b class="host">${esc(l.host)}</b><span>${esc(why.length?why.join(' '):x.lok)}</span></li>`;
     }).join('')+'</ul>';
   }
+  h+=failedPay($('msg').value);
   o.innerHTML=h;o.className='scamres';
+  const fp=o.querySelector('.fpay a');if(fp)fp.addEventListener('click',()=>V.track('vpb-to-cs/scam-'+fp.dataset.r));
   $('acts2').classList.toggle('hide',r.level==='none');
   $('wa').textContent=x.share;$('cp').textContent=x.copy;
+}
+
+// A real bank SMS about a failed payment (money debited, not received) is not a scam – the bank may owe ₹100/day.
+// Shown to visitors in India only (data-in). The link carries only the problem type, never the message text.
+function failedPay(t){
+  t=(t||'').toLowerCase();
+  if(!/(debited|deducted|withdrawn|काट|डेबिट)/.test(t)||!/(fail|declin|unsuccess|not (been )?(credited|received|dispensed)|pending|revers|विफल|असफल)/.test(t))return '';
+  const r=/\batm\b|cash|एटीएम/.test(t)?'y_atm':/(merchant|pos|card|swipe|order|shop)/.test(t)?'y_merchant':'y_upi';
+  const x=L==='hi'?['💸 <b>यह फेल हुआ भुगतान लगता है, स्कैम नहीं।</b> अगर पैसा RBI की तय तारीख तक वापस नहीं आया, तो बैंक को आपको ₹100 रोज़ देने होते हैं।','मेरा केस जाँचें और शिकायत पत्र पाएँ →']
+    :['💸 <b>This looks like a failed payment, not a scam.</b> If the money isn\'t back by RBI\'s deadline, your bank owes you ₹100 a day.','Check my case and get the complaint letter →'];
+  return `<p class="xlink fpay" data-in>${x[0]} <a href="https://rajeshrana641.github.io/claimshield/?reason=${r}#check" target="_blank" rel="noopener" data-r="${r}">${x[1]}</a> <span class="note">(ClaimShield, free)</span></p>`;
 }
 
 function reasons(r){

@@ -1207,7 +1207,26 @@ def next_steps(slugs, here):
                     for s in slugs if s != here)
     return (f'<section class="nextsteps hide" id="vpb-next" aria-labelledby="vpb-next-h" tabindex="-1">'
             f'<h2 id="vpb-next-h">✅ Done! Your next steps</h2><p class="note">Free, and your files stay on this device.</p>'
-            f'<ul>{items}</ul></section>')
+            f'<ul>{items}</ul>{claim_nudge(here)}</section>')
+
+
+# Owner asked 19 Dec 2026: nudge to ClaimShield at the moment it's useful – right after someone finishes a PDF/document
+# file, since many of these files go with a complaint. India visitors only (data-in). The link carries only the
+# problem type (never anything about the file). Clicks counted as next-click-cs-<page>.
+CLAIM_PAGES = {'compress-pdf': '', 'compress-pdf-to-100kb': '', 'compress-pdf-to-200kb': '', 'compress-pdf-to-1mb': '',
+               'merge-pdf': '', 'photos-to-pdf': '', 'jpg-to-pdf': '', 'jpg-to-pdf-under-200kb': '', 'split-pdf': '',
+               'redact-document': '?type=pay', 'watermark-id-copy': '?type=pay', 'sign-pdf': ''}
+
+
+def claim_nudge(here):
+    if here not in CLAIM_PAGES:
+        return ''
+    lead = ('Hid the numbers on a bank statement for a complaint?' if CLAIM_PAGES[here]
+            else 'Sending these papers with a complaint?')
+    return (f'<p class="xlink" data-in>⚖️ <b>{lead}</b> Rejected health or life insurance claim, PF stuck, failed UPI/ATM '
+            f'refund or a CIBIL error – <a href="https://rajeshrana641.github.io/claimshield/{CLAIM_PAGES[here]}#check" '
+            f'target="_blank" rel="noopener" data-next="cs-{here}">check if the rules are on your side and get the letter →</a> '
+            f'<span class="note">(ClaimShield, free, nothing uploaded)</span></p>')
 
 
 def recent_row():

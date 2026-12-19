@@ -214,3 +214,7 @@ Two weekly tasks share this log:
 - Data: 3 days, 40 impressions, 0 clicks, avg position 37.5. India ranks best (avg 10.4); US 52.7. Snapshot: data/gsc/2026-12-07.md.
 - Changed: Irish page title/h1 → "Irish passport photo checker & maker" (query "irish passport photo checker", pos 11); Schengen h1 adds "size … free online" (query pos 13); "Applying from India" sections on /us-visa-photo/ and /canada-visa-photo/ (India steps verified on travel.state.gov New Delhi page and VFS Global Canada India); homepage "Popular" link row (US visa, Canada visa, Schengen, JPG to PDF under 200 KB).
 - Watch next week: positions for "irish passport photo checker", "schengen visa photo size online free", "jpg to pdf converter below 200kb", "us visa photo".
+
+## 2026-12-19 – ClaimShield nudges (owner request)
+- India-only ClaimShield card in the "Done! Your next steps" box on 12 PDF/document tools (clicks: next-click-cs-<page>).
+- Scam checker: a bank SMS about a failed payment now says "not a scam, your bank may owe ₹100/day" and links to ClaimShield with the problem type preselected (clicks: vpb-to-cs/scam-<reason>). No message text is passed.
