@@ -219,7 +219,7 @@ function failedPay(t){
   const r=/\batm\b|cash|एटीएम/.test(t)?'y_atm':/(merchant|pos|card|swipe|order|shop)/.test(t)?'y_merchant':'y_upi';
   const x=L==='hi'?['💸 <b>यह फेल हुआ भुगतान लगता है, स्कैम नहीं।</b> अगर पैसा RBI की तय तारीख तक वापस नहीं आया, तो बैंक को आपको ₹100 रोज़ देने होते हैं।','मेरा केस जाँचें और शिकायत पत्र पाएँ →']
     :['💸 <b>This looks like a failed payment, not a scam.</b> If the money isn\'t back by RBI\'s deadline, your bank owes you ₹100 a day.','Check my case and get the complaint letter →'];
-  return `<p class="xlink fpay" data-in>${x[0]} <a href="https://rajeshrana641.github.io/claimshield/?reason=${r}#check" target="_blank" rel="noopener" data-r="${r}">${x[1]}</a> <span class="note">(ClaimShield, free)</span></p>`;
+  return `<p class="xlink fpay" data-in>${x[0]} <a href="https://atkapaisa.com/?reason=${r}#check" target="_blank" rel="noopener" data-r="${r}">${x[1]}</a> <span class="note">(AtkaPaisa, free)</span></p>`;
 }
 
 function reasons(r){
