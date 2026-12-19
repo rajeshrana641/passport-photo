@@ -77,7 +77,7 @@ function bbox(c){
   x0=Math.max(0,x0-p);y0=Math.max(0,y0-p);x1=Math.min(W-1,x1+p);y1=Math.min(H-1,y1+p);
   return {x:x0,y:y0,w:x1-x0+1,h:y1-y0+1};
 }
-const BG={none:null,white:'#ffffff',grey:'#d9dde3',blue:'#4a90d9',black:'#000000'};
+const BG={none:null,white:'#ffffff',grey:'#d9dde3',blue:'#4a90d9',red:'#d71920',black:'#000000'};
 
 async function render(){
   if(!src||!mask)return;

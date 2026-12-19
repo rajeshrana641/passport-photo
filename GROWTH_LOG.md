@@ -5,10 +5,18 @@ Two weekly tasks share this log:
 - **Monday evening – Search Console tune-up:** reads Google Search Console in the owner's Chrome, saves a snapshot to `data/gsc/YYYY-MM-DD.md`, tunes existing pages, and adds new-page ideas below.
 
 ## Ideas from Search Console
-- [ ] **Passport photo print template page** (added 14 Dec): "uk passport photo template" 61, "australian passport photo template" 70.5, "canadian passport photo template" 71 – several countries, same gap. A page about the printable 4×6 / A4 template sheet (the maker already makes both) could target "passport photo template" + country variants.
-- [ ] **More Indonesian file-tool pages** (added 14 Dec): Indonesia is the 2nd-best country (24 impressions, pos 15.8, 1 click; 23 real GoatCounter visits, 19 in Indonesian). Only kompres-foto, kompres-pdf and jpg-ke-pdf exist in /id/ – candidates: gabung PDF (merge), PDF ke JPG, ubah ukuran foto (resize), hapus background.
+- [x] 19 Dec 2026: built /passport-photo-template/. **Passport photo print template page** (added 14 Dec): "uk passport photo template" 61, "australian passport photo template" 70.5, "canadian passport photo template" 71 – several countries, same gap. A page about the printable 4×6 / A4 template sheet (the maker already makes both) could target "passport photo template" + country variants.
+- [x] 19 Dec 2026: built /id/ubah-ukuran-foto/, /id/gabung-pdf/, /id/pdf-ke-jpg/, /id/hapus-background/. **More Indonesian file-tool pages** (added 14 Dec): Indonesia is the 2nd-best country (24 impressions, pos 15.8, 1 click; 23 real GoatCounter visits, 19 in Indonesian). Only kompres-foto, kompres-pdf and jpg-ke-pdf exist in /id/ – candidates: gabung PDF (merge), PDF ke JPG, ubah ukuran foto (resize), hapus background.
 
 ## Log
+
+### 2026-12-19 – Traffic: 4 Indonesian pages, passport photo template page, FAQ data on translated pages, older-Apple fixes
+- **Indonesian (Indonesia = best CTR, only click so far from /id/):** /id/ubah-ukuran-foto/ (resize, 2x3/3x4/4x6 cm in px at 300 dpi), /id/gabung-pdf/ (merge), /id/pdf-ke-jpg/, /id/hapus-background/ (targets "ganti background foto merah/biru"). Tool labels translated (ID_EXTRA in i18n.py); JS status messages stay English as before. Existing /id/ pages link to the new ones.
+- **Red background** option added to the background remover (all languages; #d71920) – Indonesian pas foto commonly use red or blue.
+- **/passport-photo-template/** (INFO page, in the "Check & prepare" menu): targets "uk / australian / canadian passport photo template" queries from the 14 Dec snapshot (pos 61–71). Sizes copied from the verified size table; Canada wording matches /canada-passport-photo/ (studio stamp and date).
+- **Fix:** faqs() only read a section headed "Questions", so all 13 es/pt/id/hi pages had no FAQPage data. Now also Pertanyaan, Preguntas, Perguntas, सवाल.
+- **Fix (older Apple devices):** CSS fallback for light-dark() (Safari/iOS < 17.5 lost all colours and dark mode) and a brightness fallback for Safari < 18 (no canvas filter).
+- Tested: Playwright Pixel 7 + desktop – all new pages load with 0 errors, no horizontal scroll, no leftover English labels, JSON-LD valid with FAQPage; background remover on /id/hapus-background/ with Merah gives #d71920. Request indexing for the 5 new URLs in Search Console.
 
 ### 2026-12-17 – New page: US visa wait times (traffic engine)
 - **/us-visa-wait-times/** – the State Department's monthly interview wait times for all 241 US embassies and consulates, India first (New Delhi, Mumbai, Chennai, Hyderabad, Kolkata), with search by city or country, a "change since last month" column once a second month exists, Dataset JSON-LD and free JSON downloads (data/us-visa-wait-times.json + history). Owner picked this (17 Dec) as a daily-search traffic page that feeds the US visa photo / DS-160 tools; the spec-data API idea waits for traffic.

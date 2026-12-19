@@ -38,6 +38,18 @@ LANGS = {
   'photos-to-pdf': ('id/jpg-ke-pdf', {}, 'JPG ke PDF – Gabungkan Foto & Scan Jadi Satu PDF, Gratis',
     'Ubah foto dokumen menjadi satu PDF: atur urutan halaman, A4 atau Letter, tampilan scan hitam putih, dan batas ukuran opsional. Tanpa unggah file.',
     'Foto dan scan jadi satu PDF', 'Foto halaman dokumen dengan ponsel, atur urutannya, dan dapatkan PDF yang rapi, dengan batas ukuran jika formulir memintanya.', 'JPG ke PDF'),
+  'resize-image': ('id/ubah-ukuran-foto', {'kb': 0}, 'Ubah Ukuran Foto – Pixel & KB, 3x4, 4x6, Gratis Tanpa Upload',
+    'Ubah ukuran foto ke lebar dan tinggi pixel yang diminta formulir, plus batas KB jika perlu. JPG, PNG, HEIC, banyak foto sekaligus. Gratis, foto tidak diunggah.',
+    'Ubah ukuran foto (pixel dan KB)', 'Ketik lebar atau tinggi yang Anda butuhkan, dan batas KB jika formulir memintanya. Bentuk foto tetap, tidak ada yang diunggah.', 'Ubah ukuran foto'),
+  'merge-pdf': ('id/gabung-pdf', {'mode': 'merge'}, 'Gabung PDF – Gabungkan PDF & Foto Jadi Satu, Gratis Tanpa Upload',
+    'Gabungkan beberapa PDF dan foto (JPG, PNG, HEIC) menjadi satu file PDF, dengan urutan yang Anda atur. Gratis, langsung di browser, dokumen tidak diunggah.',
+    'Gabung PDF dan foto jadi satu', 'Masukkan PDF dan foto, atur urutannya, lalu unduh satu PDF. Cocok untuk berkas lamaran, CPNS dan beasiswa. Tidak ada yang diunggah.', 'Gabung PDF'),
+  'pdf-to-jpg': ('id/pdf-ke-jpg', {}, 'PDF ke JPG – Ubah Setiap Halaman Jadi Gambar, Gratis Tanpa Upload',
+    'Ubah halaman PDF menjadi gambar JPG atau PNG: pilih kualitas, halaman, dan batas KB opsional; unduh satu gambar atau ZIP. Bisa di HP, PDF tidak diunggah.',
+    'PDF ke JPG', 'Ubah setiap halaman PDF jadi JPG yang tajam, untuk WhatsApp atau formulir yang meminta gambar. PDF Anda tetap di perangkat Anda.', 'PDF ke JPG'),
+  'remove-background': ('id/hapus-background', {}, 'Hapus & Ganti Background Foto – Merah, Biru, Putih, Gratis Tanpa Upload',
+    'Hapus background foto atau ganti jadi merah, biru atau putih untuk pas foto, atau transparan (PNG). AI berjalan di browser Anda, foto tidak diunggah.',
+    'Hapus dan ganti background foto', 'Masukkan foto, pilih background baru: merah, biru, putih atau transparan. Diproses di perangkat Anda, tidak ada yang diunggah.', 'Hapus background'),
  }},
  'hi': {'name': 'हिन्दी', 'home': 'मुफ़्त टूल', 'pages': {
   'compress-image': ('hi/photo-ka-size-kam-kare', {}, 'फोटो का साइज़ KB में कम करें – 20, 50, 100, 200 KB, मुफ़्त',
@@ -151,3 +163,26 @@ UI = {
   '<b>Your message never leaves this device.</b> Checked in your browser, nothing is uploaded or saved.': '<b>आपका मैसेज इस डिवाइस से बाहर नहीं जाता.</b> जाँच आपके ब्राउज़र में होती है, कुछ अपलोड या सेव नहीं होता.',
  },
 }
+
+# Indonesian labels for the resize, merge, PDF-to-JPG and background tools. Longer phrases go first, so a short key
+# such as 'Choose PDF' cannot break a longer one such as 'Choose PDFs or photos'.
+ID_EXTRA = {
+ 'Drop PDFs or photos here': 'Letakkan PDF atau foto di sini', 'Choose PDFs or photos': 'Pilih PDF atau foto',
+ 'PDF, JPG, PNG or HEIC · add as many as you need': 'PDF, JPG, PNG atau HEIC · tambahkan sebanyak yang Anda perlu',
+ 'Merge into one PDF': 'Gabung jadi satu PDF',
+ 'Your files are put together in the order shown. Photos become A4 pages.': 'File digabung sesuai urutan yang terlihat. Foto menjadi halaman A4.',
+ 'The PDF is converted on this device – it is not uploaded': 'PDF diubah di perangkat ini, tidak diunggah',
+ '>Quality<': '>Kualitas<', 'Small (100 dpi)': 'Kecil (100 dpi)', 'Standard (150 dpi)': 'Standar (150 dpi)', 'High (200 dpi)': 'Tinggi (200 dpi)', 'Print (300 dpi)': 'Cetak (300 dpi)',
+ 'Max KB per image': 'Maks. KB per gambar', '>(optional)<': '>(opsional)<', '(e.g. 1-3, 5)': '(mis. 1-3, 5)', 'placeholder="All pages"': 'placeholder="Semua halaman"',
+ 'PDF password': 'Kata sandi PDF', 'Only if the PDF asks for one': 'Hanya jika PDF memintanya', '>Download all<': '>Unduh semua<',
+ 'Drop a photo here': 'Letakkan foto di sini', 'Choose photo': 'Pilih foto', 'people, products, pets, logos': 'orang, produk, hewan, logo',
+ 'New background': 'Background baru', '>Transparent<': '>Transparan<', '>White<': '>Putih<', '>Light grey<': '>Abu-abu muda<', '>Blue<': '>Biru<', '>Red<': '>Merah<', '>Black<': '>Hitam<', '>Colour…<': '>Warna lain…<',
+ 'Your colour': 'Warna Anda', '>Edges<': '>Tepi<', 'Softer – hair, fur': 'Lebih halus – rambut, bulu', '>Natural<': '>Alami<', '>Clean<': '>Bersih<', 'Sharp – logos, products': 'Tajam – logo, produk',
+ 'Crop to the subject': 'Potong mengikuti objek',
+ 'The first time, your browser downloads the AI model once (about 60 MB). After that it works even offline.': 'Pertama kali, browser mengunduh model AI satu kali (sekitar 60 MB). Setelah itu bisa dipakai bahkan tanpa internet.',
+ 'Download PNG': 'Unduh PNG', 'Download JPG': 'Unduh JPG',
+ '>Pages <': '>Halaman <',
+}
+UI['id'] = {**ID_EXTRA, **UI['id']}
+# Applied last, after the full 'one or many' phrase has had its chance to match.
+UI['id']['JPG, PNG, WebP or HEIC · '] = 'JPG, PNG, WebP atau HEIC · '
