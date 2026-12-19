@@ -186,3 +186,34 @@ ID_EXTRA = {
 UI['id'] = {**ID_EXTRA, **UI['id']}
 # Applied last, after the full 'one or many' phrase has had its chance to match.
 UI['id']['JPG, PNG, WebP or HEIC · '] = 'JPG, PNG, WebP atau HEIC · '
+
+# Home page of each language (/id/, /es/, /pt/, /hi/): title, description, h1, intro, link text to the photo maker.
+HUB = {
+ 'id': ('Alat Gratis untuk Foto & PDF – Kompres, Ubah Ukuran, Background Merah/Biru',
+        'Semua alat gratis dalam bahasa Indonesia: kompres foto dan PDF ke KB tepat, ubah ukuran foto 3x4/4x6, ganti background merah atau biru, gabung PDF, PDF ke JPG. Tanpa unggah file.',
+        'Alat gratis untuk foto dan dokumen',
+        'Untuk pendaftaran CPNS, sekolah, kampus, beasiswa dan lamaran kerja. Semua berjalan di browser Anda: foto dan dokumen tidak pernah diunggah.',
+        'Buat pas foto paspor atau visa dengan ukuran dan KB yang tepat →'),
+ 'es': ('Herramientas gratis para fotos y PDF – Comprimir, JPG a PDF',
+        'Todas las herramientas gratis en español: comprimir imágenes y PDF a KB exactos, unir fotos en un PDF. Sin subir archivos.',
+        'Herramientas gratis para fotos y documentos',
+        'Para formularios, solicitudes y trámites. Todo ocurre en tu navegador: tus fotos y documentos nunca se suben.',
+        'Haz tu foto de pasaporte o visado con el tamaño y los KB correctos →'),
+ 'pt': ('Ferramentas grátis para fotos e PDF – Comprimir, JPG para PDF',
+        'Todas as ferramentas grátis em português: comprimir imagens e PDF em KB exatos, juntar fotos em um PDF. Sem enviar arquivos.',
+        'Ferramentas grátis para fotos e documentos',
+        'Para formulários, inscrições e processos. Tudo acontece no seu navegador: suas fotos e documentos nunca são enviados.',
+        'Faça sua foto de passaporte ou visto no tamanho e KB certos →'),
+ 'hi': ('मुफ़्त फोटो और PDF टूल – साइज़ KB में कम करें, फोटो से PDF',
+        'हिन्दी में सभी मुफ़्त टूल: फोटो और PDF का साइज़ KB में कम करें, फोटो से PDF बनाएँ, स्कैम मैसेज जाँचें. कुछ भी अपलोड नहीं होता.',
+        'फोटो और दस्तावेज़ों के लिए मुफ़्त टूल',
+        'सरकारी फ़ॉर्म, परीक्षा और नौकरी के आवेदन के लिए. सब कुछ आपके ब्राउज़र में होता है, फोटो और दस्तावेज़ अपलोड नहीं होते.',
+        'पासपोर्ट या वीज़ा की फोटो सही साइज़ और KB में बनाएँ →'),
+}
+# Bar shown on English pages to visitors whose browser language has its own pages.
+LANG_BAR = {
+ 'id': 'Bahasa Indonesia? <a href="id/">Lihat alat gratis dalam bahasa Indonesia →</a>',
+ 'es': '¿Español? <a href="es/">Ver herramientas gratis en español →</a>',
+ 'pt': 'Português? <a href="pt/">Ver ferramentas grátis em português →</a>',
+ 'hi': 'हिन्दी में देखें? <a href="hi/">मुफ़्त टूल हिन्दी में →</a>',
+}
