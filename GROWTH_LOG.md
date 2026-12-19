@@ -10,6 +10,11 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-19 (night) – Owner: traffic first for a month, payments from 25 Jan 2027
+- Owner (19 Dec): target traffic over the next month, then nudge him to set up payments. Payment start moved from 5 Jan to **25 Jan 2027** on /about/, /privacy/, /terms/ (notice still 5 weeks ahead). One-off reminder task "Payment setup nudge" fires 18 Jan 2027 with the traffic numbers and the Dodo Payments steps.
+- **8 new Spanish/Portuguese tool pages** (Brazil 24 + Argentina 22 impressions in the 14 Dec snapshot – more than UK/Canada – but only 3 pages each): /es/redimensionar-imagen/, /es/unir-pdf/, /es/pdf-a-jpg/, /es/quitar-fondo/, /pt/redimensionar-imagem/ (foto 3x4), /pt/juntar-pdf/, /pt/pdf-para-jpg/, /pt/remover-fundo/. Labels translated (ES_EXTRA, PT_EXTRA in i18n.py); existing es/pt pages and the /es/ and /pt/ hubs link to them; hreflang on the English pages.
+- Tested: Playwright Pixel 7 – right lang, no leftover English labels, 0 errors, no horizontal scroll, WebApplication+BreadcrumbList+FAQPage JSON-LD.
+
 ### 2026-12-19 (evening) – Owner: monetise both sites in 2 months (deadline 19 Feb 2027)
 - Owner directive replaces the 13 Dec "on hold until traffic" rule (ROADMAP "Monetisation track – ACTIVE").
 - Price notice posted (pricing rule 3, 17 days' notice): /about/ "Notice of a planned change", /privacy/ section on Dodo Payments as merchant of record, /terms/ changes paragraph. From 5 Jan 2027, visitors outside India: $4.99 one document, $9.99 family, $14.99 a year, $9.99 Visa File, accepted-or-refund. India, exam/job photos, photo checker and all file tools stay free. Ads only on guide pages, never inside the photo maker.
