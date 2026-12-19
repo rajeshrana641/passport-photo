@@ -268,13 +268,26 @@ function stamp(c,W,H){
     c.fillText(t,W/2,y0+bh*(lines.length>1?(i?0.73:0.3):0.5));});
   c.restore();
 }
+// Canvas filters are missing on Safari before version 18 (iPhone/iPad/Mac), so brightness falls back to a cached pixel copy there.
+const HASFILTER=(()=>{try{return typeof document.createElement('canvas').getContext('2d').filter==='string'}catch(e){return false}})();
+let litSrc=null,litKey='',lit=null;
+function brightSrc(src){
+  const b=+$('bri').value;
+  if(HASFILTER||b===100)return src;
+  const key=b+'|'+src.width+'x'+src.height;
+  if(lit&&litSrc===src&&litKey===key)return lit;
+  const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const g=c.getContext('2d');g.drawImage(src,0,0);
+  const d=g.getImageData(0,0,c.width,c.height),p=d.data,f=b/100;
+  for(let i=0;i<p.length;i+=4){p[i]=Math.min(255,p[i]*f);p[i+1]=Math.min(255,p[i+1]*f);p[i+2]=Math.min(255,p[i+2]*f);}
+  g.putImageData(d,0,0);litSrc=src;litKey=key;lit=c;return c;
+}
 function paint(c,W,H,k){
   // k = output scale relative to stage
   const useCut=cut&&$('rmbg').value==='1';
   c.save();c.fillStyle=useCut?$('bgc').value:'#ffffff';c.fillRect(0,0,W,H);
-  c.filter=`brightness(${$('bri').value}%)`;
+  if(HASFILTER)c.filter=`brightness(${$('bri').value}%)`;
   c.translate(st.x*k,st.y*k);c.rotate(+$('rot').value*Math.PI/180);c.scale(st.s*k,st.s*k);
-  c.drawImage(useCut?cut:img,-img.width/2,-img.height/2);c.restore();c.filter='none';
+  c.drawImage(brightSrc(useCut?cut:img),-img.width/2,-img.height/2);c.restore();if(HASFILTER)c.filter='none';
   stamp(c,W,H);
 }
 function guides(){

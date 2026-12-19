@@ -212,6 +212,8 @@ def aff_kit():
 
 
 INFO = [  # simple text pages: slug, title, description
+ ('passport-photo-template', 'Passport Photo Template – Printable 4×6 for UK, Australia, Canada, US',
+  'Free printable passport photo template from your own photo: 4×6 inch sheet with cut lines at the exact size for UK, Australian, Canadian, US, Schengen and Indian photos.'),
  ('passport-photo-size-by-country', 'Passport & Visa Photo Size by Country (2026)',
   'Every passport and visa photo size in one table: print size in mm, digital pixels, file size in KB, face size and background, each linked to the official source.'),
  ('visa-document-checklist', 'Visa Document Checklist – Schengen & US Visitor Visa',
@@ -1095,7 +1097,7 @@ NAV_PHOTOS = [
  ('Passport & visa', ['', 'us-passport-photo', 'us-visa-photo', 'ds-160-photo-upload-error', 'uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo',
                       'canada-visa-photo', 'australia-passport-photo', 'new-zealand-passport-photo', 'dv-lottery-photo', 'india-passport-photo', 'passport-seva-photo-upload', 'oci-photo',
                       'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online', 'baby-passport-photo']),
- ('Check & prepare', ['application-pack', 'visa-application-kit', 'us-passport-renewal', 'passport-expiry-reminder', 'passport-photo-print-sheet', 'schengen-travel-insurance', 'us-visa-wait-times', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country']),
+ ('Check & prepare', ['application-pack', 'visa-application-kit', 'us-passport-renewal', 'passport-expiry-reminder', 'passport-photo-print-sheet', 'schengen-travel-insurance', 'us-visa-wait-times', 'passport-photo-rejected', 'passport-photo-checker', 'visa-document-checklist', 'passport-photo-size-by-country', 'passport-photo-template']),
  ('Forms', ['exam-form-photo-resizer', 'photo-with-name-and-date', 'bank-exam-photo-signature-size', 'dl-pan-photo-resize', 'transparent-signature']),
  ('Exams', ['sbi-clerk-photo-signature-size', 'ibps-rrb-photo-signature-size', 'rbi-assistant-photo-signature-size', 'neet-photo-size', 'jee-main-photo-size', 'cuet-photo-size', 'upsc-photo-signature-size', 'ssc-signature-size', 'rrb-ntpc-signature-size', 'ctet-photo-signature-size', 'gate-photo-signature-size']),
 ]
@@ -1110,7 +1112,7 @@ NAV_SAFE = [
  ('Scams', ['scam-message-checker', 'hi/scam-message-check']),
  ('Protect your documents', ['redact-document', 'watermark-id-copy', 'why-no-upload']),
 ]
-NAV_LABEL = {'us-visa-wait-times': 'US visa wait times', 'scam-message-checker': 'Is this message a scam?', 'hi/scam-message-check': 'स्कैम मैसेज चेकर (हिन्दी)', 'why-no-upload': 'Why nothing is uploaded', '': 'Photo maker (all documents)', 'passport-photo-rejected': 'Photo rejected? Find the fix', 'passport-photo-size-by-country': 'Photo sizes by country', 'visa-document-checklist': 'Visa document checklist', 'visa-application-kit': 'Visa application kit (start here)', 'about': 'About us'}
+NAV_LABEL = {'us-visa-wait-times': 'US visa wait times', 'scam-message-checker': 'Is this message a scam?', 'hi/scam-message-check': 'स्कैम मैसेज चेकर (हिन्दी)', 'why-no-upload': 'Why nothing is uploaded', '': 'Photo maker (all documents)', 'passport-photo-rejected': 'Photo rejected? Find the fix', 'passport-photo-size-by-country': 'Photo sizes by country', 'passport-photo-template': 'Printable photo templates', 'visa-document-checklist': 'Visa document checklist', 'visa-application-kit': 'Visa application kit (start here)', 'about': 'About us'}
 
 
 def navbar():
@@ -1242,7 +1244,7 @@ def related(slugs):
 
 def faqs(guide):
     """Question/answer pairs from the 'Questions' section, for FAQ structured data."""
-    m = re.search(r'<h2>Questions</h2>(.*)', guide, re.S)
+    m = re.search(r'<h2>(?:Questions|Pertanyaan|Preguntas|Perguntas|सवाल)</h2>(.*)', guide, re.S)
     if not m:
         return []
     strip = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
@@ -1529,7 +1531,7 @@ TOOL_APPS['bgremove'] = f"""<main class="band" id="content">
     <section aria-label="Settings">
       <span class="lab" id="blab">New background</span>
       <div class="chips" id="bgs" role="group" aria-labelledby="blab">
-        <button type="button" data-bg="none">Transparent</button><button type="button" data-bg="white">White</button><button type="button" data-bg="grey">Light grey</button><button type="button" data-bg="blue">Blue</button><button type="button" data-bg="black">Black</button><button type="button" data-bg="custom">Colour…</button>
+        <button type="button" data-bg="none">Transparent</button><button type="button" data-bg="white">White</button><button type="button" data-bg="grey">Light grey</button><button type="button" data-bg="blue">Blue</button><button type="button" data-bg="red">Red</button><button type="button" data-bg="black">Black</button><button type="button" data-bg="custom">Colour…</button>
       </div>
       <div class="row">
         <div><label for="col">Your colour</label><input id="col" type="color" value="#2563eb"></div>
