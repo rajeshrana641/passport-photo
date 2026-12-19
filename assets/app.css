@@ -372,3 +372,34 @@ html:not([data-region="intl"]) [data-intl]{display:none!important}
 .rchk{list-style:none;padding:0;margin:6px 0}.rchk li{margin:0 0 8px}.rchk label{display:flex;gap:10px;align-items:flex-start}.rchk input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--acc)}
 @media print{.topnav,.tabbar,header,footer,.pane,.noprint,#vpb-next,.guide,.bc{display:none!important}.tool{display:block!important}}
 .xlink{background:#eef7f4;border-left:4px solid #138a72;border-radius:10px;padding:11px 14px;margin:18px 0;font-size:15.5px}.xlink a{font-weight:600}
+
+/* Fallback for browsers without CSS light-dark() (iPhone/iPad before iOS 17.5, Safari before 17.5, older Android WebViews).
+   Generated from the light-dark() rules above; keep in sync if those colours change. */
+@supports not (color:light-dark(#fff,#000)){
+:root{--bg:#ffffff;--ink:#141a21;--mut:#56606b;--line:#dde3ea;--link:#0b6668;--soft:#f2f5f9}
+.dchk .ck.verdict.ok{background:#e6f4ea;color:#14532d}
+.dchk .ck.verdict.warn{background:#fff4e0;color:#7a4500}
+.ageout .good{color:#0a6b3a}
+.ageout .bad,.fitem .bad{color:#a3231a}
+.packbar{background:#e7f5f5}
+.pkchk .ok{color:#1d7a45}
+.pkchk .bad{color:#a35f00}
+.pkadded{color:#1d7a45}
+.xst.good{color:#0a6b3a}
+.xst.warn{color:#8a5a00}
+.xst.bad{color:#a3231a}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]){--bg:#0f1419;--ink:#eef2f6;--mut:#a9b3bd;--line:#2a3440;--link:#4cc7c9;--soft:#18202a}
+:root:not([data-theme=light]) .dchk .ck.verdict.ok{background:#12321f;color:#b7e4c7}
+:root:not([data-theme=light]) .dchk .ck.verdict.warn{background:#3a2a10;color:#ffd59a}
+:root:not([data-theme=light]) .ageout .good{color:#6fd69a}
+:root:not([data-theme=light]) .ageout .bad,:root:not([data-theme=light]) .fitem .bad{color:#ff9b8f}
+:root:not([data-theme=light]) .packbar{background:#12302f}
+:root:not([data-theme=light]) .pkchk .ok{color:#6fd39a}
+:root:not([data-theme=light]) .pkchk .bad{color:#f0b54a}
+:root:not([data-theme=light]) .pkadded{color:#6fd39a}
+:root:not([data-theme=light]) .xst.good{color:#6fd69a}
+:root:not([data-theme=light]) .xst.warn{color:#ffcf66}
+:root:not([data-theme=light]) .xst.bad{color:#ff9b8f}
+}
+}
