@@ -160,13 +160,13 @@ steps that need his identity (account sign-ups, bank/KYC). Traffic work continue
 
 **2-month plan (VisaPhotoBooth)**
 - [x] 19 Dec 2026: price notice posted on /about/, /privacy/ and /terms/ (pricing rule 3: 2–4 weeks' notice) –
-      from **5 Jan 2027**, outside India only: $4.99 one document, $9.99 family, $14.99 a year, $9.99 Visa File,
+      from **25 Jan 2027** (moved from 5 Jan by owner, 19 Dec: traffic first for a month), outside India only: $4.99 one document, $9.99 family, $14.99 a year, $9.99 Visa File,
       accepted-or-refund guarantee. Free forever: India, exam/job form photos, photo checker, all file tools.
-- [ ] Owner (before 3 Jan): Dodo Payments account (merchant of record, pays out to Indian bank) → 4 product links,
+- [ ] Owner (nudge 18 Jan, done by 23 Jan): Dodo Payments account (merchant of record, pays out to Indian bank) → 4 product links,
       success URL https://visaphotobooth.com/paid/ → send links. Claude then sets `PAY` links + mode 'live'.
 - [ ] Owner (now): Google AdSense application listing visaphotobooth.com AND atkapaisa.com → send the ca-pub ID.
       Claude sets `ADSENSE_CLIENT` (guide/info/everyday pages only; never in the photo maker).
-- [ ] 5 Jan: switch PAY live, test checkout end to end, add the paid terms (PAID_TERMS) automatically.
+- [ ] 25 Jan: switch PAY live, test checkout end to end, add the paid terms (PAID_TERMS) automatically.
 - [ ] Jan–Feb: traffic to paying pages – UK/Canada/US/Schengen photo pages and rejection-fix pages; track
       3-download-* and pay-* events weekly, not just visits.
 - [ ] 19 Feb 2027 review: revenue per channel (payments, AdSense), keep what earns, drop what hurts tool use.

@@ -16,6 +16,18 @@ LANGS = {
   'photos-to-pdf': ('es/jpg-a-pdf', {}, 'JPG a PDF – Une fotos y escaneos en un PDF, gratis y sin subir',
     'Convierte fotos de documentos en un solo PDF: ordena páginas, A4 o Carta, aspecto de escaneo en blanco y negro y límite de tamaño opcional. Sin subir archivos.',
     'Fotos y escaneos a un PDF', 'Fotografía tus páginas con el móvil, ordénalas y obtén un PDF limpio, con límite de tamaño si el formulario lo pide.', 'JPG a PDF'),
+  'resize-image': ('es/redimensionar-imagen', {'kb': 0}, 'Redimensionar imagen – Píxeles y KB, gratis y sin subir',
+    'Cambia el tamaño de fotos al ancho y alto en píxeles que pide tu formulario, con límite de KB si hace falta. JPG, PNG, HEIC, varias a la vez. Sin subir nada.',
+    'Redimensionar imagen (píxeles y KB)', 'Escribe el ancho o alto que necesitas y el límite de KB si el formulario lo pide. La foto no se deforma y no se sube nada.', 'Redimensionar imagen'),
+  'merge-pdf': ('es/unir-pdf', {'mode': 'merge'}, 'Unir PDF – Junta PDFs y fotos en un solo archivo, gratis',
+    'Une varios PDF y fotos (JPG, PNG, HEIC) en un solo PDF, en el orden que elijas. Gratis, en tu navegador, tus documentos nunca se suben.',
+    'Unir PDF y fotos en un solo archivo', 'Añade tus PDF y fotos, ordénalos y descarga un único PDF. Ideal para trámites, visados y solicitudes. No se sube nada.', 'Unir PDF'),
+  'pdf-to-jpg': ('es/pdf-a-jpg', {}, 'PDF a JPG – Convierte cada página en imagen, gratis',
+    'Convierte las páginas de un PDF en imágenes JPG o PNG: elige calidad, páginas y un límite de KB opcional; descarga una imagen o un ZIP. El PDF no se sube.',
+    'PDF a JPG', 'Convierte cada página del PDF en un JPG nítido, para WhatsApp o formularios que piden imágenes. Tu PDF se queda en tu dispositivo.', 'PDF a JPG'),
+  'remove-background': ('es/quitar-fondo', {}, 'Quitar fondo de imagen – Transparente, blanco o azul, gratis',
+    'Quita el fondo de una foto o cámbialo a blanco, azul, rojo o transparente (PNG). La IA funciona en tu navegador: tu foto nunca se sube. Sin marca de agua.',
+    'Quitar el fondo de una imagen', 'Añade una foto y elige el nuevo fondo: transparente, blanco, azul, rojo o tu propio color. Todo ocurre en tu dispositivo.', 'Quitar fondo'),
  }},
  'pt': {'name': 'Português', 'home': 'Ferramentas grátis', 'pages': {
   'compress-image': ('pt/comprimir-imagem', {}, 'Comprimir imagem em KB exatos – 20, 50, 100, 200 KB, grátis',
@@ -27,6 +39,18 @@ LANGS = {
   'photos-to-pdf': ('pt/jpg-para-pdf', {}, 'JPG para PDF – Junte fotos e digitalizações em um PDF, grátis',
     'Transforme fotos de documentos em um único PDF: ordene as páginas, A4 ou Carta, aparência de digitalização em preto e branco e limite de tamanho opcional. Sem envio.',
     'Fotos e digitalizações em um PDF', 'Fotografe as páginas com o celular, coloque em ordem e receba um PDF limpo, com limite de tamanho se o formulário pedir.', 'JPG para PDF'),
+  'resize-image': ('pt/redimensionar-imagem', {'kb': 0}, 'Redimensionar imagem – Pixels e KB, foto 3x4, grátis',
+    'Mude o tamanho de fotos para a largura e altura em pixels que o formulário pede, com limite de KB se preciso. JPG, PNG, HEIC, várias de uma vez. Sem upload.',
+    'Redimensionar imagem (pixels e KB)', 'Digite a largura ou altura que você precisa e o limite de KB, se o formulário pedir. A foto não deforma e nada é enviado.', 'Redimensionar imagem'),
+  'merge-pdf': ('pt/juntar-pdf', {'mode': 'merge'}, 'Juntar PDF – Una PDFs e fotos em um só arquivo, grátis',
+    'Junte vários PDFs e fotos (JPG, PNG, HEIC) em um único PDF, na ordem que você escolher. Grátis, no seu navegador, seus documentos nunca são enviados.',
+    'Juntar PDF e fotos em um só arquivo', 'Adicione PDFs e fotos, organize a ordem e baixe um único PDF. Ideal para matrículas, vistos e inscrições. Nada é enviado.', 'Juntar PDF'),
+  'pdf-to-jpg': ('pt/pdf-para-jpg', {}, 'PDF para JPG – Converta cada página em imagem, grátis',
+    'Converta as páginas de um PDF em imagens JPG ou PNG: escolha qualidade, páginas e um limite de KB opcional; baixe uma imagem ou um ZIP. O PDF não é enviado.',
+    'PDF para JPG', 'Transforme cada página do PDF em um JPG nítido, para WhatsApp ou formulários que pedem imagem. Seu PDF fica no seu aparelho.', 'PDF para JPG'),
+  'remove-background': ('pt/remover-fundo', {}, 'Remover fundo de imagem – Transparente, branco ou azul, grátis',
+    'Remova o fundo de uma foto ou troque por branco, azul, vermelho ou transparente (PNG). A IA roda no seu navegador: a foto nunca é enviada. Sem marca d’água.',
+    'Remover o fundo de uma imagem', 'Adicione uma foto e escolha o novo fundo: transparente, branco, azul, vermelho ou a sua cor. Tudo acontece no seu aparelho.', 'Remover fundo'),
  }},
  'id': {'name': 'Bahasa Indonesia', 'home': 'Alat gratis', 'pages': {
   'compress-image': ('id/kompres-foto', {}, 'Kompres Foto ke KB Tepat – 20, 50, 100, 200 KB, Gratis',
@@ -186,6 +210,46 @@ ID_EXTRA = {
 UI['id'] = {**ID_EXTRA, **UI['id']}
 # Applied last, after the full 'one or many' phrase has had its chance to match.
 UI['id']['JPG, PNG, WebP or HEIC · '] = 'JPG, PNG, WebP atau HEIC · '
+
+# Spanish and Portuguese labels for the resize, merge, PDF-to-JPG and background tools (same keys as ID_EXTRA).
+ES_EXTRA = {
+ 'Drop PDFs or photos here': 'Suelta aquí PDF o fotos', 'Choose PDFs or photos': 'Elegir PDF o fotos',
+ 'PDF, JPG, PNG or HEIC · add as many as you need': 'PDF, JPG, PNG o HEIC · añade todos los que necesites',
+ 'Merge into one PDF': 'Unir en un solo PDF',
+ 'Your files are put together in the order shown. Photos become A4 pages.': 'Los archivos se unen en el orden que ves. Las fotos se convierten en páginas A4.',
+ 'The PDF is converted on this device – it is not uploaded': 'El PDF se convierte en este dispositivo, no se sube',
+ '>Quality<': '>Calidad<', 'Small (100 dpi)': 'Pequeña (100 dpi)', 'Standard (150 dpi)': 'Estándar (150 dpi)', 'High (200 dpi)': 'Alta (200 dpi)', 'Print (300 dpi)': 'Impresión (300 dpi)',
+ 'Max KB per image': 'Máx. KB por imagen', '>(optional)<': '>(opcional)<', '(e.g. 1-3, 5)': '(p. ej. 1-3, 5)', 'placeholder="All pages"': 'placeholder="Todas las páginas"',
+ 'PDF password': 'Contraseña del PDF', 'Only if the PDF asks for one': 'Solo si el PDF la pide', '>Download all<': '>Descargar todo<',
+ 'Drop a photo here': 'Suelta una foto aquí', 'Choose photo': 'Elegir foto', 'people, products, pets, logos': 'personas, productos, mascotas, logos',
+ 'New background': 'Nuevo fondo', '>Transparent<': '>Transparente<', '>White<': '>Blanco<', '>Light grey<': '>Gris claro<', '>Blue<': '>Azul<', '>Red<': '>Rojo<', '>Black<': '>Negro<', '>Colour…<': '>Otro color…<',
+ 'Your colour': 'Tu color', '>Edges<': '>Bordes<', 'Softer – hair, fur': 'Más suave – pelo, pelaje', '>Natural<': '>Natural<', '>Clean<': '>Limpio<', 'Sharp – logos, products': 'Nítido – logos, productos',
+ 'Crop to the subject': 'Recortar al sujeto',
+ 'The first time, your browser downloads the AI model once (about 60 MB). After that it works even offline.': 'La primera vez, tu navegador descarga el modelo de IA una sola vez (unos 60 MB). Después funciona incluso sin conexión.',
+ 'Download PNG': 'Descargar PNG', 'Download JPG': 'Descargar JPG',
+ '>Pages <': '>Páginas <',
+}
+PT_EXTRA = {
+ 'Drop PDFs or photos here': 'Solte PDFs ou fotos aqui', 'Choose PDFs or photos': 'Escolher PDFs ou fotos',
+ 'PDF, JPG, PNG or HEIC · add as many as you need': 'PDF, JPG, PNG ou HEIC · adicione quantos precisar',
+ 'Merge into one PDF': 'Juntar em um só PDF',
+ 'Your files are put together in the order shown. Photos become A4 pages.': 'Os arquivos são unidos na ordem mostrada. Fotos viram páginas A4.',
+ 'The PDF is converted on this device – it is not uploaded': 'O PDF é convertido neste aparelho, não é enviado',
+ '>Quality<': '>Qualidade<', 'Small (100 dpi)': 'Pequena (100 dpi)', 'Standard (150 dpi)': 'Padrão (150 dpi)', 'High (200 dpi)': 'Alta (200 dpi)', 'Print (300 dpi)': 'Impressão (300 dpi)',
+ 'Max KB per image': 'Máx. KB por imagem', '>(optional)<': '>(opcional)<', '(e.g. 1-3, 5)': '(ex.: 1-3, 5)', 'placeholder="All pages"': 'placeholder="Todas as páginas"',
+ 'PDF password': 'Senha do PDF', 'Only if the PDF asks for one': 'Só se o PDF pedir', '>Download all<': '>Baixar tudo<',
+ 'Drop a photo here': 'Solte uma foto aqui', 'Choose photo': 'Escolher foto', 'people, products, pets, logos': 'pessoas, produtos, pets, logos',
+ 'New background': 'Novo fundo', '>Transparent<': '>Transparente<', '>White<': '>Branco<', '>Light grey<': '>Cinza claro<', '>Blue<': '>Azul<', '>Red<': '>Vermelho<', '>Black<': '>Preto<', '>Colour…<': '>Outra cor…<',
+ 'Your colour': 'Sua cor', '>Edges<': '>Bordas<', 'Softer – hair, fur': 'Mais suave – cabelo, pelos', '>Natural<': '>Natural<', '>Clean<': '>Limpo<', 'Sharp – logos, products': 'Nítido – logos, produtos',
+ 'Crop to the subject': 'Recortar no objeto',
+ 'The first time, your browser downloads the AI model once (about 60 MB). After that it works even offline.': 'Na primeira vez, o navegador baixa o modelo de IA uma única vez (cerca de 60 MB). Depois funciona até sem internet.',
+ 'Download PNG': 'Baixar PNG', 'Download JPG': 'Baixar JPG',
+ '>Pages <': '>Páginas <',
+}
+UI['es'] = {**ES_EXTRA, **UI['es']}
+UI['pt'] = {**PT_EXTRA, **UI['pt']}
+UI['es']['JPG, PNG, WebP or HEIC · '] = 'JPG, PNG, WebP o HEIC · '
+UI['pt']['JPG, PNG, WebP or HEIC · '] = 'JPG, PNG, WebP ou HEIC · '
 
 # Home page of each language (/id/, /es/, /pt/, /hi/): title, description, h1, intro, link text to the photo maker.
 HUB = {

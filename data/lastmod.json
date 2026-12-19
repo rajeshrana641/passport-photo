@@ -5,7 +5,7 @@
  },
  "https://visaphotobooth.com/about/": {
   "date": "2026-12-19",
-  "hash": "28241b4148d3"
+  "hash": "05683b57ea48"
  },
  "https://visaphotobooth.com/add-to-your-site/": {
   "date": "2026-12-19",
@@ -105,19 +105,35 @@
  },
  "https://visaphotobooth.com/es/": {
   "date": "2026-12-19",
-  "hash": "b6f5b835fbac"
+  "hash": "c922ac052a92"
  },
  "https://visaphotobooth.com/es/comprimir-imagen/": {
   "date": "2026-12-19",
-  "hash": "7e11534351fd"
+  "hash": "b49922d2d47c"
  },
  "https://visaphotobooth.com/es/comprimir-pdf/": {
   "date": "2026-12-19",
-  "hash": "fb947977cbcc"
+  "hash": "792577d30d95"
  },
  "https://visaphotobooth.com/es/jpg-a-pdf/": {
   "date": "2026-12-19",
-  "hash": "b516f5a1efc4"
+  "hash": "27f8db65eb82"
+ },
+ "https://visaphotobooth.com/es/pdf-a-jpg/": {
+  "date": "2026-12-19",
+  "hash": "d57151f63036"
+ },
+ "https://visaphotobooth.com/es/quitar-fondo/": {
+  "date": "2026-12-19",
+  "hash": "2062cde0c5c3"
+ },
+ "https://visaphotobooth.com/es/redimensionar-imagen/": {
+  "date": "2026-12-19",
+  "hash": "f7a552c6e230"
+ },
+ "https://visaphotobooth.com/es/unir-pdf/": {
+  "date": "2026-12-19",
+  "hash": "1da1d53e321a"
  },
  "https://visaphotobooth.com/exam-form-photo-resizer/": {
   "date": "2026-12-19",
@@ -161,11 +177,11 @@
  },
  "https://visaphotobooth.com/id/gabung-pdf/": {
   "date": "2026-12-19",
-  "hash": "5cbef9bc3f83"
+  "hash": "e072f82cbc41"
  },
  "https://visaphotobooth.com/id/hapus-background/": {
   "date": "2026-12-19",
-  "hash": "05c30987121d"
+  "hash": "3a61de6083c6"
  },
  "https://visaphotobooth.com/id/jpg-ke-pdf/": {
   "date": "2026-12-19",
@@ -181,11 +197,11 @@
  },
  "https://visaphotobooth.com/id/pdf-ke-jpg/": {
   "date": "2026-12-19",
-  "hash": "c19b35539f7a"
+  "hash": "ebb4de480355"
  },
  "https://visaphotobooth.com/id/ubah-ukuran-foto/": {
   "date": "2026-12-19",
-  "hash": "4a4c24e2a9ea"
+  "hash": "954c0acb98fa"
  },
  "https://visaphotobooth.com/image-to-text/": {
   "date": "2026-12-19",
@@ -229,7 +245,7 @@
  },
  "https://visaphotobooth.com/merge-pdf/": {
   "date": "2026-12-19",
-  "hash": "f5f7399551d5"
+  "hash": "1f16db15697b"
  },
  "https://visaphotobooth.com/neet-photo-size/": {
   "date": "2026-12-19",
@@ -281,7 +297,7 @@
  },
  "https://visaphotobooth.com/pdf-to-jpg/": {
   "date": "2026-12-19",
-  "hash": "e3fb098a81f6"
+  "hash": "352936daf31a"
  },
  "https://visaphotobooth.com/pdf-to-word/": {
   "date": "2026-12-19",
@@ -301,23 +317,39 @@
  },
  "https://visaphotobooth.com/privacy/": {
   "date": "2026-12-19",
-  "hash": "bd85f73b3b66"
+  "hash": "01202b550603"
  },
  "https://visaphotobooth.com/pt/": {
   "date": "2026-12-19",
-  "hash": "4e9217552022"
+  "hash": "d23fdfa827c8"
  },
  "https://visaphotobooth.com/pt/comprimir-imagem/": {
   "date": "2026-12-19",
-  "hash": "76a44a21a073"
+  "hash": "e356f8dff55e"
  },
  "https://visaphotobooth.com/pt/comprimir-pdf/": {
   "date": "2026-12-19",
-  "hash": "4b192affe10a"
+  "hash": "72cb999095b1"
  },
  "https://visaphotobooth.com/pt/jpg-para-pdf/": {
   "date": "2026-12-19",
-  "hash": "16a8eb5fc31b"
+  "hash": "188b18af88ce"
+ },
+ "https://visaphotobooth.com/pt/juntar-pdf/": {
+  "date": "2026-12-19",
+  "hash": "9e4ce8717685"
+ },
+ "https://visaphotobooth.com/pt/pdf-para-jpg/": {
+  "date": "2026-12-19",
+  "hash": "683c8e08bd7f"
+ },
+ "https://visaphotobooth.com/pt/redimensionar-imagem/": {
+  "date": "2026-12-19",
+  "hash": "29e6b5db54b0"
+ },
+ "https://visaphotobooth.com/pt/remover-fundo/": {
+  "date": "2026-12-19",
+  "hash": "e7ecd3de6d22"
  },
  "https://visaphotobooth.com/qr-code-generator/": {
   "date": "2026-12-19",
@@ -333,11 +365,11 @@
  },
  "https://visaphotobooth.com/remove-background/": {
   "date": "2026-12-19",
-  "hash": "444c2a9114a8"
+  "hash": "0e71a01e9ac0"
  },
  "https://visaphotobooth.com/resize-image/": {
   "date": "2026-12-19",
-  "hash": "ec6b7ed5738b"
+  "hash": "9e3edefe0c8d"
  },
  "https://visaphotobooth.com/rrb-ntpc-signature-size/": {
   "date": "2026-12-19",
@@ -381,7 +413,7 @@
  },
  "https://visaphotobooth.com/terms/": {
   "date": "2026-12-19",
-  "hash": "7c0a52711e5b"
+  "hash": "0058e0f93f89"
  },
  "https://visaphotobooth.com/transparent-signature/": {
   "date": "2026-12-19",
