@@ -153,10 +153,24 @@ Exam queue (build top first; verify each against the official notice):
 6. Scans and uploads (PDF, KB limits, signing) → done
 7. Refused? → item 3
 
-## Monetisation track – ON HOLD until real traffic (owner, 13 Dec 2026)
-**Owner rule:** no ads, affiliate links or paid unlock until the site has real traffic. Claude's suggested trigger to raise it again
-(owner decides): about 300+ visits a day from search for 4 weeks in a row (GoatCounter, excluding the owner). Until then: traffic and ease of use only.
-Original goal was first income by mid-March 2027.
+## Monetisation track – ACTIVE, 2-month deadline (owner, 19 Dec 2026)
+**Owner directive (19 Dec 2026, replaces the 13 Dec "on hold" rule):** monetise both sites (visaphotobooth.com and
+atkapaisa.com) within 2 months – deadline **19 Feb 2027**. Claude runs both as CEO and decides; the owner only does
+steps that need his identity (account sign-ups, bank/KYC). Traffic work continues alongside.
+
+**2-month plan (VisaPhotoBooth)**
+- [x] 19 Dec 2026: price notice posted on /about/, /privacy/ and /terms/ (pricing rule 3: 2–4 weeks' notice) –
+      from **5 Jan 2027**, outside India only: $4.99 one document, $9.99 family, $14.99 a year, $9.99 Visa File,
+      accepted-or-refund guarantee. Free forever: India, exam/job form photos, photo checker, all file tools.
+- [ ] Owner (before 3 Jan): Dodo Payments account (merchant of record, pays out to Indian bank) → 4 product links,
+      success URL https://visaphotobooth.com/paid/ → send links. Claude then sets `PAY` links + mode 'live'.
+- [ ] Owner (now): Google AdSense application listing visaphotobooth.com AND atkapaisa.com → send the ca-pub ID.
+      Claude sets `ADSENSE_CLIENT` (guide/info/everyday pages only; never in the photo maker).
+- [ ] 5 Jan: switch PAY live, test checkout end to end, add the paid terms (PAID_TERMS) automatically.
+- [ ] Jan–Feb: traffic to paying pages – UK/Canada/US/Schengen photo pages and rejection-fix pages; track
+      3-download-* and pay-* events weekly, not just visits.
+- [ ] 19 Feb 2027 review: revenue per channel (payments, AdSense), keep what earns, drop what hurts tool use.
+Old trigger (300 search visits/day) is retired; the monthly readiness task now reports revenue progress instead.
 
 **Pricing rules (owner, 13 Dec 2026) – internal, not for the public site:**
 1. Keep the basic tools free (photo maker, compress image/PDF, PDF tools): they bring the Google traffic and competitors give them away free.
@@ -168,8 +182,8 @@ non-photo pages and labelled affiliate links where they genuinely help. Switches
 buttons; never use insurance affiliate links for India-resident visitors (IRDAI web-aggregator rules; consulates accept only the approved list).
 - [x] 13 Dec 2026: monetisation switches in build.py (AdSense Auto ads on guide/info/everyday pages only, ads.txt, privacy ads section, labelled eSIM slot on the kit page); /about/ page (who runs it, sources, how it is paid for).
 - [x] 13 Dec 2026: /visa-application-kit/ hub (Schengen, UK, US, Canada steps → every tool) and /schengen-travel-insurance/ checker (Article 15 + approved Indian insurer list with age bands, 25 insurers, checked 13 Dec 2026 on india.diplo.de, cross-checked with the VFS Portugal-India list). The monthly rules task re-checks the insurer list.
-- [ ] (on hold) Owner: apply to Google AdSense with visaphotobooth.com (needs 18+, own domain, original content, privacy page – all in place), then send Claude the ca-pub ID.
-- [ ] (on hold) Owner: join the Airalo affiliate program (Impact) – or Travelpayouts for Airalo + hotels – and send Claude the tracking link.
+- [ ] Owner: apply to Google AdSense with visaphotobooth.com (needs 18+, own domain, original content, privacy page – all in place), then send Claude the ca-pub ID.
+- [ ] (later) Owner: join the Airalo affiliate program (Impact) – or Travelpayouts for Airalo + hotels – and send Claude the tracking link.
 - [ ] Owner: Razorpay activation (saved plan) – only for a later optional paid extra, not needed for ads/affiliates.
 - [ ] Claude, after AdSense approval: check Core Web Vitals and layout shift on 5 top pages; exclude photo-maker pages in AdSense if Auto ads place anything there.
 - [ ] Monthly (1st): report impressions, clicks, visits, AdSense/affiliate earnings in GROWTH_LOG.md; drop anything that hurts tool use.

@@ -10,6 +10,11 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-19 (evening) – Owner: monetise both sites in 2 months (deadline 19 Feb 2027)
+- Owner directive replaces the 13 Dec "on hold until traffic" rule (ROADMAP "Monetisation track – ACTIVE").
+- Price notice posted (pricing rule 3, 17 days' notice): /about/ "Notice of a planned change", /privacy/ section on Dodo Payments as merchant of record, /terms/ changes paragraph. From 5 Jan 2027, visitors outside India: $4.99 one document, $9.99 family, $14.99 a year, $9.99 Visa File, accepted-or-refund. India, exam/job photos, photo checker and all file tools stay free. Ads only on guide pages, never inside the photo maker.
+- Waiting on owner: Dodo Payments product links; AdSense ca-pub ID (one account for visaphotobooth.com + atkapaisa.com).
+
 ### 2026-12-19 (later) – Language home pages + language bar (Indonesian pages were hard to find)
 - The /id/ pages were linked only from the small language switcher on 4 English tool pages; Indonesian visitors landed on the English homepage. Added **/id/, /es/, /pt/, /hi/** home pages (lang_hub() in build.py, text in HUB in i18n.py; CollectionPage JSON-LD; in the sitemap) and linked each translated page's "Alat gratis / Herramientas gratis…" label to its home page.
 - **Language bar** (core.js, text in LANG_BAR): on English pages, a visitor whose browser language is id/es/pt (hi only for India time zone) sees one line linking to their language home; × hides it on that device. GoatCounter event langbar-<lang> on click. Never shown to English browsers.
