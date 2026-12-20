@@ -411,3 +411,39 @@ html:not([data-region="intl"]) [data-intl]{display:none!important}
 .hubl a:hover{border-color:var(--acc)}
 .hubl b{display:block;font-size:17px;margin-bottom:4px}.hubl span{font-size:14px;color:var(--mut)}
 .hubp{font-size:17px;margin-top:20px}
+
+/* phone step flow (assets/flow.js) – only active below 760px */
+.flhead{display:none}
+@media(max-width:760px){
+ main.fl .flhead{display:block;position:sticky;top:0;z-index:5;background:var(--bg,#fff);padding:10px 0 8px;margin:0 0 6px}
+ .flmeta{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--mut)}
+ .flback{background:none;border:0;color:var(--acc,#0f7f81);font:inherit;font-weight:600;padding:6px 0;cursor:pointer}
+ .flback[hidden]{visibility:hidden;display:inline}
+ .flbar{height:6px;border-radius:6px;background:#e3e8ee;overflow:hidden;margin:6px 0}.flbar i{display:block;height:100%;width:25%;background:#0f7f81;transition:width .3s}
+ .fltitle{font:800 22px/1.2 Archivo,system-ui,sans-serif;margin:6px 0 0}
+ main.fl .fl-off{display:none!important}
+ main.fl .stepl .num{display:none}
+ main.fl .booth{animation:flin .25s ease}
+ main.fl .flnext,main.fl .fladj{width:100%;margin-top:14px;min-height:52px;font-size:17px}
+ main.fl #make,main.fl #upl,main.fl #camgo{width:100%;min-height:52px;font-size:17px}
+ main.fl .empty{min-height:46vh;display:flex;flex-direction:column;justify-content:center}
+ main.fl.fl .app.fl-s4{display:none}
+ .flre{display:none}
+ main.fl .flre{display:flex;gap:8px;margin:0 0 12px}.flre .btn{flex:1;min-height:48px}
+}
+@media(min-width:761px){.flnext,.fladj,.flre{display:none!important}}
+@keyframes flin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+/* compliance scorecard above the download button */
+.score{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 8px;padding:0}
+.score li{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:20px;font-size:14px;font-weight:600;background:#e7f6ee;color:#13643a;border:1px solid #b8e3c8}
+.score li.warn{background:#fff3e0;color:#8a4b00;border-color:#f2cf9a}.score li.wait{background:#eef2f6;color:#4b5563;border-color:#d6dde6}
+/* before/after slider */
+.baslide{position:relative;max-width:420px;margin:10px 0 0;border-radius:14px;overflow:hidden;border:1px solid #d6dde6;touch-action:pan-y;--ba:50%}
+.baslide svg{display:block;width:100%;height:auto}
+.baslide .ba-before{position:absolute;inset:0}
+.baslide .ba-line{position:absolute;top:0;bottom:0;left:var(--ba);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);pointer-events:none}
+.baslide .ba-line::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#0f7f81;display:flex;align-items:center;justify-content:center;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.baslide input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.baslide .ba-tag{position:absolute;top:10px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;pointer-events:none}
+.baslide .ba-tag.l{left:10px}.baslide .ba-tag.r{right:10px}
+@media(max-width:760px){main.fl label[for="doc"].stepl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}

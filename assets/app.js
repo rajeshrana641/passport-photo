@@ -621,7 +621,10 @@ function showChecks(again){
   const verdict=nw?`<li class="ck verdict warn">⚠ ${nw} thing${nw>1?'s':''} to fix before you submit</li>`:`<li class="ck verdict ok">✅ Ready – passed all ${L.filter(x=>x[0]==='ok').length} automatic checks</li>`;
   if(!again)track(nw?'checks-warn-'+doc.id:'checks-pass-'+doc.id);
   const li=([c,t])=>`<li class="ck ${c}"><span class="ic" aria-hidden="true">${ic[c]}</span><span>${t}</span></li>`,pass=L.filter(x=>x[0]==='ok');
-  $('dchk').innerHTML=verdict+L.filter(x=>x[0]==='warn'||x[0]==='wait').map(li).join('')+
+  // scorecard: the four things offices check first, as chips right above the download button
+  const pick=(re)=>{const x=L.find(([c,t])=>re.test(t));return x?x[0]:null;},chip=(c,t)=>c?`<li class="${c}">${c==='ok'?'✓':c==='warn'?'!':'…'} ${t}</li>`:'';
+  const sc=[chip(pick(/^Exactly|At least/),'Pixel size'),chip(pick(/Head (height|too)/),'Head height'),chip(pick(/^File size/),'File size'),chip(pick(/Background/),'Background'),chip(pick(/^Eyes|eye looks|Eyes look/),'Eyes open')].join('');
+  $('dchk').innerHTML=(sc?`<li class="ck sc"><ul class="score" aria-label="Key checks">${sc}</ul></li>`:'')+verdict+L.filter(x=>x[0]==='warn'||x[0]==='wait').map(li).join('')+
     (pass.length?`<li class="ck more"><details><summary>${nw?'See the '+pass.length+' checks it passed':'See all '+pass.length+' checks'}</summary><ul class="checks">${pass.map(li).join('')}</ul></details></li>`:'')+
     `<li class="ck self"><span><b>Check yourself:</b> ${doc.tips.join(' · ')}.</span></li>`+
     '<li class="ck note"><span>Officers also check things software can\'t, like how recent the photo is. <a href="passport-photo-checker/">Check another photo</a></span></li>';

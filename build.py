@@ -1288,20 +1288,8 @@ def head(title, desc, url, ld, extra='', robots=''):
 
 
 HOME_EXTRA = """<h2>What the photo maker does</h2>
-<figure class="ba">
-<svg viewBox="0 0 560 310" role="img" aria-labelledby="ba-t" xmlns="http://www.w3.org/2000/svg"><title id="ba-t">Illustration: a phone photo with a busy background and the head off-centre becomes a 35×45 mm photo with a white background, the head centred and sized, and a print sheet with several copies</title>
-<rect x="10" y="20" width="200" height="260" rx="10" fill="#cfd8c4"/><rect x="10" y="20" width="200" height="90" fill="#9fb3c8"/><rect x="150" y="40" width="40" height="70" fill="#7a5c3e"/><circle cx="40" cy="60" r="16" fill="#f1d27a"/>
-<g transform="translate(78 120) rotate(-8)"><ellipse cx="40" cy="62" rx="30" ry="38" fill="#c98f6b"/><path d="M8 52c0-34 64-34 64 0 0-18-12-30-32-30S8 34 8 52z" fill="#3b2a20"/><path d="M-20 160c4-40 30-54 60-54s56 14 60 54z" fill="#2f6f9f"/></g>
-<text x="110" y="300" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">Before</text>
-<path d="M228 150h60" stroke="#0f7f81" stroke-width="6" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#0f7f81"/></marker></defs>
-<rect x="310" y="40" width="140" height="180" fill="#fff" stroke="#999"/><ellipse cx="380" cy="118" rx="38" ry="48" fill="#c98f6b"/><path d="M340 106c0-44 80-44 80 0 0-22-16-38-40-38s-40 16-40 38z" fill="#3b2a20"/><path d="M318 220c4-36 30-48 62-48s58 12 62 48z" fill="#2f6f9f"/>
-<line x1="310" y1="66" x2="450" y2="66" stroke="#0f7f81" stroke-dasharray="4 3"/><line x1="310" y1="166" x2="450" y2="166" stroke="#0f7f81" stroke-dasharray="4 3"/>
-<g fill="#fff" stroke="#999"><rect x="470" y="40" width="36" height="46"/><rect x="514" y="40" width="36" height="46"/><rect x="470" y="94" width="36" height="46"/><rect x="514" y="94" width="36" height="46"/></g>
-<g fill="#c98f6b"><circle cx="488" cy="60" r="9"/><circle cx="532" cy="60" r="9"/><circle cx="488" cy="114" r="9"/><circle cx="532" cy="114" r="9"/></g>
-<text x="430" y="258" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">After</text><text x="430" y="286" text-anchor="middle" font-size="18" fill="currentColor">photo + 4×6 print sheet</text>
-</svg>
-<figcaption>Your phone photo becomes the right size, with a plain background, the head centred and sized, plus a print sheet. Illustration only – your own photo stays on your device.</figcaption>
-</figure>
+<div class="baslide" aria-label="Before and after example"><svg viewBox="0 0 350 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="350" height="450" fill="#ffffff"/><g transform="translate(0 -18) scale(1)"><path d="M95 450c6-70 44-98 80-98s74 28 80 98z" fill="#2f6f9f"/><rect x="157" y="300" width="36" height="52" rx="12" fill="#b97f5d"/><ellipse cx="175" cy="225" rx="62" ry="80" fill="#c98f6b"/><path d="M112 212c0-72 126-72 126 0 0-38-26-64-63-64s-63 26-63 64z" fill="#3b2a20"/><ellipse cx="152" cy="228" rx="7" ry="5" fill="#2b2b2b"/><ellipse cx="198" cy="228" rx="7" ry="5" fill="#2b2b2b"/><path d="M160 272q15 8 30 0" stroke="#7a4a35" stroke-width="4" fill="none" stroke-linecap="round"/></g><g stroke="#0f7f81" stroke-dasharray="6 5" stroke-width="2"><line x1="0" y1="120" x2="350" y2="120"/><line x1="0" y1="312" x2="350" y2="312"/></g><text x="12" y="438" font-size="20" font-weight="700" fill="#0f7f81">35×45 mm · right size &amp; KB ✓</text></svg><div class="ba-before"><svg viewBox="0 0 350 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="350" height="450" fill="#cfd8c4"/><rect width="350" height="150" fill="#9fb3c8"/><rect x="262" y="40" width="60" height="140" fill="#7a5c3e"/><circle cx="52" cy="70" r="24" fill="#f1d27a"/><rect x="0" y="330" width="350" height="120" fill="#a99a7f"/><g transform="translate(58 40) rotate(-9 175 300) scale(.82)"><path d="M95 450c6-70 44-98 80-98s74 28 80 98z" fill="#2f6f9f"/><rect x="157" y="300" width="36" height="52" rx="12" fill="#b97f5d"/><ellipse cx="175" cy="225" rx="62" ry="80" fill="#c98f6b"/><path d="M112 212c0-72 126-72 126 0 0-38-26-64-63-64s-63 26-63 64z" fill="#3b2a20"/><ellipse cx="152" cy="228" rx="7" ry="5" fill="#2b2b2b"/><ellipse cx="198" cy="228" rx="7" ry="5" fill="#2b2b2b"/><path d="M160 272q15 8 30 0" stroke="#7a4a35" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg></div><div class="ba-line"></div><span class="ba-tag l">Before</span><span class="ba-tag r">After</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
+<p class="note" style="max-width:420px">Drag the slider: a phone photo with a busy background and a tilted head becomes a passport photo with a plain background, the head straight, centred and sized – plus a 4×6 print sheet with several copies. Illustration only – your own photo stays on your device.</p>
 <h2>Questions</h2>
 <h3>Is it really free?</h3>
 <p>Yes. You can download the digital photo and the 4×6 print sheet with no watermark and no sign-up.</p>
@@ -1410,6 +1398,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 <script defer src="fd/face_detection.js"></script>
 <script defer src="{v('assets/core.js')}"></script>
 <script defer src="{v('assets/app.js')}"></script>
+<script defer src="{v('assets/flow.js')}"></script>
 </body>
 </html>
 """)
@@ -2429,7 +2418,7 @@ def write_pwa():
     }
     write('manifest.webmanifest', json.dumps(manifest, ensure_ascii=False, indent=1) + '\n')
     pages = [''] + [t[0] + '/' for t in TOOLS if t[0] in EVERYDAY] + ['share/', 'why-no-upload/']
-    assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/compress.js', 'assets/jpgpdf.js',
+    assets = [v(a) for a in ['assets/app.css', 'assets/core.js', 'assets/app.js', 'assets/flow.js', 'assets/compress.js', 'assets/jpgpdf.js',
                              'assets/topdf.js', 'assets/watermark.js', 'assets/share.js',
                              'assets/redact.js', 'assets/signature.js', 'assets/signpdf.js', 'assets/compresspdf.js', 'assets/checker.js', 'assets/letters.js', 'assets/scamcheck.js', 'assets/pdftools.js', 'assets/ocr.js', 'assets/age.js', 'assets/bgremove.js', 'assets/upscale.js', 'assets/pdfword.js', 'assets/qr.js', 'assets/inscheck.js', 'assets/pdfjpg.js', 'assets/unlockpdf.js', 'assets/expiry.js', 'assets/printsheet.js', 'assets/renew.js']] + [
         'assets/icon.svg', 'assets/icon-192.png', 'assets/fonts/archivo-800.woff2', 'assets/fonts/inter-400.woff2', 'assets/fonts/inter-600.woff2', 'manifest.webmanifest', 'seg/selfie_segmentation.js', 'fd/face_detection.js', 'fm/face_mesh.js']
