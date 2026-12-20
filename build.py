@@ -467,7 +467,7 @@ TOOLS += [
   'Leave letter / NOC for a visa – in Word &amp; PDF',
   'Prepare the leave sanction letter for your HR to print on the company letterhead, sign and stamp. Takes two minutes.',
   'Leave letter / NOC for visa', ['visa-cover-letter', 'sign-pdf', 'compress-pdf-to-1mb']),
- ('sponsorship-letter-for-visa', 'letters', {'doc': 'sponsor', 'dest': 'sch'}, 'Sponsorship Letter for Visa – Free Generator & PDF',
+ ('sponsorship-letter-for-visa', 'letters', {'doc': 'sponsor', 'dest': 'sch'}, 'Sponsorship Letter for Visa (Schengen, Tourist) – Free Generator & PDF',
   'Write the letter your sponsor signs to pay for your visa trip: who they are, what they cover and what is enclosed. For Schengen, UK and other visas. Free.',
   'Sponsorship letter for a visa',
   'When a parent, relative or friend pays for your trip, they sign this letter and add their bank statements.',
@@ -693,7 +693,7 @@ TOOL_APPS = {
     <section aria-label="Settings">
       <span class="lab" id="tlab">Target size</span>
       <div class="chips" id="chips" role="group" aria-labelledby="tlab">
-        <button type="button" data-kb="20">20 KB</button><button type="button" data-kb="50">50 KB</button><button type="button" data-kb="100">100 KB</button><button type="button" data-kb="200">200 KB</button><button type="button" data-kb="500">500 KB</button><button type="button" data-kb="0">No limit</button>
+        <button type="button" data-kb="20">20 KB</button><button type="button" data-kb="50">50 KB</button><button type="button" data-kb="100">100 KB</button><button type="button" data-kb="200">200 KB</button><button type="button" data-kb="500">500 KB</button><button type="button" data-kb="1000">1 MB</button><button type="button" data-kb="0">No limit</button>
       </div>
       <div class="row">
         <div><label for="kb">Max file size (KB)</label><input id="kb" type="number" min="3" max="50000" step="1" inputmode="numeric"></div>
