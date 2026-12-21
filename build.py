@@ -1253,6 +1253,71 @@ def faqs(guide):
 PINTEREST_VERIFY = '<meta name="p:domain_verify" content="e09864159d0d1b8b3391f1eb1a52cab6"/>\n'
 
 
+MOBILE_TOOLS_CSS = """<style>
+@media(max-width:820px){
+.strip .mobile-tools{margin-top:10px}
+.mobile-tools>a,.mobile-tools summary,.mobile-tools .packline a,.mobile-tools .pdfline a{
+ display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:9px;
+ color:white;background:rgba(255,255,255,.1);font-size:15px;line-height:1.35;text-align:center;text-decoration:none;cursor:pointer}
+.mobile-tools>a{background:#fff;color:#173353;font-weight:700}
+.mobile-tools summary{margin-top:8px;font-weight:600}
+.mobile-tools summary:after{content:"＋";margin-left:10px}
+.mobile-tools details[open] summary:after{content:"−"}
+.mobile-tools .packline,.mobile-tools .pdfline{display:grid;grid-template-columns:1fr 1fr;gap:7px;opacity:1}
+.mobile-tools .group-title{grid-column:1/-1;font-size:14px;padding:6px 0 0}
+.strip .checked a,.pk .note a,.pk .pkrow a{display:inline-flex;align-items:center;min-height:44px}
+.strip .checked{line-height:1.35}
+.strip:has(.mobile-tools){padding-block:14px}
+.strip:has(.mobile-tools) .checked{margin:0;font-size:13px}
+.pk summary,.pk .linkbtn{min-height:44px;cursor:pointer}
+.pk input,.pk select,.pk textarea{font:inherit;font-size:16px;max-width:100%;box-sizing:border-box}
+.pk input:not([type=checkbox]),.pk select{min-height:46px}
+.pk textarea{min-height:90px;padding:10px;border:1px solid #91a6bc;border-radius:8px}
+.pk input[type=file]::file-selector-button{min-height:44px;padding:0 12px;background:#e7f2ff;border:1px solid #a7c2de;border-radius:8px;color:#163859;font:inherit}
+.pk .btn{white-space:normal;max-width:100%;min-height:46px}
+.pk :is(input,textarea,select,button,summary){scroll-margin-block:80px 100px}
+.pk{overflow-wrap:anywhere}
+}
+</style>"""
+MOBILE_TOOLS_SCRIPT = """<script>
+(function(){
+ const nav=document.querySelector('.strip [aria-label="Application workflows"]');
+ const popular=document.querySelector('.strip .pdfline');
+ if(!nav||!popular)return;
+ const panel=document.createElement('div'),more=document.createElement('details');
+ panel.className='mobile-tools';
+ const summary=document.createElement('summary');
+ summary.textContent='More photo, visa and PDF tools';
+ more.append(summary);
+ const quick=nav.querySelector('[data-next="home-upload-check"]');
+ const wide=window.matchMedia('(max-width:820px)');
+ const originals=[popular,nav];
+ const anchor=document.createComment('tool links');
+ popular.before(anchor);
+ function arrange(){
+   if(!wide.matches){panel.remove();anchor.after(...originals);return;}
+   if(panel.isConnected)return;
+   const link=quick.cloneNode(true);
+   link.textContent='Check & fix upload errors';
+   panel.replaceChildren(link,more);
+   more.replaceChildren(summary);
+   for(const p of [popular,...nav.querySelectorAll('.packline')]){
+     const group=p.cloneNode(false),title=document.createElement('span');
+     title.className='group-title';
+     title.textContent=p.querySelector(':scope > b')?.textContent||(p.lang==='id'?'Bahasa Indonesia':'Popular');
+     group.append(title);
+     for(const a of p.querySelectorAll('a')){
+       if(a===quick)continue;
+       group.append(a.cloneNode(true));
+     }
+     more.append(group);
+   }
+   originals.forEach(n=>n.remove());anchor.after(panel);
+ }
+ if(quick){arrange();wide.addEventListener('change',arrange);}
+})();
+</script>"""
+
 def head(title, desc, url, ld, extra='', robots=''):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1281,7 +1346,7 @@ def head(title, desc, url, ld, extra='', robots=''):
 <link rel="stylesheet" href="{v('assets/app.css')}">
 {COUNTER}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-{extra}</head>
+{extra}{(MOBILE_TOOLS_CSS + chr(10)) if url in (URL, URL + 'application-pack/') else ''}</head>
 """
 
 
@@ -1384,7 +1449,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa</a> · <a href="schengen-visa-photo/">Schengen</a> · <a href="passport-size-photo/">Passport size (3.5×4.5 cm)</a> · <a href="visa-application-kit/"><b>Visa kit →</b></a></p>' if not slug else ''}
   {pack_line(slug)}
   {recent_row() if not slug else ''}
-</header>
+{(MOBILE_TOOLS_SCRIPT + chr(10)) if not slug else ''}</header>
 <aside class="launch" aria-label="Free to use">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</aside>
 {APP}
 {next_steps(NEXT_PHOTO.get(slug, NEXT_PHOTO['']), slug)}
