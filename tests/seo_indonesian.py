@@ -71,5 +71,21 @@ def main():
             assert source.strip() in raw, f"{slug}: generated guide differs from source"
         print("PASS", slug)
 
+def test_application_workflow():
+    for slug, prefix, destinations in [
+        ("", "home-workflow-", ("application-pack/", "visa-application-kit/", "photos-to-pdf/", "compress-pdf/", "passport-photo-checker/", "passport-expiry-reminder/", "scam-message-checker/")),
+        ("application-pack/", "pack-workflow-", ("visa-application-kit/", "photos-to-pdf/", "compress-pdf/", "passport-photo-checker/", "passport-expiry-reminder/")),
+    ]:
+        raw = (ROOT / slug / "index.html").read_text(encoding="utf-8")
+        page = Page()
+        page.feed(raw)
+        assert page.h1 == 1 and page.canonical == [ORIGIN + slug]
+        for destination in destinations:
+            assert re.search(r'href="' + re.escape(destination) + r'" data-next="' + prefix + r'[^"]+"', raw), destination
+            assert (ROOT / destination / "index.html").is_file(), destination
+        print("PASS workflow", slug or "/")
+    assert (ROOT / "content/application-pack.html").read_text(encoding="utf-8").strip() in (ROOT / "application-pack/index.html").read_text(encoding="utf-8")
+
 if __name__ == "__main__":
     main()
+    test_application_workflow()

@@ -41,3 +41,8 @@
 - Make the free partner resource discoverable from the homepage and provide a tagged client link, tagged embed snippets and a nonbinding feedback invitation.
 - Distinguish successful clipboard copy from manual-copy fallback, preserving aggregate event taxonomy; no outreach or payment acceptance enabled.
 - Clarify that embedded links contain no tracking code on partner sites, and visits to VisaPhotoBooth are counted in aggregate.
+
+## 2026-12-21 — One-stop application workflow
+- Add goal-based links on the homepage to existing file packs, visa checklists/letters, PDF preparation, photo validation, expiry checks and scam checks.
+- Connect the file pack to the rest of the application journey, clearly distinguishing preparation from official submission and acceptance.
+- Preserve the photo maker and application-pack code and privacy controls.
