@@ -13,6 +13,10 @@ on:
       - 'data/lastmod.json'
       - 'sitemap.xml'
       - 'tests/seo_indonesian.py'
+      - 'tests/partner-copy.js'
+      - 'content/add-to-your-site.html'
+      - 'add-to-your-site/**'
+      - 'index.html'
       - '.github/workflows/seo-indonesian.yml'
   push:
     branches: [main]
@@ -28,6 +32,10 @@ on:
       - 'data/lastmod.json'
       - 'sitemap.xml'
       - 'tests/seo_indonesian.py'
+      - 'tests/partner-copy.js'
+      - 'content/add-to-your-site.html'
+      - 'add-to-your-site/**'
+      - 'index.html'
       - '.github/workflows/seo-indonesian.yml'
 permissions:
   contents: read
@@ -40,3 +48,4 @@ jobs:
         run: |
           python3 -m py_compile build.py i18n.py
           python3 tests/seo_indonesian.py
+          node --test tests/partner-copy.js

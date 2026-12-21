@@ -1342,6 +1342,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
                  '<li><b>Correct size</b> – head height, pixels and file size (KB) set for each document.</li>\n'
                  '<li><b>Print at any shop</b> – a 4×6 inch sheet with several copies at the exact size.</li>\n'
                  '<li><b>Background removal</b> – replaced with white, cream or light grey where the rules allow it.</li>\n</ul>\n'
+                 '<p>Help clients prepare applications? <a href="add-to-your-site/" data-next="partner-resource">Get free links, website buttons and a printable poster for agencies and photo shops.</a></p>\n'
                  + HOME_EXTRA)
     graph = [{
         '@type': 'WebApplication', 'name': re.sub(r' –.*', '', title), 'url': url, 'description': desc,
