@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 — Bring the photo selector into view and enlarge mobile upload controls
+- Checked home and task pages in Chromium at 320, 360, 375, 390, 412, 768 and 1366px. Tested primary navigation, expanded states and horizontal overflow.
+
 ## 2026-12-21 — Open the upload checker directly from home
 - Tested homepage navigation, upload checker and corrected image downloads. Deduplicate technical milestones per page. Local Chromium at 320px and 1366px.
 
