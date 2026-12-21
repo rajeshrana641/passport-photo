@@ -318,9 +318,9 @@ TOOLS = [
   'For signatures, thumbnails and forms with a tight 10–20 KB limit. The result is always under 20 KB.',
   'Compress to 20 KB', ['compress-image-to-50kb', 'exam-form-photo-resizer', 'compress-image']),
  ('compress-image-to-50kb', 'compress', {'kb': 50}, 'Compress Image to 50 KB – Photo Under 50 KB, Free & Private',
-  'Reduce a photo to under 50 KB for ID photo uploads, job portals and application forms. Choose a max width if the form asks for one. Free, no upload.',
+  'Compress a passport-size photo to under 50 KB for job or exam forms. Set maximum pixels, choose JPG, and check the result. Free; no uploads.',
   'Compress a photo to 50 KB',
-  'Typical for ID photos and profile pictures on application portals. The output is a JPG just under 50 KB.',
+  'For ID photos and application portals. Choose JPG if required, then check the resulting size.',
   'Compress to 50 KB', ['compress-image-to-100kb', 'compress-image-to-20kb', 'us-visa-photo']),
  ('compress-image-to-100kb', 'compress', {'kb': 100}, 'Compress Image to 100 KB – JPG Under 100 KB, Free & Private',
   'Get a JPG under 100 KB for visa, school, rental and benefits portals. Batch several photos and download a ZIP. Runs in your browser, nothing is uploaded.',
@@ -419,9 +419,9 @@ TOOLS += [
 ]
 TOOLS += [
  ('compress-pdf', 'compresspdf', {}, 'Compress PDF to 100 KB, 200 KB or Any Size – Free Online, No Upload',
-  'Free PDF compressor: reduce PDF size to 100 KB, 200 KB, 500 KB, 1 MB or any KB in seconds. No sign-up, no watermark, works on phone. Your files never leave your device.',
+  'Compress PDF to 100 KB, 200 KB, 1 MB or a custom limit. Check file size and readability. Free browser-based PDF compressor with no uploads.',
   'Compress a PDF to an exact size in KB',
-  'Pick the limit from your form, drop the PDF, and get a file just under it. Nothing is uploaded.',
+  'Pick the limit from your form, drop the PDF, and check the result before uploading. Nothing is uploaded.',
   'Compress PDF (any KB)', ['compress-pdf-to-200kb', 'jpg-to-pdf-under-200kb', 'photos-to-pdf', 'passport-seva-document-upload']),
  ('compress-pdf-to-100kb', 'compresspdf', {'kb': 100}, 'Compress PDF to 100 KB – Free, Private, No Upload',
   'Get a PDF under 100 KB for exam, scholarship and government portals with a strict limit. Greyscale option for scans. Your file never leaves your device.',

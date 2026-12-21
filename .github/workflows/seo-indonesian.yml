@@ -1,9 +1,13 @@
-name: Indonesian SEO regression
+name: Search landing page SEO regression
 on:
   pull_request:
     paths:
       - 'id/**'
       - 'content/id/**'
+      - 'compress-pdf/**'
+      - 'compress-image-to-50kb/**'
+      - 'content/compress-pdf.html'
+      - 'content/compress-image-to-50kb.html'
       - 'i18n.py'
       - 'build.py'
       - 'data/lastmod.json'
@@ -15,6 +19,10 @@ on:
     paths:
       - 'id/**'
       - 'content/id/**'
+      - 'compress-pdf/**'
+      - 'compress-image-to-50kb/**'
+      - 'content/compress-pdf.html'
+      - 'content/compress-image-to-50kb.html'
       - 'i18n.py'
       - 'build.py'
       - 'data/lastmod.json'
