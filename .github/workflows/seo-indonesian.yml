@@ -1,0 +1,34 @@
+name: Indonesian SEO regression
+on:
+  pull_request:
+    paths:
+      - 'id/**'
+      - 'content/id/**'
+      - 'i18n.py'
+      - 'build.py'
+      - 'data/lastmod.json'
+      - 'sitemap.xml'
+      - 'tests/seo_indonesian.py'
+      - '.github/workflows/seo-indonesian.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'id/**'
+      - 'content/id/**'
+      - 'i18n.py'
+      - 'build.py'
+      - 'data/lastmod.json'
+      - 'sitemap.xml'
+      - 'tests/seo_indonesian.py'
+      - '.github/workflows/seo-indonesian.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Python syntax and SEO regression
+        run: |
+          python3 -m py_compile build.py i18n.py
+          python3 tests/seo_indonesian.py

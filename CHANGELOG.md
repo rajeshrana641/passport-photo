@@ -12,3 +12,9 @@
 ## 2026-12-21 — PDF upload troubleshooting
 - Add Indonesian guidance for files still above the size limit, readability checks, grayscale choices and preserving signed originals; remove blanket portal-acceptance wording.
 - Keep generated guide and structured FAQ aligned; update sitemap and content hash.
+
+## 2026-12-21 — Self-audit corrective change
+- Clarify that 1900/1950 KB need a custom target, not the 2 MB preset. Remove unsupported page-count estimate and align the FAQ schema.
+- Verified earlier content changes live, with unchanged executable scripts, correct hashes and sitemap entries; PDF preset interaction passed. Full file-processing/mobile tests remain pending.
+
+- Add a zero-dependency CI regression guard for the Indonesian hub and three changed tools (canonical, sitemap, hashes, JSON-LD, H1 and generated source parity).
