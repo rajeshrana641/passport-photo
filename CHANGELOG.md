@@ -31,3 +31,8 @@
 - Correct temporary resident visa versus PR/citizenship guidance; cite IRCC, remove misleading shared-preset navigation, and disable background replacement for the temporary visa preset. Keep print-layout output separate from original digital photos.
 - Align metadata, related guides and machine-readable specifications; preserve dates for navigation-only pages.
 - Reject unverified payment return URLs: payment mode must be live, verifier configured, and provider-verified plan and key match the pending purchase. No payment links were enabled.
+
+## 2026-12-21 — Indonesian referral and document workflow
+- Add opt-in Indonesian WhatsApp links to four existing tools, with fixed canonical campaign links and separate existing click events. No files or form inputs included; link clicks are intent, not confirmed referrals.
+- Link the relevant PDF/photo tools and explain the 200 KB PDF workflow and verification steps without promising a target can always be met.
+- Preserve scripts, metadata and FAQ markup; synchronize source, generated pages and sitemap hashes.
