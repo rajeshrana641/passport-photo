@@ -645,6 +645,7 @@ APP = """<main class="band" id="content">
       <div class="acts"><button class="btn pri" id="plink">Download print sheet</button><button class="btn sec" id="a4link">A4 sheet PDF (home printer)</button><button class="btn gold hide" id="ulk2"></button></div>
       <p class="note">Print it as a normal 4×6 photo at any shop or kiosk, then cut along the lines.</p>
       <div class="fam" id="fam"><button class="btn sec" id="famadd">+ Add another person to this sheet</button><button class="btn sec hide" id="famclr">Remove the others</button><p class="note" id="famst">Family applying together? Put everyone on one print and pay for one 4×6 photo.</p></div>
+      <p class="note"><strong>Run a photo studio?</strong> <a href="mailto:contact@visaphotobooth.com?subject=Studio%20batch%20printing%20pilot" data-next="studio-pilot">Ask about pricing for a batch printing pilot</a>. Include your usual weekly volume and paper size. Please leave out customer photos and IDs.</p>
     </div>
   </div>
 </main>"""
@@ -1039,7 +1040,7 @@ PACK_OF = {'sbi-clerk-photo-signature-size': ('sbi', 'SBI Clerk &amp; PO'), 'ban
 
 def pack_line(slug):
     if not slug:
-        return '<div aria-label="Application workflows" role="navigation"><p class="packline"><b>Prepare your whole application:</b> <a href="application-pack/" data-next="home-workflow-pack">Photo &amp; signature pack</a> · <a href="visa-application-kit/" data-next="home-workflow-visa">Visa checklist &amp; letters</a> · <a href="photos-to-pdf/" data-next="home-workflow-pdf">Scan to PDF</a> · <a href="compress-pdf/" data-next="home-workflow-compress">Compress documents</a></p><p class="packline"><b>Before you submit:</b> <a href="passport-photo-checker/" data-next="home-workflow-photo-check">Check photo</a> · <a href="passport-expiry-reminder/" data-next="home-workflow-renewal">Check passport expiry</a> · <a href="scam-message-checker/" data-next="home-workflow-scam">Check suspicious messages</a></p></div>'
+        return '<div aria-label="Application workflows" role="navigation"><p class="packline"><b>Prepare your whole application:</b> <a href="application-pack/" data-next="home-workflow-pack">Photo &amp; signature pack</a> · <a href="visa-application-kit/" data-next="home-workflow-visa">Visa checklist &amp; letters</a> · <a href="photos-to-pdf/" data-next="home-workflow-pdf">Scan to PDF</a> · <a href="compress-pdf/" data-next="home-workflow-compress">Compress documents</a></p><p class="packline"><b>Before you submit:</b> <a href="passport-photo-checker/" data-next="home-workflow-photo-check">Check photo</a> · <a href="passport-expiry-reminder/" data-next="home-workflow-renewal">Check passport expiry</a> · <a href="scam-message-checker/" data-next="home-workflow-scam">Check suspicious messages</a></p><p class="packline" lang="id">Bahasa Indonesia · <a href="id/ubah-ukuran-foto/" data-next="home-id-resize">Ubah ukuran foto KTP</a> · <a href="id/kompres-foto/" data-next="home-id-compress">Kompres foto</a> · <a href="id/">Semua alat PDF &amp; foto</a></p></div>'
     if slug in PACK_OF:
         pid, name = PACK_OF[slug]
         return (f'<p class="packline">📦 Need more than the photo? <a href="application-pack/?p={pid}" data-next="pack-{pid}">'
