@@ -1318,6 +1318,14 @@ MOBILE_TOOLS_SCRIPT = """<script>
 })();
 </script>"""
 
+def photo_preloads():
+    return f"""<link rel="preload" as="script" href="seg/selfie_segmentation.js">
+<link rel="preload" as="script" href="fd/face_detection.js">
+<link rel="preload" as="script" href="{v('assets/core.js')}">
+<link rel="preload" as="script" href="{v('assets/app.js')}">
+<link rel="preload" as="script" href="{v('assets/flow.js')}">
+"""
+
 def head(title, desc, url, ld, extra='', robots=''):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -1346,7 +1354,7 @@ def head(title, desc, url, ld, extra='', robots=''):
 <link rel="stylesheet" href="{v('assets/app.css')}">
 {COUNTER}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-{extra}{(MOBILE_TOOLS_CSS + chr(10)) if url in (URL, URL + 'application-pack/') else ''}</head>
+{extra}{(MOBILE_TOOLS_CSS + chr(10)) if url in (URL, URL + 'application-pack/') else ''}{photo_preloads() if url == URL else ''}</head>
 """
 
 
@@ -1451,7 +1459,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
   {recent_row() if not slug else ''}
 {(MOBILE_TOOLS_SCRIPT + chr(10)) if not slug else ''}</header>
 <aside class="launch" aria-label="Free to use">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</aside>
-{APP}
+{APP if slug else APP.replace('<select id="doc"></select>', '<select id="doc"><option disabled selected>Loading photo sizes…</option></select>')}
 {next_steps(NEXT_PHOTO.get(slug, NEXT_PHOTO['']), slug)}
 {everyday_nav() if not slug else ''}
 <article class="guide" role="region" aria-label="Guide">
