@@ -8,7 +8,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://visaphotobooth.com/"
-PAGES = ("id/", "id/ubah-ukuran-foto/", "id/kompres-foto/", "id/kompres-pdf/", "compress-pdf/", "compress-image-to-50kb/")
+PAGES = ("id/", "id/ubah-ukuran-foto/", "id/kompres-foto/", "id/kompres-pdf/", "compress-pdf/", "compress-image-to-50kb/", "canada-visa-photo/")
 
 class Page(HTMLParser):
     def __init__(self):
@@ -44,6 +44,16 @@ def main():
     urls = {u.findtext("s:loc", namespaces=ns): u.findtext("s:lastmod", namespaces=ns)
             for u in ElementTree.parse(ROOT / "sitemap.xml").getroot().findall("s:url", ns)}
     records = json.loads((ROOT / "data/lastmod.json").read_text(encoding="utf-8"))
+    canada = (ROOT / "canada-visa-photo/index.html").read_text(encoding="utf-8")
+    assert "permanent-residents/card/photos.html" in canada
+    assert "not a universal IRCC upload requirement" in canada
+    data = json.loads((ROOT / "data/photo-specs.json").read_text(encoding="utf-8"))
+    preset = next(x for x in data["documents"] if x["id"] == "cav")
+    assert preset["edited_background_allowed"] is False
+    payment = (ROOT / "paid/index.html").read_text(encoding="utf-8")
+    assert "let ok=false;" in payment
+    assert "v.plan===pend.plan&&v.key===pend.key" in payment
+    assert "window.VPB_PAY.mode==='live'&&VERIFY&&id" in payment
     for slug in PAGES:
         url = ORIGIN + slug
         raw = (ROOT / slug / "index.html").read_text(encoding="utf-8")

@@ -64,11 +64,11 @@ PAGES = [
   'Canadian passport photo maker (50×70 mm)',
   'The larger Canadian passport size, framed correctly, with a print sheet for your photo shop.',
   'Canadian passport photo (50×70 mm)'),
- ('canada-visa-photo', 'cav', 'Canada Visa & PR Photo (IRCC) 35×45 mm – Free Photo Maker',
-  'Make an IRCC photo for a Canadian visitor visa, study or work permit, PR or citizenship: 35×45 mm, head 31–36 mm, light background. Digital and print. Free.',
-  'Canada visa, PR &amp; citizenship photo (IRCC)',
-  'One photo format for visitor visas, permits, permanent residence and citizenship – digital upload and print sheet.',
-  'Canada visa / PR photo (IRCC)'),
+ ('canada-visa-photo', 'cav', 'Canada Visitor Visa Photo (IRCC) 35×45 mm – Free Photo Maker',
+  'Canada visitor visa photo size: 35×45 mm minimum, head 31–36 mm. Free print layout, original-photo guidance, and separate IRCC PR and citizenship requirements.',
+  'Canada visitor visa photo (IRCC)',
+  'Prepare a 35×45 mm temporary visa print layout. Keep digital photos original and check the separate PR and citizenship rules below.',
+  'Canada visitor visa photo (IRCC)'),
  ('australia-passport-photo', 'au', 'Australian Passport Photo 35×45 mm – Make It Free at Home',
   'Make an Australian passport photo: 35×45 mm, head 32–36 mm, plain white or light grey background, plus a 4×6 print sheet. Free, in your browser.',
   'Australian passport photo maker',
@@ -677,7 +677,7 @@ CHECK_SPECS = {
  'uk': {'name': 'UK passport – printed 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.64, 0.76], 'page': 'uk-passport-photo/'},
  'sch': {'name': 'Schengen visa – printed 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.70, 0.80], 'page': 'schengen-visa-photo/'},
  'au': {'name': 'Australian passport – printed 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.71, 0.80], 'page': 'australia-passport-photo/'},
- 'cav': {'name': 'Canada visa / PR – 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.69, 0.80], 'page': 'canada-visa-photo/'},
+ 'cav': {'name': 'Canada temporary visa – 35×45 mm', 'ratio': [7, 9], 'shapeName': '35×45 mm', 'min': [413, 531], 'head': [0.69, 0.80], 'page': 'canada-visa-photo/'},
  'dv': {'name': 'US DV lottery (green card lottery) entry photo', 'square': True, 'exact': [600, 600], 'kb': [0, 240], 'jpeg': True, 'head': [0.50, 0.69], 'page': 'dv-lottery-photo/'},
  'nz': {'name': 'New Zealand passport – online application', 'min': [900, 1200], 'max': [4500, 6000], 'ratio': [3, 4], 'shapeName': '3:4 portrait', 'kb': [250, 5000], 'jpeg': True, 'page': 'new-zealand-passport-photo/'},
  'ca': {'name': 'Canadian passport – printed 50×70 mm', 'ratio': [5, 7], 'shapeName': '50×70 mm', 'min': [591, 827], 'head': [0.44, 0.51], 'page': 'canada-passport-photo/'},
@@ -1977,7 +1977,9 @@ rejection message within 30 days of buying it and we will refund the payment in 
 edited photo you uploaded, a photo used for a different document than the one you chose, or glasses, shadows or expression the checker warned you about.</p>
 <p>Because the files are delivered instantly to your device, other payments are not refundable, except where the law of your country says otherwise.</p>'''.format(**PAY['price'])
 
-PAY_VERIFY = ''  # optional: URL of a small check service (tools_dev/pay-verify-worker.js) that confirms ?payment_id=… with the provider
+PAY_VERIFY = ''  # required for live mode; verifier must validate provider payment, plan and purchase key
+if PAY['mode'] == 'live' and (not PAY_VERIFY or not any(PAY['link'].values())):
+    raise RuntimeError('Live payments require verified checkout configuration')
 
 
 def paid_page():
@@ -1998,9 +2000,12 @@ def paid_page():
   const q=new URLSearchParams(location.search),id=q.get('payment_id')||q.get('order_id')||'',st=(q.get('status')||'').toLowerCase();
   const VERIFY={json.dumps(PAY_VERIFY)};
   const h=document.getElementById('h'),m=document.getElementById('msg'),b=document.getElementById('back');
-  let ok=/succeed|paid|complete|active/.test(st)||(!st&&!!id);
-  if(ok&&VERIFY){{try{{const r=await fetch(VERIFY+'?payment_id='+encodeURIComponent(id));ok=r.ok&&(await r.json()).paid===true;}}catch(e){{ok=false;}}}}
-  let pend={{plan:'single',key:'*'}};try{{pend=JSON.parse(localStorage.getItem('vpb-pay-pending')||'null')||pend;}}catch(e){{}}
+  // A return URL is not proof of payment. Require a configured verifier and matching purchase.
+  let pend=null;try{{pend=JSON.parse(localStorage.getItem('vpb-pay-pending')||'null');}}catch(e){{}}
+  let ok=false;
+  if(window.VPB_PAY&&window.VPB_PAY.mode==='live'&&VERIFY&&id&&pend&&pend.plan&&pend.key){{
+    try{{const r=await fetch(VERIFY+'?payment_id='+encodeURIComponent(id));const v=await r.json();ok=r.ok&&v.paid===true&&v.plan===pend.plan&&v.key===pend.key;}}catch(e){{ok=false;}}
+  }}
   if(ok){{
     try{{const p=JSON.parse(localStorage.getItem('vpb-paid')||'{{}}');p[pend.key||'*']={{t:Date.now(),plan:pend.plan||'single'}};localStorage.setItem('vpb-paid',JSON.stringify(p));localStorage.removeItem('vpb-pay-pending');}}catch(e){{}}
     try{{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({{path:'event-5-paid-page',title:'paid',event:true}});}}catch(e){{}}
@@ -2180,7 +2185,7 @@ OFFICIAL = {
 }
 NAMES = {'us': 'US passport & visa', 'usr': 'US passport (online renewal)', 'in': 'Indian passport', 'oci': 'OCI card (India)', 'uk': 'UK passport (printed)',
          'ukd': 'UK passport (online)', 'sch': 'Schengen visa (all countries)', 'ca': 'Canadian passport',
-         'cav': 'Canada visa, PR & citizenship', 'au': 'Australian passport', 'cn': 'China visa (printed)',
+         'cav': 'Canada temporary visa', 'au': 'Australian passport', 'cn': 'China visa (printed)',
          'cnd': 'China visa (online form)', 'inv': 'Indian e-Visa', 'ied': 'Irish passport (online)',
          'dv': 'US DV lottery (green card lottery)', 'nz': 'New Zealand passport (online)'}
 
@@ -2257,7 +2262,7 @@ def write_ref():
 <ul>
 <li><b>35×45 mm</b> (3.5×4.5 cm): UK, Schengen countries, Australia, India, Canadian visas and most of the world.</li>
 <li><b>2×2 inch</b> (51×51 mm): US passports and visas, OCI cards and Indian visas.</li>
-<li><b>50×70 mm</b>: Canadian passports only.</li>
+<li><b>50×70 mm</b>: Canadian passports and many permanent-resident paper photo specifications (check the official PR instructions).</li>
 <li><b>33×48 mm</b>: Chinese visas.</li>
 </ul>
 
@@ -2309,16 +2314,20 @@ def write_poster(rows):
     for x, t in zip(cols, ['Document', 'Print size', 'Upload (px)', 'File size']):
         c.drawString(x, y, t)
     y -= 8; c.setLineWidth(0.6); c.line(40, y, W - 40, y); y -= 18
+    def fit(s, font, width):
+        if pdfmetrics.stringWidth(s, font, 9) <= width: return s
+        while s and pdfmetrics.stringWidth(s + '…', font, 9) > width: s = s[:-1]
+        return s.rstrip() + '…'
     for r in rows:
-        c.setFont(B, 9); c.drawString(cols[0], y, r['document'][:32])
+        c.setFont(B, 9); c.drawString(cols[0], y, fit(r['document'], B, cols[1]-cols[0]-5))
         c.setFont(R, 9)
         c.drawString(cols[1], y, (r['print_mm'] + ' mm').replace(' (2×2 in) mm', ' mm (2×2 in)') if r['print_mm'] else 'digital only')
         up = (r['digital_upload_px'] or '–').replace(' to ', '–').replace(', square (visa)', ' square').replace(', square', ' square')
-        c.drawString(cols[2], y, up[:26])
-        c.drawString(cols[3], y, (r['file_size'] or '–')[:22])
+        c.drawString(cols[2], y, fit(up, R, cols[3]-cols[2]-5))
+        c.drawString(cols[3], y, fit(r['file_size'] or '–', R, W-cols[3]-36))
         y -= 8; c.setStrokeColorRGB(0.85, 0.85, 0.85); c.line(40, y, W - 40, y); y -= 18
     c.setFillColorRGB(0, 0, 0); c.setFont(R, 9)
-    c.drawString(40, y, 'Always check the official rules for your document. Sizes checked ' + RULES_CHECKED + '.')
+    c.drawString(40, y, 'Always check the official rules for your document. Canada PR/citizenship: separate rules.')
     q = QrCodeWidget(URL + '?ref=poster'); b = q.getBounds(); size = 130
     d = Drawing(size, size, transform=[size / (b[2] - b[0]), 0, 0, size / (b[3] - b[1]), 0, 0]); d.add(q)
     renderPDF.draw(d, c, W - 40 - size, 40)

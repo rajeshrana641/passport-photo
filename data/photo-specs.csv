@@ -6,7 +6,7 @@ id,document,print_mm,digital_upload_px,file_size,background,edited_background_al
 "uk","UK passport (printed)","35×45","","","Light grey or cream","true","https://www.gov.uk/photos-for-passports","https://visaphotobooth.com/uk-passport-photo/"
 "sch","Schengen visa (all countries)","35×45","","","Light, plain","true","https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html","https://visaphotobooth.com/schengen-visa-photo/"
 "ca","Canadian passport","50×70","","","White or light","true","https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html","https://visaphotobooth.com/canada-passport-photo/"
-"cav","Canada visa, PR & citizenship","35×45","","","Plain white or light","true","https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/temporary-resident-visa-application-photograph-specifications.html","https://visaphotobooth.com/canada-visa-photo/"
+"cav","Canada temporary visa","35×45","","","Plain white or light (no editing allowed)","false","https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/temporary-resident-visa-application-photograph-specifications.html","https://visaphotobooth.com/canada-visa-photo/"
 "au","Australian passport","35×45","","","Plain white or light grey","true","https://www.passports.gov.au/passport-photos","https://visaphotobooth.com/australia-passport-photo/"
 "cn","China visa (printed)","33×48","","","White","true","https://www.visaforchina.cn/","https://visaphotobooth.com/china-visa-photo/"
 "cnd","China visa (online form)","","354×472 to 420×560","40–120 KB","White","true","https://www.visaforchina.cn/","https://visaphotobooth.com/china-visa-photo/"

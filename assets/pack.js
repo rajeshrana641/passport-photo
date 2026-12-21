@@ -48,7 +48,7 @@ const PACKS=[
    nt('itinerary','Day-by-day itinerary','','schengen-travel-itinerary/','Travel itinerary'),
    nt('insurance','Travel insurance (€30,000, whole stay)','Check your policy against the Schengen rules.','schengen-travel-insurance/','Insurance checker'),
    nt('checklist','Document checklist','','visa-document-checklist/','Visa document checklist')]},
- {id:'canada-visa',g:'Passports & visas',name:'Canada visa / PR (IRCC)',k:'canada visa pr ircc visitor study permit',page:'canada-visa-photo/',items:[ph('canada-visa-photo/',{w:420,h:540,kb:[0,240]},{spec:'420 × 540 px · up to 240 KB',hint:'Plain white or light background'}),
+ {id:'canada-visa',g:'Passports & visas',name:'Canada temporary visa (IRCC)',k:'canada visa ircc visitor study permit',page:'canada-visa-photo/',items:[ph('canada-visa-photo/',{w:420,h:540,kb:[0,240]},{spec:'35 × 45 mm temporary visa layout',hint:'Keep digital photos original; check the portal requirements. Not for PR or citizenship.'}),
    nt('checklist','Document checklist','','visa-document-checklist/','Visa document checklist')]},
  {id:'uk-passport',g:'Passports & visas',name:'UK passport (online)',k:'uk british passport online renewal',page:'uk-passport-photo/',items:[ph('uk-passport-photo/',{min:[600,750],kb:[50,10000]},{spec:'At least 600 × 750 px · 50 KB–10 MB',hint:'Original photo, plain light grey or cream wall'})]},
  {id:'oci',g:'Passports & visas',name:'OCI card',k:'oci overseas citizen india card',page:'oci-photo/',items:[ph('oci-photo/',{square:1,min:[200,200],max:[900,900],kb:[0,200],jpeg:1},{spec:'Square · up to 200 KB',hint:'Plain light background'})]}

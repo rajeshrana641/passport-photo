@@ -26,3 +26,8 @@
 ## 2026-12-21 — Application kit activation and price discovery
 - Link the free application pack from the visa kit and add optional, explicitly non-binding US$9.99 interest/free-only feedback links. No checkout enabled or charge taken.
 - Existing event tracking measures link clicks, not payment or confirmed demand; sync content and generated HTML plus sitemap/hash.
+
+## 2026-12-21 — Canada intent and payment integrity
+- Correct temporary resident visa versus PR/citizenship guidance; cite IRCC, remove misleading shared-preset navigation, and disable background replacement for the temporary visa preset. Keep print-layout output separate from original digital photos.
+- Align metadata, related guides and machine-readable specifications; preserve dates for navigation-only pages.
+- Reject unverified payment return URLs: payment mode must be live, verifier configured, and provider-verified plan and key match the pending purchase. No payment links were enabled.

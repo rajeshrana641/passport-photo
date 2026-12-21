@@ -87,12 +87,12 @@
   },
   {
    "id": "cav",
-   "document": "Canada visa, PR & citizenship",
+   "document": "Canada temporary visa",
    "print_mm": "35×45",
    "digital_upload_px": null,
    "file_size": null,
-   "background": "Plain white or light",
-   "edited_background_allowed": true,
+   "background": "Plain white or light (no editing allowed)",
+   "edited_background_allowed": false,
    "official_source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/temporary-resident-visa-application-photograph-specifications.html",
    "tool_url": "https://visaphotobooth.com/canada-visa-photo/"
   },
