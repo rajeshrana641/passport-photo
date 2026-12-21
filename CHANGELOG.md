@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 — Read portal screenshots and check photo upload limits
+- Tested local English OCR on a synthetic screenshot, editable pixel and KB limits, image decoding, mismatch and pass states. Uses existing Tesseract assets. Local Chromium at 320px and 1366px.
+
 ## 2026-12-21 — Show checklist completion and jump to the next application step
 - Tested invalid JPEG, partial and complete SBI packs, and next-step keyboard focus. Local Chromium at 375px.
 
