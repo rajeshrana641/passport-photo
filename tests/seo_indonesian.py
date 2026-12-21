@@ -1,4 +1,4 @@
-"""Regression guard for the Indonesian search landing pages."""
+"""Regression guard for priority search landing pages."""
 import hashlib
 import json
 import re
@@ -8,7 +8,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://visaphotobooth.com/"
-PAGES = ("id/", "id/ubah-ukuran-foto/", "id/kompres-foto/", "id/kompres-pdf/")
+PAGES = ("id/", "id/ubah-ukuran-foto/", "id/kompres-foto/", "id/kompres-pdf/", "compress-pdf/", "compress-image-to-50kb/")
 
 class Page(HTMLParser):
     def __init__(self):

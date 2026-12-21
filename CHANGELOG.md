@@ -18,3 +18,7 @@
 - Verified earlier content changes live, with unchanged executable scripts, correct hashes and sitemap entries; PDF preset interaction passed. Full file-processing/mobile tests remain pending.
 
 - Add a zero-dependency CI regression guard for the Indonesian hub and three changed tools (canonical, sitemap, hashes, JSON-LD, H1 and generated source parity).
+
+## 2026-12-21 — English search acquisition
+- Prioritize PDF compression and 50 KB photo pages (existing impressions, no clicks). Improve search descriptions and practical upload checks; distinguish exact dimensions from maximum bounds and avoid unsupported size/quality guarantees.
+- Keep source, generated HTML, FAQ schema, sitemap and content hashes aligned. Expand SEO regression coverage to six priority pages; leave executable tools unchanged.
