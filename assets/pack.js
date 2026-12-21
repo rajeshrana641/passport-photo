@@ -421,6 +421,64 @@ function addUploadCheck(){
     finally{clearTimeout(timer);timer=null;pane.querySelectorAll('input,button,textarea,select').forEach(e=>e.disabled=false);shot.value='';if(worker)worker.terminate();}
   };
   $('resetChecks').onclick=()=>{clearRules();txt.value='';shot.value='';$('actualFile').value='';$('readState').textContent='';};
+  // Keep the original untouched and make the chosen framing visible before saving.
+  function offerCopy(file,token,type,w,h,min,max){
+    const button=document.createElement('button'),output=document.createElement('div');
+    button.type='button';button.className='btn sec';button.textContent='Preview a corrected copy';
+    button.style.whiteSpace='normal';
+    res.append(document.createElement('br'),button,output);
+    button.onclick=async()=>{
+      if(revision!==token)return;
+      button.disabled=true;
+      output.textContent='Preparing your preview…';
+      let image;
+      try{
+        image=await createImageBitmap(file);
+        if(revision!==token)return;
+        const width=w||Math.max(1,Math.round(image.width*(h||image.height)/image.height));
+        const height=h||Math.max(1,Math.round(image.height*(w||image.width)/image.width));
+        if(width>6000||height>6000||width*height>12000000){
+          output.textContent='This preview supports up to 6,000 px per side and 12 megapixels.';return;
+        }
+        const kind=fmt.value==='PNG'?'PNG':fmt.value==='JPG'?'JPG':type;
+        const canvas=document.createElement('canvas');
+        canvas.width=width;canvas.height=height;
+        const ctx=canvas.getContext('2d');
+        if(!ctx)throw Error();
+        const scale=Math.min(width/image.width,height/image.height);
+        const dw=image.width*scale,dh=image.height*scale;
+        const margins=width-dw>0.5||height-dh>0.5;
+        if(margins||kind==='JPG'){ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);}
+        ctx.imageSmoothingQuality='high';
+        ctx.drawImage(image,(width-dw)/2,(height-dh)/2,dw,dh);
+        image.close();image=null;
+        const mime=kind==='PNG'?'image/png':'image/jpeg';
+        const blob=kind==='PNG'?await V.toBlob(canvas,mime):
+          (await V.encode(canvas,{type:mime,fixedSize:true,minBytes:min*1024,maxBytes:max*1024})).blob;
+        if(revision!==token)return;
+        const decoded=await dims(blob);
+        if(!decoded||decoded[0]!==width||decoded[1]!==height||blob.type!==mime)throw Error();
+        if(revision!==token)return;
+        output.textContent=kind+' · '+width+' × '+height+' px · '+(blob.size/1024).toFixed(2)+' KB. ';
+        if((max&&blob.size>max*1024)||blob.size<min*1024){
+          output.append(blob.size<min*1024?'Still below the minimum. Try a more detailed original.':'Still too large at these dimensions. Check whether the portal allows a different format or size.');return;
+        }
+        const preview=document.createElement('img');
+        preview.alt='Preview of the exported file';
+        preview.style.cssText='display:block;max-width:100%;max-height:260px;margin:12px auto';
+        const url=URL.createObjectURL(blob);
+        preview.onload=preview.onerror=()=>URL.revokeObjectURL(url);
+        preview.src=url;
+        const save=document.createElement('button');
+        save.type='button';save.className='btn pri';save.style.whiteSpace='normal';
+        save.textContent='Download corrected '+kind;
+        save.onclick=()=>V.save('checked-copy.'+kind.toLowerCase(),blob);
+        output.append('Meets entered technical limits. '+(margins?'White margins preserve the full image. Check that the portal allows them. ':'')+
+          (scale>1?'Enlarging can reduce sharpness. ':'')+'Review the preview before using it.',preview,save);
+      }catch(e){output.textContent='Unable to make a copy. Try a smaller source image.';}
+      finally{if(image)image.close();button.disabled=false;}
+    };
+  }
   $('runChecks').onclick=async()=>{
     invalidate();const token=revision;
     const [w,h,min,max]=limits.map(e=>Number(e.value)), file=$('actualFile').files[0];
@@ -440,6 +498,7 @@ function addUploadCheck(){
       if(min&&file.size<min*1024)issues.push('Below '+min+' KB. Export at higher quality.');
       if(max&&file.size>max*1024)issues.push('Above '+max+' KB. Compress the file.');
       res.textContent=type+' · '+size.join(' × ')+' px · '+(file.size/1024).toFixed(2)+' KB. '+(issues.length?issues.join(' '):'Passed the entered checks.');
+      if(issues.length)offerCopy(file,token,type,w,h,min,max);
     }catch(e){if(token===revision)res.textContent='Cannot decode this file as a JPG or PNG. Export a fresh image.';}
   };
 }
