@@ -8,3 +8,7 @@
 ## 2026-12-21 — 1 MB search intent
 - Add specific Indonesian 1000 KB (1 MB) instructions to the existing compression tool, and clarify that watermarking is conditional on portal requirements.
 - Preserve existing tool controls and executable scripts; update source, generated page and sitemap.
+
+## 2026-12-21 — PDF upload troubleshooting
+- Add Indonesian guidance for files still above the size limit, readability checks, grayscale choices and preserving signed originals; remove blanket portal-acceptance wording.
+- Keep generated guide and structured FAQ aligned; update sitemap and content hash.
