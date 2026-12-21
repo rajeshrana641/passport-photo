@@ -4,3 +4,7 @@
 - Target existing Indonesian KTP-resize query with clearer metadata, a localized document-preparation guide, and hub links.
 - Keep generated pages and source aligned; update sitemap dates and content hashes only for touched pages.
 - Static checks: Python syntax, XML, JSON-LD, one H1 and canonical per page. Full build and browser regression pending.
+
+## 2026-12-21 — 1 MB search intent
+- Add specific Indonesian 1000 KB (1 MB) instructions to the existing compression tool, and clarify that watermarking is conditional on portal requirements.
+- Preserve existing tool controls and executable scripts; update source, generated page and sitemap.
