@@ -1039,10 +1039,7 @@ PACK_OF = {'sbi-clerk-photo-signature-size': ('sbi', 'SBI Clerk &amp; PO'), 'ban
 
 def pack_line(slug):
     if not slug:
-        return ('<p class="packline" data-in>📦 <b>Applying for an exam, job or visa?</b> '
-                '<a href="application-pack/">Make every file it needs in one place →</a></p>'
-                '<p class="packline" data-intl>📦 <b>Applying for a visa or passport?</b> '
-                '<a href="application-pack/">Make every file it needs in one place →</a></p>')
+        return '<div aria-label="Application workflows" role="navigation"><p class="packline"><b>Prepare your whole application:</b> <a href="application-pack/" data-next="home-workflow-pack">Photo &amp; signature pack</a> · <a href="visa-application-kit/" data-next="home-workflow-visa">Visa checklist &amp; letters</a> · <a href="photos-to-pdf/" data-next="home-workflow-pdf">Scan to PDF</a> · <a href="compress-pdf/" data-next="home-workflow-compress">Compress documents</a></p><p class="packline"><b>Before you submit:</b> <a href="passport-photo-checker/" data-next="home-workflow-photo-check">Check photo</a> · <a href="passport-expiry-reminder/" data-next="home-workflow-renewal">Check passport expiry</a> · <a href="scam-message-checker/" data-next="home-workflow-scam">Check suspicious messages</a></p></div>'
     if slug in PACK_OF:
         pid, name = PACK_OF[slug]
         return (f'<p class="packline">📦 Need more than the photo? <a href="application-pack/?p={pid}" data-next="pack-{pid}">'
