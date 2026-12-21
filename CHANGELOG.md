@@ -22,3 +22,7 @@
 ## 2026-12-21 — English search acquisition
 - Prioritize PDF compression and 50 KB photo pages (existing impressions, no clicks). Improve search descriptions and practical upload checks; distinguish exact dimensions from maximum bounds and avoid unsupported size/quality guarantees.
 - Keep source, generated HTML, FAQ schema, sitemap and content hashes aligned. Expand SEO regression coverage to six priority pages; leave executable tools unchanged.
+
+## 2026-12-21 — Application kit activation and price discovery
+- Link the free application pack from the visa kit and add optional, explicitly non-binding US$9.99 interest/free-only feedback links. No checkout enabled or charge taken.
+- Existing event tracking measures link clicks, not payment or confirmed demand; sync content and generated HTML plus sitemap/hash.
