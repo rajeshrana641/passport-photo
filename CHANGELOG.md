@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 — Connect 50 KB searches to upload checks and fix print sheet downloads
+- Prevent premature and stale print downloads. Add studio quote inquiry and targeted photo troubleshooting. Tested actual JPG exports. Local Chromium at 320 and 1366px.
+
 ## 2026-12-21 — Preload homepage photo tools and label the loading selector
 - Tested local Chromium with streamed HTML, delayed script responses and a delayed referral script. Verified mobile start and desktop query parameters.
 
