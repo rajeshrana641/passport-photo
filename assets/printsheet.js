@@ -24,12 +24,16 @@ function guess(c){
 }
 // ---------- input ----------
 V.onFiles({input:$('files'),drop:$('drop'),accept:V.isImage,handler:async fs=>{
+  const batch=++batchId;
+  const slots=12-items.length;
+  let failure='';
+  cancelDraw();
   $('st').textContent='Opening…';
-  for(const f of fs.slice(0,12-items.length)){
-    try{const im=await V.loadImage(f,2400);items.push({id:++seq,c:im.canvas,name:im.name,size:guess(im.canvas),cw:35,ch:45,n:0});}
-    catch(e){$('st').textContent=`${f.name}: ${e.message}`;}
+  for(const f of fs.slice(0,slots)){
+    try{const im=await V.loadImage(f,2400);if(batch!==batchId)return;items.push({id:++seq,c:im.canvas,name:im.name,size:guess(im.canvas),cw:35,ch:45,n:0});}
+    catch(e){if(batch!==batchId)return;failure=`${f.name}: ${e.message}`;}
   }
-  if(fs.length>12-items.length)$('st').textContent='Up to 12 different photos per sheet.';else $('st').textContent='';
+  $('st').textContent=failure||(fs.length>slots?'Up to 12 different photos per sheet.':'');
   V.track('sheet-add-'+items.length);
   list();draw();
 }});
@@ -105,13 +109,28 @@ function crop(src,w,h){
   const t=V.canvas(sw,sh);t.getContext('2d').drawImage(src,sx,sy,sw,sh,0,0,t.width,t.height);
   return V.scaled(t,w,h,'#fff');
 }
-let timer=0;
-function draw(){clearTimeout(timer);timer=setTimeout(drawNow,60);}
-async function drawNow(){
-  const box=$('sprev');box.innerHTML='';out=[];
+let timer=0,revision=0,batchId=0;
+function cancelDraw(){
+  clearTimeout(timer);revision++;out=[];
+  $('sdl').disabled=true;
+  const box=$('sprev');
+  box.querySelectorAll('img').forEach(im=>URL.revokeObjectURL(im.src));
+  box.replaceChildren();
+}
+function draw(){
+  cancelDraw();
+  const rev=revision;
+  $('smeta').textContent=items.length?'Preparing your sheet…':'';
+  timer=setTimeout(()=>drawNow(rev).catch(()=>{
+    if(rev!==revision)return;
+    cancelDraw();$('smeta').textContent='Could not prepare the print sheet. Try fewer photos.';
+  }),60);
+}
+async function drawNow(rev){
+  const box=$('sprev');
   if(!items.length){$('smeta').textContent='';return;}
   const L=layout();
-  if(!L){return;}
+  if(!L){$('smeta').textContent='Check your photo dimensions.';return;}
   if(L.tooBig){$('smeta').innerHTML='<span class="bad">A photo is bigger than this paper. Pick a bigger paper or a smaller size.</span>';return;}
   const cache=new Map(),cutW=[];
   for(const [i,sh] of L.sheets.entries()){
@@ -126,9 +145,12 @@ async function drawNow(){
     if(mb>=40){const fs=Math.min(26,Math.floor(mb*0.4));g.fillStyle='#9a9a9a';g.font=`600 ${fs}px Inter,Arial,sans-serif`;g.textAlign='center';g.textBaseline='middle';
       g.fillText('Free photo print sheets: visaphotobooth.com',L.W/2,low+mb/2);}
     const blob=await V.toBlob(P,'image/jpeg',0.95);
+    if(rev!==revision)return;
+    if(!blob)throw Error('export failed');
     out.push({name:`visaphotobooth-print-sheet-${S.paper}${L.sheets.length>1?'-'+(i+1):''}.jpg`,blob});
     const im=new Image();im.src=URL.createObjectURL(blob);im.alt=`Print sheet ${i+1}`;im.className='pv';box.appendChild(im);
   }
+  $('sdl').disabled=!out.length;
   const cnt=new Map();L.sheets.flat().forEach(p=>cnt.set(p.it,(cnt.get(p.it)||0)+1));
   const [,,,pname]=PAPER[S.paper];
   $('smeta').textContent=`${L.sheets.length} × ${pname} (${L.W}×${L.H} px, 300 dpi) · `+items.map((it,k)=>{const [,,w,h]=dims(it);return `photo ${k+1}: ${cnt.get(it)||0} at ${w}×${h} mm`;}).join(' · ');
@@ -145,5 +167,5 @@ $('sdl').addEventListener('click',async()=>{
   else await V.save('visaphotobooth-print-sheets.zip',await V.zip(out));
   V.track('sheet-download-'+items.length+'-photos');V.done('sheet');
 });
-$('sclr').addEventListener('click',()=>{items=[];list();draw();});
+$('sclr').addEventListener('click',()=>{batchId++;items=[];$('st').textContent='';list();draw();});
 })();

@@ -317,10 +317,10 @@ TOOLS = [
   'Compress an image to 20 KB',
   'For signatures, thumbnails and forms with a tight 10–20 KB limit. The result is always under 20 KB.',
   'Compress to 20 KB', ['compress-image-to-50kb', 'exam-form-photo-resizer', 'compress-image']),
- ('compress-image-to-50kb', 'compress', {'kb': 50}, 'Compress Image to 50 KB – Photo Under 50 KB, Free & Private',
+ ('compress-image-to-50kb', 'compress', {'kb': 50}, 'Compress Photo to 50 KB for Exam Forms – JPG, Free & Private',
   'Compress a passport-size photo to under 50 KB for job or exam forms. Set maximum pixels, choose JPG, and check the result. Free; no uploads.',
-  'Compress a photo to 50 KB',
-  'For ID photos and application portals. Choose JPG if required, then check the resulting size.',
+  'Compress a JPG photo to 50 KB',
+  'Choose a photo for an exam or job application. The 50 KB limit is preset. Check the final size before submitting.',
   'Compress to 50 KB', ['compress-image-to-100kb', 'compress-image-to-20kb', 'us-visa-photo']),
  ('compress-image-to-100kb', 'compress', {'kb': 100}, 'Compress Image to 100 KB – JPG Under 100 KB, Free & Private',
   'Get a JPG under 100 KB for visa, school, rental and benefits portals. Batch several photos and download a ZIP. Runs in your browser, nothing is uploaded.',
@@ -1398,6 +1398,11 @@ EX_PAGES = {
 }
 
 
+TOOL_FOLLOWUP = {
+  "compress-image-to-50kb": "<section class=\"band\" aria-label=\"Photo upload troubleshooting\"><div class=\"pane\" style=\"max-width:740px;margin:auto\"><h2>Why did the form reject a photo under 50 KB?</h2><p>Check the minimum size, pixel dimensions and format. A 16 KB photo can still fail a 20–50 KB requirement. For a form asking for 200 × 230 pixels, check both dimensions after compression.</p><a class=\"btn sec\" style=\"min-height:44px;max-width:100%;white-space:normal;box-sizing:border-box\" href=\"application-pack/#upload-check\" data-next=\"50kb-check-requirements\">Check against a portal screenshot</a><p class=\"note\">Crop out personal details first. You can also enter the limits manually.</p></div></section>",
+  "passport-photo-print-sheet": "<section class=\"band\" aria-label=\"Photo studio pilot\"><div class=\"pane\" style=\"max-width:740px;margin:auto\"><h2>Printing photos for customers?</h2><p>Use the free sheet above for mixed sizes. If your studio needs to prepare multiple sheets in batches, request a quote for the proposed paid pilot.</p><a class=\"btn sec\" style=\"min-height:44px;max-width:100%;white-space:normal;box-sizing:border-box\" href=\"mailto:contact@visaphotobooth.com?subject=Studio%20batch%20printing%20pilot&amp;body=Please%20send%20pricing%20for%20the%20studio%20pilot.%0AWeekly%20photo%20volume%3A%20%0APaper%20sizes%3A%20%0AMain%20printing%20challenge%3A%20\" data-next=\"sheet-studio-pricing\">Request studio pricing</a><p class=\"note\" style=\"overflow-wrap:anywhere\">Or email contact@visaphotobooth.com with your weekly volume and paper sizes. Leave out photos and customer details.</p></div></section>"
+}
+
 def tool_page(slug, doc, title, desc, h1, lede, short):
     url = URL + (slug + '/' if slug else '')
     if slug:
@@ -1984,7 +1989,7 @@ def everyday_page(slug, tool, preset, title, desc, h1, lede, short, rel):
   {lang_switch(slug)}
 </header>
 
-{TOOL_APPS[tool]}
+{TOOL_APPS[tool]}{(chr(10) + TOOL_FOLLOWUP[slug]) if slug in TOOL_FOLLOWUP else ''}
 {next_steps(rel, slug) if rel else ''}
 <aside class="herolink" aria-label="Photo maker">📷 Applying for a passport or visa? <a href="">Make your photo free – right size and KB →</a></aside>
 <article class="guide" role="region" aria-label="Guide">
