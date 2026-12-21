@@ -36,3 +36,8 @@
 - Add opt-in Indonesian WhatsApp links to four existing tools, with fixed canonical campaign links and separate existing click events. No files or form inputs included; link clicks are intent, not confirmed referrals.
 - Link the relevant PDF/photo tools and explain the 200 KB PDF workflow and verification steps without promising a target can always be met.
 - Preserve scripts, metadata and FAQ markup; synchronize source, generated pages and sitemap hashes.
+
+## 2026-12-21 — Partner distribution and honest copy events
+- Make the free partner resource discoverable from the homepage and provide a tagged client link, tagged embed snippets and a nonbinding feedback invitation.
+- Distinguish successful clipboard copy from manual-copy fallback, preserving aggregate event taxonomy; no outreach or payment acceptance enabled.
+- Clarify that embedded links contain no tracking code on partner sites, and visits to VisaPhotoBooth are counted in aggregate.
