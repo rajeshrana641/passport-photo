@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 — Show checklist completion and jump to the next application step
+- Tested invalid JPEG, partial and complete SBI packs, and next-step keyboard focus. Local Chromium at 375px.
+
 ## 2026-12-21 — Organic growth sprint (draft)
 - Target existing Indonesian KTP-resize query with clearer metadata, a localized document-preparation guide, and hub links.
 - Keep generated pages and source aligned; update sitemap dates and content hashes only for touched pages.

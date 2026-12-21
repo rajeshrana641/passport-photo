@@ -158,6 +158,30 @@ async function render(p){
     row.append(d,re,rm);li.append(row);ol.append(li);
   }
   $('pkprog').textContent=files?`${ready} of ${files} file${files>1?'s':''} ready`+(tasks?` · ${ticked} of ${tasks} other step${tasks>1?'s':''} done`:''):`${ticked} of ${tasks} steps done`;
+  // Count only the listed steps. A ready file is not a promise of acceptance.
+  const total=files+tasks, complete=ready+ticked;
+  const summary=$('pkprog');
+  const meter=document.createElement('progress');
+  meter.max=total||1;meter.value=complete;
+  meter.setAttribute('aria-label','Application checklist completion');
+  meter.style.cssText='display:block;width:100%;margin:.5em 0;accent-color:#08765d';
+  summary.prepend(Math.floor(100*complete/(total||1))+'% complete · ');
+  summary.append(meter);
+  const remaining=Array.from(ol.children).filter(node=>!node.classList.contains('done'));
+  const target=remaining.find(node=>node.classList.contains('warn'))||remaining[0];
+  if(target){
+    const jump=document.createElement('button');
+    jump.type='button';jump.className='btn sec';
+    jump.textContent=(target.classList.contains('warn')?'Fix first: ':'Next: ')+target.querySelector('h3').textContent;
+    jump.onclick=()=>{
+      const h=target.querySelector('h3');h.tabIndex=-1;h.focus();
+      target.scrollIntoView({block:'center'});
+      V.track('pack-next-step');
+    };
+    summary.append(jump);
+  }else if(total){
+    summary.append('Checklist complete. Compare the files with your current notice before submitting.');
+  }
   $('pkzip').disabled=!recs.length;
   $('pkzip').onclick=async()=>{
     const list=p.items.filter(it=>have[it.id]).map(it=>({name:fileName(p,it),blob:have[it.id].blob}));if(!list.length)return;
