@@ -1,0 +1,65 @@
+"""Regression guard for the Indonesian search landing pages."""
+import hashlib
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+ORIGIN = "https://visaphotobooth.com/"
+PAGES = ("id/", "id/ubah-ukuran-foto/", "id/kompres-foto/", "id/kompres-pdf/")
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.h1 = 0
+        self.canonical = []
+        self.jsonld = []
+        self.ld = None
+        self.noindex = False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == "h1":
+            self.h1 += 1
+        if tag == "link" and a.get("rel") == "canonical":
+            self.canonical.append(a.get("href"))
+        if tag == "meta" and a.get("name", "").lower() == "robots":
+            self.noindex |= "noindex" in a.get("content", "").lower()
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self.ld = []
+
+    def handle_data(self, data):
+        if self.ld is not None:
+            self.ld.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.ld is not None:
+            self.jsonld.append(json.loads("".join(self.ld)))
+            self.ld = None
+
+def main():
+    ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    urls = {u.findtext("s:loc", namespaces=ns): u.findtext("s:lastmod", namespaces=ns)
+            for u in ElementTree.parse(ROOT / "sitemap.xml").getroot().findall("s:url", ns)}
+    records = json.loads((ROOT / "data/lastmod.json").read_text(encoding="utf-8"))
+    for slug in PAGES:
+        url = ORIGIN + slug
+        raw = (ROOT / slug / "index.html").read_text(encoding="utf-8")
+        page = Page()
+        page.feed(raw)
+        assert page.h1 == 1, f"{slug}: expected one H1"
+        assert page.canonical == [url], f"{slug}: wrong canonical"
+        assert page.jsonld and page.ld is None, f"{slug}: missing or incomplete JSON-LD"
+        assert not page.noindex, f"{slug}: unexpected noindex"
+        assert url in urls and urls[url] == records[url]["date"], f"{slug}: sitemap date mismatch"
+        digest = hashlib.sha1(re.sub(r"\?v=[0-9a-f]{8}", "", raw).encode("utf-8")).hexdigest()[:12]
+        assert digest == records[url]["hash"], f"{slug}: stale content hash"
+        if slug != "id/":
+            source = (ROOT / "content" / (slug.rstrip("/") + ".html")).read_text(encoding="utf-8")
+            assert source.strip() in raw, f"{slug}: generated guide differs from source"
+        print("PASS", slug)
+
+if __name__ == "__main__":
+    main()
