@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-21 — Open the upload checker directly from home
+- Tested homepage navigation, upload checker and corrected image downloads. Deduplicate technical milestones per page. Local Chromium at 320px and 1366px.
+
 ## 2026-12-21 — Preview and download corrected image copies
 - Fit images without stretching. Test JPG and PNG dimensions, file limits, margins, private processing and impossible minimums. Local Chromium at 320px and 1366px.
 

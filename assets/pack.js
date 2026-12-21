@@ -353,6 +353,12 @@ V.pay.onPaid(()=>{const p=byId(ST.cur);if(p&&VF[p.id])render(p);});
 function addUploadCheck(){
   const pane=document.createElement('details');
   pane.className='pane';
+  pane.id='upload-check';
+  const counted=new Set();
+  function milestone(name){
+    if(counted.has(name)||!window.goatcounter?.count)return;
+    counted.add(name);V.track(name);
+  }
   pane.style.cssText='min-width:0;margin-bottom:16px;overflow-wrap:anywhere';
   pane.innerHTML='<summary style="cursor:pointer"><b>Check a photo or signature against a portal screenshot</b></summary>'+
     '<p class="note">Use one requirement at a time. Crop out private details. Nothing is uploaded. English text only.</p>'+
@@ -368,6 +374,14 @@ function addUploadCheck(){
     '<button type="button" class="btn pri" id="runChecks">Check for upload problems</button> <button type="button" class="btn sec" id="resetChecks">Clear</button>'+
     '<div aria-live="polite" id="fileResult"></div><p class="note">This checks technical limits only. The portal decides acceptance. <a href="exam-form-photo-resizer/">Resize a photo</a> · <a href="image-to-text/">Read another language</a></p>';
   $('pk-pick').before(pane);
+  pane.style.scrollMarginTop='80px';
+  function showFromLink(){
+    if(location.hash!=='#upload-check')return;
+    pane.open=true;
+    requestAnimationFrame(()=>pane.scrollIntoView({block:'start'}));
+  }
+  window.addEventListener('hashchange',showFromLink);
+  showFromLink();
   pane.querySelectorAll('label,input,select,textarea,button').forEach(el=>el.style.cssText='display:block;min-width:0;max-width:100%;box-sizing:border-box;margin:8px 0;white-space:normal');
   pane.querySelectorAll('input,textarea,select').forEach(el=>el.style.width='100%');
   const txt=$('ruleText'), fmt=$('ruleFormat'), res=$('fileResult'), shot=$('ruleShot');
@@ -472,7 +486,7 @@ function addUploadCheck(){
         const save=document.createElement('button');
         save.type='button';save.className='btn pri';save.style.whiteSpace='normal';
         save.textContent='Download corrected '+kind;
-        save.onclick=()=>V.save('checked-copy.'+kind.toLowerCase(),blob);
+        save.onclick=()=>{V.save('checked-copy.'+kind.toLowerCase(),blob);milestone('upload-copy-download-request');};
         output.append('Meets entered technical limits. '+(margins?'White margins preserve the full image. Check that the portal allows them. ':'')+
           (scale>1?'Enlarging can reduce sharpness. ':'')+'Review the preview before using it.',preview,save);
       }catch(e){output.textContent='Unable to make a copy. Try a smaller source image.';}
@@ -486,6 +500,7 @@ function addUploadCheck(){
     if(!file||file.size>20*1024*1024){res.textContent='Choose a photo or signature up to 20 MB.';return;}
     if(!fmt.value&&!w&&!h&&!min&&!max){res.textContent='Enter at least one requirement.';return;}
     try{
+      milestone('upload-check-start');
       const bytes=new Uint8Array(await file.slice(0,8).arrayBuffer());
       const type=bytes[0]===255&&bytes[1]===216?'JPG':bytes.join(',')==='137,80,78,71,13,10,26,10'?'PNG':'';
       const size=await dims(file);if(token!==revision)return;
@@ -498,6 +513,7 @@ function addUploadCheck(){
       if(min&&file.size<min*1024)issues.push('Below '+min+' KB. Export at higher quality.');
       if(max&&file.size>max*1024)issues.push('Above '+max+' KB. Compress the file.');
       res.textContent=type+' · '+size.join(' × ')+' px · '+(file.size/1024).toFixed(2)+' KB. '+(issues.length?issues.join(' '):'Passed the entered checks.');
+      milestone('upload-check-finished');
       if(issues.length)offerCopy(file,token,type,w,h,min,max);
     }catch(e){if(token===revision)res.textContent='Cannot decode this file as a JPG or PNG. Export a fresh image.';}
   };
