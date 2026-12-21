@@ -349,6 +349,102 @@ function vfPlans(p){
 }
 V.pay.onPaid(()=>{const p=byId(ST.cur);if(p&&VF[p.id])render(p);});
 
+
+function addUploadCheck(){
+  const pane=document.createElement('details');
+  pane.className='pane';
+  pane.style.cssText='min-width:0;margin-bottom:16px;overflow-wrap:anywhere';
+  pane.innerHTML='<summary style="cursor:pointer"><b>Check a photo or signature against a portal screenshot</b></summary>'+
+    '<p class="note">Use one requirement at a time. Crop out private details. Nothing is uploaded. English text only.</p>'+
+    '<label>1. Choose a requirements screenshot (PNG or JPG)<input type="file" accept="image/png,image/jpeg" id="ruleShot"></label>'+
+    '<p role="status" id="readState"></p>'+
+    '<label>Or paste the instructions. Keep only one file’s rules.<textarea rows="3" id="ruleText" placeholder="JPG, 200 × 230 pixels, 20–50 KB" spellcheck="false" autocomplete="off"></textarea></label>'+
+    '<button class="btn sec" type="button" id="extractRules">Read requirements</button>'+
+    '<p id="ruleState" role="status"></p><p class="note">2. Check these values against the portal. Blank fields are skipped. Use exact pixels and whole KB (1 KB = 1,024 bytes).</p>'+
+    '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">'+
+    ['Width (px)','Height (px)','Minimum KB','Maximum KB'].map((label,i)=>'<label>'+label+'<input type="number" min="1" max="100000" step="1" id="limit'+i+'"></label>').join('')+
+    '</div><label>Allowed format<select id="ruleFormat"><option value="">Skip format</option><option>JPG</option><option>PNG</option><option>JPG or PNG</option></select></label>'+
+    '<label>3. Select the actual photo or signature<input type="file" id="actualFile" accept="image/jpeg,image/png"></label>'+
+    '<button type="button" class="btn pri" id="runChecks">Check for upload problems</button> <button type="button" class="btn sec" id="resetChecks">Clear</button>'+
+    '<div aria-live="polite" id="fileResult"></div><p class="note">This checks technical limits only. The portal decides acceptance. <a href="exam-form-photo-resizer/">Resize a photo</a> · <a href="image-to-text/">Read another language</a></p>';
+  $('pk-pick').before(pane);
+  pane.querySelectorAll('label,input,select,textarea,button').forEach(el=>el.style.cssText='display:block;min-width:0;max-width:100%;box-sizing:border-box;margin:8px 0;white-space:normal');
+  pane.querySelectorAll('input,textarea,select').forEach(el=>el.style.width='100%');
+  const txt=$('ruleText'), fmt=$('ruleFormat'), res=$('fileResult'), shot=$('ruleShot');
+  const limits=[0,1,2,3].map(i=>$('limit'+i));
+  let revision=0;
+  function invalidate(){revision++;res.replaceChildren();}
+  function clearRules(){limits.forEach(f=>f.value='');fmt.value='';$('ruleState').textContent='';invalidate();}
+  pane.addEventListener('input',e=>{if(e.target===txt)clearRules();else invalidate();});
+  function extract(){
+    clearRules();
+    const s=txt.value.toLowerCase().replace(/[–—]/g,'-');
+    const pixels=[...s.matchAll(/\b(\d{1,5})\s*(?:px|pixels?)?\s*[x×*]\s*(\d{1,5})\s*(?:px|pixels?)\b/g)];
+    const sizes=[...s.matchAll(/(\d+(?:\.\d+)?)\s*kb\b/g)];
+    const range=s.match(/\b(\d+)\s*(?:kb)?\s*(?:-|to)\s*(\d+)\s*kb\b/);
+    const uncertain=pixels.length>1||sizes.length>2||/\d,\d{3}|\b(?:under|less than|more than|below)\s+\d/i.test(s)||/\b(?:mb|cm|mm|inches|dpi|pdf|webp)\b|\d\.\d|height\s*[x×]\s*width/.test(s);
+    if(!uncertain){
+      if(pixels.length){limits[0].value=pixels[0][1];limits[1].value=pixels[0][2];}
+      if(range&&sizes[sizes.length-1][1]===range[2]){limits[2].value=range[1];limits[3].value=range[2];}
+      else {
+        for(const m of s.matchAll(/\b(min(?:imum)?|max(?:imum)?|up to|at most|at least|not exceeding)(?:\s+(?:file|size|of|is))*\s*[:=]?\s*(\d+)\s*kb\b/g))
+          limits[/^(min|at least)/.test(m[1])?2:3].value=m[2];
+      }
+      const jpg=/\bjpe?g\b/.test(s),png=/\bpng\b/.test(s);
+      fmt.value=jpg&&png?'JPG or PNG':jpg?'JPG':png?'PNG':'';
+    }
+    const found=limits.filter(e=>e.value).length+Number(!!fmt.value);
+    $('ruleState').textContent=uncertain?'Multiple or unsupported specifications. Isolate one rule or enter limits manually.':found?'Filled '+found+' fields. Check for missing or misread values.':'No clear limits found. Enter values manually.';
+  }
+  $('extractRules').onclick=extract;
+  shot.onchange=async()=>{
+    const file=shot.files[0];if(!file)return;
+    clearRules();txt.value='';const msg=$('readState');
+    if(file.size>8*1024*1024||!/^image\/(png|jpeg)$/.test(file.type)){msg.textContent='Use a PNG or JPG up to 8 MB.';return;}
+    const tb=new URL('vendor/tesseract/',document.baseURI).href;
+    let worker,timer;
+    msg.textContent='Reading the screenshot on this device…';
+    pane.querySelectorAll('input,button,textarea,select').forEach(e=>e.disabled=true);
+    try{
+      await Promise.race([new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error()),45000);}), (async()=>{
+      const size=await dims(file);
+      if(!size||size[0]*size[1]>12000000)throw Error();
+      if(!window.Tesseract)await loadScript(tb+'tesseract.min.js');
+      worker=await window.Tesseract.createWorker(['eng'],1,{workerPath:tb+'worker.min.js',corePath:tb,langPath:tb+'lang',workerBlobURL:false});
+      if(!timer){worker.terminate();return;}
+      const result=await worker.recognize(file);
+      if(!timer)return;
+      txt.value=result.data.text.trim();extract();
+      msg.textContent='Compare the extracted text with your screenshot.';
+      })()]);
+    }catch(e){msg.textContent='Could not read this image. Crop it closer or paste the text below.';}
+    finally{clearTimeout(timer);timer=null;pane.querySelectorAll('input,button,textarea,select').forEach(e=>e.disabled=false);shot.value='';if(worker)worker.terminate();}
+  };
+  $('resetChecks').onclick=()=>{clearRules();txt.value='';shot.value='';$('actualFile').value='';$('readState').textContent='';};
+  $('runChecks').onclick=async()=>{
+    invalidate();const token=revision;
+    const [w,h,min,max]=limits.map(e=>Number(e.value)), file=$('actualFile').files[0];
+    if(limits.some(e=>!e.validity.valid)||(max&&min>max)){res.textContent='Check the limits. Use positive whole numbers and a maximum at least as large as the minimum.';return;}
+    if(!file||file.size>20*1024*1024){res.textContent='Choose a photo or signature up to 20 MB.';return;}
+    if(!fmt.value&&!w&&!h&&!min&&!max){res.textContent='Enter at least one requirement.';return;}
+    try{
+      const bytes=new Uint8Array(await file.slice(0,8).arrayBuffer());
+      const type=bytes[0]===255&&bytes[1]===216?'JPG':bytes.join(',')==='137,80,78,71,13,10,26,10'?'PNG':'';
+      const size=await dims(file);if(token!==revision)return;
+      if(!type||!size)throw Error();
+      const issues=[];
+      if(fmt.value&&!fmt.value.includes(type))issues.push('Convert to '+fmt.value+'.');
+      if(!((type==='JPG'?/\.jpe?g$/i:/\.png$/i).test(file.name)))issues.push('Filename extension does not match the image format.');
+      if(w&&w!==size[0])issues.push('Set width to '+w+' px.');
+      if(h&&h!==size[1])issues.push('Set height to '+h+' px.');
+      if(min&&file.size<min*1024)issues.push('Below '+min+' KB. Export at higher quality.');
+      if(max&&file.size>max*1024)issues.push('Above '+max+' KB. Compress the file.');
+      res.textContent=type+' · '+size.join(' × ')+' px · '+(file.size/1024).toFixed(2)+' KB. '+(issues.length?issues.join(' '):'Passed the entered checks.');
+    }catch(e){if(token===revision)res.textContent='Cannot decode this file as a JPG or PNG. Export a fresh image.';}
+  };
+}
+addUploadCheck();
+
 renderPicker();
 const want=new URLSearchParams(location.search).get('p')||ST.cur;
 if(want&&byId(want))choose(want,false);else $('pk-pick').classList.remove('hide');
