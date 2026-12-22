@@ -1418,7 +1418,7 @@ header.simple-photo{{padding-block:14px}}
 .simple-photo span{{font-size:14px}}
 #content.band{{padding-top:18px}}
 #content:not(.fl) .app{{max-width:620px;margin:auto;grid-template-columns:minmax(0,1fr);gap:12px}}
-#content:not(.fl) label.empty{{aspect-ratio:auto;min-height:165px;max-width:100%;padding:16px}}
+#content:not(.fl) label.empty{{aspect-ratio:auto!important;min-height:165px;max-width:100%;padding:16px}}
 #content .priv{{margin-top:10px}}
 .photo-more summary,#photo-options summary{{cursor:pointer;padding:12px 0;font-weight:700}}
 .photo-more p{{max-width:75ch}}
