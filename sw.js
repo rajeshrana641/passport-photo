@@ -4,7 +4,7 @@
    - Versioned scripts/styles (?v=hash): saved copy first, they never change.
    - Big libraries (face detection, background removal, HEIC): saved the first time a page uses them.
    - Shared files are kept in this browser's cache only until the tool opens them. */
-const VERSION='1b1a994f99';
+const VERSION='f6d6dbc8b2';
 const CORE=[
  "/",
  "/compress-image/",
@@ -76,13 +76,48 @@ const CORE=[
 const BASE='/';
 const PAGES='vpb-pages-'+VERSION, LIBS='vpb-libs', SHARE='vpb-share';
 
-self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(PAGES).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));
-});
-self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vpb-pages-')&&k!==PAGES).map(k=>caches.delete(k))))
-    .then(()=>self.clients.claim()));
-});
+const CACHE_PREFIX = 'vpb-pages-';
+
+// Install the same offline resources without saturating a visitor's connection.
+async function installCore() {
+  const cache = await caches.open(PAGES);
+  const ordered = [...CORE].sort((a,b) => rank(a)-rank(b));
+  function rank(url) { return url === BASE ? 0 : /\.(?:js|css|woff2)(?:\?|$)/.test(url) ? 1 : 2; }
+  let next = 0;
+  async function worker() {
+    while (next < ordered.length) {
+      const url = new URL(ordered[next++], self.location.href);
+      // The v parameter is a content hash; an exact match is safe to reuse.
+      const immutable = url.searchParams.has('v');
+      const request = new Request(url.href, {priority: 'low', cache: immutable ? 'force-cache' : 'default'});
+      if (immutable) {
+        if (await cache.match(request)) continue;
+        const previous = await caches.match(request);
+        if (previous) { await cache.put(request, previous); continue; }
+      }
+      await cache.add(request);
+    }
+  }
+  await Promise.all(Array.from({length: Math.min(6, ordered.length)}, worker));
+}
+
+async function activateCore() {
+  const keys = await caches.keys();
+  await Promise.all(keys.filter(k => k.startsWith(CACHE_PREFIX) && k !== PAGES).map(k => caches.delete(k)));
+  // Start the network request while the worker starts, when the browser supports it.
+  try { if (self.registration.navigationPreload) await self.registration.navigationPreload.enable(); } catch (_) {}
+  await self.clients.claim();
+}
+
+async function networkResponse(event) {
+  if (event.request.mode === 'navigate') {
+    try { const preloaded = await event.preloadResponse; if (preloaded) return preloaded; } catch (_) {}
+  }
+  return fetch(event.request);
+}
+
+self.addEventListener('install', e => e.waitUntil(installCore().then(() => self.skipWaiting())));
+self.addEventListener('activate', e => e.waitUntil(activateCore()));
 
 async function shareTarget(req){
   try{
@@ -101,10 +136,11 @@ async function shareTarget(req){
 
 function timeout(ms){return new Promise((_,no)=>setTimeout(()=>no(new Error('timeout')),ms));}
 
-async function page(req){
+async function page(event){
+  const req=event.request;
   const c=await caches.open(PAGES);
   try{
-    const res=await Promise.race([fetch(req),timeout(6000)]);
+    const res=await Promise.race([networkResponse(event),timeout(6000)]);
     if(res.ok){const u=new URL(req.url);u.search='';c.put(u.href,res.clone());}
     return res;
   }catch(err){
@@ -131,7 +167,7 @@ self.addEventListener('fetch',e=>{
   if(req.method==='POST'&&url.origin===location.origin&&url.pathname===BASE+'share/'){e.respondWith(shareTarget(req));return;}
   if(req.method!=='GET')return;
   if(url.origin===location.origin){
-    if(req.mode==='navigate'||(req.headers.get('accept')||'').includes('text/html')){e.respondWith(page(req));return;}
+    if(req.mode==='navigate'||(req.headers.get('accept')||'').includes('text/html')){e.respondWith(page(e));return;}
     if(/^\/(fd|seg|vendor)\//.test(url.pathname.slice(BASE.length-1))){e.respondWith(cacheFirst(req,LIBS));return;}
     if(url.searchParams.has('v')){e.respondWith(cacheFirst(req,PAGES));return;}
     e.respondWith(staleWhileRevalidate(req));return;
