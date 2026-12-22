@@ -53,9 +53,9 @@ LANGS = {
     'Remover o fundo de uma imagem', 'Adicione uma foto e escolha o novo fundo: transparente, branco, azul, vermelho ou a sua cor. Tudo acontece no seu aparelho.', 'Remover fundo'),
  }},
  'id': {'name': 'Bahasa Indonesia', 'home': 'Alat gratis', 'pages': {
-  'compress-image': ('id/kompres-foto', {}, 'Kompres Foto ke 1000, 500, 200, 100 KB – Resize KTP & Pas Foto, Gratis',
+  'compress-image': ('id/kompres-foto', {'kb': 1000}, 'Kompres Foto ke 1000 KB (1 MB) – JPG, PNG & HEIC Gratis',
     'Perkecil foto KTP, ijazah atau pas foto (JPG, PNG, HEIC) ke 1000 KB (1 MB), 500, 200, 100 atau 50 KB yang diminta formulir. Aman: diproses di browser, tidak diunggah.',
-    'Kompres foto ke ukuran KB yang tepat', 'Pilih batas dari formulir Anda, misalnya 100 KB, dan dapatkan foto tepat di bawahnya. Tidak ada yang diunggah.', 'Kompres foto'),
+    'Kompres foto ke 1000 KB atau lebih kecil', 'Pilih foto, lalu pilih batas ukuran. Foto tetap di perangkat Anda.', 'Kompres foto'),
   'compress-pdf': ('id/kompres-pdf', {'kb': 1000}, 'Kompres PDF ke 1000 KB, 500 KB, 200 KB – Gratis, Tanpa Upload',
     'Kompres PDF dari MB ke KB: 1000 KB (1 MB), 500 KB, 200 KB atau angka KB yang diminta formulir. Gratis, langsung di browser, dokumen tidak diunggah.',
     'Kompres PDF dari MB ke KB yang tepat', 'Pilih batas dari formulir Anda, masukkan PDF, dan dapatkan file tepat di bawah batas itu. Tidak ada yang diunggah.', 'Kompres PDF'),
