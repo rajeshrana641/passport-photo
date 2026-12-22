@@ -226,7 +226,7 @@ INFO = [  # simple text pages: slug, title, description
  ('add-to-your-site', 'Add a Free Passport Photo Tool to Your Website',
   'Copy-paste button or card that sends your visitors to a free passport photo maker and file tools. For visa agents, travel blogs, schools and cyber cafés.'),
  ('for-visa-agents', 'Your Own Visa Photo & Document Page for Clients',
-  'For visa and travel agents in India: a client page with your agency name, logo and WhatsApp button. Visa photo tools and checklists. ₹2,999 for 3 months.'),
+  'For visa and travel agents in India: a client page with your agency name, logo and WhatsApp button. Visa photo tools and checklists. ₹4,999 a year or ₹2,999 for 3 months.'),
  ('privacy', 'Privacy Policy', 'How the passport photo maker handles your photo and data: photos are processed on your device and never uploaded.'),
  ('terms', 'Terms of Use', 'Terms of use for the free passport and visa photo maker.'),
  ('contact', 'Contact Us', 'Contact VisaPhotoBooth: email us about a photo that was rejected, a size that has changed, a bug, or an idea for a new free tool.'),

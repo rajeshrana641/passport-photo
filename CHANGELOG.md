@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22 — Yearly plan for agency pages
+- /for-visa-agents/: add ₹4,999 for a full year beside ₹2,999 for 3 months. One payment, no automatic renewal, payment only after approval. Events: agent-plan-y, agent-plan-q.
+
 ## 2026-12-22 — Upload checker referrals
 - Offer a fixed public link after a corrected download request. Track fix-link-copied only after clipboard success.
 

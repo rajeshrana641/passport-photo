@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <base href="/">
 <title>Your Own Visa Photo &amp; Document Page for Clients – VisaPhotoBooth</title>
-<meta name="description" content="For visa and travel agents in India: a client page with your agency name, logo and WhatsApp button. Visa photo tools and checklists. ₹2,999 for 3 months.">
+<meta name="description" content="For visa and travel agents in India: a client page with your agency name, logo and WhatsApp button. Visa photo tools and checklists. ₹4,999 a year or ₹2,999 for 3 months.">
 <link rel="canonical" href="https://visaphotobooth.com/for-visa-agents/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VisaPhotoBooth">
 <meta property="og:url" content="https://visaphotobooth.com/for-visa-agents/">
 <meta property="og:title" content="Your Own Visa Photo &amp; Document Page for Clients – VisaPhotoBooth">
-<meta property="og:description" content="For visa and travel agents in India: a client page with your agency name, logo and WhatsApp button. Visa photo tools and checklists. ₹2,999 for 3 months.">
+<meta property="og:description" content="For visa and travel agents in India: a client page with your agency name, logo and WhatsApp button. Visa photo tools and checklists. ₹4,999 a year or ₹2,999 for 3 months.">
 <meta property="og:image" content="https://visaphotobooth.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f3a5f">
@@ -44,7 +44,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 .ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:20px;margin:18px 0}
 .ag label{display:block;margin:10px 0;font-weight:600}
 .ag input[type=text]{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;margin-top:6px;border:1px solid #8a97a8;border-radius:10px;background:#fff;color:#1b2430}
-.ag .ck{font-weight:400;padding:6px 0;margin:0}.ag .ck input{width:20px;height:20px;vertical-align:middle;margin-right:8px}
+.ag .ck,.agprice .ck{display:block;font-weight:400;padding:6px 0;margin:0}.ag .ck input,.agprice .ck input{width:20px;height:20px;vertical-align:middle;margin-right:8px}
 .agp{border:1px solid #c5ced9;border-radius:18px;overflow:hidden;background:#fff;color:#1b2430;align-self:start}
 .agp .t{background:#1f3a5f;color:#fff;padding:18px;overflow-wrap:anywhere}.agp .t b{display:block;font-size:21px;line-height:1.25}
 .agp .t small{display:block;margin-bottom:6px;opacity:.9}
@@ -74,7 +74,10 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
 <li>A QR code for your counter, visiting card or WhatsApp status</li>
 <li>Photo rules checked monthly against official government sources</li>
 </ul>
-<div class="agprice"><strong>₹2,999</strong> for the first 3 months<br>Then ₹999 a month if you want to keep it. No automatic renewal.
+<div class="agprice"><fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600">Choose a plan</legend>
+<label class="ck"><input type="radio" name="agplan" value="y" checked><strong>₹4,999</strong> for a full year</label>
+<label class="ck"><input type="radio" name="agplan" value="q"><strong>₹2,999</strong> for 3 months, then ₹999 a month if you want to keep it</label></fieldset>
+One payment for the period you choose. No automatic renewal.
 <p style="margin-bottom:0"><b>You pay only after you have seen and approved your page.</b> We send the payment details by email then.</p></div>
 <h2>Request your page</h2>
 <label for="agreq">Your request (edit it if you like)</label>
@@ -100,7 +103,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
  function draw(){
   var p=picks(),l=$('agl');$('agt').textContent=name()||'Your Agency Name';l.textContent='';
   p.map(function(k){return V[k];}).concat(X).forEach(function(r){var i=document.createElement('li'),a=document.createElement('a');a.href=r[1];a.target='_blank';a.rel='noopener';a.textContent=r[0];i.appendChild(a);l.appendChild(i);});
-  if(!edited)$('agreq').value='Hello, I would like an agency page (₹2,999 for 3 months, payable after I approve it).\n\nAgency name: '+name()+'\nVisas: '+p.map(function(k){return V[k][2];}).join(', ')+'\nCity: \nWhatsApp number for the button: \nWebsite (if any): ';
+  if(!edited)$('agreq').value= 'Hello, I would like an agency page ('+(document.querySelector('[name=agplan]:checked').value==='y'?'₹4,999 for a full year':'₹2,999 for 3 months')+', payable after I approve it).\n\nAgency name: '+name()+'\nVisas: '+p.map(function(k){return V[k][2];}).join(', ')+'\nCity: \nWhatsApp number for the button: \nWebsite (if any): ';
   mail();
  }
  function copy(text,ok){
@@ -112,6 +115,7 @@ window.GC_CODE='passportphotorr'; // your GoatCounter site code
   if(q.has('v')){var w=q.get('v');boxes.forEach(function(b){b.checked=w.indexOf(b.dataset.v)>=0;});}}catch(e){}
  $('agn').addEventListener('input',function(){draw();t('agent-preview');});
  boxes.forEach(function(b){b.addEventListener('change',draw);});
+ [].forEach.call(document.querySelectorAll('[name=agplan]'),function(r){r.addEventListener('change',function(){draw();t('agent-plan-'+r.value);});});
  $('agreq').addEventListener('input',function(){edited=true;mail();});
  $('agmail').addEventListener('click',function(){t('agent-request');});
  $('agcopy').addEventListener('click',function(){var b=this;copy($('agreq').value,'Request copied.').then(function(ok){b.textContent=ok?'Copied':'Select and copy manually';if(ok)t('agent-request-copy');else{$('agreq').focus();$('agreq').select();}});});
