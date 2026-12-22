@@ -8,7 +8,7 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://visaphotobooth.com/"
-PAGES = ("id/", "id/ubah-ukuran-foto/", "id/kompres-foto/", "id/kompres-pdf/", "compress-pdf/", "compress-image-to-50kb/", "canada-visa-photo/")
+PAGES = ("compress-image/", "photos-to-pdf/", "id/jpg-ke-pdf/", "compress-pdf-to-1mb/", "id/", "id/ubah-ukuran-foto/", "id/kompres-foto/", "id/kompres-pdf/", "compress-pdf/", "compress-image-to-50kb/", "canada-visa-photo/")
 
 class Page(HTMLParser):
     def __init__(self):
