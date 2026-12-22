@@ -1,0 +1,80 @@
+<p><b>Give clients one link that has your agency's name on it.</b> They make their visa photo at the right size, tick off their documents and shrink their PDFs, then come back to you on WhatsApp. No app, no client login, and their photos and documents are not uploaded to us.</p>
+<style>
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:20px;margin:18px 0}
+.ag label{display:block;margin:10px 0;font-weight:600}
+.ag input[type=text]{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;margin-top:6px;border:1px solid #8a97a8;border-radius:10px;background:#fff;color:#1b2430}
+.ag .ck{font-weight:400;padding:6px 0;margin:0}.ag .ck input{width:20px;height:20px;vertical-align:middle;margin-right:8px}
+.agp{border:1px solid #c5ced9;border-radius:18px;overflow:hidden;background:#fff;color:#1b2430;align-self:start}
+.agp .t{background:#1f3a5f;color:#fff;padding:18px;overflow-wrap:anywhere}.agp .t b{display:block;font-size:21px;line-height:1.25}
+.agp .t small{display:block;margin-bottom:6px;opacity:.9}
+.agp ul{list-style:none;margin:0;padding:12px 18px}.agp li{padding:10px 0;margin:0;border-bottom:1px solid #e3e8ee}.agp li a{color:#1f3a5f}
+.agp .w{display:block;margin:4px 18px 18px;padding:12px;border-radius:10px;background:#0b6b3a;color:#fff;text-align:center;font-weight:600}
+.agprice{border:2px solid #1f3a5f;border-radius:16px;padding:18px;margin:18px 0}.agprice strong{font-size:28px}
+#agreq{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border-radius:10px}
+</style>
+<h2>See your page now</h2>
+<div class="ag"><div>
+<label for="agn">Your agency's name<input type="text" id="agn" maxlength="40" autocomplete="organization" placeholder="Your Agency Name"></label>
+<fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600">Visas you handle most</legend>
+<label class="ck"><input type="checkbox" data-v="s" checked>Schengen</label>
+<label class="ck"><input type="checkbox" data-v="u" checked>US</label>
+<label class="ck"><input type="checkbox" data-v="c" checked>Canada</label>
+<label class="ck"><input type="checkbox" data-v="n">China</label></fieldset>
+<div class="acts"><button type="button" class="btn sec" id="agshare">Copy this preview link</button></div>
+<p class="note" id="agmsg" role="status"></p>
+</div>
+<div class="agp" aria-label="Preview of an agency page"><div class="t"><small>PREVIEW – not a live agency page</small><b id="agt">Your Agency Name</b><span>Visa photo and document help</span></div>
+<ul id="agl"></ul><span class="w">Message us on WhatsApp</span></div></div>
+
+<h2>What you get</h2>
+<ul>
+<li>A page on visaphotobooth.com with your name, logo and WhatsApp button</li>
+<li>Photo tools for the visas you handle, plus the document checklist, cover letter and PDF compressor</li>
+<li>A QR code for your counter, visiting card or WhatsApp status</li>
+<li>Photo rules checked monthly against official government sources</li>
+</ul>
+<div class="agprice"><strong>₹2,999</strong> for the first 3 months<br>Then ₹999 a month if you want to keep it. No automatic renewal.
+<p style="margin-bottom:0"><b>You pay only after you have seen and approved your page.</b> We send the payment details by email then.</p></div>
+<h2>Request your page</h2>
+<label for="agreq">Your request (edit it if you like)</label>
+<textarea id="agreq" rows="8"></textarea>
+<div class="acts"><a class="btn pri" id="agmail" href="mailto:contact@visaphotobooth.com?subject=Agency%20page%20request">Email my request</a><button type="button" class="btn sec" id="agcopy">Copy request</button></div>
+<p class="note">Sends to contact@visaphotobooth.com. No payment is taken here. Please don't send client photos, passports or documents.</p>
+
+<h2>Questions</h2>
+<h3>Can I use VisaPhotoBooth with clients for free?</h3>
+<p>Yes. You can share the ordinary links or <a href="add-to-your-site/">add a free button to your website</a>. The paid page is for agencies that want their own name, logo and WhatsApp button on it.</p>
+<h3>Do you see my clients' photos or documents?</h3>
+<p>No. Photos and files are processed on the client's own device. <a href="why-no-upload/">See how to check this yourself</a>.</p>
+<h3>Does this guarantee a visa or an accepted photo?</h3>
+<p>No. The tools follow the published rules, but the embassy or visa office always makes the final decision. We are not a government website.</p>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i);},V={s:['Schengen visa photo','schengen-visa-photo/','Schengen'],u:['US visa photo','us-visa-photo/','US'],c:['Canada visa photo','canada-visa-photo/','Canada'],n:['China visa photo','china-visa-photo/','China']};
+ var X=[['Document checklist','visa-document-checklist/'],['Visa cover letter','visa-cover-letter/'],['Make a PDF smaller','compress-pdf/']],boxes=[].slice.call(document.querySelectorAll('[data-v]')),edited=false,seen={};
+ function t(n){if(seen[n])return;seen[n]=1;if(window.VPB)VPB.track(n);}
+ function name(){return $('agn').value.replace(/\s+/g,' ').trim().slice(0,40);}
+ function picks(){return boxes.filter(function(b){return b.checked;}).map(function(b){return b.dataset.v;});}
+ function mail(){$('agmail').href='mailto:contact@visaphotobooth.com?subject='+encodeURIComponent('Agency page request')+'&body='+encodeURIComponent($('agreq').value);}
+ function draw(){
+  var p=picks(),l=$('agl');$('agt').textContent=name()||'Your Agency Name';l.textContent='';
+  p.map(function(k){return V[k];}).concat(X).forEach(function(r){var i=document.createElement('li'),a=document.createElement('a');a.href=r[1];a.target='_blank';a.rel='noopener';a.textContent=r[0];i.appendChild(a);l.appendChild(i);});
+  if(!edited)$('agreq').value='Hello, I would like an agency page (₹2,999 for 3 months, payable after I approve it).\n\nAgency name: '+name()+'\nVisas: '+p.map(function(k){return V[k][2];}).join(', ')+'\nCity: \nWhatsApp number for the button: \nWebsite (if any): ';
+  mail();
+ }
+ function copy(text,ok){
+  function say(m){$('agmsg').textContent=m;}
+  if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(text).then(function(){say(ok);return true;},function(){say('Could not copy. Copy it by hand: '+text);return false;});
+  say('Could not copy. Copy it by hand: '+text);return Promise.resolve(false);
+ }
+ try{var q=new URLSearchParams(location.hash.slice(1));if(q.get('n')){$('agn').value=q.get('n').slice(0,40);t('agent-preview-link');}
+  if(q.has('v')){var w=q.get('v');boxes.forEach(function(b){b.checked=w.indexOf(b.dataset.v)>=0;});}}catch(e){}
+ $('agn').addEventListener('input',function(){draw();t('agent-preview');});
+ boxes.forEach(function(b){b.addEventListener('change',draw);});
+ $('agreq').addEventListener('input',function(){edited=true;mail();});
+ $('agmail').addEventListener('click',function(){t('agent-request');});
+ $('agcopy').addEventListener('click',function(){var b=this;copy($('agreq').value,'Request copied.').then(function(ok){b.textContent=ok?'Copied':'Select and copy manually';if(ok)t('agent-request-copy');else{$('agreq').focus();$('agreq').select();}});});
+ $('agshare').addEventListener('click',function(){copy('https://visaphotobooth.com/for-visa-agents/#'+new URLSearchParams({n:name(),v:picks().join('')}).toString(),'Preview link copied.');t('agent-share');});
+ draw();
+})();
+</script>

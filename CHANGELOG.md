@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-22 — Paid agency page offer (revenue sprint 1)
+- New /for-visa-agents/: live preview (name and visas kept in the URL hash), fixed price ₹2,999 for 3 months then ₹999 a month, email request. Payment only after the agency approves its page; no payment code added.
+- Linked from the homepage and /add-to-your-site/. Paid service disclosed on /about/ and /terms/. Public tools unchanged and still free.
+- Built only the new page and hand-applied source and output edits together; no full rebuild, because that rewrites 127 files.
+- Events: agent-preview, agent-preview-link, agent-share, agent-request, agent-request-copy, next-click-agent-page. Tested in Chromium at 320, 390 and 1366px.
+
 ## 2026-12-22 — Lower-priority offline installation and faster repeat navigation
 - Keep the full offline resource list; cap background cache requests at six, mark them low priority and reuse exact versioned assets from prior caches or the HTTP cache.
 - Enable navigation preload where supported and fall back to ordinary network requests. Preserve offline fallback and share handling.

@@ -225,6 +225,8 @@ INFO = [  # simple text pages: slug, title, description
  ('about', 'About VisaPhotoBooth', 'Who runs VisaPhotoBooth, where our photo and visa rules come from, why your files are never uploaded, and how the free site is paid for.'),
  ('add-to-your-site', 'Add a Free Passport Photo Tool to Your Website',
   'Copy-paste button or card that sends your visitors to a free passport photo maker and file tools. For visa agents, travel blogs, schools and cyber cafés.'),
+ ('for-visa-agents', 'Your Own Visa Photo & Document Page for Clients',
+  'For visa and travel agents in India: a client page with your agency name, logo and WhatsApp button. Visa photo tools and checklists. ₹2,999 for 3 months.'),
  ('privacy', 'Privacy Policy', 'How the passport photo maker handles your photo and data: photos are processed on your device and never uploaded.'),
  ('terms', 'Terms of Use', 'Terms of use for the free passport and visa photo maker.'),
  ('contact', 'Contact Us', 'Contact VisaPhotoBooth: email us about a photo that was rejected, a size that has changed, a bug, or an idea for a new free tool.'),
@@ -1461,7 +1463,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
                  '<li><b>Correct size</b> – head height, pixels and file size (KB) set for each document.</li>\n'
                  '<li><b>Print at any shop</b> – a 4×6 inch sheet with several copies at the exact size.</li>\n'
                  '<li><b>Background removal</b> – replaced with white, cream or light grey where the rules allow it.</li>\n</ul>\n'
-                 '<p>Help clients prepare applications? <a href="add-to-your-site/" data-next="partner-resource">Get free links, website buttons and a printable poster for agencies and photo shops.</a></p>\n'
+                 '<p>Help clients prepare applications? <a href="add-to-your-site/" data-next="partner-resource">Get free links, website buttons and a printable poster for agencies and photo shops.</a> Visa agent? <a href="for-visa-agents/" data-next="agent-page">Preview a client page with your own name on it.</a></p>\n'
                  + HOME_EXTRA)
     graph = [{
         '@type': 'WebApplication', 'name': re.sub(r' –.*', '', title), 'url': url, 'description': desc,
