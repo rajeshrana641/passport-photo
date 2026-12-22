@@ -548,7 +548,23 @@ function addUploadCheck(){
         const save=document.createElement('button');
         save.type='button';save.className='btn pri';save.style.whiteSpace='normal';
         save.textContent='Download corrected '+kind;
-        save.onclick=()=>{V.save('checked-copy.'+kind.toLowerCase(),blob);milestone('upload-copy-download-request');};
+        save.onclick=()=>{V.save('checked-copy.'+kind.toLowerCase(),blob);milestone('upload-copy-download-request');
+          if(output.querySelector('[data-share-fix]'))return;
+          const link='https://visaphotobooth.com/application-pack/?utm_source=tool_share&utm_medium=referral&utm_campaign=fix_rejection#upload-check';
+          const share=document.createElement('div'),copy=document.createElement('button'),status=document.createElement('small');
+          share.dataset.shareFix='';share.style.marginTop='12px';
+          copy.type='button';copy.className='btn';copy.textContent='Copy tool link';
+          status.setAttribute('role','status');status.style.display='block';
+          status.textContent='Only the public tool link is copied. Your file stays private.';
+          copy.onclick=async()=>{
+            try{await navigator.clipboard.writeText(link);status.textContent='Link copied. Share it with someone who needs it.';milestone('fix-link-copied');}
+            catch{
+              const field=document.createElement('input');field.readOnly=true;field.value=link;field.style.width='100%';
+              field.setAttribute('aria-label','Public tool link');status.replaceChildren('Select and copy this link.',field);field.focus();field.select();
+            }
+          };
+          share.append(copy,status);output.append(share);
+        };
         output.append('Matches your limits. '+(margins?'Check that white margins are allowed. ':'')+
           (scale>1?'Enlarging can reduce sharpness. ':'')+'Review the preview before using it.',preview,save);
       }catch(e){output.textContent='Unable to make a copy. Try a smaller source image.';}

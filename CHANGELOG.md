@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-22 — Upload checker referrals
+- Offer a fixed public link after a corrected download request. Track fix-link-copied only after clipboard success.
+
 ## 2026-12-22 — Paid agency page offer (revenue sprint 1)
 - New /for-visa-agents/: live preview (name and visas kept in the URL hash), fixed price ₹2,999 for 3 months then ₹999 a month, email request. Payment only after the agency approves its page; no payment code added.
 - Linked from the homepage and /add-to-your-site/. Paid service disclosed on /about/ and /terms/. Public tools unchanged and still free.
