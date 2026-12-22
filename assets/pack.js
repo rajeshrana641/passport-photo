@@ -107,7 +107,7 @@ $('pkq').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=[...document
 $('pkchange').addEventListener('click',()=>{$('pk-pick').classList.remove('hide');$('pk-view').classList.add('hide');$('pkq').focus();});
 
 // ---- the pack ----
-let urls=[];
+let urls=[],packRevision=0;
 async function choose(id,user){
   const p=byId(id);if(!p)return;
   ST.cur=id;saveST();if(user)V.track('pack-choose-'+id);
@@ -116,10 +116,17 @@ async function choose(id,user){
   await render(p);
 }
 async function render(p){
+  const revision=++packRevision;
+  $('pkzip').disabled=true;
+  $('pkzip').onclick=null;
+  $('packFinish')?.remove();
+  $('pkitems').replaceChildren();
+  $('pkprog').replaceChildren();
   urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
   $('pkname').textContent=p.name;
   $('pkinfo').innerHTML='';const a=document.createElement('a');a.href=p.page;a.textContent='Size rules and sources for '+p.name;$('pkinfo').append(a);
   let recs=[];try{recs=await V.packStore.all(p.id);}catch(e){$('pkwarn').textContent='This browser is not letting the site keep files (private browsing?). You can still make each file and download it.';}
+  if(revision!==packRevision)return;
   const have={};recs.forEach(r=>have[r.item]=r);
   const ol=$('pkitems');ol.innerHTML='';
   let files=0,ready=0,tasks=0,ticked=0;const ticks=ST.ticks[p.id]||{};
@@ -143,7 +150,7 @@ async function render(p){
       const m=document.createElement('a');m.className='btn pri';m.href=makeHref(p,it);m.textContent='Make it →';
       m.addEventListener('click',()=>V.track('pack-make-'+p.id+'-'+it.id));li.append(m);ol.append(li);continue;
     }
-    const r=await check(it,rec);if(r.ok)ready++;
+    const r=await check(it,rec);if(revision!==packRevision)return;if(r.ok)ready++;
     li.classList.add(r.ok?'done':'warn');
     const box=document.createElement('div');box.className='pkfile';
     const u=URL.createObjectURL(rec.blob);urls.push(u);
@@ -182,10 +189,51 @@ async function render(p){
   }else if(total){
     summary.append('Checklist complete. Compare the files with your current notice before submitting.');
   }
-  $('pkzip').disabled=!recs.length;
-  $('pkzip').onclick=async()=>{
-    const list=p.items.filter(it=>have[it.id]).map(it=>({name:fileName(p,it),blob:have[it.id].blob}));if(!list.length)return;
-    V.track('pack-zip-'+p.id);await V.save(p.id+'-application-files.zip',await V.zip(list));V.done('pack');
+  const exportButton=$('pkzip');
+  exportButton.disabled=true;
+  exportButton.onclick=null;
+  exportButton.textContent=remaining.length?'Download draft + checklist':'Download pack + checklist';
+  const finish=document.createElement('section');
+  finish.id='packFinish';
+  finish.style.cssText='padding:16px;margin:16px 0;border:1px solid #92cabe;border-radius:14px;background:#f1faf7;color:#153c38;overflow-wrap:anywhere';
+  finish.innerHTML='<h3></h3><p>Add supporting documents or a finished visa PDF after completing the steps above. These extra files are included as supplied, without portal checks. Reselect them after checklist changes or leaving this page.</p><label>Optional PDFs, JPGs or PNGs · up to 12 files, 25 MB total<br><input style="max-width:100%" type="file" multiple accept=".pdf,.jpeg,.jpg,.png"></label><ul></ul><p role="status"></p><small>Unencrypted ZIP includes original attachment names in the checklist. Use a private device. A completed checklist does not guarantee acceptance. Extract it and upload the requested files individually on the official portal. Nothing is submitted here.</small>';
+  exportButton.parentNode.before(finish);
+  finish.querySelector('h3').textContent=remaining.length?remaining.length+' steps left · save a draft':'Checklist complete · review your files';
+  const input=finish.querySelector('input'),notice=finish.querySelector('[role=status]');
+  const baseFiles=p.items.filter(it=>have[it.id]).map(it=>({name:fileName(p,it),blob:have[it.id].blob}));
+  function refresh(){
+    const extras=Array.from(input.files);
+    const ul=finish.querySelector('ul');ul.replaceChildren();
+    extras.forEach(f=>{const li=document.createElement('li');li.textContent=f.name;ul.append(li);});
+    const invalid=extras.length>12||extras.reduce((n,f)=>n+f.size,0)>25000000||extras.some(f=>!f.size||!/[.](pdf|jpe?g|png)$/i.test(f.name));
+    exportButton.disabled=invalid||!(baseFiles.length+extras.length);
+    notice.textContent=invalid?'Choose up to 12 nonempty PDF, JPG or PNG files within 25 MB.':(baseFiles.length+extras.length)+' files selected, plus your checklist.';
+  }
+  input.onchange=refresh;refresh();
+  exportButton.onclick=async()=>{
+    exportButton.disabled=input.disabled=true;
+    try{
+      const list=baseFiles.slice();
+      const lines=[p.name,remaining.length?'DRAFT - unfinished steps below':'Checklist complete - verify against your current notice',''];
+      for(const li of ol.children)lines.push((li.classList.contains('done')?'[Done] ':li.classList.contains('warn')?'[Fix] ':'[Pending] ')+li.querySelector('h3').textContent);
+      lines.push('','Additional files (not checked against portal rules):');
+      for(const [i,f] of Array.from(input.files).entries()){
+        const ext=f.name.split('.').pop().toLowerCase().replace('jpeg','jpg');
+        const bytes=new Uint8Array(await f.slice(0,8).arrayBuffer());
+        if(!({jpg:[255,216,255],png:[137,80,78,71,13,10,26,10],pdf:[37,80,68,70,45]})[ext].every((v,j)=>bytes[j]===v))throw Error('Check the file type of '+f.name);
+        const name='attachment-'+(i+1)+'.'+ext;
+        list.push({name,blob:f});lines.push(name+' - '+f.name.replace(/[\\r\\n]/g,' '));
+      }
+      lines.push('','Extract this ZIP. Check the official requirements, upload the requested files individually and save the receipt.',a.href);
+      list.push({name:'checklist.txt',blob:new Blob([lines.join('\\n')])});
+      const archive=await V.zip(list);
+      if(!finish.isConnected)return;
+      await V.save(p.id+(remaining.length?'-draft':'-application-files')+'.zip',archive);
+      V.track(remaining.length?'pack-draft':'pack-zip-'+p.id);
+      if(!remaining.length)V.done('pack');
+      notice.textContent='ZIP prepared. Open checklist.txt before submitting.';
+    }catch(e){notice.textContent=e.message||'Unable to prepare ZIP. Try fewer files.';}
+    finally{if(finish.isConnected)exportButton.disabled=input.disabled=false;}
   };
   $('pkdel').onclick=async()=>{if(!confirm('Delete the files saved for '+p.name+' from this device?'))return;for(const r of recs)await V.packStore.del(p.id,r.item);delete ST.ticks[p.id];saveST();render(p);};
   if(files&&ready===files&&(!tasks||ticked===tasks))V.track('pack-complete-'+p.id);
