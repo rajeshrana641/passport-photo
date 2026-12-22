@@ -1403,6 +1403,49 @@ TOOL_FOLLOWUP = {
   "passport-photo-print-sheet": "<section class=\"band\" aria-label=\"Photo studio pilot\"><div class=\"pane\" style=\"max-width:740px;margin:auto\"><h2>Printing photos for customers?</h2><p>Use the free sheet above for mixed sizes. If your studio needs to prepare multiple sheets in batches, request a quote for the proposed paid pilot.</p><a class=\"btn sec\" style=\"min-height:44px;max-width:100%;white-space:normal;box-sizing:border-box\" href=\"mailto:contact@visaphotobooth.com?subject=Studio%20batch%20printing%20pilot&amp;body=Please%20send%20pricing%20for%20the%20studio%20pilot.%0AWeekly%20photo%20volume%3A%20%0APaper%20sizes%3A%20%0AMain%20printing%20challenge%3A%20\" data-next=\"sheet-studio-pricing\">Request studio pricing</a><p class=\"note\" style=\"overflow-wrap:anywhere\">Or email contact@visaphotobooth.com with your weekly volume and paper sizes. Leave out photos and customer details.</p></div></section>"
 }
 
+def simple_photo_home(page):
+    start = page.index('<header class="strip">')
+    end = page.index('<main class="band"', start)
+    intro = page[start:end]
+    links = intro[intro.index('<p class="checked">'):intro.index('</header>')].split('<script>')[0]
+    title = intro.split('<h1>')[1].split('</h1>')[0]
+    header = f"""<header class="strip simple-photo">
+<h1>{title}</h1><span>Free · No watermark · No sign-up</span>
+</header>
+<style>
+header.simple-photo{{padding-block:14px}}
+.simple-photo h1{{font-size:clamp(22px,3vw,32px);margin-bottom:4px}}
+.simple-photo span{{font-size:14px}}
+#content.band{{padding-top:18px}}
+#content:not(.fl) .app{{max-width:620px;margin:auto;grid-template-columns:minmax(0,1fr);gap:12px}}
+#content:not(.fl) label.empty{{aspect-ratio:auto;min-height:165px;max-width:100%;padding:16px}}
+#content .priv{{margin-top:10px}}
+.photo-more summary,#photo-options summary{{cursor:pointer;padding:12px 0;font-weight:700}}
+.photo-more p{{max-width:75ch}}
+@media(max-width:760px){{#photo-options summary{{display:none}}}}
+</style>
+"""
+    page = page[:start] + header + page[end:]
+    page = page.replace('<p class="stepl"><span class="num" aria-hidden="true">3</span>Adjust if needed</p>', '<details id="photo-options"><summary>Adjust background, zoom or brightness</summary>', 1)
+    page = page.replace('<ul class="tips" id="tips">', '</details><ul class="tips" id="tips">', 1)
+    page = page.replace('Front-facing, against a plain light wall. Then drag to move and pinch or use the slider to zoom.', 'Face the camera against a plain, light wall.')
+    page = page.replace('📷 Tap here to choose a photo', '📷 Choose a photo')
+    page = page.replace('>Make my photo</button>', '>3. Make my photo</button>', 1)
+    page = page.replace('Your photo is processed in your own browser. It is never uploaded or stored. We only count visits and button clicks anonymously, with no cookies.', 'Your photo stays on this device.')
+    below = """<script>
+(function(){
+ const options=document.getElementById('photo-options');
+ const phone=matchMedia('(max-width:760px)');
+ function sync(){options.open=phone.matches;}
+ sync();
+ if(phone.addEventListener) phone.addEventListener('change',sync);
+ else phone.addListener(sync);
+})();
+</script>
+<details class="strip photo-more"><summary>More tools, languages and photo size sources</summary>""" + links + '</details>'
+    return page.replace('<nav class="everyday"', below + '<nav class="everyday"', 1)
+
+
 def tool_page(slug, doc, title, desc, h1, lede, short):
     url = URL + (slug + '/' if slug else '')
     if slug:
@@ -1452,7 +1495,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
     extra = f'<script>window.DEFAULT_DOC="{doc}";</script>\n' if doc else ''
     if slug in EX_PAGES:
         extra += f'<script>window.EX_DEFAULT={json.dumps(EX_PAGES[slug][0])};window.STAMP_DEFAULT={"true" if EX_PAGES[slug][1] else "false"};</script>\n'
-    return (head(title, desc, url, {'@context': 'https://schema.org', '@graph': graph}, extra) +
+    page = (head(title, desc, url, {'@context': 'https://schema.org', '@graph': graph}, extra) +
             f"""<body>
 {navbar()}
 <header class="strip">
@@ -1479,6 +1522,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 </body>
 </html>
 """)
+    return page if slug else simple_photo_home(page)
 
 
 TOOL_APPS['scam'] = """<main class="band" id="content">
