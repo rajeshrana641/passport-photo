@@ -434,9 +434,9 @@ TOOLS += [
   'The most common upload limit on application portals. Drop the PDF and get a file just under 200 KB.',
   'Compress PDF to 200 KB', ['compress-pdf-to-100kb', 'compress-pdf-to-1mb', 'compress-pdf']),
  ('compress-pdf-to-1mb', 'compresspdf', {'kb': 1000}, 'Compress PDF to 1 MB – Free, Private, No Upload',
-  'Shrink a large PDF to under 1 MB for email, visa and passport portals. Multi-page documents stay readable. Free, and your documents never leave your device.',
+  'Compress a PDF to under 1 MB (1000 KB) for online forms. Check the final size before downloading. Free, with no upload or sign-up.',
   'Compress a PDF to 1 MB',
-  'For passport, visa and HR portals with a 1 MB limit, and email attachments that bounce.',
+  'Select your PDF. The limit is set to 1000 KB. Check that small text is still readable.',
   'Compress PDF to 1 MB', ['compress-pdf-to-200kb', 'passport-seva-document-upload', 'compress-pdf']),
 ]
 TOOLS += [
