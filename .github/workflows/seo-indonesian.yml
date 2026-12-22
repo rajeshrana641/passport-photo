@@ -14,6 +14,9 @@ on:
       - 'sitemap.xml'
       - 'tests/seo_indonesian.py'
       - 'tests/partner-copy.js'
+      - 'tests/sw-performance.test.js'
+      - 'assets/sw-template.js'
+      - 'sw.js'
       - 'content/add-to-your-site.html'
       - 'add-to-your-site/**'
       - 'index.html'
@@ -33,6 +36,9 @@ on:
       - 'sitemap.xml'
       - 'tests/seo_indonesian.py'
       - 'tests/partner-copy.js'
+      - 'tests/sw-performance.test.js'
+      - 'assets/sw-template.js'
+      - 'sw.js'
       - 'content/add-to-your-site.html'
       - 'add-to-your-site/**'
       - 'index.html'
@@ -48,4 +54,4 @@ jobs:
         run: |
           python3 -m py_compile build.py i18n.py
           python3 tests/seo_indonesian.py
-          node --test tests/partner-copy.js
+          node --test tests/partner-copy.js tests/sw-performance.test.js
