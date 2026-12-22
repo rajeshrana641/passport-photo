@@ -79,7 +79,7 @@
       if (open) { settings.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); track('flow-adjust'); }
     });
     $('flagain').addEventListener('click', function () { show(2, 'again'); });
-    $('flnew').addEventListener('click', function () { show(1, 'new'); $('file').click(); });
+    $('flnew').addEventListener('click', function () { $('file').value = ''; $('file').click(); });
     /* the app moves the person forward: photo chosen → screen 3; photo made → screen 4 */
     var stageWas = $('stage').classList.contains('hide');
     new MutationObserver(function () { var h = $('stage').classList.contains('hide'); if (stageWas && !h && at < 2) show(2, 'photo'); stageWas = h; }).observe($('stage'), { attributes: true, attributeFilter: ['class'] });
@@ -97,6 +97,8 @@
     mo.observe($('outs'), { attributes: true, attributeFilter: ['class'] });
     /* a second photo doesn't change #stage (already shown), so move on when a file is picked on screen 2 */
     $('file').addEventListener('change', function () {
+      // Leave the current download available when the picker is cancelled.
+      if (at === 3 && this.files && this.files.length) show(2, 'new');
       if (at !== 1) return;
       var n = 0, t = setInterval(function () { n++; if (at !== 1) { clearInterval(t); return; } if (!$('stage').classList.contains('hide') || n > 60) { clearInterval(t); if (!$('stage').classList.contains('hide')) show(2, 'photo'); } }, 250);
     });
