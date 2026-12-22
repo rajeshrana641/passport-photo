@@ -1410,7 +1410,7 @@ def simple_photo_home(page):
     links = intro[intro.index('<p class="checked">'):intro.index('</header>')].split('<script>')[0]
     title = intro.split('<h1>')[1].split('</h1>')[0]
     header = f"""<header class="strip simple-photo">
-<h1>{title}</h1><span>Free · No watermark · No sign-up</span>
+<h1>{title}</h1><span>Free · No watermark · <a style="color:inherit;text-decoration:underline" href="application-pack/#upload-check" data-next="home-rejection">Photo rejected? Fix it</a></span>
 </header>
 <style>
 header.simple-photo{{padding-block:14px}}

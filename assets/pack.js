@@ -408,20 +408,23 @@ function addUploadCheck(){
     counted.add(name);V.track(name);
   }
   pane.style.cssText='min-width:0;margin-bottom:16px;overflow-wrap:anywhere';
-  pane.innerHTML='<summary style="cursor:pointer"><b>Check a photo or signature against a portal screenshot</b></summary>'+
-    '<p class="note">Use one requirement at a time. Crop out private details. Nothing is uploaded. English text only.</p>'+
-    '<label>1. Choose a requirements screenshot (PNG or JPG)<input type="file" accept="image/png,image/jpeg" id="ruleShot"></label>'+
+  pane.innerHTML='<summary style="cursor:pointer"><b>Fix My Rejection · Photo or signature</b></summary>'+
+    '<p class="note">Crop out personal details. Use one English error message. Both images stay on this device.</p>'+
+    '<label>1. Add the error screenshot (PNG or JPG)<input type="file" accept="image/png,image/jpeg" id="ruleShot"></label>'+
     '<p role="status" id="readState"></p>'+
-    '<label>Or paste the instructions. Keep only one file’s rules.<textarea rows="3" id="ruleText" placeholder="JPG, 200 × 230 pixels, 20–50 KB" spellcheck="false" autocomplete="off"></textarea></label>'+
-    '<button class="btn sec" type="button" id="extractRules">Read requirements</button>'+
-    '<p id="ruleState" role="status"></p><p class="note">2. Check these values against the portal. Blank fields are skipped. Use exact pixels and whole KB (1 KB = 1,024 bytes).</p>'+
+    '<label>Or paste the error message<textarea rows="3" id="ruleText" placeholder="JPG, 200 × 230 pixels, 20–50 KB" spellcheck="false" autocomplete="off"></textarea></label>'+
+    ''+
+    '<p id="ruleState" role="status"></p><p class="note">2. Review the limits. Edit any mistakes. Blank fields are skipped.</p>'+
     '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">'+
     ['Width (px)','Height (px)','Minimum KB','Maximum KB'].map((label,i)=>'<label>'+label+'<input type="number" min="1" max="100000" step="1" id="limit'+i+'"></label>').join('')+
     '</div><label>Allowed format<select id="ruleFormat"><option value="">Skip format</option><option>JPG</option><option>PNG</option><option>JPG or PNG</option></select></label>'+
-    '<label>3. Select the actual photo or signature<input type="file" id="actualFile" accept="image/jpeg,image/png"></label>'+
-    '<button type="button" class="btn pri" id="runChecks">Check for upload problems</button> <button type="button" class="btn sec" id="resetChecks">Clear</button>'+
-    '<div aria-live="polite" id="fileResult"></div><p class="note">This checks technical limits only. The portal decides acceptance. <a href="exam-form-photo-resizer/">Resize a photo</a> · <a href="image-to-text/">Read another language</a></p>';
+    '<label>3. Choose your original photo or signature<input type="file" id="actualFile" accept="image/jpeg,image/png"></label>'+
+    '<button type="button" class="btn pri" id="runChecks">Recheck file</button> <button type="button" class="btn sec" id="resetChecks">Clear</button>'+
+    '<div aria-live="polite" id="fileResult"></div><p class="note">Sizes use 1,000 bytes per KB for maximums and 1,024 for minimums to cover both conventions. Only entered technical limits are checked. The portal decides acceptance. <a href="exam-form-photo-resizer/">Resize a photo</a> · <a href="image-to-text/">Read another language</a></p>';
   $('pk-pick').before(pane);
+  const style=document.createElement('style');
+  style.textContent='#upload-check summary{font-size:1.1rem;padding:8px 0} #upload-check input,#upload-check textarea,#upload-check select{font:inherit;min-height:44px;padding:9px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit} #upload-check input[type=file]{padding:6px} #upload-check input::file-selector-button{border:none;border-radius:6px;padding:10px;background:#096961;color:white;cursor:pointer} #upload-check label{font-weight:600} #upload-check button{min-height:44px} #upload-check #fileResult{scroll-margin-top:76px} #fileResult button{display:block;margin:12px auto} #fileResult details{margin:8px 0} #fileResult summary{font-size:1rem} #upload-check #fileResult:empty{display:none} #upload-check #fileResult:not(:empty){border-top:1px solid currentColor;padding-top:12px;margin-top:12px} #upload-check #ruleState{font-weight:600} #upload-check p:empty{display:none}';
+  pane.append(style);
   pane.style.scrollMarginTop='80px';
   function showFromLink(){
     if(location.hash!=='#upload-check')return;
@@ -437,14 +440,18 @@ function addUploadCheck(){
   let revision=0;
   function invalidate(){revision++;res.replaceChildren();}
   function clearRules(){limits.forEach(f=>f.value='');fmt.value='';$('ruleState').textContent='';invalidate();}
-  pane.addEventListener('input',e=>{if(e.target===txt)clearRules();else invalidate();});
+  pane.addEventListener('input',e=>{if(e.target!==txt)invalidate();});
   function extract(){
     clearRules();
-    const s=txt.value.toLowerCase().replace(/[–—]/g,'-');
+    const s=txt.value.toLowerCase().replace(/[–—]/g,'-')
+      .replace(/\b(?:exceeds?|exceeded|must not exceed|cannot exceed|must be no more than|not more than|maximum allowed(?: file)? size|limit(?: is)?)\s*[:=]?\s*(?=\d+\s*kb\b)/g,'max ')
+      .replace(/\bbetween\s+(\d+)\s*(?:kb)?\s+and\s+(\d+)\s*kb\b/g,'$1-$2 kb');
+    if(!s.trim())return;
     const pixels=[...s.matchAll(/\b(\d{1,5})\s*(?:px|pixels?)?\s*[x×*]\s*(\d{1,5})\s*(?:px|pixels?)\b/g)];
     const sizes=[...s.matchAll(/(\d+(?:\.\d+)?)\s*kb\b/g)];
     const range=s.match(/\b(\d+)\s*(?:kb)?\s*(?:-|to)\s*(\d+)\s*kb\b/);
-    const uncertain=pixels.length>1||sizes.length>2||/\d,\d{3}|\b(?:under|less than|more than|below)\s+\d/i.test(s)||/\b(?:mb|cm|mm|inches|dpi|pdf|webp)\b|\d\.\d|height\s*[x×]\s*width/.test(s);
+    const uncertainSize=/\b(?:max(?:imum)?|min(?:imum)?|at most|at least|up to)\s*(?:size|dimensions?|width|height)?\s*[:=]?\s*\d+\s*(?:px|pixels?|[x×*])/.test(s);
+    const uncertain=uncertainSize||/\b(?:not allowed|unsupported format|invalid format|not supported|at least \d+\s*(?:px|pixels)|maximum dimensions|minimum dimensions)\b/.test(s)||/\bphoto\b/.test(s)&&/\bsignature\b/.test(s)||/\d\s*(?:mb|cm|mm|dpi)\b/.test(s)||pixels.length>1||sizes.length>2||/\d,\d{3}|\b(?:under|less than|more than|below)\s+\d/i.test(s)||/\b(?:mb|cm|mm|inches|dpi|pdf|webp)\b|\d\.\d|height\s*[x×]\s*width/.test(s);
     if(!uncertain){
       if(pixels.length){limits[0].value=pixels[0][1];limits[1].value=pixels[0][2];}
       if(range&&sizes[sizes.length-1][1]===range[2]){limits[2].value=range[1];limits[3].value=range[2];}
@@ -455,10 +462,17 @@ function addUploadCheck(){
       const jpg=/\bjpe?g\b/.test(s),png=/\bpng\b/.test(s);
       fmt.value=jpg&&png?'JPG or PNG':jpg?'JPG':png?'PNG':'';
     }
+    const kbMentions=(s.match(/\b\d+\s*kb\b/g)||[]).length;
+    if(!uncertain && ((kbMentions && !limits[2].value && !limits[3].value) ||
+        (kbMentions>1&&!range&&(!limits[2].value||!limits[3].value)) ||
+        (!pixels.length && /\d\s*[x×*]\s*\d/.test(s)))){
+      clearRules();$('ruleState').textContent='I could not separate the limits. Enter them below or paste only the required values.';return;
+    }
     const found=limits.filter(e=>e.value).length+Number(!!fmt.value);
     $('ruleState').textContent=uncertain?'Multiple or unsupported specifications. Isolate one rule or enter limits manually.':found?'Filled '+found+' fields. Check for missing or misread values.':'No clear limits found. Enter values manually.';
   }
-  $('extractRules').onclick=extract;
+
+  txt.addEventListener('input',()=>{$('readState').textContent='';extract();});
   shot.onchange=async()=>{
     const file=shot.files[0];if(!file)return;
     clearRules();txt.value='';const msg=$('readState');
@@ -485,13 +499,10 @@ function addUploadCheck(){
   $('resetChecks').onclick=()=>{clearRules();txt.value='';shot.value='';$('actualFile').value='';$('readState').textContent='';};
   // Keep the original untouched and make the chosen framing visible before saving.
   function offerCopy(file,token,type,w,h,min,max){
-    const button=document.createElement('button'),output=document.createElement('div');
-    button.type='button';button.className='btn sec';button.textContent='Preview a corrected copy';
-    button.style.whiteSpace='normal';
-    res.append(document.createElement('br'),button,output);
-    button.onclick=async()=>{
+    const output=document.createElement('div');
+    res.append(output);
+    async function previewCopy(){
       if(revision!==token)return;
-      button.disabled=true;
       output.textContent='Preparing your preview…';
       let image;
       try{
@@ -516,15 +527,18 @@ function addUploadCheck(){
         image.close();image=null;
         const mime=kind==='PNG'?'image/png':'image/jpeg';
         const blob=kind==='PNG'?await V.toBlob(canvas,mime):
-          (await V.encode(canvas,{type:mime,fixedSize:true,minBytes:min*1024,maxBytes:max*1024})).blob;
+          (await V.encode(canvas,{type:mime,fixedSize:true,minBytes:min*1024,maxBytes:max*1000})).blob;
         if(revision!==token)return;
         const decoded=await dims(blob);
         if(!decoded||decoded[0]!==width||decoded[1]!==height||blob.type!==mime)throw Error();
         if(revision!==token)return;
-        output.textContent=kind+' · '+width+' × '+height+' px · '+(blob.size/1024).toFixed(2)+' KB. ';
-        if((max&&blob.size>max*1024)||blob.size<min*1024){
+        output.textContent=kind+' · '+width+' × '+height+' px · '+(blob.size/1000).toFixed(2)+' KB. ';
+        if((max&&blob.size>max*1000)||blob.size<min*1024){
           output.append(blob.size<min*1024?'Still below the minimum. Try a more detailed original.':'Still too large at these dimensions. Check whether the portal allows a different format or size.');return;
         }
+        const resultTitle=document.createElement('strong');
+        resultTitle.textContent='✓ '+output.textContent;
+        output.replaceChildren(resultTitle,document.createElement('br'));
         const preview=document.createElement('img');
         preview.alt='Preview of the exported file';
         preview.style.cssText='display:block;max-width:100%;max-height:260px;margin:12px auto';
@@ -535,16 +549,18 @@ function addUploadCheck(){
         save.type='button';save.className='btn pri';save.style.whiteSpace='normal';
         save.textContent='Download corrected '+kind;
         save.onclick=()=>{V.save('checked-copy.'+kind.toLowerCase(),blob);milestone('upload-copy-download-request');};
-        output.append('Meets entered technical limits. '+(margins?'White margins preserve the full image. Check that the portal allows them. ':'')+
+        output.append('Matches your limits. '+(margins?'Check that white margins are allowed. ':'')+
           (scale>1?'Enlarging can reduce sharpness. ':'')+'Review the preview before using it.',preview,save);
       }catch(e){output.textContent='Unable to make a copy. Try a smaller source image.';}
-      finally{if(image)image.close();button.disabled=false;}
-    };
+      finally{if(image)image.close();}
+    }
+    return previewCopy();
   }
+  $('actualFile').addEventListener('change',()=>{if($('actualFile').files.length)$('runChecks').click();});
   $('runChecks').onclick=async()=>{
     invalidate();const token=revision;
     const [w,h,min,max]=limits.map(e=>Number(e.value)), file=$('actualFile').files[0];
-    if(limits.some(e=>!e.validity.valid)||(max&&min>max)){res.textContent='Check the limits. Use positive whole numbers and a maximum at least as large as the minimum.';return;}
+    if(limits.some(e=>!e.validity.valid)||(max&&min*1024>max*1000)){res.textContent='Check the limits. Use positive whole numbers and leave room between the minimum and maximum.';return;}
     if(!file||file.size>20*1024*1024){res.textContent='Choose a photo or signature up to 20 MB.';return;}
     if(!fmt.value&&!w&&!h&&!min&&!max){res.textContent='Enter at least one requirement.';return;}
     try{
@@ -553,16 +569,25 @@ function addUploadCheck(){
       const type=bytes[0]===255&&bytes[1]===216?'JPG':bytes.join(',')==='137,80,78,71,13,10,26,10'?'PNG':'';
       const size=await dims(file);if(token!==revision)return;
       if(!type||!size)throw Error();
+      if(size[0]*size[1]>24000000){res.textContent='Choose an original under 24 megapixels.';return;}
       const issues=[];
       if(fmt.value&&!fmt.value.includes(type))issues.push('Convert to '+fmt.value+'.');
       if(!((type==='JPG'?/\.jpe?g$/i:/\.png$/i).test(file.name)))issues.push('Filename extension does not match the image format.');
       if(w&&w!==size[0])issues.push('Set width to '+w+' px.');
       if(h&&h!==size[1])issues.push('Set height to '+h+' px.');
       if(min&&file.size<min*1024)issues.push('Below '+min+' KB. Export at higher quality.');
-      if(max&&file.size>max*1024)issues.push('Above '+max+' KB. Compress the file.');
-      res.textContent=type+' · '+size.join(' × ')+' px · '+(file.size/1024).toFixed(2)+' KB. '+(issues.length?issues.join(' '):'Passed the entered checks.');
+      if(max&&file.size>max*1000)issues.push('Above '+max+' KB. Compress the file.');
+      res.textContent=type+' · '+size.join(' × ')+' px · '+(file.size/1000).toFixed(2)+' KB. '+(issues.length?issues.join(' '):'Your original meets the limits you entered.');
+      if(issues.length){
+        const info=document.createElement('details'),summary=document.createElement('summary');
+        summary.textContent='Original file · '+issues.length+(issues.length===1?' issue':' issues');
+        info.append(summary,res.textContent);res.replaceChildren(info);
+      }
       milestone('upload-check-finished');
-      if(issues.length)offerCopy(file,token,type,w,h,min,max);
+      if(issues.length){
+        await offerCopy(file,token,type,w,h,min,max);
+      }else res.append(' Keep your original file.');
+      if(token===revision)res.scrollIntoView({block:'start'});
     }catch(e){if(token===revision)res.textContent='Cannot decode this file as a JPG or PNG. Export a fresh image.';}
   };
 }
