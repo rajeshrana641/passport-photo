@@ -8,6 +8,10 @@ Rules for every item: facts and numbers only from official government / EU sourc
 never Wikipedia); third-party sites are hints only. Never imitate official sites or sell "official" services.
 No fake bookings, no fake documents. Everything runs in the browser; nothing is uploaded.
 
+## CURRENT FOCUS (owner, 23 Dec 2026) – overrides everything below until 31 Mar 2027
+The homepage is for US passport and visa photos only. Do not add other tools, menus or promotions to it; link them from /all-tools/.
+No new tools or pages. Allowed: fixes, official photo rule changes, and work for a visa agency that pays.
+
 ## PRODUCT DIRECTION (owner, 14 Dec 2026, later the same day) – read this first, it overrides the exam-page queue below
 The owner does not want "another exam site". Exam/visa pages are entry doors only; the product is the **application pack** (/application-pack/).
 Stop building new exam pages each week (batch 2 was the last) unless an exam is added to the pack at the same time. Build, in order:

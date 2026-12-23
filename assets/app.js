@@ -623,7 +623,7 @@ function showChecks(again){
   const li=([c,t])=>`<li class="ck ${c}"><span class="ic" aria-hidden="true">${ic[c]}</span><span>${t}</span></li>`,pass=L.filter(x=>x[0]==='ok');
   // scorecard: the four things offices check first, as chips right above the download button
   const pick=(re)=>{const x=L.find(([c,t])=>re.test(t));return x?x[0]:null;},chip=(c,t)=>c?`<li class="${c}">${c==='ok'?'✓':c==='warn'?'!':'…'} ${t}</li>`:'';
-  const sc=[chip(pick(/^Exactly|At least/),'Pixel size'),chip(pick(/Head (height|too)/),'Head height'),chip(pick(/^File size/),'File size'),chip(pick(/Background/),'Background'),chip(pick(/^Eyes|eye looks|Eyes look/),'Eyes open')].join('');
+  const sc=[chip(pick(/^Exactly|At least/),'Pixel size'),chip(pick(/Head (height|too)/),'Head height'),chip(pick(/^File size/),'File size'),chip(L.some(([c,t])=>/Background/.test(t)&&c==='warn')?'warn':pick(/Background/),'Background'),chip(pick(/^Eyes|eye looks|Eyes look/),'Eyes open')].join('');
   $('dchk').innerHTML=(sc?`<li class="ck sc"><ul class="score" aria-label="Key checks">${sc}</ul></li>`:'')+verdict+L.filter(x=>x[0]==='warn'||x[0]==='wait').map(li).join('')+
     (pass.length?`<li class="ck more"><details><summary>${nw?'See the '+pass.length+' checks it passed':'See all '+pass.length+' checks'}</summary><ul class="checks">${pass.map(li).join('')}</ul></details></li>`:'')+
     `<li class="ck self"><span><b>Check yourself:</b> ${doc.tips.join(' · ')}.</span></li>`+

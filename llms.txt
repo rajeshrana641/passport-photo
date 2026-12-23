@@ -27,7 +27,7 @@ Full table with official sources: https://visaphotobooth.com/passport-photo-size
 
 ## Photo guides
 
-- [Passport & visa photo maker](https://visaphotobooth.com/): Make a passport photo online for free: US, UK, Canada, Schengen, India and more. Correct size and KB, plus a 4×6 print sheet. Your photo never leaves your device.
+- [Passport & visa photo maker](https://visaphotobooth.com/): Make a 2×2 inch US passport or visa photo at home, free. Get a digital photo and a 4×6 print sheet. Checked for size and head height. Your photo never leaves your device.
 - [US passport photo (2×2 in)](https://visaphotobooth.com/us-passport-photo/): Make a US passport photo (2×2 in, head 1–1 3/8 in, white background) at home. Get a digital photo and a 4×6 print sheet for any pharmacy. Free, in your browser.
 - [US visa photo (DS-160)](https://visaphotobooth.com/us-visa-photo/): Make your US visa photo or picture online free for the DS-160: square 600×600 px JPEG under 240 KB, white background, plus a 2×2 inch print. Works on phone, never uploaded.
 - [DS-160 photo upload error fix](https://visaphotobooth.com/ds-160-photo-upload-error/): DS-160 photo rejected or showing an X? What each error means (head size, illumination, imperfections) and a free fix: square 600×600 px JPEG under 240 KB.
@@ -112,6 +112,7 @@ Full table with official sources: https://visaphotobooth.com/passport-photo-size
 
 ## About
 
+- [All Photo, PDF & Visa Tools](https://visaphotobooth.com/all-tools/): Every free tool on VisaPhotoBooth in one list: passport and visa photos by country, PDF and image tools, visa letters and checklists. Files stay on your device.
 - [Passport Photo Template – Printable 4×6 for UK, Australia, Canada, US](https://visaphotobooth.com/passport-photo-template/): Free printable passport photo template from your own photo: 4×6 inch sheet with cut lines at the exact size for UK, Australian, Canadian, US, Schengen and Indian photos.
 - [Passport & Visa Photo Size by Country (2026)](https://visaphotobooth.com/passport-photo-size-by-country/): Every passport and visa photo size in one table: print size in mm, digital pixels, file size in KB, face size and background, each linked to the official source.
 - [Visa Document Checklist – Schengen & US Visitor Visa](https://visaphotobooth.com/visa-document-checklist/): Tick-box document checklist for a Schengen tourist visa from India and a US B1/B2 visitor visa, from the official lists, with tools for the photo and scans.

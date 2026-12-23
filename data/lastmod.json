@@ -1,7 +1,7 @@
 {
  "https://visaphotobooth.com/": {
   "date": "2026-12-23",
-  "hash": "90eb0d07981d"
+  "hash": "4e6dcc5cb11b"
  },
  "https://visaphotobooth.com/about/": {
   "date": "2026-12-20",
@@ -14,6 +14,10 @@
  "https://visaphotobooth.com/age-calculator/": {
   "date": "2026-12-20",
   "hash": "6a8a10230442"
+ },
+ "https://visaphotobooth.com/all-tools/": {
+  "date": "2026-12-23",
+  "hash": "9d2aee838a62"
  },
  "https://visaphotobooth.com/application-pack/": {
   "date": "2026-12-22",

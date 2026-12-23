@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-23 — Homepage focused on US passport and visa photos
+- Owner decision: the homepage now covers US photos only (cards, rules table, steps, questions). First visits start on the US photo; a visitor's last choice and ?doc= links still win. Phone tab bar and PDF, image, exam and safety menus removed from the homepage only.
+- New /all-tools/ lists every page, built from the menu lists in build.py. No page was removed and no address changed. The Indonesian PDF link stays in the homepage footer because that page gets Google visits.
+- Removed the before/after slider from the homepage: it showed a replaced background, which US rules do not allow.
+- Fix: the result showed a green "Background" tick beside a warning that the background was likely to be rejected. The tick now turns into a warning.
+- Built only the homepage and /all-tools/, then refreshed the app.js version on the other pages.
+- Tested in Chromium at 320 to 1366px: upload, make, both downloads, saved choice, bad saved value, ?doc= links, India and UK time zones, search, menu, dark mode.
+- Baseline (7 days to 18 Dec): 4 Google clicks, 226 impressions, position 46.8. Review on 31 Mar 2027.
+
 ## 2026-12-23 — Sponsorship letter and itinerary: fixes and fuller guides
 - Fix: the sponsor letter called the applicant "my father" when the sponsor was the father. It now says "am the father of". Add sponsor phone and email.
 - Fix: itinerary dropped places on one-night stops and hid day stops. New checks: nights no stop covers, stops with no address, countries where a host needs an official form.

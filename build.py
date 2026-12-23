@@ -19,10 +19,10 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 
 # slug, document preset, <title>, meta description, h1, lede, link text for the hub/footer
 PAGES = [
- ('', None, 'Passport Photo Online – Free Passport & Visa Photo Maker | VisaPhotoBooth',
-  'Make a passport photo online for free: US, UK, Canada, Schengen, India and more. Correct size and KB, plus a 4×6 print sheet. Your photo never leaves your device.',
-  'Passport &amp; visa photo maker',
-  'Correct size, correct KB, and a print sheet you can take to any photo shop. Takes about a minute.',
+ ('', None, 'US Passport & Visa Photo Maker – Free 2×2 Photo Online | VisaPhotoBooth',
+  'Make a 2×2 inch US passport or visa photo at home, free. Get a digital photo and a 4×6 print sheet. Checked for size and head height. Your photo never leaves your device.',
+  'US passport &amp; visa photo maker',
+  'Correct 2×2 size and head height, plus a print sheet you can take to any pharmacy. Takes about a minute.',
   'Passport & visa photo maker'),
  ('us-passport-photo', 'us', 'US Passport Photo 2×2 Inch – Make It Free at Home',
   'Make a US passport photo (2×2 in, head 1–1 3/8 in, white background) at home. Get a digital photo and a 4×6 print sheet for any pharmacy. Free, in your browser.',
@@ -222,6 +222,8 @@ INFO = [  # simple text pages: slug, title, description
   'Paste your photo upload error and get the reason and fix: file size, dimensions, head size, lighting, background or format. DS-160, Passport Seva, UK, OCI and more.'),
  ('visa-application-kit', 'Visa Application Kit – Every Step for Schengen, UK, US & Canada Visas',
   'Your visitor visa application step by step: photo, insurance, cover letter, itinerary, bank statements and checklist for Schengen, UK, US and Canada – with a free tool for each step.'),
+ ('all-tools', 'All Photo, PDF & Visa Tools',
+  'Every free tool on VisaPhotoBooth in one list: passport and visa photos by country, PDF and image tools, visa letters and checklists. Files stay on your device.'),
  ('about', 'About VisaPhotoBooth', 'Who runs VisaPhotoBooth, where our photo and visa rules come from, why your files are never uploaded, and how the free site is paid for.'),
  ('add-to-your-site', 'Add a Free Passport Photo Tool to Your Website',
   'Copy-paste button or card that sends your visitors to a free passport photo maker and file tools. For visa agents, travel blogs, schools and cyber cafés.'),
@@ -1089,8 +1091,6 @@ PACK_OF = {'sbi-clerk-photo-signature-size': ('sbi', 'SBI Clerk &amp; PO'), 'ban
 
 
 def pack_line(slug):
-    if not slug:
-        return '<div aria-label="Application workflows" role="navigation"><p class="packline"><b>Prepare your whole application:</b> <a href="application-pack/" data-next="home-workflow-pack">Photo &amp; signature pack</a> · <a href="visa-application-kit/" data-next="home-workflow-visa">Visa checklist &amp; letters</a> · <a href="photos-to-pdf/" data-next="home-workflow-pdf">Scan to PDF</a> · <a href="compress-pdf/" data-next="home-workflow-compress">Compress documents</a></p><p class="packline"><b>Before you submit:</b> <a href="application-pack/#upload-check" data-next="home-upload-check">Check &amp; fix upload errors</a> · <a href="passport-photo-checker/" data-next="home-workflow-photo-check">Check photo</a> · <a href="passport-expiry-reminder/" data-next="home-workflow-renewal">Check passport expiry</a> · <a href="scam-message-checker/" data-next="home-workflow-scam">Check suspicious messages</a></p><p class="packline" lang="id">Bahasa Indonesia · <a href="id/ubah-ukuran-foto/" data-next="home-id-resize">Ubah ukuran foto KTP</a> · <a href="id/kompres-foto/" data-next="home-id-compress">Kompres foto</a> · <a href="id/kompres-pdf/" data-next="home-id-compress-pdf">Kompres PDF ke KB</a> · <a href="id/">Semua alat PDF &amp; foto</a></p></div>'
     if slug in PACK_OF:
         pid, name = PACK_OF[slug]
         return (f'<p class="packline">📦 Need more than the photo? <a href="application-pack/?p={pid}" data-next="pack-{pid}">'
@@ -1220,20 +1220,13 @@ def tabbar():
             f'<div class="tscrim" hidden></div>{sheets}')
 
 
-def everyday_nav():
-    row = ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in
-                  ['compress-pdf', 'compress-pdf-to-1mb', 'jpg-to-pdf-under-200kb', 'compress-image', 'compress-image-to-50kb', 'pdf-to-word', 'remove-background', 'qr-code-generator'])
-    return ('<nav class="everyday" aria-label="Other free tools"><p class="evh">Other free tools</p><p>' + row
-            + '<a href="#vpb-foot-tools"><b>All tools ↓</b></a></p></nav>')
-
-
 # "Your next steps" card, shown under the tool once a file has been downloaded (core.js V.done reveals it)
 NEXT_US = ['us-passport-renewal', 'ds-160-photo-upload-error', 'passport-photo-print-sheet', 'passport-expiry-reminder']
 NEXT_SCH = ['visa-document-checklist', 'schengen-travel-insurance', 'visa-cover-letter', 'schengen-travel-itinerary']
 NEXT_IN = ['passport-seva-document-upload', 'compress-pdf', 'watermark-id-copy', 'scam-message-checker']
 NEXT_OTHER = ['passport-photo-checker', 'photos-to-pdf', 'compress-pdf', 'sponsorship-letter-for-visa']
 NEXT_FORM = ['age-calculator', 'transparent-signature', 'jpg-to-pdf-under-200kb', 'compress-image']
-NEXT_PHOTO = {'': ['visa-document-checklist', 'visa-cover-letter', 'compress-pdf', 'scam-message-checker'],
+NEXT_PHOTO = {'': NEXT_US,
               'us-passport-photo': NEXT_US, 'us-visa-photo': NEXT_US, 'ds-160-photo-upload-error': ['visa-document-checklist', 'compress-pdf', 'passport-photo-checker', 'scam-message-checker'],
               'schengen-visa-photo': NEXT_SCH, 'india-passport-photo': NEXT_IN, 'passport-seva-photo-upload': NEXT_IN, 'oci-photo': NEXT_IN, 'indian-visa-photo': NEXT_IN,
               'exam-form-photo-resizer': NEXT_FORM, 'dl-pan-photo-resize': NEXT_FORM, 'photo-with-name-and-date': NEXT_FORM, 'bank-exam-photo-signature-size': ['transparent-signature', 'age-calculator', 'jpg-to-pdf-under-200kb', 'compress-image'],
@@ -1277,11 +1270,6 @@ def claim_nudge(here):
             f'refund or a CIBIL error – <a href="https://atkapaisa.com/{CLAIM_PAGES[here]}#check" '
             f'target="_blank" rel="noopener" data-next="cs-{here}">check if the rules are on your side and get the letter →</a> '
             f'<span class="note">(AtkaPaisa, free, nothing uploaded)</span></p>')
-
-
-def recent_row():
-    """Filled by core.js from this device's history (nothing is sent anywhere)."""
-    return '<p class="recent hide" id="vpb-recent"></p>'
 
 
 def related(slugs):
@@ -1329,45 +1317,6 @@ MOBILE_TOOLS_CSS = """<style>
 .pk{overflow-wrap:anywhere}
 }
 </style>"""
-MOBILE_TOOLS_SCRIPT = """<script>
-(function(){
- const nav=document.querySelector('.strip [aria-label="Application workflows"]');
- const popular=document.querySelector('.strip .pdfline');
- if(!nav||!popular)return;
- const panel=document.createElement('div'),more=document.createElement('details');
- panel.className='mobile-tools';
- const summary=document.createElement('summary');
- summary.textContent='More photo, visa and PDF tools';
- more.append(summary);
- const quick=nav.querySelector('[data-next="home-upload-check"]');
- const wide=window.matchMedia('(max-width:820px)');
- const originals=[popular,nav];
- const anchor=document.createComment('tool links');
- popular.before(anchor);
- function arrange(){
-   if(!wide.matches){panel.remove();anchor.after(...originals);return;}
-   if(panel.isConnected)return;
-   const link=quick.cloneNode(true);
-   link.textContent='Check & fix upload errors';
-   panel.replaceChildren(link,more);
-   more.replaceChildren(summary);
-   for(const p of [popular,...nav.querySelectorAll('.packline')]){
-     const group=p.cloneNode(false),title=document.createElement('span');
-     title.className='group-title';
-     title.textContent=p.querySelector(':scope > b')?.textContent||(p.lang==='id'?'Bahasa Indonesia':'Popular');
-     group.append(title);
-     for(const a of p.querySelectorAll('a')){
-       if(a===quick)continue;
-       group.append(a.cloneNode(true));
-     }
-     more.append(group);
-   }
-   originals.forEach(n=>n.remove());anchor.after(panel);
- }
- if(quick){arrange();wide.addEventListener('change',arrange);}
-})();
-</script>"""
-
 def photo_preloads():
     return f"""<link rel="preload" as="script" href="seg/selfie_segmentation.js">
 <link rel="preload" as="script" href="fd/face_detection.js">
@@ -1404,27 +1353,119 @@ def head(title, desc, url, ld, extra='', robots=''):
 <link rel="stylesheet" href="{v('assets/app.css')}">
 {COUNTER}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-{extra}{(MOBILE_TOOLS_CSS + chr(10)) if url in (URL, URL + 'application-pack/') else ''}{photo_preloads() if url == URL else ''}</head>
+{extra}{(MOBILE_TOOLS_CSS + chr(10)) if url == URL + 'application-pack/' else ''}{photo_preloads() if url == URL else ''}</head>
 """
 
 
-HOME_EXTRA = """<h2>What the photo maker does</h2>
-<div class="baslide" aria-label="Before and after example"><svg viewBox="0 0 350 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="350" height="450" fill="#ffffff"/><g transform="translate(0 -18) scale(1)"><path d="M95 450c6-70 44-98 80-98s74 28 80 98z" fill="#2f6f9f"/><rect x="157" y="300" width="36" height="52" rx="12" fill="#b97f5d"/><ellipse cx="175" cy="225" rx="62" ry="80" fill="#c98f6b"/><path d="M112 212c0-72 126-72 126 0 0-38-26-64-63-64s-63 26-63 64z" fill="#3b2a20"/><ellipse cx="152" cy="228" rx="7" ry="5" fill="#2b2b2b"/><ellipse cx="198" cy="228" rx="7" ry="5" fill="#2b2b2b"/><path d="M160 272q15 8 30 0" stroke="#7a4a35" stroke-width="4" fill="none" stroke-linecap="round"/></g><g stroke="#0f7f81" stroke-dasharray="6 5" stroke-width="2"><line x1="0" y1="120" x2="350" y2="120"/><line x1="0" y1="312" x2="350" y2="312"/></g><text x="12" y="438" font-size="20" font-weight="700" fill="#0f7f81">35×45 mm · right size &amp; KB ✓</text></svg><div class="ba-before"><svg viewBox="0 0 350 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="350" height="450" fill="#cfd8c4"/><rect width="350" height="150" fill="#9fb3c8"/><rect x="262" y="40" width="60" height="140" fill="#7a5c3e"/><circle cx="52" cy="70" r="24" fill="#f1d27a"/><rect x="0" y="330" width="350" height="120" fill="#a99a7f"/><g transform="translate(58 40) rotate(-9 175 300) scale(.82)"><path d="M95 450c6-70 44-98 80-98s74 28 80 98z" fill="#2f6f9f"/><rect x="157" y="300" width="36" height="52" rx="12" fill="#b97f5d"/><ellipse cx="175" cy="225" rx="62" ry="80" fill="#c98f6b"/><path d="M112 212c0-72 126-72 126 0 0-38-26-64-63-64s-63 26-63 64z" fill="#3b2a20"/><ellipse cx="152" cy="228" rx="7" ry="5" fill="#2b2b2b"/><ellipse cx="198" cy="228" rx="7" ry="5" fill="#2b2b2b"/><path d="M160 272q15 8 30 0" stroke="#7a4a35" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg></div><div class="ba-line"></div><span class="ba-tag l">Before</span><span class="ba-tag r">After</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
-<p class="note" style="max-width:420px">Drag the slider: a phone photo with a busy background and a tilted head becomes a passport photo with a plain background, the head straight, centred and sized – plus a 4×6 print sheet with several copies. Illustration only – your own photo stays on your device.</p>
+# ---------- homepage (23 Dec 2026: US passport and visa photos only; everything else is one tap away on /all-tools/) ----------
+HOME_OTHER = ['uk-passport-photo', 'schengen-visa-photo', 'canada-passport-photo', 'canada-visa-photo', 'australia-passport-photo', 'new-zealand-passport-photo',
+              'india-passport-photo', 'oci-photo', 'indian-visa-photo', 'china-visa-photo', 'ireland-passport-photo-online']
+
+HOME_GUIDE = """<h2>Which US photo do you need?</h2>
+<ul class="uscards">
+<li><a href="us-passport-photo/" data-next="home-us-passport"><b>US passport</b><span>New passport or renewal by mail. A 2×2 inch print.</span></a></li>
+<li><a href="us-visa-photo/" data-next="home-us-visa"><b>US visa (DS-160)</b><span>Square JPEG, 600×600 px, 240 KB or less.</span></a></li>
+<li><a href="us-passport-renewal/" data-next="home-us-renewal"><b>Passport renewal</b><span>Online or by mail: which one, the fee and the photo.</span></a></li>
+<li><a href="ds-160-photo-upload-error/" data-next="home-ds160-error"><b>DS-160 photo rejected</b><span>What the error means and how to fix it.</span></a></li>
+<li><a href="dv-lottery-photo/" data-next="home-dv"><b>Green card lottery (DV)</b><span>One digital photo for each person.</span></a></li>
+<li><a href="baby-passport-photo/" data-next="home-baby"><b>Baby passport</b><span>How to photograph a newborn at home.</span></a></li>
+</ul>
+<h2>US photo rules</h2>
+<table>
+<tr><th>Print size</th><td>2×2 inches (51×51 mm)</td></tr>
+<tr><th>Digital size for a visa</th><td>Square JPEG, 600×600 to 1200×1200 px, 240 KB or less</td></tr>
+<tr><th>Head height</th><td>1 to 1 3/8 inches, chin to top of head (50–69% of the photo)</td></tr>
+<tr><th>Background</th><td>Plain white or off-white, no shadows</td></tr>
+<tr><th>Glasses</th><td>Take them off</td></tr>
+<tr><th>Editing</th><td>Not allowed, including changing the background</td></tr>
+<tr><th>How recent</th><td>Taken in the last 6 months</td></tr>
+</table>
+<p class="note">Checked on {CHECKED} against the <a href="https://travel.state.gov/content/travel/en/passports/how-apply/photos.html" rel="nofollow">US Department of State photo rules</a>. If they differ, follow the official page.</p>
+<h2>How it works</h2>
+<ol>
+<li><b>Take the photo.</b> Stand in front of a plain white wall, facing a window. Ask someone to take it from about 4 feet away.</li>
+<li><b>Add it above.</b> Your head is sized and centered for you. Your face and background are not edited.</li>
+<li><b>Download it.</b> Use the digital photo online, or print the 4×6 sheet at a pharmacy and cut out your 2×2 photos.</li>
+</ol>
 <h2>Questions</h2>
-<h3>Is it really free?</h3>
+<h3>Is it free?</h3>
 <p>Yes. You can download the digital photo and the 4×6 print sheet with no watermark and no sign-up.</p>
 <h3>Is my photo uploaded anywhere?</h3>
-<p>No. Background removal, face placement and resizing run in your own browser, so your photo never leaves your phone or computer. <a href="why-no-upload/">How to check this yourself</a>.</p>
+<p>No. Everything runs in your own browser, so your photo never leaves your phone or computer. <a href="why-no-upload/">How to check this yourself</a>.</p>
 <h3>Will my photo be accepted?</h3>
-<p>The tool sets the size, file size (KB) and head height from each document's official rules and checks your photo before you download it. The passport or visa office makes the final decision, so also follow the lighting and expression tips, and use a recent photo.</p>
-<h3>How do I print passport photos at a shop?</h3>
-<p>Download the print sheet and print it as a normal 4×6 inch (10×15 cm) photo at any photo shop, pharmacy or kiosk, then cut along the lines. One print gives you several copies.</p>
+<p>The tool sets the size and head height from the official rules and checks your photo before you download it. The passport or visa office makes the final decision, so follow the lighting and background tips too.</p>
+<h3>Why don't you replace my background with white?</h3>
+<p>The State Department does not accept photos changed with software, apps, filters or AI. For US photos the tool keeps your real background and warns you if the wall is not plain and light.</p>
 <h3>Can I take the photo with my phone?</h3>
-<p>Yes. For best results, ask someone to take it from about 1–1.5 m away at eye level, against a plain light wall, in even daylight. Selfies held at arm's length often distort the face.</p>
-<h3>Which documents does it cover?</h3>
-<p>US passport and visa (DS-160), UK, Irish online, Schengen, Canadian passport and IRCC visa, Australian, Indian passport, Passport Seva, OCI, Indian e-Visa, China visa, baby passport photos and exam or job form photos with any size and KB limit.</p>
+<p>Yes. Have someone else take it at eye level. Selfies held at arm's length often distort the face.</p>
+<h2>Need a photo for another country?</h2>
+<p>Choose it in step 1 above, or open its guide: {OTHER}. <a href="passport-photo-size-by-country/">Compare all sizes</a>.</p>
+<p>Visa agent or photo shop? <a href="for-visa-agents/" data-next="agent-page">See a client page with your own name on it</a>. Need a photo from someone else? <a href="request-a-photo/" data-next="request-photo">Send them a link</a>.</p>
 """
+
+HOME_NAV_US = ['us-passport-photo', 'us-visa-photo', 'us-passport-renewal', 'ds-160-photo-upload-error', 'dv-lottery-photo', 'baby-passport-photo', 'passport-photo-checker', 'passport-photo-rejected']
+
+# First visit starts on the US photo; a returning visitor's own last choice and ?doc= links still win.
+HOME_DOC_JS = """<script>
+(function(){var s=null;try{s=localStorage.getItem('vpb-doc')}catch(e){}
+if(s)return;window.DEFAULT_DOC='us';
+document.addEventListener('DOMContentLoaded',function(){var d=document.getElementById('doc');
+if(d)d.addEventListener('change',function(){try{localStorage.setItem('vpb-doc',d.value)}catch(e){}});});})();
+</script>
+"""
+
+
+def home_guide():
+    other = ', '.join(f'<a href="{s}/">{e(short_name(s))}</a>' for s in HOME_OTHER)
+    return HOME_GUIDE.replace('{CHECKED}', checked_date()).replace('{OTHER}', other)
+
+
+def home_navbar():
+    """Brand, US photo menu, All tools and search. No PDF/image/safety menus and no phone tab bar."""
+    links = ''.join(f'<a href="{s}/">{e(NAV_LABEL.get(s) or short_name(s))}</a>' for s in HOME_NAV_US)
+    bar = tabbar()
+    find = '<div class="tscrim" hidden></div>' + bar[bar.index('<div class="tsheet" id="ts-find"'):]
+    return ('<a class="skip" href="#content">Skip to main content</a>'
+            '<nav class="topnav" aria-label="Main menu"><a class="brand" href="">VisaPhotoBooth</a>'
+            f'<details class="dd" data-nav="photos"><summary>US photos</summary><div class="mm"><div>{links}</div></div></details>'
+            '<a class="navall" href="all-tools/" data-next="home-all-tools">All tools</a>'
+            '<button type="button" class="findbtn" data-sheet="find" aria-label="Find a tool">🔍</button></nav>' + find)
+
+
+def home_footer():
+    return ('<footer class="foot"><p><a href="all-tools/">All tools</a><a href="passport-photo-size-by-country/">Photo sizes by country</a>'
+            '<a href="why-no-upload/">Why nothing is uploaded</a><a href="add-to-your-site/">Add to your website</a><a href="about/">About</a>'
+            '<a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="contact/">Contact / report a problem</a></p>'
+            # kept on purpose: this page already gets Google visits, so it keeps its homepage link
+            '<p lang="id"><a href="id/kompres-pdf/" data-next="home-id-compress-pdf">Bahasa Indonesia: Kompres PDF</a></p>'
+            f'<p class="fmail">Questions or a rejected photo? Email {email_link()}</p>'
+            '<p>Your photo is processed on your own device and never uploaded. Not affiliated with any government.</p></footer>')
+
+
+def all_tools_html():
+    """Every page, grouped. Built from the same lists as the menus; anything not in a menu lands in the last group."""
+    groups, seen = [], {'', 'all-tools', 'privacy', 'terms', 'contact', 'about', 'for-visa-agents', 'add-to-your-site'}
+    P = NAV_PHOTOS
+    order = [('US passport and visa photos', HOME_NAV_US), ('Photos for other countries', P[0][1]),
+             ('Check and prepare', P[1][1] + ['passport-size-photo']), ('PDF tools', TAB_SHEETS[1][3][0][1] + TAB_SHEETS[1][3][1][1]),
+             ('Image tools', TAB_SHEETS[2][3][0][1] + TAB_SHEETS[2][3][1][1] + TAB_SHEETS[2][3][2][1]),
+             ('Visa letters', NAV_FILES[3][1]), ('Protect your documents', ['watermark-id-copy', 'redact-document', 'scam-message-checker', 'why-no-upload']),
+             ('Exam and Indian forms', P[2][1] + P[3][1])]
+    for name, slugs in order:
+        new = [x for x in dict.fromkeys(slugs) if x not in seen]
+        seen.update(new)
+        groups.append((name, new))
+    rest = [x[0] for x in PAGES + TOOLS + INFO if x[0] not in seen]
+    groups.append(('More tools', rest))
+    out = ''
+    for name, slugs in groups:
+        extra = '<li><a href="passport-photo-sheet-calculator/">Photo sheet calculator</a></li>' if name == 'More tools' else ''
+        out += (f'<section{din_all(slugs)}><h2>{e(name)}</h2><ul class="rel">'
+                + ''.join(f'<li{din(x)}><a href="{x}/">{e(NAV_LABEL.get(x) or short_name(x))}</a></li>' for x in slugs) + extra + '</ul></section>\n')
+    for k, v_ in LANGS.items():
+        out += (f'<section lang="{k}"{" data-in" if k == "hi" else ""}><h2><a href="{k}/">{e(v_["name"])}</a></h2><ul class="rel">'
+                + ''.join(f'<li><a href="{t[0]}/">{e(t[6])}</a></li>' for t in v_['pages'].values()) + '</ul></section>\n')
+    return out
 
 
 def checked_date():
@@ -1457,10 +1498,9 @@ def simple_photo_home(page):
     start = page.index('<header class="strip">')
     end = page.index('<main class="band"', start)
     intro = page[start:end]
-    links = intro[intro.index('<p class="checked">'):intro.index('</header>')].split('<script>')[0]
     title = intro.split('<h1>')[1].split('</h1>')[0]
     header = f"""<header class="strip simple-photo">
-<h1>{title}</h1><span>Free · No watermark · <a style="color:inherit;text-decoration:underline" href="application-pack/#upload-check" data-next="home-rejection">Photo rejected? Fix it</a></span>
+<h1>{title}</h1><span>2×2 inch · Free · No watermark · <a style="color:inherit;text-decoration:underline" href="passport-photo-rejected/" data-next="home-rejection">Photo rejected? Fix it</a></span>
 </header>
 <style>
 header.simple-photo{{padding-block:14px}}
@@ -1470,13 +1510,22 @@ header.simple-photo{{padding-block:14px}}
 #content:not(.fl) .app{{max-width:620px;margin:auto;grid-template-columns:minmax(0,1fr);gap:12px}}
 #content:not(.fl) label.empty{{aspect-ratio:auto!important;min-height:165px;max-width:100%;padding:16px}}
 #content .priv{{margin-top:10px}}
-.photo-more summary,#photo-options summary{{cursor:pointer;padding:12px 0;font-weight:700}}
-.photo-more p{{max-width:75ch}}
+#photo-options summary{{cursor:pointer;padding:12px 0;font-weight:700}}
+.topnav .mm{{grid-template-columns:minmax(240px,1fr)}}
+.navall{{color:#fff;font:600 15px Inter,sans-serif;text-decoration:none;padding:10px 14px;min-height:44px;box-sizing:border-box;display:flex;align-items:center;border-radius:999px;white-space:nowrap}}
+.navall:hover{{background:rgba(255,255,255,.14)}}
+.uscards{{list-style:none;padding:0;margin:14px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+.uscards li{{margin:0}}
+.guide .uscards a{{display:block;height:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}}
+.guide .uscards a:hover{{border-color:var(--link)}}
+.uscards b{{display:block;color:var(--link)}}
+.uscards span{{font-size:15px;color:var(--mut)}}
+@media(max-width:600px){{body{{padding-bottom:0}}.sbar{{bottom:0}}.installbar{{bottom:12px}}.uscards{{grid-template-columns:1fr}}}}
 @media(max-width:760px){{#photo-options summary{{display:none}}}}
 </style>
 """
     page = page[:start] + header + page[end:]
-    page = page.replace('<p class="stepl"><span class="num" aria-hidden="true">3</span>Adjust if needed</p>', '<details id="photo-options"><summary>Adjust background, zoom or brightness</summary>', 1)
+    page = page.replace('<p class="stepl"><span class="num" aria-hidden="true">3</span>Adjust if needed</p>', '<details id="photo-options"><summary>Adjust the photo</summary>', 1)
     page = page.replace('<ul class="tips" id="tips">', '</details><ul class="tips" id="tips">', 1)
     page = page.replace('Front-facing, against a plain light wall. Then drag to move and pinch or use the slider to zoom.', 'Face the camera against a plain, light wall.')
     page = page.replace('📷 Tap here to choose a photo', '📷 Choose a photo')
@@ -1492,8 +1541,8 @@ header.simple-photo{{padding-block:14px}}
  else phone.addListener(sync);
 })();
 </script>
-<details class="strip photo-more"><summary>More tools, languages and photo size sources</summary>""" + links + '</details>'
-    return page.replace('<nav class="everyday"', below + '<nav class="everyday"', 1)
+"""
+    return page.replace('<article class="guide"', below + '<article class="guide"', 1)
 
 
 def tool_page(slug, doc, title, desc, h1, lede, short):
@@ -1501,19 +1550,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
     if slug:
         guide = open(os.path.join(ROOT, 'content', slug + '.html'), encoding='utf-8').read()
     else:
-        items = ''.join(f'<li><a href="{p[0]}/">{e(p[6])}</a></li>' for p in PAGES[1:])
-        guide = (
-                 '<h2>Which photo do you need?</h2>\n'
-                 '<p>Pick your document below for its exact rules, or choose it in step 1 above. All sizes side by side: <a href="passport-photo-size-by-country/">passport and visa photo size by country</a>.</p>\n'
-                 f'<details class="alldocs"><summary>See all {len(PAGES)-1} photo guides</summary><ul>{items}</ul></details>\n'
-                 '<h2>Why use this photo maker?</h2>\n<ul>\n'
-                 '<li><b>Private</b> – your photo is processed on your own device and is never uploaded.</li>\n'
-                 '<li><b>Correct size</b> – head height, pixels and file size (KB) set for each document.</li>\n'
-                 '<li><b>Print at any shop</b> – a 4×6 inch sheet with several copies at the exact size.</li>\n'
-                 '<li><b>Background removal</b> – replaced with white, cream or light grey where the rules allow it.</li>\n</ul>\n'
-                 '<p>Need a photo from someone else? <a href="request-a-photo/" data-next="request-photo">Send them a link with the right size already set.</a></p>\n'
-                 '<p>Help clients prepare applications? <a href="add-to-your-site/" data-next="partner-resource">Get free links, website buttons and a printable poster for agencies and photo shops.</a> Visa agent? <a href="for-visa-agents/" data-next="agent-page">Preview a client page with your own name on it.</a></p>\n'
-                 + HOME_EXTRA)
+        guide = home_guide()
     graph = [{
         '@type': 'WebApplication', 'name': re.sub(r' –.*', '', title), 'url': url, 'description': desc,
         'applicationCategory': 'MultimediaApplication', 'operatingSystem': 'Any (runs in the browser)',
@@ -1543,27 +1580,25 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
     if qa:
         graph.append({'@type': 'FAQPage', 'mainEntity': [
             {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in qa]})
-    extra = f'<script>window.DEFAULT_DOC="{doc}";</script>\n' if doc else ''
+    extra = f'<script>window.DEFAULT_DOC="{doc}";</script>\n' if doc else ('' if slug else HOME_DOC_JS)
     if slug in EX_PAGES:
         extra += f'<script>window.EX_DEFAULT={json.dumps(EX_PAGES[slug][0])};window.STAMP_DEFAULT={"true" if EX_PAGES[slug][1] else "false"};</script>\n'
     page = (head(title, desc, url, {'@context': 'https://schema.org', '@graph': graph}, extra) +
             f"""<body>
-{navbar()}
+{navbar() if slug else home_navbar()}
 <header class="strip">
   <h1>{h1}</h1>
   <p>{lede}</p>
   <p class="checked">✓ Sizes checked against official government sources on {checked_date()} · <a href="passport-photo-size-by-country/">See the sources</a></p>
-  {'<p class="pdfline">Popular: <a href="us-visa-photo/">US visa</a> · <a href="schengen-visa-photo/">Schengen</a> · <a href="passport-size-photo/">Passport size (3.5×4.5 cm)</a> · <a href="visa-application-kit/"><b>Visa kit →</b></a></p>' if not slug else ''}
   {pack_line(slug)}
-  {recent_row() if not slug else ''}
-{(MOBILE_TOOLS_SCRIPT + chr(10)) if not slug else ''}</header>
+  
+</header>
 <aside class="launch" aria-label="Free to use">✅ <b>100% free</b> — no watermark, no sign-up. Make and download your photo now.</aside>
 {APP if slug else APP.replace('<select id="doc"></select>', '<select id="doc"><option disabled selected>Loading photo sizes…</option></select>')}
 {next_steps(NEXT_PHOTO.get(slug, NEXT_PHOTO['']), slug)}
-{everyday_nav() if not slug else ''}
 <article class="guide" role="region" aria-label="Guide">
 {guide}</article>
-{footer()}
+{footer() if slug else home_footer()}
 
 <script defer src="seg/selfie_segmentation.js"></script>
 <script defer src="fd/face_detection.js"></script>
@@ -2280,6 +2315,7 @@ def info_page(slug, title, desc):
     body = body.replace('{EMAIL}', email_link('big')).replace('{AFF_KIT}', aff_kit()).replace('{ADS_PRIVACY}', AD_PRIVACY if ADSENSE_CLIENT else '')
     if '{WAIT_ALL}' in body and WAIT:
         body = wait_html(body)
+    body = body.replace('{ALL_TOOLS}', all_tools_html())
     if '{RULES_TABLE}' in body:
         body = body.replace('{RULES_TABLE}', rules_table()).replace('{RULES_CHECKED}', checked_date())
     ld = {'@context': 'https://schema.org', '@type': 'ContactPage' if slug == 'contact' else 'WebPage', 'name': title, 'url': url}

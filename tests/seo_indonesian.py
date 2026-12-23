@@ -73,7 +73,6 @@ def main():
 
 def test_application_workflow():
     for slug, prefix, destinations in [
-        ("", "home-workflow-", ("application-pack/", "visa-application-kit/", "photos-to-pdf/", "compress-pdf/", "passport-photo-checker/", "passport-expiry-reminder/", "scam-message-checker/")),
         ("application-pack/", "pack-workflow-", ("visa-application-kit/", "photos-to-pdf/", "compress-pdf/", "passport-photo-checker/", "passport-expiry-reminder/")),
     ]:
         raw = (ROOT / slug / "index.html").read_text(encoding="utf-8")
@@ -84,6 +83,15 @@ def test_application_workflow():
             assert re.search(r'href="' + re.escape(destination) + r'" data-next="' + prefix + r'[^"]+"', raw), destination
             assert (ROOT / destination / "index.html").is_file(), destination
         print("PASS workflow", slug or "/")
+    # Homepage covers US photos only (23 Dec 2026); every other page must stay reachable from /all-tools/.
+    home = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'href="all-tools/"' in home
+    hub = (ROOT / "all-tools/index.html").read_text(encoding="utf-8")
+    body = hub[hub.index("<article"):hub.index("</article>")]
+    skip = {"", "all-tools/", "about/", "privacy/", "terms/", "contact/", "for-visa-agents/", "add-to-your-site/"}
+    for path in re.findall(r"<loc>" + re.escape(ORIGIN) + r"([^<]*)</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8")):
+        assert path in skip or f'href="{path}"' in body, "missing from all-tools: " + path
+    print("PASS all-tools lists every page")
     assert (ROOT / "content/application-pack.html").read_text(encoding="utf-8").strip() in (ROOT / "application-pack/index.html").read_text(encoding="utf-8")
 
 if __name__ == "__main__":
