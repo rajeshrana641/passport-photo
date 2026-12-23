@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 — Sponsorship letter and itinerary: fixes and fuller guides
+- Fix: the sponsor letter called the applicant "my father" when the sponsor was the father. It now says "am the father of". Add sponsor phone and email.
+- Fix: itinerary dropped places on one-night stops and hid day stops. New checks: nights no stop covers, stops with no address, countries where a host needs an official form.
+- Fix: PDF printed ₹ and letters such as ł or ř as "?". Unprintable scripts now give a warning.
+- Both guides rewritten with more samples and official sources. Rebuilt only the four letter pages, keeping the live menu and footer.
+- Baseline (Search Console, 2–21 Dec): letter pages 76 impressions, position 64.8; itinerary page 26 impressions, position 87.4; 0 clicks.
+
 ## 2026-12-23 — Request a photo by link or QR
 - New /request-a-photo/ (assets/request.js) and assets/request-tool.js on the form photo and signature pages, which only acts on ?pack=rq-… links. Application pack unchanged.
 - Linked from the homepage guide, /for-visa-agents/ and /add-to-your-site/. Built only the new page; source and output of the others edited together.

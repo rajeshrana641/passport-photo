@@ -4,7 +4,7 @@
    - Versioned scripts/styles (?v=hash): saved copy first, they never change.
    - Big libraries (face detection, background removal, HEIC): saved the first time a page uses them.
    - Shared files are kept in this browser's cache only until the tool opens them. */
-const VERSION='0be204db4b';
+const VERSION='5b1e47aa27';
 const CORE=[
  "/",
  "/compress-image/",
@@ -48,7 +48,7 @@ const CORE=[
  "/assets/signpdf.js?v=6c332001",
  "/assets/compresspdf.js?v=fc6eb53e",
  "/assets/checker.js?v=0bfd369e",
- "/assets/letters.js?v=29153ec7",
+ "/assets/letters.js?v=e2b33474",
  "/assets/scamcheck.js?v=729f738b",
  "/assets/pdftools.js?v=b12c3fa6",
  "/assets/ocr.js?v=73367a78",

@@ -459,8 +459,8 @@ TOOLS += [
   'Visa cover letter generator',
   'Answer a few questions and get a clear, signed-ready cover letter for your Schengen, UK or other visitor visa. Free, and nothing is uploaded.',
   'Visa cover letter', ['schengen-travel-itinerary', 'leave-letter-for-visa', 'visa-document-checklist']),
- ('schengen-travel-itinerary', 'letters', {'doc': 'itin', 'dest': 'sch'}, 'Travel Itinerary for Schengen Visa – Free Generator & PDF',
-  'Turn your cities, dates and hotels into a day-by-day travel itinerary PDF for your Schengen visa. Checks 90/180 days and which embassy to apply to. Free.',
+ ('schengen-travel-itinerary', 'letters', {'doc': 'itin', 'dest': 'sch'}, 'Travel Itinerary for Schengen Visa – Samples & Free PDF',
+  'See two sample Schengen visa itineraries, then make your own day-by-day PDF. Checks for missing nights, the 90/180-day limit and which embassy to use. Free.',
   'Travel itinerary for a Schengen visa',
   'Add your stops and get a clean day-by-day itinerary the embassy can read in a minute – matched to your dates and hotels.',
   'Schengen travel itinerary', ['visa-cover-letter', 'schengen-visa-photo', 'visa-document-checklist']),
@@ -469,8 +469,8 @@ TOOLS += [
   'Leave letter / NOC for a visa – in Word &amp; PDF',
   'Prepare the leave sanction letter for your HR to print on the company letterhead, sign and stamp. Takes two minutes.',
   'Leave letter / NOC for visa', ['visa-cover-letter', 'sign-pdf', 'compress-pdf-to-1mb']),
- ('sponsorship-letter-for-visa', 'letters', {'doc': 'sponsor', 'dest': 'sch'}, 'Sponsorship Letter for Visa (Schengen, Tourist) – Free Generator & PDF',
-  'Write the letter your sponsor signs to pay for your visa trip: who they are, what they cover and what is enclosed. For Schengen, UK and other visas. Free.',
+ ('sponsorship-letter-for-visa', 'letters', {'doc': 'sponsor', 'dest': 'sch'}, 'Sponsorship Letter for Schengen & Tourist Visa – Samples, PDF',
+  'Sponsorship letter samples for a parent, spouse or host, plus a free generator (Word or PDF). See which Schengen countries want an official form instead.',
   'Sponsorship letter for a visa',
   'When a parent, relative or friend pays for your trip, they sign this letter and add their bank statements.',
   'Sponsorship letter for visa', ['visa-cover-letter', 'schengen-travel-itinerary', 'photos-to-pdf']),
@@ -980,7 +980,8 @@ TOOL_APPS = {
           <div id="l-sp">
             <div class="row"><div><label for="l-sname">Sponsor's full name</label><input id="l-sname" type="text"></div><div><label for="l-srel">Sponsor is my…</label><input id="l-srel" type="text" placeholder="father / brother / friend"></div></div>
             <div data-for="sponsor"><div class="row"><div><label for="l-sid">Sponsor's passport / ID no.</label><input id="l-sid" type="text"></div><div><label for="l-socc">Sponsor's occupation</label><input id="l-socc" type="text"></div></div>
-            <label for="l-saddr">Sponsor's address</label><textarea id="l-saddr" rows="2"></textarea></div>
+            <label for="l-saddr">Sponsor's address</label><textarea id="l-saddr" rows="2"></textarea>
+            <div class="row"><div><label for="l-sphone">Sponsor's phone</label><input id="l-sphone" type="text" inputmode="tel"></div><div><label for="l-semail">Sponsor's email</label><input id="l-semail" type="text" inputmode="email"></div></div></div>
             <label for="l-spay">They will pay for <span class="opt">(optional)</span></label><input id="l-spay" type="text" placeholder="all costs: flights, hotels, insurance and daily expenses">
           </div>
         </fieldset>
