@@ -247,8 +247,11 @@ WAIT, WAIT_HIST = _load_wait()
 if WAIT:
     _wd = datetime.date.fromisoformat(WAIT['updated'])
     WAIT_MONTH = _wd.strftime('%B %Y')
-    INFO = [(sl, f'US Visa Wait Times – India & Every US Embassy ({_wd.strftime("%b %Y")})',
-             'US visa interview wait times in New Delhi, Mumbai, Chennai, Hyderabad, Kolkata and every US embassy: visitor B1/B2, student F1 and work visas.')
+    _wn = {r['post'].split(' (')[0]: r['b1b2_next'] for r in WAIT['posts'] if r['country'] == 'India' and r['b1b2_next'] is not None}
+    _wlo, _whi = (min(_wn, key=_wn.get), max(_wn, key=_wn.get)) if _wn else ('', '')
+    _wtop = f'{_whi.replace("New ", "")} {_wn[_whi]:g}, {_wlo.replace("New ", "")} {_wn[_wlo]:g}' if _wn and _wn[_wlo] >= 0.5 and _wn[_whi] > _wn[_wlo] else ''
+    INFO = [(sl, f'US Visa Wait Time India ({_wd.strftime("%b %Y")})' + (f': {_wtop} Months' if _wtop else ' & Every US Embassy'),
+             f'B1/B2, F1 and H-1B interview waits in Delhi, Mumbai, Chennai, Hyderabad, Kolkata and every US embassy, from the {_wd.day} {_wd.strftime("%b %Y")} official table.')
             if sl == 'us-visa-wait-times' else (sl, t, d) for sl, t, d in INFO]
 else:
     INFO = [x for x in INFO if x[0] != 'us-visa-wait-times']
@@ -280,6 +283,40 @@ def wait_change(post):
     return ('▼ ' if new < old else '▲ ') + f'{abs(new - old):g} mo'
 
 
+def wait_story():
+    """What moved since the previous State Department table: India in words, then the largest moves worldwide."""
+    prev = wait_prev()
+    if not prev:
+        return ''
+    keys = sorted(WAIT_HIST)
+    d0 = datetime.date.fromisoformat(keys[-2]); d1 = datetime.date.fromisoformat(keys[-1])
+    day = lambda d: f'{d.day} {d.strftime("%B %Y")}'
+    short = lambda p: p.split(' (')[0]
+    t = lambda v: 'under 2 weeks' if v < 0.5 else f'{v:g} month' + ('' if v == 1 else 's')
+    mv = [(r['post'], r['country'], prev[r['post']][1], r['b1b2_next']) for r in WAIT['posts']
+          if r['post'] in prev and prev[r['post']][1] is not None and r['b1b2_next'] is not None]
+    items = ''
+    for r in sorted((x for x in mv if x[1] == 'India'), key=lambda x: x[3] - x[2]):
+        word = 'shorter' if r[3] < r[2] else 'longer' if r[3] > r[2] else 'no change'
+        items += f'<li><b>{e(short(r[0]))}:</b> ' + (f'{t(r[2])} → {t(r[3])} ({word})' if r[2] != r[3] else f'{t(r[3])} (no change)') + '</li>'
+    row = lambda r: f'<li>{e(short(r[0]))}{', ' + e(r[1]) if r[1] and r[1] != short(r[0]) else ''}: {t(r[2])} → {t(r[3])}</li>'
+    down = [r for r in sorted(mv, key=lambda x: (x[3] - x[2], x[0])) if r[3] - r[2] <= -1][:5]
+    up = [r for r in sorted(mv, key=lambda x: (x[2] - x[3], x[0])) if r[3] - r[2] >= 1][:5]
+    out = f'<h2 id="changes">What changed between {day(d0)} and {day(d1)}</h2><p>Next available visitor (B1/B2) interview in India:</p><ul>{items}</ul>'
+    ind = sorted((x for x in mv if x[1] == 'India'), key=lambda x: x[3])
+    if ind:
+        import urllib.parse
+        msg = (f'US visitor visa (B1/B2) interview wait in India, official figures of {day(d1)}: ' +
+               ', '.join(f'{short(r[0])} {t(r[3])}' for r in ind) + f'. All cities and visa types: {URL}us-visa-wait-times/')
+        out += f'<p><a class="btn sec" href="https://wa.me/?text={urllib.parse.quote(msg)}" target="_blank" rel="noopener">Share these on WhatsApp</a></p>'
+    if down:
+        out += f'<h3>Among the largest falls worldwide</h3><ul>{"".join(map(row, down))}</ul>'
+    if up:
+        out += f'<h3>Among the largest rises worldwide</h3><ul>{"".join(map(row, up))}</ul>'
+    return out + ('<p class="note">Worked out by VisaPhotoBooth from the two State Department tables. Journalists and bloggers are welcome to reuse '
+                  'these figures with a link to this page. An estimate can move a lot in a month when an embassy opens or fills interview slots.</p>')
+
+
 def wait_html(body):
     india = sorted([r for r in WAIT['posts'] if r['country'] == 'India'], key=lambda r: (r['b1b2_next'] is None, r['b1b2_next'] or 0))
     short = lambda p: p.split(' (')[0]
@@ -304,7 +341,7 @@ def wait_html(body):
              ''.join(f'<th>{e(n)}</th>' for _, n in WAIT_COLS) + f'</tr></thead><tbody>{allrows}</tbody></table></div>')
     upd = datetime.date.fromisoformat(WAIT['updated'])
     return (body.replace('{WAIT_UPDATED}', f'{upd.day} {upd.strftime("%B %Y")}').replace('{WAIT_INDIA_LEAD}', lead)
-                .replace('{WAIT_INDIA}', t_in).replace('{WAIT_ALL}', t_all))
+                .replace('{WAIT_STORY}', wait_story()).replace('{WAIT_INDIA}', t_in).replace('{WAIT_ALL}', t_all))
 
 
 # Everyday tools: slug, tool, preset, <title>, meta description, h1, lede, link text, related slugs

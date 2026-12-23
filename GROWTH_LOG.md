@@ -10,6 +10,12 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-23 – US visa wait times: 18 December table, "what changed" section
+- Owner asked for traffic with full authority. The State Department updated its table on 18 Dec; the page still showed 24 Nov. Copied in Chrome (243 rows, checked by SHA-256 against the live page).
+- New: what changed since the last table (India + largest moves worldwide), WhatsApp share line, month and two city figures in the title. All of it refreshes from data on each monthly update. Exception to the 23 Jan title hold: this page had 8 impressions at position 61, so nothing to disturb.
+- Baseline (to 21 Dec): 0 clicks, 8 impressions, position 60.8. Check on 6 Jan.
+- WARNING: build.py output no longer matches the live pages (hand edits on ~120 pages). A full build would undo them, so only this page and its llms.txt line were published. Bring those edits back into build.py before the next full build.
+
 ### 2026-12-23 – "Request a photo" link (/request-a-photo/) – sharing loop, 30-day test
 - Owner approved. A sender (visa agent, HR, school, family) picks a photo and/or signature size and gets one link + QR. The person who opens it makes the files at that size and sends them back by WhatsApp (as a document) or email. The request is inside the link after "#": no server, no sign-up.
 - The one exception to the "no new pages until 23 Jan" hold: it brings visitors without Google and leaves the homepage first screen alone. Homepage only got a text link in the guide.
