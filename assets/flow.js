@@ -1,5 +1,6 @@
 /* VisaPhotoBooth – phone step flow + before/after slider.
-   On phones the photo maker becomes four full-width screens: 1 document → 2 photo → 3 position → 4 check & download.
+   On phones the photo maker becomes three full-width screens: 1 document + photo → 2 position → 3 check & download.
+   Internal screen numbers stay 0, 2, 3 (1 was a separate "add photo" screen, merged into the first on 23 Dec 2026).
    It only adds/removes its own "fl-off" class; app.js keeps working exactly as before (and on desktop nothing changes). */
 (function () {
   'use strict';
@@ -28,7 +29,7 @@
     var s1 = [booth.querySelector('label[for="doc"]'), $('doc'), $('spec'), $('docpick'), $('custom')].filter(Boolean);
     var S = [
       { t: 'Which photo do you need?', el: s1.slice() },
-      { t: 'Add your photo', el: [$('empty'), booth.querySelector('.howto'), $('upl'), $('camgo')] },
+      null,
       { t: 'Line up your face', el: [$('stage'), $('hint'), $('make'), $('upl'), $('fladj')] },
       { t: 'Check and download', el: [$('outs'), $('lockmsg')] }
     ];
@@ -40,8 +41,16 @@
     head.innerHTML = '<div class="flmeta"><button type="button" class="flback" id="flback" aria-label="Back">‹ Back</button><span id="flcount"></span></div><div class="flbar"><i id="flfill"></i></div><p class="fltitle" id="fltitle"></p>';
     app.parentNode.insertBefore(head, app);
     /* screen 1: next button */
-    var nx = document.createElement('button'); nx.type = 'button'; nx.className = 'btn pri flnext'; nx.id = 'flnext'; nx.textContent = 'Next: add your photo ›';
-    ($('custom') || $('spec')).insertAdjacentElement('afterend', nx); S[0].el.push(nx); all.push(nx);
+    var nx = document.createElement('button'); nx.type = 'button'; nx.className = 'btn pri flnext'; nx.id = 'flnext'; nx.textContent = '📷 Choose or take a photo';
+    var pv = document.createElement('p'); pv.className = 'flpriv'; pv.id = 'flpriv'; pv.setAttribute('aria-live', 'polite');
+    var PRIV = '🔒 Your photo stays on this phone. It is never uploaded.'; pv.textContent = PRIV;
+    ($('custom') || $('spec')).insertAdjacentElement('afterend', nx); nx.insertAdjacentElement('afterend', pv);
+    S[0].el.push(nx, pv, booth.querySelector('.howto'), $('camgo')); all.push(nx, pv);
+    var css = document.createElement('style');
+    css.textContent = '.flpriv{display:none}main.fl .flpriv{display:block;margin:10px 0 0;text-align:center;font-size:15px;font-weight:600}main.fl .flpriv.bad{color:#b3261e}';
+    document.head.appendChild(css);
+    var hasPhoto = function () { return !$('stage').classList.contains('hide'); };
+    var label = function () { nx.disabled = false; nx.textContent = hasPhoto() ? 'Next: line up your face ›' : '📷 Choose or take a photo'; };
     /* screen 3: the adjust panel folds away behind one button */
     var adj = document.createElement('button'); adj.type = 'button'; adj.className = 'btn sec fladj'; adj.id = 'fladj'; adj.setAttribute('aria-expanded', 'false'); adj.textContent = '⚙️ Adjust background, zoom, brightness';
     $('make').parentNode.insertBefore(adj, $('make').nextSibling);
@@ -52,13 +61,14 @@
     $('outs').insertBefore(re, $('outs').firstChild);
 
     function show(i, why) {
-      at = Math.max(0, Math.min(3, i));
+      at = Math.max(0, Math.min(3, i)); if (at === 1) at = 0;
       if (!on) return;
-      var want = S[at].el;
+      label();
+      var want = S[at].el, n = at === 0 ? 1 : at;
       all.forEach(function (e) { e.classList.toggle('fl-off', want.indexOf(e) < 0 && !(e === settings && at === 2 && adj.getAttribute('aria-expanded') === 'true')); });
       app.classList.toggle('fl-s4', at === 3);
-      $('flcount').textContent = 'Step ' + (at + 1) + ' of 4';
-      $('flfill').style.width = ((at + 1) * 25) + '%';
+      $('flcount').textContent = 'Step ' + n + ' of 3';
+      $('flfill').style.width = Math.round(n * 100 / 3) + '%';
       $('fltitle').textContent = S[at].t;
       $('flback').hidden = at === 0;
       if (why) { track('flow-' + (at + 1) + '-' + why); window.scrollTo({ top: Math.max(0, main.getBoundingClientRect().top + window.pageYOffset - 4), behavior: 'smooth' }); }
@@ -69,8 +79,8 @@
       if (!on) { all.forEach(function (e) { e.classList.remove('fl-off'); }); return; }
       show(at);
     }
-    nx.addEventListener('click', function () { show($('stage').classList.contains('hide') ? 1 : 2, 'next'); });
-    $('flback').addEventListener('click', function () { show(at === 2 ? 0 : at - 1, 'back'); });
+    nx.addEventListener('click', function () { if (hasPhoto()) { show(2, 'next'); return; } track('flow-choose'); $('file').click(); });
+    $('flback').addEventListener('click', function () { show(at === 3 ? 2 : 0, 'back'); });
     adj.addEventListener('click', function () {
       var open = adj.getAttribute('aria-expanded') !== 'true';
       adj.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -99,8 +109,13 @@
     $('file').addEventListener('change', function () {
       // Leave the current download available when the picker is cancelled.
       if (at === 3 && this.files && this.files.length) show(2, 'new');
-      if (at !== 1) return;
-      var n = 0, t = setInterval(function () { n++; if (at !== 1) { clearInterval(t); return; } if (!$('stage').classList.contains('hide') || n > 60) { clearInterval(t); if (!$('stage').classList.contains('hide')) show(2, 'photo'); } }, 250);
+      if (at !== 0 || !this.files || !this.files.length) return;
+      nx.disabled = true; nx.textContent = 'Opening your photo…';
+      /* the app writes load errors into the settings panel, which is hidden on this screen: repeat them here */
+      var sg = $('segst'), f = this; sg.textContent = ''; pv.textContent = PRIV; pv.classList.remove('bad');
+      var n = 0, t = setInterval(function () { n++; if (at !== 0) { clearInterval(t); return; }
+        if (/could not be opened/.test(sg.textContent)) { clearInterval(t); label(); pv.textContent = sg.textContent; pv.classList.add('bad'); f.value = ''; track('flow-open-error'); return; }
+        if (!$('stage').classList.contains('hide') || n > 60) { clearInterval(t); if (hasPhoto()) show(2, 'photo'); else label(); } }, 250);
     });
     if (mq.addEventListener) mq.addEventListener('change', enable); else if (mq.addListener) mq.addListener(enable);
     enable();

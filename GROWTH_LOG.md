@@ -10,6 +10,12 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-23 – Phone visitors can add a photo from the first screen (one-variable test)
+- Baseline (GoatCounter, to 21 Dec): homepage 122 visitors in 30 days, `1-upload` 3; last 7 days 27 homepage visitors, 0 uploads.
+- Finding: on phones the first screen had only a dropdown and "Next: add your photo"; no upload button and no privacy line. Now "Choose or take a photo" and "Your photo stays on this phone" are on screen 1, and the flow is 3 screens instead of 4. File-open errors were invisible on that screen; they now show under the button.
+- Measure from 24 Dec: `flow-choose` (button tapped) → `1-upload` → `2-made-*` → `3-download-*`, against homepage visitors. Don't change the first screen again until about 100 more homepage visitors, or 23 Jan 2027.
+- Hold: no new pages or title changes until 23 Jan 2027. Compress PDF, 50 KB photo and 1 MB PDF titles changed on 21–22 Dec; let Google settle. Only homepage links to the last two were added.
+
 ### 2026-12-19 (late) – Owner: no payment notice yet; nudge when traffic is enough
 - Owner: payments would hurt traffic, so build traffic on both sites first; Claude nudges him once traffic is enough. The price notice was removed from /about/, /privacy/ and /terms/ (restored to the text before 19 Dec); the AtkaPaisa ads notice was removed too. The 18 Jan reminder was deleted.
 - Thresholds (ROADMAP): VisaPhotoBooth ≥300 real visits/day for 2 weeks and ≥100 photo downloads/week; AtkaPaisa ≥200 visits/day for 2 weeks. The monthly check on the 2nd measures them and sends the nudge when one is met.

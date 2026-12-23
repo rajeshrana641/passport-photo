@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 — Photo button on the first phone screen
+- Merge the "add photo" screen into the first screen (assets/flow.js), with a privacy line, a loading state and visible file-open errors. Desktop unchanged. New events: flow-choose, flow-open-error.
+- Fix stale versions: 34 references to flow.js and one to pack.js still named an older file, so returning visitors could keep outdated code. Add tools_dev/refresh_asset_versions.py (--check reports stale references); run it after editing assets/ without a full build.
+- Add the missing "license" field to the US visa wait times dataset (Search Console notice, 19 Dec).
+- Link the 1 MB PDF and 50 KB photo tools from the homepage.
+- Tested in Chromium at 320, 390, 412 and 1366px: upload, unreadable file, back, change document, make, download; five other photo pages.
+
 ## 2026-12-22 — Yearly plan for agency pages
 - /for-visa-agents/: add ₹4,999 for a full year beside ₹2,999 for 3 months. One payment, no automatic renewal, payment only after approval. Events: agent-plan-y, agent-plan-q.
 

@@ -1174,7 +1174,7 @@ def tabbar():
 
 def everyday_nav():
     row = ''.join(f'<a href="{t}/">{e(short_name(t))}</a>' for t in
-                  ['compress-pdf', 'jpg-to-pdf-under-200kb', 'pdf-to-word', 'remove-background', 'compress-image', 'qr-code-generator'])
+                  ['compress-pdf', 'compress-pdf-to-1mb', 'jpg-to-pdf-under-200kb', 'compress-image', 'compress-image-to-50kb', 'pdf-to-word', 'remove-background', 'qr-code-generator'])
     return ('<nav class="everyday" aria-label="Other free tools"><p class="evh">Other free tools</p><p>' + row
             + '<a href="#vpb-foot-tools"><b>All tools ↓</b></a></p></nav>')
 
@@ -2166,6 +2166,7 @@ def info_page(slug, title, desc):
     if slug == 'us-visa-wait-times' and WAIT:
         ds = {'@type': 'Dataset', 'name': 'US visa interview wait times by embassy and consulate', 'description': desc, 'url': url,
               'creator': {'@type': 'Organization', 'name': 'VisaPhotoBooth', 'url': URL}, 'dateModified': WAIT['updated'],
+              'license': 'https://www.usa.gov/government-works',
               'isBasedOn': WAIT['source'], 'distribution': [
                   {'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': URL + 'data/us-visa-wait-times.json'},
                   {'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': URL + 'data/us-visa-wait-times-history.json'}]}
