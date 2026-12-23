@@ -1,15 +1,15 @@
 {
  "https://visaphotobooth.com/": {
   "date": "2026-12-23",
-  "hash": "c58396ba528e"
+  "hash": "90eb0d07981d"
  },
  "https://visaphotobooth.com/about/": {
   "date": "2026-12-20",
   "hash": "192c017a46f9"
  },
  "https://visaphotobooth.com/add-to-your-site/": {
-  "date": "2026-12-21",
-  "hash": "d31b7d516320"
+  "date": "2026-12-23",
+  "hash": "4c635aea2353"
  },
  "https://visaphotobooth.com/age-calculator/": {
   "date": "2026-12-20",
@@ -136,8 +136,12 @@
   "hash": "82181c1a5ef4"
  },
  "https://visaphotobooth.com/exam-form-photo-resizer/": {
-  "date": "2026-12-20",
-  "hash": "1835f968128e"
+  "date": "2026-12-23",
+  "hash": "da30b9ec7d58"
+ },
+ "https://visaphotobooth.com/for-visa-agents/": {
+  "date": "2026-12-23",
+  "hash": "c270a6a996c7"
  },
  "https://visaphotobooth.com/gate-photo-signature-size/": {
   "date": "2026-12-20",
@@ -367,6 +371,10 @@
   "date": "2026-12-20",
   "hash": "713c6233f0df"
  },
+ "https://visaphotobooth.com/request-a-photo/": {
+  "date": "2026-12-23",
+  "hash": "2c2b3a828b1f"
+ },
  "https://visaphotobooth.com/resize-image/": {
   "date": "2026-12-20",
   "hash": "d8d6f7abc259"
@@ -416,8 +424,8 @@
   "hash": "c87fed53cd3b"
  },
  "https://visaphotobooth.com/transparent-signature/": {
-  "date": "2026-12-20",
-  "hash": "eb845defc11f"
+  "date": "2026-12-23",
+  "hash": "f097dc2e7f0e"
  },
  "https://visaphotobooth.com/uk-passport-photo/": {
   "date": "2026-12-20",

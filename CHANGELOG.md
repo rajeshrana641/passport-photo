@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Request a photo by link or QR
+- New /request-a-photo/ (assets/request.js) and assets/request-tool.js on the form photo and signature pages, which only acts on ?pack=rq-… links. Application pack unchanged.
+- Linked from the homepage guide, /for-visa-agents/ and /add-to-your-site/. Built only the new page; source and output of the others edited together.
+- Tested in Chromium at 320, 412 and 1366px: create, answer (custom, Schengen, US, UK online, New Zealand, Canada), signature, save, delete, reload, 13 damaged or unsafe links refused, QR read back.
+
 ## 2026-12-23 — Photo button on the first phone screen
 - Merge the "add photo" screen into the first screen (assets/flow.js), with a privacy line, a loading state and visible file-open errors. Desktop unchanged. New events: flow-choose, flow-open-error.
 - Fix stale versions: 34 references to flow.js and one to pack.js still named an older file, so returning visitors could keep outdated code. Add tools_dev/refresh_asset_versions.py (--check reports stale references); run it after editing assets/ without a full build.

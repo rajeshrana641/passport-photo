@@ -533,6 +533,11 @@ TOOLS += [
   'Your application pack – every file, checked',
   'Choose what you are applying for. We list every file it needs, make each one at the right size, check it, and keep them together on your phone.',
   'Application pack', ['exam-form-photo-resizer', 'visa-application-kit', 'jpg-to-pdf-under-200kb']),
+ ('request-a-photo', 'request', {}, 'Request a Photo From Someone – Right Size, by WhatsApp Link or QR, Free',
+  'Ask clients, new staff, students or family for a photo or signature at an exact size. Send one link or QR code; they make it on their phone and send it back. Free, no sign-up.',
+  'Request a photo from someone',
+  'Choose the photo or signature you need and send one link. They make it at the right size on their phone and send it back to you.',
+  'Request a photo', ['application-pack', 'exam-form-photo-resizer', 'transparent-signature']),
  ('us-passport-renewal', 'renew', {}, 'US Passport Renewal 2026 – Online or By Mail? Free Checker, Fees & Checklist',
   'Find out in 1 minute if you can renew your US passport online or by mail (DS-82), what it costs ($130 book, +$60 expedite), where to mail it and what to send. Plus a free renewal photo.',
   'US passport renewal – online or by mail?',
@@ -1013,6 +1018,11 @@ def v(path):
     return f'{path}?v={h}'
 
 
+def REQUEST_TOOL_JS():
+    """Fixes the size and returns the file when the page is opened from a photo request (/request-a-photo/)."""
+    return f"""<script defer src="{v('assets/request-tool.js')}"></script>\n"""
+
+
 def link(slug):
     return slug + '/' if slug else ''
 
@@ -1463,6 +1473,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
                  '<li><b>Correct size</b> – head height, pixels and file size (KB) set for each document.</li>\n'
                  '<li><b>Print at any shop</b> – a 4×6 inch sheet with several copies at the exact size.</li>\n'
                  '<li><b>Background removal</b> – replaced with white, cream or light grey where the rules allow it.</li>\n</ul>\n'
+                 '<p>Need a photo from someone else? <a href="request-a-photo/" data-next="request-photo">Send them a link with the right size already set.</a></p>\n'
                  '<p>Help clients prepare applications? <a href="add-to-your-site/" data-next="partner-resource">Get free links, website buttons and a printable poster for agencies and photo shops.</a> Visa agent? <a href="for-visa-agents/" data-next="agent-page">Preview a client page with your own name on it.</a></p>\n'
                  + HOME_EXTRA)
     graph = [{
@@ -1519,7 +1530,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 <script defer src="seg/selfie_segmentation.js"></script>
 <script defer src="fd/face_detection.js"></script>
 <script defer src="{v('assets/core.js')}"></script>
-<script defer src="{v('assets/app.js')}"></script>
+{REQUEST_TOOL_JS() if slug == 'exam-form-photo-resizer' else ''}<script defer src="{v('assets/app.js')}"></script>
 <script defer src="{v('assets/flow.js')}"></script>
 </body>
 </html>
@@ -1756,6 +1767,83 @@ TOOL_APPS['pack'] = """<main class="band" id="content">
 </main>"""
 
 
+TOOL_APPS['request'] = """<main class="band" id="content">
+<style>
+.rq{max-width:640px;margin:auto}
+.rq label.lab{font-size:16px}
+.rq input:not([type=checkbox]),.rq select{display:block;width:100%;box-sizing:border-box;font:16px Inter,system-ui,sans-serif;min-height:48px;padding:10px 12px;border:1px solid #8a97a8;border-radius:10px;background:var(--bg,#fff);color:var(--ink)}
+.rq .four{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin:4px 0 10px}
+.rq .four label{font-size:14px;margin:8px 0 4px;display:block}
+.rq .ck{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:600;min-height:44px;margin-top:12px}.rq .ck input{width:22px;height:22px}
+.rq .btn{width:100%;min-height:52px;margin-top:12px;text-align:center}
+.rq .pkit .btn{margin-top:0}
+.rq .err{color:light-dark(#b3261e,#ff9d94);font-weight:600;min-height:1.4em;margin:10px 0 0}
+.rq .rqcard{border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px}
+.rq .rqcard h2{margin:0 0 8px;font-size:20px}
+.rq .rqsafe{border:1px solid #d08a00;border-left-width:5px;border-radius:10px;padding:12px 14px;margin:0 0 16px;font-size:15px;line-height:1.5}
+.rq .rqwho{font-size:18px;margin:0 0 12px;overflow-wrap:anywhere}
+.rq canvas{display:block;width:220px;max-width:100%;height:auto;margin:14px auto 0;border:1px solid var(--line)}
+.rq-answer .herolink,.rq-answer .guide,.rq-answer .nextsteps,.rq-answer header.strip>p:not(.home){display:none}
+</style>
+  <div class="rq">
+    <section id="rqmake" aria-label="Make a request">
+      <form id="rqform" novalidate>
+        <label class="lab" for="rqphoto">Which photo do you need?</label>
+        <select id="rqphoto"></select>
+        <div class="four hide" id="rqpx">
+          <div><label for="pw">Width (px)</label><input id="pw" inputmode="numeric" value="200"></div><div><label for="ph">Height (px)</label><input id="ph" inputmode="numeric" value="230"></div>
+          <div><label for="pa">Minimum KB</label><input id="pa" inputmode="numeric" value="20"></div><div><label for="pb">Maximum KB</label><input id="pb" inputmode="numeric" value="50"></div>
+        </div>
+        <label class="ck"><input type="checkbox" id="rqsig"> I also need their signature</label>
+        <div class="four hide" id="rqsx">
+          <div><label for="sw">Width (px)</label><input id="sw" inputmode="numeric" value="140"></div><div><label for="sh">Height (px)</label><input id="sh" inputmode="numeric" value="60"></div>
+          <div><label for="sa">Minimum KB</label><input id="sa" inputmode="numeric" value="10"></div><div><label for="sb">Maximum KB</label><input id="sb" inputmode="numeric" value="20"></div>
+        </div>
+        <label class="lab" for="rqname">Your name or organisation</label>
+        <input id="rqname" type="text" maxlength="60" autocomplete="organization" placeholder="e.g. Asha Travels, Noida">
+        <label class="lab" for="rqwa">Your WhatsApp number (optional)</label>
+        <input id="rqwa" type="tel" autocomplete="tel" placeholder="With country code, e.g. 91 98765 43210">
+        <label class="lab" for="rqby">Needed by (optional)</label>
+        <input id="rqby" type="date">
+        <p class="err" id="rqerr" role="alert"></p>
+        <button class="btn pri" type="submit">Make my request link</button>
+        <p class="note">🔒 No sign-up. Your details are only inside the link. Anyone with the link can see them.</p>
+      </form>
+      <div class="rqcard hide" id="rqout">
+        <h2 id="rqouth" tabindex="-1">✅ Your link is ready</h2>
+        <a class="btn pri" id="rqsend" target="_blank" rel="noopener">Send on WhatsApp</a>
+        <label class="lab" for="rqlink">Link</label>
+        <input id="rqlink" type="text" readonly>
+        <button class="btn sec" type="button" id="rqcopy">Copy link</button>
+        <p class="note" id="rqcopied" role="status"></p>
+        <p><a id="rqopen" target="_blank" rel="noopener">See what they will see →</a></p>
+        <div id="rqqrbox"><canvas id="rqqr" role="img" aria-label="QR code for your request link"></canvas>
+        <button class="btn sec" type="button" id="rqqrdl">Download QR code</button></div>
+      </div>
+    </section>
+    <section id="rqgot" class="hide" aria-label="Answer a request">
+      <p class="rqwho">Request from <b id="rqfrom"></b><br><span class="note" id="rqwhen"></span></p>
+      <p class="rqsafe"><b>We haven't checked who sent this.</b> Anyone can type any name. Only continue if you know them. This never needs an OTP, a password, an ID document or a payment.</p>
+      <p class="note warn" id="rqwarn"></p>
+      <ol class="pkitems" id="rqitems"></ol>
+      <div class="rqcard hide" id="rqready">
+        <h2>✅ Ready to send</h2>
+        <label class="lab" for="rqme">Your name (goes in the file name)</label>
+        <input id="rqme" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Rahul Kumar">
+        <button class="btn pri" type="button" id="rqsave"></button>
+        <p class="note" id="rqsaved" role="status"></p>
+        <a class="btn sec" id="rqchat" target="_blank" rel="noopener"></a>
+        <p id="rqhow"></p>
+        <button class="btn sec hide" type="button" id="rqshare">Or share by email or another app</button>
+        <p class="note">🔒 Your files stay on this phone until you send them. <button type="button" class="linkbtn" id="rqdel">Delete them from this page</button></p>
+        <p class="hide" id="rqown"><b>Need a photo from someone else?</b> <a href="request-a-photo/" id="rqnew">Make your own free request link →</a></p>
+      </div>
+    </section>
+    <section id="rqbad" class="hide"><p>Part of the link is missing or changed. Ask the sender for the full link, or <a href="request-a-photo/">make your own request</a>.</p></section>
+  </div>
+</main>"""
+
+
 TOOL_APPS['age'] = """<main class="band" id="content">
   <div class="tool">
     <section class="pane">
@@ -1966,12 +2054,12 @@ TOOL_APPS['pdfjpg'] = f"""<main class="band" id="content">
 
 TOOL_JS = {'compress': ['assets/compress.js'], 'pdf': ['assets/jpgpdf.js', 'assets/topdf.js'],
            'watermark': ['assets/jpgpdf.js', 'assets/watermark.js'], 'share': ['assets/share.js'],
-           'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/signature.js'],
+           'redact': ['assets/jpgpdf.js', 'assets/redact.js'], 'signature': ['assets/request-tool.js', 'assets/signature.js'],
            'signpdf': ['assets/signpdf.js'],
            'compresspdf': ['assets/jpgpdf.js', 'assets/compresspdf.js'],
            'checker': ['fd/face_detection.js', 'assets/checker.js'], 'letters': ['assets/letters.js'],
            'scam': ['assets/scamcheck.js'], 'merge': ['assets/pdftools.js'], 'split': ['assets/pdftools.js'],
-           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js'], 'pdfjpg': ['assets/pdfjpg.js'], 'unlock': ['assets/unlockpdf.js'], 'pack': ['assets/pack.js'], 'expiry': ['assets/expiry.js'], 'sheet': ['assets/printsheet.js'], 'renew': ['assets/renew.js']}  # vendor/tesseract loads only when a screenshot is chosen
+           'ocr': ['assets/ocr.js'], 'age': ['assets/age.js'], 'bgremove': ['assets/bgremove.js'], 'upscale': ['assets/upscale.js'], 'pdfword': ['assets/pdfword.js'], 'qr': ['vendor/qrcode/qrcode.js', 'assets/qr.js'], 'inscheck': ['assets/inscheck.js'], 'pdfjpg': ['assets/pdfjpg.js'], 'unlock': ['assets/unlockpdf.js'], 'pack': ['assets/pack.js'], 'request': ['vendor/qrcode/qrcode.js', 'assets/request.js'], 'expiry': ['assets/expiry.js'], 'sheet': ['assets/printsheet.js'], 'renew': ['assets/renew.js']}  # vendor/tesseract loads only when a screenshot is chosen
 
 
 LANG_NAMES = {'en': 'English', **{k: v['name'] for k, v in LANGS.items()}}

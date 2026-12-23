@@ -10,6 +10,13 @@ Two weekly tasks share this log:
 
 ## Log
 
+### 2026-12-23 – "Request a photo" link (/request-a-photo/) – sharing loop, 30-day test
+- Owner approved. A sender (visa agent, HR, school, family) picks a photo and/or signature size and gets one link + QR. The person who opens it makes the files at that size and sends them back by WhatsApp (as a document) or email. The request is inside the link after "#": no server, no sign-up.
+- The one exception to the "no new pages until 23 Jan" hold: it brings visitors without Google and leaves the homepage first screen alone. Homepage only got a text link in the guide.
+- Safety: photos and signatures only, no free text, names with web addresses refused, "We haven't checked who sent this" on every request.
+- Events: rq-create, rq-copied, rq-whatsapp, rq-qr (sender) · rq-open, rq-made-photo, rq-made-signature, rq-save, rq-chat, rq-share (receiver) · rq-own (receiver starts their own).
+- Decide on 22 Jan 2027: keep if rq-create >= 20 and rq-open is at least 3 per rq-create; otherwise remove. rq-open counts opens, not people. Uploads made for a request also count in `1-upload`, so subtract rq-made-photo when judging the homepage test.
+
 ### 2026-12-23 – Phone visitors can add a photo from the first screen (one-variable test)
 - Baseline (GoatCounter, to 21 Dec): homepage 122 visitors in 30 days, `1-upload` 3; last 7 days 27 homepage visitors, 0 uploads.
 - Finding: on phones the first screen had only a dropdown and "Next: add your photo"; no upload button and no privacy line. Now "Choose or take a photo" and "Your photo stays on this phone" are on screen 1, and the flow is 3 screens instead of 4. File-open errors were invisible on that screen; they now show under the button.
