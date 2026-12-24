@@ -63,6 +63,8 @@ function evaluate(S,P){
   const W=im.w,H=im.h,kb=file.size/1000;
   const jpeg=/jpe?g$/i.test(file.type)||/\.jpe?g$/i.test(file.name||'');
   if(S.jpeg)add(jpeg?'ok':'bad',jpeg?'JPEG file':'Not a JPEG ('+(file.type||'unknown type')+'). This form needs a JPEG.');
+  if(S.types){const ext=((file.type||'').split('/')[1]||(file.name||'').split('.').pop()||'').toLowerCase(),ok=S.types.includes(ext);
+    add(ok?'ok':'bad',ok?'File type accepted ('+ext.toUpperCase()+')':'File type not accepted ('+(ext||'unknown')+'). Use JPG, PNG, HEIC or HEIF.');}
   if(S.exact){const ok=W===S.exact[0]&&H===S.exact[1];add(ok?'ok':'bad',`Size ${W}×${H} px`+(ok?'':` – must be exactly ${S.exact[0]}×${S.exact[1]} px`));}
   else{
     if(S.square){const ok=W===H;add(ok?'ok':'bad',ok?`Square (${W}×${H} px)`:`Not square (${W}×${H} px) – width and height must be equal`);}
@@ -81,9 +83,12 @@ function evaluate(S,P){
     const b=det[0].boundingBox,Lm=det[0].landmarks||[];
     const head=b.height*1.28; // chin to crown, estimated from the face box
     if(S.head){const [a,z]=S.head,lo=a-0.04,hi=z+0.04;
-      const pct=Math.round(head*100),ok=head>=lo&&head<=hi,way=head<a-0.10||head>z+0.10;
+      const pct=Math.round(head*100);
+      const ok=head>=lo&&head<=hi,way=head<a-0.10||head>z+0.10;
       add(ok?'ok':(way?'bad':'warn'),`Head is about ${pct}% of the photo height`+(ok?` (needs ${Math.round(a*100)}–${Math.round(z*100)}%)`:
         ` – needs ${Math.round(a*100)}–${Math.round(z*100)}%. ${head<a?'Move closer or crop tighter.':'Step back or crop wider.'}`));}
+    // US online renewal: no published head percentage; wants the original photo with room to crop in the application
+    if(S.cropLater){const pct=Math.round(head*100),ok=head<=0.73;add(ok?'ok':'warn',ok?`Room around the face (head is about ${pct}% of the height). You can position or crop it in the application.`:`Head fills about ${pct}% of the photo height – step back so your full head and shoulders show, with room around them.`);}
     const cx=b.xCenter;add(Math.abs(cx-0.5)<0.06?'ok':'warn',Math.abs(cx-0.5)<0.06?'Face centred':'Face is off-centre – centre it left to right');
     if(Lm[0]&&Lm[1]){const ang=Math.abs(Math.atan2((Lm[1].y-Lm[0].y)*H,(Lm[1].x-Lm[0].x)*W)*180/Math.PI);
       const a=ang>90?180-ang:ang;add(a<=4?'ok':'warn',a<=4?'Head straight':`Head tilted about ${Math.round(a)}° – keep it level`);}

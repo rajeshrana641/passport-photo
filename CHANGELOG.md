@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — No more page jump on phones; US passport checks corrected
+- Photo pages (32) hold the finished layout's space until app.js and flow.js have run (`html.flw`, FLOW_WAIT_JS in build.py, end of app.css). Removed at DOMContentLoaded, so a failed script still leaves the plain layout. Sitemap dates kept, because the content did not change.
+- Layout shift, slow connection: homepage 0.18 (360px) and 0.74 (412px) to 0.02 or less. Google's "good" limit is 0.1.
+- Fix: the checker sent "US passport" visitors to the DS-160 visa check, which fails a good renewal photo over 240 KB. Added "US passport – printed 2×2 inch photo", split the links and rewrote the US answer.
+- Fix: online renewal no longer fails a photo for a small head (the State Department gives no percentage and offers a crop step) and now rejects file types it doesn't accept.
+- Tested in Chromium: five image files on the US passport checks, unknown ?doc= value, photo made at 360 and 1366px, scripts blocked, JavaScript off.
+- Baseline (28 days to 22 Dec): 5 clicks, 831 impressions, position 39.5; checker page 108 impressions, position 39.2.
+
 ## 2026-12-23 — Homepage focused on US passport and visa photos
 - Owner decision: the homepage now covers US photos only (cards, rules table, steps, questions). First visits start on the US photo; a visitor's last choice and ?doc= links still win. Phone tab bar and PDF, image, exam and safety menus removed from the homepage only.
 - New /all-tools/ lists every page, built from the menu lists in build.py. No page was removed and no address changed. The Indonesian PDF link stays in the homepage footer because that page gets Google visits.

@@ -447,3 +447,18 @@ html:not([data-region="intl"]) [data-intl]{display:none!important}
 .baslide .ba-tag{position:absolute;top:10px;padding:3px 10px;border-radius:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:700;pointer-events:none}
 .baslide .ba-tag.l{left:10px}.baslide .ba-tag.r{right:10px}
 @media(max-width:760px){main.fl label[for="doc"].stepl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+
+/* photo pages while the scripts load (html.flw, see FLOW_WAIT_JS in build.py): same space as the finished layout */
+@media(max-width:760px){
+ html.flw #content:not(.fl) .app{margin-top:90px}
+ html.flw #content:not(.fl) label[for="doc"].stepl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ html.flw #content:not(.fl) .booth{box-sizing:border-box;min-height:421px}
+ html.flw #content:not(.fl) .empty,html.flw #content:not(.fl) .howto,html.flw #content:not(.fl) #hint,html.flw #content:not(.fl) .app>section[aria-label="Settings"]{display:none}
+ html.flw #content:not(.fl) .booth::after{content:"Loading the photo maker…";display:block;text-align:center;color:var(--mut);padding:24px 0}
+}
+@media(max-width:380px){html.flw #content:not(.fl) .booth{min-height:452px}}
+@media(min-width:761px){
+ html.flw #spec:empty{min-height:43px}
+ html.flw .boothacts{min-height:46px}
+ html.flw #tips:empty{min-height:93px}
+}

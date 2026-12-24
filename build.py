@@ -714,7 +714,8 @@ DROP = """<div class="drop" id="drop">
 # rules for the photo checker (official limits; head = chin-to-crown share of photo height, only where official)
 CHECK_SPECS = {
  'us': {'name': 'US visa – DS-160 digital photo', 'square': True, 'min': [600, 600], 'max': [1200, 1200], 'kb': [0, 240], 'jpeg': True, 'head': [0.50, 0.69], 'page': 'us-visa-photo/'},
- 'usr': {'name': 'US passport – online renewal upload', 'kb': [54, 10000], 'head': [0.50, 0.69], 'page': 'us-passport-renewal/'},
+ 'usr': {'name': 'US passport – online renewal upload', 'kb': [54, 10000], 'types': ['jpg', 'jpeg', 'png', 'heic', 'heif'], 'cropLater': True, 'page': 'us-passport-renewal/'},
+ 'usp': {'name': 'US passport – printed 2×2 inch photo', 'square': True, 'min': [600, 600], 'head': [0.50, 0.69], 'page': 'us-passport-photo/'},
  'in': {'name': 'Indian passport – Passport Seva upload', 'exact': [630, 810], 'kb': [0, 250], 'jpeg': True, 'head': [0.80, 0.85], 'white': True, 'page': 'passport-seva-photo-upload/'},
  'oci': {'name': 'OCI card – online upload', 'square': True, 'min': [200, 200], 'max': [900, 900], 'kb': [0, 200], 'jpeg': True, 'page': 'oci-photo/'},
  'inv': {'name': 'Indian e-Visa – online upload', 'square': True, 'kb': [10, 1000], 'jpeg': True, 'page': 'indian-visa-photo/'},
@@ -1108,6 +1109,10 @@ EVERYDAY = ['application-pack', 'jpg-to-pdf', 'pdf-to-jpg', 'resize-image', 'rem
 REGION_JS = ("try{var r=localStorage.getItem('vpb-region');if(r!=='in'&&r!=='intl')"
              "r=/Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'in':'intl';"
              "document.documentElement.setAttribute('data-region',r);}catch(e){}")
+# Photo pages only: hold the finished phone layout until app.js and flow.js have run, so the page doesn't jump.
+# Removed at DOMContentLoaded (after deferred scripts), so a failed script still leaves the plain layout.
+FLOW_WAIT_JS = ("var fw=document.documentElement;fw.classList.add('flw');"
+                "document.addEventListener('DOMContentLoaded',function(){fw.classList.remove('flw');});")
 
 
 def india_only(slug):
@@ -1608,6 +1613,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
 </body>
 </html>
 """)
+    page = page.replace(REGION_JS, REGION_JS + FLOW_WAIT_JS, 1)
     return page if slug else simple_photo_home(page)
 
 
