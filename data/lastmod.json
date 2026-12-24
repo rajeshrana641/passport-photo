@@ -1,490 +1,490 @@
 {
- "https://visaphotobooth.com/": {
-  "date": "2026-12-23",
-  "hash": "845c3a9ddcff"
- },
- "https://visaphotobooth.com/about/": {
-  "date": "2026-12-20",
-  "hash": "192c017a46f9"
- },
- "https://visaphotobooth.com/add-to-your-site/": {
-  "date": "2026-12-23",
-  "hash": "4c635aea2353"
- },
- "https://visaphotobooth.com/age-calculator/": {
-  "date": "2026-12-20",
-  "hash": "6a8a10230442"
- },
- "https://visaphotobooth.com/all-tools/": {
-  "date": "2026-12-23",
-  "hash": "9d2aee838a62"
- },
- "https://visaphotobooth.com/application-pack/": {
-  "date": "2026-12-22",
-  "hash": "3dfa21910bfc"
- },
- "https://visaphotobooth.com/australia-passport-photo/": {
-  "date": "2026-12-20",
-  "hash": "35eeae3a3ca9"
- },
- "https://visaphotobooth.com/baby-passport-photo/": {
-  "date": "2026-12-20",
-  "hash": "61a1a4e1bdb2"
- },
- "https://visaphotobooth.com/bank-exam-photo-signature-size/": {
-  "date": "2026-12-20",
-  "hash": "74e90bf70a2c"
- },
- "https://visaphotobooth.com/canada-passport-photo/": {
-  "date": "2026-12-21",
-  "hash": "6578e89dfc57"
- },
- "https://visaphotobooth.com/canada-visa-photo/": {
-  "date": "2026-12-21",
-  "hash": "38e4abf0da2b"
- },
- "https://visaphotobooth.com/china-visa-photo/": {
-  "date": "2026-12-20",
-  "hash": "a70c43a09d96"
- },
- "https://visaphotobooth.com/compress-image-to-100kb/": {
-  "date": "2026-12-20",
-  "hash": "9fec348707a2"
- },
- "https://visaphotobooth.com/compress-image-to-200kb/": {
-  "date": "2026-12-20",
-  "hash": "83ff2fa5a919"
- },
- "https://visaphotobooth.com/compress-image-to-20kb/": {
-  "date": "2026-12-20",
-  "hash": "756fdb1f30db"
- },
- "https://visaphotobooth.com/compress-image-to-50kb/": {
-  "date": "2026-12-21",
-  "hash": "1a8ec0debc4e"
- },
- "https://visaphotobooth.com/compress-image/": {
-  "date": "2026-12-22",
-  "hash": "cfd773d99f54"
- },
- "https://visaphotobooth.com/compress-pdf-to-100kb/": {
-  "date": "2026-12-20",
-  "hash": "0feced5b71ee"
- },
- "https://visaphotobooth.com/compress-pdf-to-1mb/": {
-  "date": "2026-12-22",
-  "hash": "d4a24ccd1dab"
- },
- "https://visaphotobooth.com/compress-pdf-to-200kb/": {
-  "date": "2026-12-20",
-  "hash": "466118c4fc6b"
- },
- "https://visaphotobooth.com/compress-pdf/": {
-  "date": "2026-12-21",
-  "hash": "f814594b4791"
- },
- "https://visaphotobooth.com/contact/": {
-  "date": "2026-12-20",
-  "hash": "b6e789f84822"
- },
- "https://visaphotobooth.com/ctet-photo-signature-size/": {
-  "date": "2026-12-20",
-  "hash": "ed0cd588f913"
- },
- "https://visaphotobooth.com/cuet-photo-size/": {
-  "date": "2026-12-20",
-  "hash": "dbba2576def1"
- },
- "https://visaphotobooth.com/dl-pan-photo-resize/": {
-  "date": "2026-12-20",
-  "hash": "f02613500b20"
- },
- "https://visaphotobooth.com/ds-160-photo-upload-error/": {
-  "date": "2026-12-20",
-  "hash": "f374c23dfb34"
- },
- "https://visaphotobooth.com/dv-lottery-photo/": {
-  "date": "2026-12-20",
-  "hash": "bb250d6b7ff2"
- },
- "https://visaphotobooth.com/es/": {
-  "date": "2026-12-20",
-  "hash": "8daf80af99ea"
- },
- "https://visaphotobooth.com/es/comprimir-imagen/": {
-  "date": "2026-12-20",
-  "hash": "d701ff56f1a5"
- },
- "https://visaphotobooth.com/es/comprimir-pdf/": {
-  "date": "2026-12-20",
-  "hash": "23da5a4c6ffb"
- },
- "https://visaphotobooth.com/es/jpg-a-pdf/": {
-  "date": "2026-12-20",
-  "hash": "c4ef46f98b33"
- },
- "https://visaphotobooth.com/es/pdf-a-jpg/": {
-  "date": "2026-12-20",
-  "hash": "80980f5d6f23"
- },
- "https://visaphotobooth.com/es/quitar-fondo/": {
-  "date": "2026-12-20",
-  "hash": "620784c998a1"
- },
- "https://visaphotobooth.com/es/redimensionar-imagen/": {
-  "date": "2026-12-20",
-  "hash": "6589c8e14eae"
- },
- "https://visaphotobooth.com/es/unir-pdf/": {
-  "date": "2026-12-20",
-  "hash": "82181c1a5ef4"
- },
- "https://visaphotobooth.com/exam-form-photo-resizer/": {
-  "date": "2026-12-23",
-  "hash": "74f35e897f9d"
- },
- "https://visaphotobooth.com/for-visa-agents/": {
-  "date": "2026-12-23",
-  "hash": "c270a6a996c7"
- },
- "https://visaphotobooth.com/gate-photo-signature-size/": {
-  "date": "2026-12-20",
-  "hash": "22f8d5004be7"
- },
- "https://visaphotobooth.com/heic-to-jpg/": {
-  "date": "2026-12-20",
-  "hash": "a9426395589a"
- },
- "https://visaphotobooth.com/hi/": {
-  "date": "2026-12-20",
-  "hash": "6453dfd10de6"
- },
- "https://visaphotobooth.com/hi/pdf-ka-size-kam-kare/": {
-  "date": "2026-12-20",
-  "hash": "2f17f35b703d"
- },
- "https://visaphotobooth.com/hi/photo-ka-size-kam-kare/": {
-  "date": "2026-12-20",
-  "hash": "e1146919135d"
- },
- "https://visaphotobooth.com/hi/photo-se-pdf-banaye/": {
-  "date": "2026-12-20",
-  "hash": "bf60cdc4d0c3"
- },
- "https://visaphotobooth.com/hi/scam-message-check/": {
-  "date": "2026-12-20",
-  "hash": "3a415d838199"
- },
- "https://visaphotobooth.com/ibps-rrb-photo-signature-size/": {
-  "date": "2026-12-20",
-  "hash": "c145eff165db"
- },
- "https://visaphotobooth.com/id/": {
-  "date": "2026-12-21",
-  "hash": "91c1a8201f79"
- },
- "https://visaphotobooth.com/id/gabung-pdf/": {
-  "date": "2026-12-20",
-  "hash": "f86ecd5b8818"
- },
- "https://visaphotobooth.com/id/hapus-background/": {
-  "date": "2026-12-20",
-  "hash": "b3dbb1c7c324"
- },
- "https://visaphotobooth.com/id/jpg-ke-pdf/": {
-  "date": "2026-12-22",
-  "hash": "14d18fa0e0a8"
- },
- "https://visaphotobooth.com/id/kompres-foto/": {
-  "date": "2026-12-22",
-  "hash": "31118b1e6d81"
- },
- "https://visaphotobooth.com/id/kompres-pdf/": {
-  "date": "2026-12-21",
-  "hash": "d04f3d6bb82a"
- },
- "https://visaphotobooth.com/id/pdf-ke-jpg/": {
-  "date": "2026-12-20",
-  "hash": "0660ab0374ad"
- },
- "https://visaphotobooth.com/id/ubah-ukuran-foto/": {
-  "date": "2026-12-21",
-  "hash": "390e95a357a9"
- },
- "https://visaphotobooth.com/image-to-text/": {
-  "date": "2026-12-20",
-  "hash": "921bbd9c5542"
- },
- "https://visaphotobooth.com/image-upscaler/": {
-  "date": "2026-12-20",
-  "hash": "e851d36b7634"
- },
- "https://visaphotobooth.com/india-passport-photo/": {
-  "date": "2026-12-20",
-  "hash": "a2e516d02180"
- },
- "https://visaphotobooth.com/indian-visa-photo/": {
-  "date": "2026-12-20",
-  "hash": "cf394fc13845"
- },
- "https://visaphotobooth.com/ireland-passport-photo-online/": {
-  "date": "2026-12-20",
-  "hash": "d6266eac7748"
- },
- "https://visaphotobooth.com/jee-main-photo-size/": {
-  "date": "2026-12-20",
-  "hash": "fce48cad4588"
- },
- "https://visaphotobooth.com/jpg-to-pdf-under-200kb/": {
-  "date": "2026-12-20",
-  "hash": "e28211583ccd"
- },
- "https://visaphotobooth.com/jpg-to-pdf/": {
-  "date": "2026-12-20",
-  "hash": "59682190e2d3"
- },
- "https://visaphotobooth.com/jpg-to-png/": {
-  "date": "2026-12-20",
-  "hash": "5ba756beb0ae"
- },
- "https://visaphotobooth.com/leave-letter-for-visa/": {
-  "date": "2026-12-23",
-  "hash": "a458a3e9e4e9"
- },
- "https://visaphotobooth.com/merge-pdf/": {
-  "date": "2026-12-20",
-  "hash": "0afff3d11f11"
- },
- "https://visaphotobooth.com/neet-photo-size/": {
-  "date": "2026-12-20",
-  "hash": "c35d37129a8e"
- },
- "https://visaphotobooth.com/new-zealand-passport-photo/": {
-  "date": "2026-12-20",
-  "hash": "29e2f5a01788"
- },
- "https://visaphotobooth.com/oci-photo/": {
-  "date": "2026-12-20",
-  "hash": "9576b13454f5"
- },
- "https://visaphotobooth.com/passport-expiry-reminder/": {
-  "date": "2026-12-20",
-  "hash": "d41a36483313"
- },
- "https://visaphotobooth.com/passport-photo-checker/": {
-  "date": "2026-12-24",
-  "hash": "d6dc6990c500"
- },
- "https://visaphotobooth.com/passport-photo-print-sheet/": {
-  "date": "2026-12-21",
-  "hash": "8cfc61f88691"
- },
- "https://visaphotobooth.com/passport-photo-rejected/": {
-  "date": "2026-12-21",
-  "hash": "5d36e8c15993"
- },
- "https://visaphotobooth.com/passport-photo-size-by-country/": {
-  "date": "2026-12-21",
-  "hash": "b12373192c46"
- },
- "https://visaphotobooth.com/passport-photo-template/": {
-  "date": "2026-12-21",
-  "hash": "1326e0700c53"
- },
- "https://visaphotobooth.com/passport-seva-document-upload/": {
-  "date": "2026-12-20",
-  "hash": "14e96b7e5da5"
- },
- "https://visaphotobooth.com/passport-seva-photo-upload/": {
-  "date": "2026-12-20",
-  "hash": "067b676aa7fa"
- },
- "https://visaphotobooth.com/passport-size-photo/": {
-  "date": "2026-12-20",
-  "hash": "f9b6b385c9cf"
- },
- "https://visaphotobooth.com/pdf-to-jpg/": {
-  "date": "2026-12-20",
-  "hash": "79d576f2bb92"
- },
- "https://visaphotobooth.com/pdf-to-word/": {
-  "date": "2026-12-20",
-  "hash": "f894323d6f0b"
- },
- "https://visaphotobooth.com/photo-with-name-and-date/": {
-  "date": "2026-12-20",
-  "hash": "91d76f976f66"
- },
- "https://visaphotobooth.com/photos-to-pdf/": {
-  "date": "2026-12-22",
-  "hash": "381d87a4a8f5"
- },
- "https://visaphotobooth.com/png-to-jpg/": {
-  "date": "2026-12-20",
-  "hash": "80e429e8590e"
- },
- "https://visaphotobooth.com/privacy/": {
-  "date": "2026-12-20",
-  "hash": "4ae7c0240d8a"
- },
- "https://visaphotobooth.com/pt/": {
-  "date": "2026-12-20",
-  "hash": "be70f0652c3e"
- },
- "https://visaphotobooth.com/pt/comprimir-imagem/": {
-  "date": "2026-12-20",
-  "hash": "a6d983c33ae5"
- },
- "https://visaphotobooth.com/pt/comprimir-pdf/": {
-  "date": "2026-12-20",
-  "hash": "6907099075d8"
- },
- "https://visaphotobooth.com/pt/jpg-para-pdf/": {
-  "date": "2026-12-20",
-  "hash": "5301defe400e"
- },
- "https://visaphotobooth.com/pt/juntar-pdf/": {
-  "date": "2026-12-20",
-  "hash": "9c6995e510a2"
- },
- "https://visaphotobooth.com/pt/pdf-para-jpg/": {
-  "date": "2026-12-20",
-  "hash": "e0853e6efe0b"
- },
- "https://visaphotobooth.com/pt/redimensionar-imagem/": {
-  "date": "2026-12-20",
-  "hash": "4cf19360b587"
- },
- "https://visaphotobooth.com/pt/remover-fundo/": {
-  "date": "2026-12-20",
-  "hash": "13cac2d283e8"
- },
- "https://visaphotobooth.com/qr-code-generator/": {
-  "date": "2026-12-20",
-  "hash": "f7ef8eac73d7"
- },
- "https://visaphotobooth.com/rbi-assistant-photo-signature-size/": {
-  "date": "2026-12-20",
-  "hash": "962c08a4ed52"
- },
- "https://visaphotobooth.com/redact-document/": {
-  "date": "2026-12-20",
-  "hash": "b31bc1de1e2f"
- },
- "https://visaphotobooth.com/remove-background/": {
-  "date": "2026-12-20",
-  "hash": "713c6233f0df"
- },
- "https://visaphotobooth.com/request-a-photo/": {
-  "date": "2026-12-23",
-  "hash": "2c2b3a828b1f"
- },
- "https://visaphotobooth.com/resize-image/": {
-  "date": "2026-12-20",
-  "hash": "d8d6f7abc259"
- },
- "https://visaphotobooth.com/rrb-ntpc-signature-size/": {
-  "date": "2026-12-20",
-  "hash": "86f47c7857c9"
- },
- "https://visaphotobooth.com/sbi-clerk-photo-signature-size/": {
-  "date": "2026-12-20",
-  "hash": "f3f4dcf0c01c"
- },
- "https://visaphotobooth.com/scam-message-checker/": {
-  "date": "2026-12-20",
-  "hash": "ddcb46d18d00"
- },
- "https://visaphotobooth.com/schengen-travel-insurance/": {
-  "date": "2026-12-20",
-  "hash": "6f2eb867e52e"
- },
- "https://visaphotobooth.com/schengen-travel-itinerary/": {
-  "date": "2026-12-23",
-  "hash": "36f22e37f5aa"
- },
- "https://visaphotobooth.com/schengen-visa-photo/": {
-  "date": "2026-12-20",
-  "hash": "2529d00080bd"
- },
- "https://visaphotobooth.com/sign-pdf/": {
-  "date": "2026-12-20",
-  "hash": "77a689d00ecb"
- },
- "https://visaphotobooth.com/split-pdf/": {
-  "date": "2026-12-20",
-  "hash": "76a61b26be0a"
- },
- "https://visaphotobooth.com/sponsorship-letter-for-visa/": {
-  "date": "2026-12-23",
-  "hash": "301606a4f8cb"
- },
- "https://visaphotobooth.com/ssc-signature-size/": {
-  "date": "2026-12-20",
-  "hash": "57906ccae1a9"
- },
- "https://visaphotobooth.com/terms/": {
-  "date": "2026-12-20",
-  "hash": "c87fed53cd3b"
- },
- "https://visaphotobooth.com/transparent-signature/": {
-  "date": "2026-12-23",
-  "hash": "f097dc2e7f0e"
- },
- "https://visaphotobooth.com/uk-passport-photo/": {
-  "date": "2026-12-20",
-  "hash": "a25bb7448de1"
- },
- "https://visaphotobooth.com/unlock-pdf/": {
-  "date": "2026-12-20",
-  "hash": "0d87c8d0e76a"
- },
- "https://visaphotobooth.com/upsc-photo-signature-size/": {
-  "date": "2026-12-20",
-  "hash": "40f3ff008128"
- },
- "https://visaphotobooth.com/us-passport-photo/": {
-  "date": "2026-12-20",
-  "hash": "c3d18f69876a"
- },
- "https://visaphotobooth.com/us-passport-renewal/": {
-  "date": "2026-12-20",
-  "hash": "d956cf769749"
- },
- "https://visaphotobooth.com/us-visa-photo/": {
-  "date": "2026-12-20",
-  "hash": "181cf435177f"
- },
- "https://visaphotobooth.com/us-visa-wait-times/": {
-  "date": "2026-12-23",
-  "hash": "286bdccebc90"
- },
- "https://visaphotobooth.com/visa-application-kit/": {
-  "date": "2026-12-21",
-  "hash": "1cb134a28bf3"
- },
- "https://visaphotobooth.com/visa-cover-letter/": {
-  "date": "2026-12-23",
-  "hash": "69eeb7f23bd1"
- },
- "https://visaphotobooth.com/visa-document-checklist/": {
-  "date": "2026-12-20",
-  "hash": "c22af57bcfad"
- },
- "https://visaphotobooth.com/watermark-id-copy/": {
-  "date": "2026-12-20",
-  "hash": "edf5baae2727"
- },
- "https://visaphotobooth.com/webp-to-jpg/": {
-  "date": "2026-12-20",
-  "hash": "e7fcba4bbd69"
- },
- "https://visaphotobooth.com/webp-to-png/": {
-  "date": "2026-12-20",
-  "hash": "2784484c1d32"
- },
- "https://visaphotobooth.com/why-no-upload/": {
-  "date": "2026-12-20",
-  "hash": "bccb379e74b3"
- }
+  "https://visaphotobooth.com/": {
+    "date": "2026-12-23",
+    "hash": "845c3a9ddcff"
+  },
+  "https://visaphotobooth.com/about/": {
+    "date": "2026-12-20",
+    "hash": "0a557f267095"
+  },
+  "https://visaphotobooth.com/add-to-your-site/": {
+    "date": "2026-12-23",
+    "hash": "f3e38ca42cfe"
+  },
+  "https://visaphotobooth.com/age-calculator/": {
+    "date": "2026-12-20",
+    "hash": "0b8a0104fa30"
+  },
+  "https://visaphotobooth.com/all-tools/": {
+    "date": "2026-12-23",
+    "hash": "cbbb44af7c00"
+  },
+  "https://visaphotobooth.com/application-pack/": {
+    "date": "2026-12-22",
+    "hash": "9591c51e22c0"
+  },
+  "https://visaphotobooth.com/australia-passport-photo/": {
+    "date": "2026-12-20",
+    "hash": "ce2b1e9dc16c"
+  },
+  "https://visaphotobooth.com/baby-passport-photo/": {
+    "date": "2026-12-20",
+    "hash": "ce12878c313f"
+  },
+  "https://visaphotobooth.com/bank-exam-photo-signature-size/": {
+    "date": "2026-12-20",
+    "hash": "7a3009d09597"
+  },
+  "https://visaphotobooth.com/canada-passport-photo/": {
+    "date": "2026-12-21",
+    "hash": "a8076ab7f7d6"
+  },
+  "https://visaphotobooth.com/canada-visa-photo/": {
+    "date": "2026-12-21",
+    "hash": "1ae5223ff0ce"
+  },
+  "https://visaphotobooth.com/china-visa-photo/": {
+    "date": "2026-12-20",
+    "hash": "fd71a33726e7"
+  },
+  "https://visaphotobooth.com/compress-image-to-100kb/": {
+    "date": "2026-12-20",
+    "hash": "587fbf7df1ac"
+  },
+  "https://visaphotobooth.com/compress-image-to-200kb/": {
+    "date": "2026-12-20",
+    "hash": "6e925023f41d"
+  },
+  "https://visaphotobooth.com/compress-image-to-20kb/": {
+    "date": "2026-12-20",
+    "hash": "da86e423b8ca"
+  },
+  "https://visaphotobooth.com/compress-image-to-50kb/": {
+    "date": "2026-12-21",
+    "hash": "a72c87430a73"
+  },
+  "https://visaphotobooth.com/compress-image/": {
+    "date": "2026-12-22",
+    "hash": "473ae8c406c6"
+  },
+  "https://visaphotobooth.com/compress-pdf-to-100kb/": {
+    "date": "2026-12-20",
+    "hash": "13b07b98864e"
+  },
+  "https://visaphotobooth.com/compress-pdf-to-1mb/": {
+    "date": "2026-12-22",
+    "hash": "04ac2731231a"
+  },
+  "https://visaphotobooth.com/compress-pdf-to-200kb/": {
+    "date": "2026-12-20",
+    "hash": "cee88a2c3421"
+  },
+  "https://visaphotobooth.com/compress-pdf/": {
+    "date": "2026-12-21",
+    "hash": "b29decf172d4"
+  },
+  "https://visaphotobooth.com/contact/": {
+    "date": "2026-12-20",
+    "hash": "26e23eebe23d"
+  },
+  "https://visaphotobooth.com/ctet-photo-signature-size/": {
+    "date": "2026-12-20",
+    "hash": "8e8089039503"
+  },
+  "https://visaphotobooth.com/cuet-photo-size/": {
+    "date": "2026-12-20",
+    "hash": "1b643e826cc9"
+  },
+  "https://visaphotobooth.com/dl-pan-photo-resize/": {
+    "date": "2026-12-20",
+    "hash": "c5aa80e9136b"
+  },
+  "https://visaphotobooth.com/ds-160-photo-upload-error/": {
+    "date": "2026-12-20",
+    "hash": "a9449646f9a5"
+  },
+  "https://visaphotobooth.com/dv-lottery-photo/": {
+    "date": "2026-12-20",
+    "hash": "b501ace8505a"
+  },
+  "https://visaphotobooth.com/es/": {
+    "date": "2026-12-20",
+    "hash": "f63693590221"
+  },
+  "https://visaphotobooth.com/es/comprimir-imagen/": {
+    "date": "2026-12-20",
+    "hash": "9a3511006430"
+  },
+  "https://visaphotobooth.com/es/comprimir-pdf/": {
+    "date": "2026-12-20",
+    "hash": "c87d80a4ab47"
+  },
+  "https://visaphotobooth.com/es/jpg-a-pdf/": {
+    "date": "2026-12-20",
+    "hash": "8b6769c303f6"
+  },
+  "https://visaphotobooth.com/es/pdf-a-jpg/": {
+    "date": "2026-12-20",
+    "hash": "6ab0f0449e98"
+  },
+  "https://visaphotobooth.com/es/quitar-fondo/": {
+    "date": "2026-12-20",
+    "hash": "d43fc3dc2f58"
+  },
+  "https://visaphotobooth.com/es/redimensionar-imagen/": {
+    "date": "2026-12-20",
+    "hash": "3b5b60c16338"
+  },
+  "https://visaphotobooth.com/es/unir-pdf/": {
+    "date": "2026-12-20",
+    "hash": "142caac05104"
+  },
+  "https://visaphotobooth.com/exam-form-photo-resizer/": {
+    "date": "2026-12-23",
+    "hash": "9b78fec41fe9"
+  },
+  "https://visaphotobooth.com/for-visa-agents/": {
+    "date": "2026-12-23",
+    "hash": "2b4670d97867"
+  },
+  "https://visaphotobooth.com/gate-photo-signature-size/": {
+    "date": "2026-12-20",
+    "hash": "e5d27d91213f"
+  },
+  "https://visaphotobooth.com/heic-to-jpg/": {
+    "date": "2026-12-20",
+    "hash": "39228dd3cb89"
+  },
+  "https://visaphotobooth.com/hi/": {
+    "date": "2026-12-20",
+    "hash": "b03951c1151f"
+  },
+  "https://visaphotobooth.com/hi/pdf-ka-size-kam-kare/": {
+    "date": "2026-12-20",
+    "hash": "6de354007eff"
+  },
+  "https://visaphotobooth.com/hi/photo-ka-size-kam-kare/": {
+    "date": "2026-12-20",
+    "hash": "b93c6b4b1ed0"
+  },
+  "https://visaphotobooth.com/hi/photo-se-pdf-banaye/": {
+    "date": "2026-12-20",
+    "hash": "5828ab6ca020"
+  },
+  "https://visaphotobooth.com/hi/scam-message-check/": {
+    "date": "2026-12-20",
+    "hash": "1183888cce2b"
+  },
+  "https://visaphotobooth.com/ibps-rrb-photo-signature-size/": {
+    "date": "2026-12-20",
+    "hash": "2c4444a2c350"
+  },
+  "https://visaphotobooth.com/id/": {
+    "date": "2026-12-21",
+    "hash": "6251c8edaa66"
+  },
+  "https://visaphotobooth.com/id/gabung-pdf/": {
+    "date": "2026-12-20",
+    "hash": "17b8cf50fefb"
+  },
+  "https://visaphotobooth.com/id/hapus-background/": {
+    "date": "2026-12-20",
+    "hash": "e2a4467ec147"
+  },
+  "https://visaphotobooth.com/id/jpg-ke-pdf/": {
+    "date": "2026-12-22",
+    "hash": "99929f542910"
+  },
+  "https://visaphotobooth.com/id/kompres-foto/": {
+    "date": "2026-12-22",
+    "hash": "a67ecd15ad9f"
+  },
+  "https://visaphotobooth.com/id/kompres-pdf/": {
+    "date": "2026-12-21",
+    "hash": "022823c57337"
+  },
+  "https://visaphotobooth.com/id/pdf-ke-jpg/": {
+    "date": "2026-12-20",
+    "hash": "b16140ba1430"
+  },
+  "https://visaphotobooth.com/id/ubah-ukuran-foto/": {
+    "date": "2026-12-21",
+    "hash": "9d4db4a92179"
+  },
+  "https://visaphotobooth.com/image-to-text/": {
+    "date": "2026-12-20",
+    "hash": "265460fa2456"
+  },
+  "https://visaphotobooth.com/image-upscaler/": {
+    "date": "2026-12-20",
+    "hash": "e604be678b78"
+  },
+  "https://visaphotobooth.com/india-passport-photo/": {
+    "date": "2026-12-20",
+    "hash": "3446c9f9fbb7"
+  },
+  "https://visaphotobooth.com/indian-visa-photo/": {
+    "date": "2026-12-20",
+    "hash": "0ff4c574ba69"
+  },
+  "https://visaphotobooth.com/ireland-passport-photo-online/": {
+    "date": "2026-12-20",
+    "hash": "12a9cc326133"
+  },
+  "https://visaphotobooth.com/jee-main-photo-size/": {
+    "date": "2026-12-20",
+    "hash": "fea6357bd379"
+  },
+  "https://visaphotobooth.com/jpg-to-pdf-under-200kb/": {
+    "date": "2026-12-20",
+    "hash": "ffba0443e328"
+  },
+  "https://visaphotobooth.com/jpg-to-pdf/": {
+    "date": "2026-12-20",
+    "hash": "7a1564fad85b"
+  },
+  "https://visaphotobooth.com/jpg-to-png/": {
+    "date": "2026-12-20",
+    "hash": "f74ff0a8e314"
+  },
+  "https://visaphotobooth.com/leave-letter-for-visa/": {
+    "date": "2026-12-23",
+    "hash": "80ceba28c911"
+  },
+  "https://visaphotobooth.com/merge-pdf/": {
+    "date": "2026-12-20",
+    "hash": "32e643f5d5dc"
+  },
+  "https://visaphotobooth.com/neet-photo-size/": {
+    "date": "2026-12-20",
+    "hash": "b1197605fb0a"
+  },
+  "https://visaphotobooth.com/new-zealand-passport-photo/": {
+    "date": "2026-12-20",
+    "hash": "56833a65e1ae"
+  },
+  "https://visaphotobooth.com/oci-photo/": {
+    "date": "2026-12-20",
+    "hash": "3400852c7f16"
+  },
+  "https://visaphotobooth.com/passport-expiry-reminder/": {
+    "date": "2026-12-20",
+    "hash": "5d7f97a30623"
+  },
+  "https://visaphotobooth.com/passport-photo-checker/": {
+    "date": "2026-12-24",
+    "hash": "381aa8afe230"
+  },
+  "https://visaphotobooth.com/passport-photo-print-sheet/": {
+    "date": "2026-12-21",
+    "hash": "a1a3b95d4925"
+  },
+  "https://visaphotobooth.com/passport-photo-rejected/": {
+    "date": "2026-12-21",
+    "hash": "2df67030a801"
+  },
+  "https://visaphotobooth.com/passport-photo-size-by-country/": {
+    "date": "2026-12-21",
+    "hash": "c94ab923939c"
+  },
+  "https://visaphotobooth.com/passport-photo-template/": {
+    "date": "2026-12-21",
+    "hash": "ac4640e013bb"
+  },
+  "https://visaphotobooth.com/passport-seva-document-upload/": {
+    "date": "2026-12-20",
+    "hash": "845a397da8dc"
+  },
+  "https://visaphotobooth.com/passport-seva-photo-upload/": {
+    "date": "2026-12-20",
+    "hash": "2f4003b7fbbb"
+  },
+  "https://visaphotobooth.com/passport-size-photo/": {
+    "date": "2026-12-20",
+    "hash": "7b16bb0c4a07"
+  },
+  "https://visaphotobooth.com/pdf-to-jpg/": {
+    "date": "2026-12-20",
+    "hash": "515de81eff66"
+  },
+  "https://visaphotobooth.com/pdf-to-word/": {
+    "date": "2026-12-20",
+    "hash": "8c5595a1fd35"
+  },
+  "https://visaphotobooth.com/photo-with-name-and-date/": {
+    "date": "2026-12-20",
+    "hash": "c22e4c26fde1"
+  },
+  "https://visaphotobooth.com/photos-to-pdf/": {
+    "date": "2026-12-22",
+    "hash": "babc619a714f"
+  },
+  "https://visaphotobooth.com/png-to-jpg/": {
+    "date": "2026-12-20",
+    "hash": "b1a5f7461c4f"
+  },
+  "https://visaphotobooth.com/privacy/": {
+    "date": "2026-12-20",
+    "hash": "584d324ce494"
+  },
+  "https://visaphotobooth.com/pt/": {
+    "date": "2026-12-20",
+    "hash": "a920cccb65a0"
+  },
+  "https://visaphotobooth.com/pt/comprimir-imagem/": {
+    "date": "2026-12-20",
+    "hash": "a33a569bf2c8"
+  },
+  "https://visaphotobooth.com/pt/comprimir-pdf/": {
+    "date": "2026-12-20",
+    "hash": "74f5f8e60815"
+  },
+  "https://visaphotobooth.com/pt/jpg-para-pdf/": {
+    "date": "2026-12-20",
+    "hash": "e005363e37ac"
+  },
+  "https://visaphotobooth.com/pt/juntar-pdf/": {
+    "date": "2026-12-20",
+    "hash": "762d51727d46"
+  },
+  "https://visaphotobooth.com/pt/pdf-para-jpg/": {
+    "date": "2026-12-20",
+    "hash": "7d865a69b808"
+  },
+  "https://visaphotobooth.com/pt/redimensionar-imagem/": {
+    "date": "2026-12-20",
+    "hash": "406d9a4b8367"
+  },
+  "https://visaphotobooth.com/pt/remover-fundo/": {
+    "date": "2026-12-20",
+    "hash": "f957c24d96f9"
+  },
+  "https://visaphotobooth.com/qr-code-generator/": {
+    "date": "2026-12-20",
+    "hash": "8e5bcaa2fe51"
+  },
+  "https://visaphotobooth.com/rbi-assistant-photo-signature-size/": {
+    "date": "2026-12-20",
+    "hash": "d4fe0b2486fe"
+  },
+  "https://visaphotobooth.com/redact-document/": {
+    "date": "2026-12-20",
+    "hash": "a9f343ac7d2f"
+  },
+  "https://visaphotobooth.com/remove-background/": {
+    "date": "2026-12-20",
+    "hash": "3a4d5834a3f1"
+  },
+  "https://visaphotobooth.com/request-a-photo/": {
+    "date": "2026-12-23",
+    "hash": "b53e8c4a051d"
+  },
+  "https://visaphotobooth.com/resize-image/": {
+    "date": "2026-12-20",
+    "hash": "457b36667845"
+  },
+  "https://visaphotobooth.com/rrb-ntpc-signature-size/": {
+    "date": "2026-12-20",
+    "hash": "63b570d88e08"
+  },
+  "https://visaphotobooth.com/sbi-clerk-photo-signature-size/": {
+    "date": "2026-12-20",
+    "hash": "67c3b351ee31"
+  },
+  "https://visaphotobooth.com/scam-message-checker/": {
+    "date": "2026-12-20",
+    "hash": "2bead3ac20c4"
+  },
+  "https://visaphotobooth.com/schengen-travel-insurance/": {
+    "date": "2026-12-20",
+    "hash": "62919f46a7be"
+  },
+  "https://visaphotobooth.com/schengen-travel-itinerary/": {
+    "date": "2026-12-23",
+    "hash": "02497ac03e76"
+  },
+  "https://visaphotobooth.com/schengen-visa-photo/": {
+    "date": "2026-12-20",
+    "hash": "a3e6e97fb494"
+  },
+  "https://visaphotobooth.com/sign-pdf/": {
+    "date": "2026-12-20",
+    "hash": "f3e2c16f7a6c"
+  },
+  "https://visaphotobooth.com/split-pdf/": {
+    "date": "2026-12-20",
+    "hash": "7c0e80eb4599"
+  },
+  "https://visaphotobooth.com/sponsorship-letter-for-visa/": {
+    "date": "2026-12-23",
+    "hash": "04c6f20a3a23"
+  },
+  "https://visaphotobooth.com/ssc-signature-size/": {
+    "date": "2026-12-20",
+    "hash": "ee8d9514f05f"
+  },
+  "https://visaphotobooth.com/terms/": {
+    "date": "2026-12-20",
+    "hash": "24cad98d4183"
+  },
+  "https://visaphotobooth.com/transparent-signature/": {
+    "date": "2026-12-23",
+    "hash": "1a8398c7b89d"
+  },
+  "https://visaphotobooth.com/uk-passport-photo/": {
+    "date": "2026-12-20",
+    "hash": "99372919dc6f"
+  },
+  "https://visaphotobooth.com/unlock-pdf/": {
+    "date": "2026-12-20",
+    "hash": "718d3a91bd59"
+  },
+  "https://visaphotobooth.com/upsc-photo-signature-size/": {
+    "date": "2026-12-20",
+    "hash": "6dbd7c29c3d2"
+  },
+  "https://visaphotobooth.com/us-passport-photo/": {
+    "date": "2026-12-20",
+    "hash": "50d3876787a8"
+  },
+  "https://visaphotobooth.com/us-passport-renewal/": {
+    "date": "2026-12-20",
+    "hash": "efffbf73b95c"
+  },
+  "https://visaphotobooth.com/us-visa-photo/": {
+    "date": "2026-12-20",
+    "hash": "f6a9df9a0e5e"
+  },
+  "https://visaphotobooth.com/us-visa-wait-times/": {
+    "date": "2026-12-23",
+    "hash": "175c0ebf9a90"
+  },
+  "https://visaphotobooth.com/visa-application-kit/": {
+    "date": "2026-12-21",
+    "hash": "df8438cf59e5"
+  },
+  "https://visaphotobooth.com/visa-cover-letter/": {
+    "date": "2026-12-23",
+    "hash": "50f9244d111c"
+  },
+  "https://visaphotobooth.com/visa-document-checklist/": {
+    "date": "2026-12-20",
+    "hash": "a46a2f56d0cd"
+  },
+  "https://visaphotobooth.com/watermark-id-copy/": {
+    "date": "2026-12-20",
+    "hash": "289bc21cb574"
+  },
+  "https://visaphotobooth.com/webp-to-jpg/": {
+    "date": "2026-12-20",
+    "hash": "53536f08ae31"
+  },
+  "https://visaphotobooth.com/webp-to-png/": {
+    "date": "2026-12-20",
+    "hash": "129ea6c005a0"
+  },
+  "https://visaphotobooth.com/why-no-upload/": {
+    "date": "2026-12-20",
+    "hash": "cc60bc1282d7"
+  }
 }

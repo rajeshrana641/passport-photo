@@ -30,8 +30,8 @@ Two weekly tasks share this log:
 - Hold: no new pages or title changes until 23 Jan 2027. Compress PDF, 50 KB photo and 1 MB PDF titles changed on 21–22 Dec; let Google settle. Only homepage links to the last two were added.
 
 ### 2026-12-19 (late) – Owner: no payment notice yet; nudge when traffic is enough
-- Owner: payments would hurt traffic, so build traffic on both sites first; Claude nudges him once traffic is enough. The price notice was removed from /about/, /privacy/ and /terms/ (restored to the text before 19 Dec); the AtkaPaisa ads notice was removed too. The 18 Jan reminder was deleted.
-- Thresholds (ROADMAP): VisaPhotoBooth ≥300 real visits/day for 2 weeks and ≥100 photo downloads/week; AtkaPaisa ≥200 visits/day for 2 weeks. The monthly check on the 2nd measures them and sends the nudge when one is met.
+- Owner: payments would hurt traffic, so build traffic on both sites first; Claude nudges him once traffic is enough. The price notice was removed from /about/, /privacy/ and /terms/ (restored to the text before 19 Dec); the the other site ads notice was removed too. The 18 Jan reminder was deleted.
+- Thresholds (ROADMAP): VisaPhotoBooth ≥300 real visits/day for 2 weeks and ≥100 photo downloads/week; the other site ≥200 visits/day for 2 weeks. The monthly check on the 2nd measures them and sends the nudge when one is met.
 
 ### 2026-12-19 (night) – Owner: traffic first for a month, payments from 25 Jan 2027
 - Owner (19 Dec): target traffic over the next month, then nudge him to set up payments. Payment start moved from 5 Jan to **25 Jan 2027** on /about/, /privacy/, /terms/ (notice still 5 weeks ahead). One-off reminder task "Payment setup nudge" fires 18 Jan 2027 with the traffic numbers and the Dodo Payments steps.
@@ -41,7 +41,7 @@ Two weekly tasks share this log:
 ### 2026-12-19 (evening) – Owner: monetise both sites in 2 months (deadline 19 Feb 2027)
 - Owner directive replaces the 13 Dec "on hold until traffic" rule (ROADMAP "Monetisation track – ACTIVE").
 - Price notice posted (pricing rule 3, 17 days' notice): /about/ "Notice of a planned change", /privacy/ section on Dodo Payments as merchant of record, /terms/ changes paragraph. From 5 Jan 2027, visitors outside India: $4.99 one document, $9.99 family, $14.99 a year, $9.99 Visa File, accepted-or-refund. India, exam/job photos, photo checker and all file tools stay free. Ads only on guide pages, never inside the photo maker.
-- Waiting on owner: Dodo Payments product links; AdSense ca-pub ID (one account for visaphotobooth.com + atkapaisa.com).
+- Waiting on owner: Dodo Payments product links; AdSense ca-pub ID (one account for visaphotobooth.com + the other site).
 
 ### 2026-12-19 (later) – Language home pages + language bar (Indonesian pages were hard to find)
 - The /id/ pages were linked only from the small language switcher on 4 English tool pages; Indonesian visitors landed on the English homepage. Added **/id/, /es/, /pt/, /hi/** home pages (lang_hub() in build.py, text in HUB in i18n.py; CollectionPage JSON-LD; in the sitemap) and linked each translated page's "Alat gratis / Herramientas gratis…" label to its home page.
@@ -76,21 +76,21 @@ Two weekly tasks share this log:
 
 ### 2026-12-15 (evening) – Trust plan, run 2 (manual run of the monthly Phase 3 task)
 - Built: **Organization + WebSite JSON-LD** on the homepage (name, url, 512 px logo, contact@ email + ContactPoint → /contact/, "not affiliated with any government"; WebApplication.publisher points to it). No ratings or AggregateRating (no real reviews yet), no founder name (no approval recorded).
-- Listing review (item f): live – Bing Webmaster, Product Hunt (scheduled launch 15 Dec, result not recorded yet); pending – AlternativeTo; waiting on Rajesh – SaaSHub, Fazier, Peerlist, Trustpilot. Added 3 free directories to the LAUNCH_KIT Queue: Launching Next, Startup Stash, Tiny Startups (re-check they are still free before submitting).
+- Listing review (item f): live – Bing Webmaster, Product Hunt (scheduled launch 15 Dec, result not recorded yet); pending – AlternativeTo; waiting on the owner – SaaSHub, Fazier, Peerlist, Trustpilot. Added 3 free directories to the LAUNCH_KIT Queue: Launching Next, Startup Stash, Tiny Startups (re-check they are still free before submitting).
 - Tested: homepage at 390/1280 px, light/dark – one h1, JSON-LD parses (WebApplication, Organization, WebSite, FAQPage), no page errors, no horizontal scroll, axe WCAG 2.1 AA 0 violations.
-- **Trust & score (evidence: data/gsc/2026-12-14.md – no newer snapshot; same data as run 1):** 2 clicks, 450 impressions, avg position 35.2; 78 real visits 7–14 Dec; no checks-pass/warn, cam-* or accepted-* events yet. Estimates unchanged: price 9 · privacy 9 · coverage 7 · acceptance safeguards 7 · ease of use 7 · trust & visibility 3 (structured data helps search engines understand the site but is not a trust signal users see) · extra tools 9 · **overall 7.3**. Moving trust needs a live review profile (Trustpilot – Rajesh) and real accepted-yes answers.
+- **Trust & score (evidence: data/gsc/2026-12-14.md – no newer snapshot; same data as run 1):** 2 clicks, 450 impressions, avg position 35.2; 78 real visits 7–14 Dec; no checks-pass/warn, cam-* or accepted-* events yet. Estimates unchanged: price 9 · privacy 9 · coverage 7 · acceptance safeguards 7 · ease of use 7 · trust & visibility 3 (structured data helps search engines understand the site but is not a trust signal users see) · extra tools 9 · **overall 7.3**. Moving trust needs a live review profile (Trustpilot – the owner) and real accepted-yes answers.
 - Next run (15 Jan): item f again; wire REVIEW_URL if a Trustpilot URL is recorded; report the first accepted-* counts.
 
 ### 2026-12-15 – Trust plan, run 1 (monthly Phase 3 task)
 - Built: **"Was this photo accepted?"** on every photo page after a photo / 4×6 sheet / A4 PDF download – Yes / No / Not yet, once per device per document, inline in the card (not a popup), only anonymous events `accepted-yes|no|notyet-<doc>`; "No" and "Not yet" link /passport-photo-rejected/. `REVIEW_URL` in assets/app.js is empty until a real review profile exists.
-- Built: **/about/#rules "How we check photo rules"** – table generated from SOURCES/NAMES/RULES_CHECKED (14 formats, official link, last checked 6 Dec 2026) + "We are independent – not affiliated with any government". Owner still shown as "an independent developer in India" (no approval to show Rajesh's name).
+- Built: **/about/#rules "How we check photo rules"** – table generated from SOURCES/NAMES/RULES_CHECKED (14 formats, official link, last checked 6 Dec 2026) + "We are independent – not affiliated with any government". Owner still shown as "an independent developer in India" (no approval to show the owner's name).
 - Queued: Trustpilot free business profile in promo/LAUNCH_KIT.md. Fixed 2 old contrast failures found by axe on photo pages (dark-mode check note, active tab-bar label).
 - Tested: Playwright 390/1280 px, light/dark – one h1, JSON-LD valid, no page errors, axe WCAG 2.1 AA 0 violations on /about/ and /us-passport-photo/ (with the prompt open); "No" sends `event-accepted-no-us`, prompt not shown again for the same document.
 - **Trust & score (evidence: data/gsc/2026-12-14.md, data to 12 Dec; GoatCounter 7–14 Dec):** 2 clicks, 450 impressions, avg position 35.2; 78 real visits; photo funnel 0 events, no checks-pass/warn, cam-* or accepted-* yet. Estimates (first baseline): price 9 · privacy 9 · coverage 7 (15 presets in DOCS + exam/job sizes) · acceptance safeguards 7 (checks, checker, rejected page; no outcome data yet) · ease of use 7 (unmeasured – no one finished a photo last week) · trust & visibility 3 (no reviews, pos ~35, 2 clicks) · extra tools 9 · **overall 7.3**. Biggest gap is still visibility, not features.
 - Next run: item e (Organization + WebSite JSON-LD), item f (listing review); wire REVIEW_URL if a Trustpilot URL is recorded.
 
 ### 2026-12-14 (evening) – Weekly Search Console tune-up
-- Data (read from chat in Rajesh's Chrome ~20:00 IST; Nitro task couldn't run): data to 12 Dec, 2 clicks, 450 impressions, avg pos 35.2 (12 Dec: 1 / 374 / 34.1). Second click came from Indonesia on /id/kompres-pdf/ ("kompres 1000 kb", pos 4). GoatCounter 7–14 Dec (owner excluded): 78 visits, Google 28; India 28, Indonesia 23, US 18; photo funnel 0 events, ~15 compress-PDF runs. Snapshot: data/gsc/2026-12-14.md.
+- Data (read from chat in the owner's Chrome ~20:00 IST; Nitro task couldn't run): data to 12 Dec, 2 clicks, 450 impressions, avg pos 35.2 (12 Dec: 1 / 374 / 34.1). Second click came from Indonesia on /id/kompres-pdf/ ("kompres 1000 kb", pos 4). GoatCounter 7–14 Dec (owner excluded): 78 visits, Google 28; India 28, Indonesia 23, US 18; photo funnel 0 events, ~15 compress-PDF runs. Snapshot: data/gsc/2026-12-14.md.
 - Only ~2 days newer than this morning's read, so pages changed 11–14 Dec (checker, JPG to PDF 200 KB, Irish, leave letter, compress PDF, US visa, Schengen) were left alone. "free passport photo checker" fell 8.5 → 23.3 on 3 impressions – too little data to react; watch.
 - /id/kompres-pdf/: title "Kompres PDF ke 1000 KB, 500 KB, 200 KB – Gratis, Tanpa Upload", description leads with "dari MB ke KB", h1 "Kompres PDF dari MB ke KB yang tepat"; new section "Kompres PDF jadi 1000 KB (1 MB)" (1 MB chip = ≤1,000,000 bytes, passes 1000- and 1024-byte portals; 2 MB / 1950 / 1900 KB) + FAQs "dari MB ke KB", "1000 KB = 1 MB?". Queries: kompres 1000 kb 4, kompres pdf menjadi 1000 kb gratis 7, ubah ukuran 1000 kb pdf 7, kompres pdf jadi 1000kb 10, kompres pdf dari mb ke kb 12.
 - /id/kompres-foto/: description names KTP/ijazah/pas foto and "aman"; section "Kompres foto KTP dengan aman" (processed in the browser, watermark link). Query: kompres foto ktp yang aman 11.
@@ -194,7 +194,7 @@ Two weekly tasks share this log:
 ### 2026-12-12 – Off-site promotion starts (manual)
 - Owner asked for free, end-to-end promotion. Search work is already covered by the two Monday tasks; the gap is links and listings from other sites.
 - Added promo/LAUNCH_KIT.md (listing copy, Show HN / Product Hunt text, directory queue) and 13 Pinterest pins (pins/<id>.png, 1000×1500, made by promo/make_pins.py from data/photo-specs.json; captions in promo/pins.json). Re-run make_pins.py after any rule change.
-- New weekly task (Monday night): 2–3 directory listings per week via Chrome, plus up to 5 Pinterest pins scheduled through Metricool once Rajesh connects Pinterest.
+- New weekly task (Monday night): 2–3 directory listings per week via Chrome, plus up to 5 Pinterest pins scheduled through Metricool once the owner connects Pinterest.
 
 ### 2026-12-12 – Homepage cleanup + big-download warning (manual)
 - Home: Popular row cut to 5 photo pages (US visa, Schengen, Indian passport, Canada visa, Photo checker); "Other free tools" row cut from 12 links to 6 + "All tools ↓" (jumps to the footer list); the list of all 17 photo guides folded under "See all 17 photo guides" (still in the page for Google). Visible body links ~45 → ~12.
@@ -261,9 +261,9 @@ Two weekly tasks share this log:
 - Changed: Irish page title/h1 → "Irish passport photo checker & maker" (query "irish passport photo checker", pos 11); Schengen h1 adds "size … free online" (query pos 13); "Applying from India" sections on /us-visa-photo/ and /canada-visa-photo/ (India steps verified on travel.state.gov New Delhi page and VFS Global Canada India); homepage "Popular" link row (US visa, Canada visa, Schengen, JPG to PDF under 200 KB).
 - Watch next week: positions for "irish passport photo checker", "schengen visa photo size online free", "jpg to pdf converter below 200kb", "us visa photo".
 
-## 2026-12-19 – AtkaPaisa nudges (owner request)
-- India-only AtkaPaisa card in the "Done! Your next steps" box on 12 PDF/document tools (clicks: next-click-cs-<page>).
-- Scam checker: a bank SMS about a failed payment now says "not a scam, your bank may owe ₹100/day" and links to AtkaPaisa with the problem type preselected (clicks: vpb-to-cs/scam-<reason>). No message text is passed.
+## 2026-12-19 – the other site nudges (owner request)
+- India-only the other site card in the "Done! Your next steps" box on 12 PDF/document tools (clicks: next-click-cs-<page>).
+- Scam checker: a bank SMS about a failed payment now says "not a scam, your bank may owe ₹100/day" and links to the other site with the problem type preselected (clicks: vpb-to-cs/scam-<reason>). No message text is passed.
 
-## 2026-12-19 – ClaimShield renamed AtkaPaisa
-- All cross-links now point to https://atkapaisa.com/ (own domain).
+## 2026-12-19 – the other site renamed the other site
+- All cross-links now point to the other site (own domain).

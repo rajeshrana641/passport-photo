@@ -1135,7 +1135,6 @@ def footer():
             f'<p><a href="passport-photo-size-by-country/">Photo sizes by country</a><a href="add-to-your-site/">Add to your website</a><a href="why-no-upload/">Why nothing is uploaded</a><a href="visa-application-kit/">Visa application kit</a><a href="about/">About</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="contact/">Contact / report a problem</a></p>'
             f'<p class="fmail">Questions or a rejected photo? Email {email_link()}</p>'
             '<p>Your files are processed on your own device and never uploaded.</p>'
-            '<p class="fh" data-in>More free tools from the same maker</p><p data-in><a href="https://atkapaisa.com/" rel="noopener">AtkaPaisa – rejected insurance &amp; PF claims, failed UPI refunds, CIBIL errors</a><a href="https://rajeshrana641.github.io/compliance-shelf/" rel="noopener">Compliance Shelf – EU &amp; US rules for Indian exporters</a></p>'
             '<p class="fregion">Showing tools for: <button type="button" data-rg="intl">International</button> · <button type="button" data-rg="in">India (exam &amp; Indian forms, Hindi)</button></p>'
             '<script>(function(){var h=document.documentElement;function m(){document.querySelectorAll(".fregion [data-rg]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-rg")===h.getAttribute("data-region"));});}'
             'document.querySelectorAll(".fregion [data-rg]").forEach(function(b){b.addEventListener("click",function(){var r=b.getAttribute("data-rg");try{localStorage.setItem("vpb-region",r);}catch(e){}h.setAttribute("data-region",r);m();});});m();})();</script>'
@@ -1255,26 +1254,7 @@ def next_steps(slugs, here):
                     for s in slugs if s != here)
     return (f'<section class="nextsteps hide" id="vpb-next" aria-labelledby="vpb-next-h" tabindex="-1">'
             f'<h2 id="vpb-next-h">✅ Done! Your next steps</h2><p class="note">Free, and your files stay on this device.</p>'
-            f'<ul>{items}</ul>{claim_nudge(here)}</section>')
-
-
-# Owner asked 19 Dec 2026: nudge to AtkaPaisa at the moment it's useful – right after someone finishes a PDF/document
-# file, since many of these files go with a complaint. India visitors only (data-in). The link carries only the
-# problem type (never anything about the file). Clicks counted as next-click-cs-<page>.
-CLAIM_PAGES = {'compress-pdf': '', 'compress-pdf-to-100kb': '', 'compress-pdf-to-200kb': '', 'compress-pdf-to-1mb': '',
-               'merge-pdf': '', 'photos-to-pdf': '', 'jpg-to-pdf': '', 'jpg-to-pdf-under-200kb': '', 'split-pdf': '',
-               'redact-document': '?type=pay', 'watermark-id-copy': '?type=pay', 'sign-pdf': ''}
-
-
-def claim_nudge(here):
-    if here not in CLAIM_PAGES:
-        return ''
-    lead = ('Hid the numbers on a bank statement for a complaint?' if CLAIM_PAGES[here]
-            else 'Sending these papers with a complaint?')
-    return (f'<p class="xlink" data-in>⚖️ <b>{lead}</b> Rejected insurance claim, PF stuck, final salary (F&amp;F) unpaid, loan papers not returned, failed UPI/ATM '
-            f'refund or a CIBIL error – <a href="https://atkapaisa.com/{CLAIM_PAGES[here]}#check" '
-            f'target="_blank" rel="noopener" data-next="cs-{here}">check if the rules are on your side and get the letter →</a> '
-            f'<span class="note">(AtkaPaisa, free, nothing uploaded)</span></p>')
+            f'<ul>{items}</ul></section>')
 
 
 def related(slugs):
@@ -1564,7 +1544,7 @@ def tool_page(slug, doc, title, desc, h1, lede, short):
     }]
     if not slug:
         # Trust plan item e (15 Dec 2026): who runs the site. Facts only – no ratings/AggregateRating
-        # until real review data exists; no founder name until Rajesh approves showing it.
+        # until real review data exists; no founder name until the owner approves showing it.
         org = URL + '#organization'
         graph[0]['publisher'] = {'@id': org}
         graph += [

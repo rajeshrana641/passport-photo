@@ -1,6 +1,6 @@
 # VisaPhotoBooth roadmap – one-stop shop for visa applicants
 
-Goal (owner: Rajesh, 8 Dec 2026): every step of a visitor-visa application in one free, private site.
+Goal (owner: the owner, 8 Dec 2026): every step of a visitor-visa application in one free, private site.
 The Monday-morning task builds the **first unchecked item** each week (one tool, or 2–3 pages), then ticks it here
 with the date and URLs. Research new gaps once a month and add them below, with the evidence.
 
@@ -63,9 +63,9 @@ Do NOT build: US driver's licence photos, generic "national ID card"/"ID card ma
 
 ## Trust plan (Phase 3, monthly task on the 15th – 1–2 build items per run; never fake reviews, ratings, user counts or press)
 - [x] a. 15 Dec 2026: "Was your photo accepted?" prompt after a photo / print-sheet / A4 download on photo pages (assets/app.js askAccepted): Yes / No / Not yet, once per device per document (VPB.settings 'accepted'), anonymous events accepted-yes|no|notyet-<doc>; "No" links /passport-photo-rejected/. Wire REVIEW_URL in app.js once item d has a profile URL.
-- [x] b. 15 Dec 2026: /about/ (existed; footer + Find a tool link it) – added "We are independent / not affiliated with any government" and the rules-checked date. Owner shown as "an independent developer in India" (no approval recorded to show Rajesh's name).
+- [x] b. 15 Dec 2026: /about/ (existed; footer + Find a tool link it) – added "We are independent / not affiliated with any government" and the rules-checked date. Owner shown as "an independent developer in India" (no approval recorded to show the owner's name).
 - [x] c. 15 Dec 2026: "How we check photo rules" section on /about/#rules – table generated in build.py (rules_table() from SOURCES/NAMES/RULES_CHECKED): every document, official source link, last-checked date.
-- [ ] d. Public review profile: Trustpilot item added to promo/LAUNCH_KIT.md Queue 15 Dec 2026 – waiting for the promotion task / Rajesh. Once the URL is recorded there, set REVIEW_URL in assets/app.js.
+- [ ] d. Public review profile: Trustpilot item added to promo/LAUNCH_KIT.md Queue 15 Dec 2026 – waiting for the promotion task / the owner. Once the URL is recorded there, set REVIEW_URL in assets/app.js.
 - [x] e. 15 Dec 2026 (run 2): Organization + WebSite JSON-LD on the homepage (@graph in build.py page(), slug=='' only): name, url, logo assets/icon-512.png, contact email + ContactPoint → /contact/, 'not affiliated with any government'; WebApplication.publisher → #organization. No AggregateRating, no founder name.
 - [ ] f. Monthly listing review (repeat every run): 15 Dec 2026 – live: Bing, Product Hunt (scheduled 15 Dec); pending: AlternativeTo; added Launching Next, Startup Stash, Tiny Startups to the LAUNCH_KIT Queue. Next review 15 Jan 2027.
 - [ ] Later: show real accepted-yes/no counts per document on its page only once there are enough answers (e.g. 30+); never round up or invent.
@@ -162,13 +162,13 @@ Exam queue (build top first; verify each against the official notice):
 Build traffic on both sites first; Claude tells him when traffic is enough, and only then nudges him to set up payments.
 The dated price notice (posted and then withdrawn the same day) is off the site again; nothing was ever charged.
 
-**Thresholds (Claude's call as CEO, checked monthly by "VisaPhotoBooth + AtkaPaisa monthly revenue check"):**
+**Thresholds (Claude's call as CEO, checked monthly by "VisaPhotoBooth + the other site monthly revenue check"):**
 - VisaPhotoBooth – paid photos: real visits **≥300/day** averaged over 2 weeks in a row **and ≥100 photo
   downloads a week** (GoatCounter 3-download-* events). Baseline 14 Dec 2026: ~11 visits/day, 0 downloads.
-- AtkaPaisa – ads: real visits **≥200/day** averaged over 2 weeks in a row. (AdSense approval itself needs some traffic.)
+- the other site – ads: real visits **≥200/day** averaged over 2 weeks in a row. (AdSense approval itself needs some traffic.)
 - The 2-month target (19 Feb 2027) is unlikely at the current traffic; the thresholds now decide the date, not the calendar.
 
-**When a threshold is met (in this order):** nudge Rajesh → he sets up Dodo Payments (4 products: $4.99 one document,
+**When a threshold is met (in this order):** nudge the owner → he sets up Dodo Payments (4 products: $4.99 one document,
 $9.99 family, $14.99 a year, $9.99 Visa File; success URL https://visaphotobooth.com/paid/) or AdSense → Claude posts
 the 2–4 week notice on /about/, /privacy/, /terms/ (pricing rule 3) → switch on after the notice period.
 Free forever: India, exam/job photos, photo checker, all file tools.
